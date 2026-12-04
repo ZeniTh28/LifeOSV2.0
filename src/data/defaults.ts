@@ -1,0 +1,288 @@
+import type {
+  AnimeState,
+  AnimeStatus,
+  AnimeTier,
+  AppKey,
+  ExerciseItem,
+  FoodItem,
+  LifeOSState,
+  MealSlotId,
+  ThemeId,
+} from '../types';
+
+export const APP_KEY = 'lifeos_v1';
+
+export const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'] as const;
+
+export const ALL_SLOTS: Array<{ id: MealSlotId; label: string; plainLabel: string }> = [
+  { id: 'matin', label: '🌅 Matin', plainLabel: 'Matin' },
+  { id: 'midi', label: '☀️ Midi', plainLabel: 'Midi' },
+  { id: 'gouter', label: '🍪 Goûter', plainLabel: 'Goûter' },
+  { id: 'soir', label: '🌙 Soir', plainLabel: 'Soir' },
+  { id: 'collation', label: '🥛 Collation', plainLabel: 'Collation' },
+];
+
+export const ALL_APPS: Record<
+  AppKey,
+  { ico: string; lbl: string; title: string; bg: string }
+> = {
+  meals: { ico: '🍽️', lbl: 'Repas', title: 'Repas & Macros', bg: 'var(--pastel-mint)' },
+  budget: { ico: '💳', lbl: 'Budget', title: 'Budget & Épargne', bg: 'var(--pastel-sky)' },
+  muscu: { ico: '🏋️', lbl: 'Muscu', title: 'Muscu & Corps', bg: 'var(--pastel-peach)' },
+  planning: { ico: '📅', lbl: 'Planning', title: 'Planning Hebdo', bg: 'var(--pastel-amber)' },
+  wallet: { ico: '🪪', lbl: 'Papiers', title: 'Portefeuille', bg: 'var(--pastel-rose)' },
+  anime: { ico: '🎬', lbl: 'Animés', title: 'Animés', bg: 'var(--pastel-lav)' },
+};
+
+export const THEME_LIST: Array<{ id: ThemeId; name: string; acc: string }> = [
+  { id: 'amoled', name: 'AMOLED Menthe', acc: '#a7f3d0' },
+  { id: 'sakura', name: 'AMOLED Sakura', acc: '#fbcfe8' },
+  { id: 'matcha', name: 'AMOLED Matcha', acc: '#bef264' },
+  { id: 'cyber', name: 'AMOLED Cyber', acc: '#67e8f9' },
+  { id: 'ocean', name: 'AMOLED Océan', acc: '#7dd3fc' },
+  { id: 'slate', name: 'Nuit Douce', acc: '#ddd6fe' },
+  { id: 'light', name: 'Clair Pastel', acc: '#059669' },
+];
+
+export const TIER_META: Array<{ key: AnimeTier; label: string; color: string }> = [
+  { key: 'S+', label: "Tier S+ (Chef-d'œuvre)", color: 'var(--pastel-mint)' },
+  { key: 'S', label: 'Tier S (Trop bien)', color: 'var(--pastel-lav)' },
+  { key: 'A', label: 'Tier A (Bien aimé)', color: 'var(--pastel-sky)' },
+  { key: 'B', label: 'Tier B (Meh)', color: 'var(--pastel-amber)' },
+  { key: 'C', label: 'Tier C (Abandonné)', color: 'var(--pastel-rose)' },
+  { key: 'Non Noté', label: 'Non Noté', color: 'var(--muted)' },
+];
+
+export const ANIME_STATUSES: AnimeStatus[] = [
+  'Terminé',
+  'Pas Fini',
+  'Commencé',
+  'Anime en Attente',
+  'Film en Attente',
+  'Film et Anime en Attente',
+];
+
+export const DEFAULT_FOODS: FoodItem[] = [
+  { id: 'f_riz_cru', name: 'Riz basmati (cru)', kcal: 355, prot: 8, carb: 78, sugar: 0.5, fat: 1, sat: 0.2, fiber: 1.5, salt: 0.01 },
+  { id: 'f_riz_cuit', name: 'Riz basmati (cuit)', kcal: 130, prot: 2.7, carb: 28, sugar: 0.1, fat: 0.3, sat: 0.1, fiber: 0.4, salt: 0.01 },
+  { id: 'f_pates', name: 'Pâtes (crues)', kcal: 352, prot: 12, carb: 71, sugar: 3, fat: 1.5, sat: 0.3, fiber: 3, salt: 0.02 },
+  { id: 'f_poulet', name: 'Blanc de poulet', kcal: 115, prot: 24, carb: 0, sugar: 0, fat: 1.8, sat: 0.5, fiber: 0, salt: 0.15 },
+  { id: 'f_steak5', name: 'Steak haché 5% MG', kcal: 125, prot: 21, carb: 0, sugar: 0, fat: 4.5, sat: 2, fiber: 0, salt: 0.18 },
+  { id: 'f_saumon', name: 'Saumon frais', kcal: 208, prot: 20, carb: 0, sugar: 0, fat: 13.4, sat: 2.8, fiber: 0, salt: 0.12 },
+  { id: 'f_thon', name: 'Thon au naturel', kcal: 108, prot: 25, carb: 0, sugar: 0, fat: 0.8, sat: 0.2, fiber: 0, salt: 0.8 },
+  { id: 'f_oeuf', name: 'Œuf entier (1 ≈ 60g)', kcal: 143, prot: 12.6, carb: 0.7, sugar: 0.4, fat: 9.5, sat: 2.8, fiber: 0, salt: 0.35, unitName: 'œuf', unitGrams: 60 },
+  { id: 'f_avoine', name: "Flocons d'avoine", kcal: 370, prot: 13.5, carb: 58, sugar: 1.2, fat: 7, sat: 1.2, fiber: 10, salt: 0.02 },
+  { id: 'f_pain', name: 'Pain complet', kcal: 247, prot: 9, carb: 43, sugar: 3.5, fat: 3, sat: 0.6, fiber: 6.5, salt: 1.1 },
+  { id: 'f_skyr', name: 'Skyr nature', kcal: 62, prot: 10.5, carb: 4, sugar: 4, fat: 0.2, sat: 0.1, fiber: 0, salt: 0.1, unitName: 'pot', unitGrams: 150 },
+  { id: 'f_fb0', name: 'Fromage blanc 0%', kcal: 48, prot: 8, carb: 4, sugar: 4, fat: 0.1, sat: 0.1, fiber: 0, salt: 0.1 },
+  { id: 'f_lait', name: 'Lait demi-écrémé', kcal: 46, prot: 3.3, carb: 4.8, sugar: 4.8, fat: 1.5, sat: 0.9, fiber: 0, salt: 0.12 },
+  { id: 'f_whey', name: 'Whey protéine', kcal: 390, prot: 78, carb: 6, sugar: 4, fat: 5, sat: 2.5, fiber: 1, salt: 0.5, unitName: 'scoop', unitGrams: 30 },
+  { id: 'f_banane', name: 'Banane', kcal: 89, prot: 1.1, carb: 22.8, sugar: 12.2, fat: 0.3, sat: 0.1, fiber: 2.6, salt: 0, unitName: 'banane', unitGrams: 120 },
+  { id: 'f_pomme', name: 'Pomme', kcal: 52, prot: 0.3, carb: 13.8, sugar: 10.4, fat: 0.2, sat: 0, fiber: 2.4, salt: 0, unitName: 'pomme', unitGrams: 150 },
+  { id: 'f_brocoli', name: 'Brocoli', kcal: 34, prot: 2.8, carb: 6.6, sugar: 1.7, fat: 0.4, sat: 0.1, fiber: 2.6, salt: 0.08 },
+  { id: 'f_haricots', name: 'Haricots verts', kcal: 31, prot: 1.8, carb: 7, sugar: 3.2, fat: 0.2, sat: 0, fiber: 3.4, salt: 0.02 },
+  { id: 'f_avocat', name: 'Avocat', kcal: 160, prot: 2, carb: 8.5, sugar: 0.7, fat: 14.7, sat: 2.1, fiber: 6.7, salt: 0.02 },
+  { id: 'f_huile', name: "Huile d'olive", kcal: 884, prot: 0, carb: 0, sugar: 0, fat: 100, sat: 14, fiber: 0, salt: 0 },
+  { id: 'f_beurre', name: 'Beurre', kcal: 717, prot: 0.9, carb: 0.1, sugar: 0.1, fat: 81, sat: 51, fiber: 0, salt: 0.1 },
+  { id: 'f_creme15', name: 'Crème légère 15%', kcal: 165, prot: 2.5, carb: 4.5, sugar: 4.5, fat: 15, sat: 9.8, fiber: 0, salt: 0.12 },
+  { id: 'f_moutarde', name: 'Moutarde de Dijon', kcal: 150, prot: 6.5, carb: 5, sugar: 2.5, fat: 11, sat: 0.7, fiber: 3.5, salt: 5.5 },
+  { id: 'f_vinaigre', name: 'Vinaigre balsamique', kcal: 88, prot: 0.5, carb: 17, sugar: 15, fat: 0, sat: 0, fiber: 0, salt: 0.05 },
+  { id: 'f_soja', name: 'Sauce soja salée', kcal: 53, prot: 8, carb: 4.9, sugar: 0.4, fat: 0, sat: 0, fiber: 0.8, salt: 14.5 },
+  { id: 'f_miel', name: 'Miel', kcal: 304, prot: 0.3, carb: 82, sugar: 82, fat: 0, sat: 0, fiber: 0.2, salt: 0.01 },
+  { id: 'f_emmental', name: 'Emmental râpé', kcal: 380, prot: 28, carb: 0.5, sugar: 0.5, fat: 29, sat: 19, fiber: 0, salt: 1.1 },
+  { id: 'f_citron', name: 'Jus de citron', kcal: 22, prot: 0.4, carb: 6.9, sugar: 2.5, fat: 0.2, sat: 0, fiber: 0.3, salt: 0.01 },
+  { id: 'f_yaourt', name: 'Yaourt nature', kcal: 60, prot: 4.5, carb: 5, sugar: 5, fat: 2.5, sat: 1.6, fiber: 0, salt: 0.12, unitName: 'pot', unitGrams: 125 },
+];
+
+export const DEFAULT_ANIME: AnimeState = {
+  classics: [
+    { id: 'cl_1', name: 'Dragon Ball', tier: 'Non Noté', score: 80, note: 'Classique / Enfance' },
+    { id: 'cl_2', name: 'Saint Seiya', tier: 'Non Noté', score: 78, note: 'Classique / Enfance' },
+    { id: 'cl_3', name: 'Pole Position', tier: 'Non Noté', score: 70, note: 'Classique / Enfance' },
+  ],
+  seen: [
+    { id: 's_1', order: 1, name: 'Cyberpunk Edgerunners', date: '11/24', tier: 'S', score: 90, status: 'Terminé' },
+    { id: 's_2', order: 2, name: 'Attaque des Titans', date: '11/24', tier: 'S+', score: 96, status: 'Terminé' },
+    { id: 's_3', order: 3, name: 'Tokyo Revengers', date: '12/24', tier: 'Non Noté', score: 72, status: 'Pas Fini' },
+    { id: 's_4', order: 4, name: 'Hunter X Hunter', date: '12/24', tier: 'S', score: 92, status: 'Terminé' },
+    { id: 's_5', order: 5, name: 'Death Note', date: '01/25', tier: 'B', score: 82, status: 'Terminé' },
+    { id: 's_6', order: 6, name: 'Solo Leveling', date: '01/25', tier: 'S', score: 87, status: 'Anime en Attente' },
+    { id: 's_7', order: 7, name: 'Nana', date: '01/25', tier: 'Non Noté', score: 80, status: 'Pas Fini' },
+    { id: 's_8', order: 8, name: 'Spy X Family', date: '01/25', tier: 'B', score: 78, status: 'Terminé' },
+    { id: 's_9', order: 9, name: 'Assassination Classroom', date: '01/25', tier: 'Non Noté', score: 76, status: 'Pas Fini' },
+    { id: 's_10', order: 10, name: 'Jujitsu Kaisen', date: '02/25', tier: 'S', score: 88, status: 'Anime en Attente' },
+    { id: 's_11', order: 11, name: 'Fullmetal Alchemist 2003', date: '03/25', tier: 'S+', score: 89, status: 'Terminé' },
+    { id: 's_12', order: 12, name: 'Fullmetal Alchemist Brotherhood', date: '03/25', tier: 'S+', score: 95, status: 'Terminé' },
+    { id: 's_13', order: 13, name: 'My Hero Academia', date: '06/25', tier: 'S', score: 84, status: 'Terminé' },
+    { id: 's_14', order: 14, name: 'Chainsaw Man', date: '11/25', tier: 'S', score: 86, status: 'Anime en Attente' },
+    { id: 's_15', order: 15, name: 'Code Geass', date: '12/25', tier: 'S+', score: 94, status: 'Terminé' },
+    { id: 's_16', order: 16, name: 'Demon Slayer', date: '12/25', tier: 'S', score: 86, status: 'Film et Anime en Attente' },
+    { id: 's_17', order: 17, name: 'Dr Stone', date: '01/26', tier: 'S', score: 85, status: 'Anime en Attente' },
+    { id: 's_18', order: 18, name: 'The Eminence in Shadow', date: '01/26', tier: 'S', score: 84, status: 'Film en Attente' },
+    { id: 's_19', order: 19, name: 'Overlord', date: '01/26', tier: 'A', score: 80, status: 'Commencé' },
+    { id: 's_20', order: 20, name: 'Seven Deadly Sins', date: '01/26', tier: 'S', score: 82, status: 'Terminé' },
+    { id: 's_21', order: 21, name: 'Neon Genesis Evangelion', date: '02/26', tier: 'S+', score: 93, status: 'Terminé' },
+    { id: 's_22', order: 22, name: 'HxH 1999', date: '02/26', tier: 'Non Noté', score: 83, status: 'Commencé' },
+    { id: 's_23', order: 23, name: 'Frieren', date: '02/26', tier: 'A', score: 91, status: 'Commencé' },
+    { id: 's_24', order: 24, name: 'Dandadan', date: '02/26', tier: 'A', score: 86, status: 'Commencé' },
+    { id: 's_25', order: 25, name: 'Devilman Crybaby', date: '02/26', tier: 'A', score: 82, status: 'Terminé' },
+    { id: 's_26', order: 26, name: 'Seraph of the End', date: '03/26', tier: 'S', score: 81, status: 'Anime en Attente' },
+    { id: 's_27', order: 27, name: 'Valkyrie Apocalypse', date: '03/26', tier: 'B', score: 73, status: 'Commencé' },
+    { id: 's_28', order: 28, name: 'Vinland Saga', date: '03/26', tier: 'Non Noté', score: 88, status: 'Pas Fini' },
+    { id: 's_29', order: 29, name: 'Re:Zero', date: '03/26', tier: 'S', score: 89, status: 'Terminé' },
+    { id: 's_30', order: 30, name: "Jojo's Bizarre Adventures", date: '04/26', tier: 'S+', score: 93, status: 'Terminé' },
+    { id: 's_31', order: 31, name: 'Tokyo Ghoul', date: '08/26', tier: 'S', score: 83, status: 'Terminé' },
+  ],
+  toFinish: [
+    { id: 'tf_1', name: 'Jujitsu Kaisen S3', platforms: ['Crunchyroll'], eta: '' },
+    { id: 'tf_2', name: 'Solo Leveling S3', platforms: ['Crunchyroll'], eta: '2026/27' },
+    { id: 'tf_3', name: 'Eminence In Shadow Lost Echoes + S3', platforms: ['Netflix'], eta: '2026 ?' },
+  ],
+  ideas: [
+    { id: 'id_1', name: 'Kaiju n°8 ?' },
+    { id: 'id_2', name: 'Fairy Tail ?' },
+    { id: 'id_3', name: 'Berserk' },
+    { id: 'id_4', name: 'Devil may cry' },
+    { id: 'id_5', name: 'Takopi ?' },
+    { id: 'id_6', name: 'jjks3' },
+    { id: 'id_7', name: 'hells paradise' },
+    { id: 'id_8', name: 'akira' },
+  ],
+  watchlist: [
+    { id: 'w_1', name: 'Saint Seiya', platforms: ['ADN', 'Streaming'] },
+    { id: 'w_2', name: 'Re:Zero', platforms: ['Crunchyroll'] },
+    { id: 'w_3', name: 'Berserk', platforms: ['Crunchyroll', 'ADN'] },
+    { id: 'w_4', name: 'Tokyo Ghoul', platforms: ['Netflix', 'Crunchyroll'] },
+    { id: 'w_5', name: 'DanDaDan', platforms: ['Netflix', 'Crunchyroll'] },
+    { id: 'w_6', name: 'Kaiju n°8', platforms: ['Crunchyroll'] },
+    { id: 'w_7', name: 'Black Clover', platforms: ['Netflix', 'Crunchyroll', 'ADN'] },
+    { id: 'w_8', name: 'Steins;Gate', platforms: ['Streaming'] },
+  ],
+};
+
+export const DEFAULT_MUSCU: ExerciseItem[] = [
+  { id: 'pecfly', session: 'PEC', name: 'Pecfly (Pec Deck)', muscle: 'Pectoraux', weight: 59, nextWeight: 62.5, step: 2.5, sessionsDone: [false, false], note: 'Prêt à tester 61-64 kg dès que validé proprement.' },
+  { id: 'dc', session: 'PEC', name: 'Développé Couché (DC)', muscle: 'Pectoraux', weight: 40, pr: 55, nextWeight: 42.5, step: 2.5, sessionsDone: [false, false], note: 'Charge routine 40 kg (PR 55 kg). Viser 7-8+ reps au passage à 42.5 kg.' },
+  { id: 'dips', session: 'PEC', name: 'Dips soutenus (machine)', muscle: 'Pecs / Triceps', weight: -9, nextWeight: -7, step: 2, assisted: true, sessionsDone: [false, false], note: '1-2 séries libres lentes au début, puis finir à -9 kg.' },
+  { id: 'militaire', session: 'PEC', name: 'Développé militaire (haltères)', muscle: 'Épaules', weight: 10, nextWeight: 12, step: 2, unitSuffix: 'kg/h', sessionsDone: [false, false], note: '+20% de saut donc bien pousser les reps !' },
+  { id: 'elevations', session: 'PEC', name: 'Poulie élévations latérales', muscle: 'Épaules latérales', weight: 2.3, nextWeight: 3.5, step: 1.2, sessionsDone: [false, false], note: 'Asymétrie gauche : toujours commencer par le bras gauche.' },
+  { id: 'triceps-machine', session: 'PEC', name: 'Machine à triceps (Press)', muscle: 'Triceps', weight: 37, nextWeight: 39.5, step: 2.5, sessionsDone: [false, false], note: 'Charge actuelle ~37 kg.' },
+  { id: 'triceps-poulie', session: 'PEC', name: 'Poulie dips / Ext. triceps', muscle: 'Triceps', weight: 12, nextWeight: 14, step: 2, sessionsDone: [false, false], note: 'Entre 11 et 13 kg selon fatigue.' },
+  { id: 'lat-large', session: 'DB', name: 'Tirage vertical (prise large)', muscle: 'Dos', weight: 52, nextWeight: 54.5, step: 2.5, sessionsDone: [false, false], note: 'Coudes vers les hanches sans balancer.' },
+  { id: 'lat-serre', session: 'DB', name: 'Tirage vertical (prise serrée)', muscle: 'Dos / Épaisseur', weight: 45, nextWeight: 47.5, step: 2.5, sessionsDone: [false, false], note: 'Bonne amplitude en haut.' },
+  { id: 'tractions', session: 'DB', name: 'Tractions soutenues (machine)', muscle: 'Dos / Biceps', weight: -11, nextWeight: -9, step: 2, assisted: true, sessionsDone: [false, false], note: 'Viser -9 kg dès la 1ère série puis -7/-5 kg.' },
+  { id: 'biceps-machine', session: 'DB', name: 'Biceps machine (Pupitre)', muscle: 'Biceps', weight: 32, nextWeight: 34.5, step: 2.5, sessionsDone: [false, false], note: 'Dégressif uniquement sur la dernière série.' },
+  { id: 'curl-marteau', session: 'DB', name: 'Curl marteau (haltères)', muscle: 'Biceps / Avant-bras', weight: 10, nextWeight: 12, step: 2, unitSuffix: 'kg/h', sessionsDone: [false, false], note: 'Point faible gauche : monter haut en reps à 10 kg.' },
+];
+
+export const DEFAULT_STATE: LifeOSState = {
+  settings: {
+    theme: 'amoled',
+    accent: '#a7f3d0',
+    noEmojis: false,
+    textSize: 'normal',
+    cardRadius: 16,
+    navTabs: ['meals', 'budget', 'muscu', 'planning'],
+    hideNavCardsOnHome: true,
+    coachHistory: [],
+    homeBlocks: [
+      { id: 'banner', lbl: 'Ma journée (Anneaux & Rappels)', show: true },
+      { id: 'coach', lbl: 'Coach IA (Bouffe & Muscu)', show: true },
+      { id: 'cards', lbl: "Cartes d'applis", show: true },
+    ],
+  },
+  meals: {
+    activeSlots: ['matin', 'midi', 'soir'],
+    selectedDay: 0,
+    showMicros: true,
+    waterMl: 0,
+    waterDate: '',
+    waterGoalMl: 2000,
+    waterUnitMl: 500,
+    favorites: [],
+    archives: [],
+    goals: {
+      kcal: 2400,
+      kcalMin: 2100,
+      kcalMax: 0,
+      prot: 160,
+      protMin: 125,
+      carb: 270,
+      carbMin: 200,
+      sugar: 60,
+      fat: 75,
+      fatMin: 55,
+      sat: 25,
+      fiber: 35,
+      fiberMin: 25,
+      salt: 5,
+    },
+    foods: DEFAULT_FOODS,
+    recipes: [
+      {
+        id: 'r_vinaigrette',
+        name: 'Vinaigrette Moutarde Classique',
+        isSauce: true,
+        items: [
+          { foodId: 'f_huile', grams: 27 },
+          { foodId: 'f_vinaigre', grams: 15 },
+          { foodId: 'f_moutarde', grams: 5 },
+        ],
+      },
+    ],
+    plan: { '0': {}, '1': {}, '2': {}, '3': {}, '4': {}, '5': {}, '6': {} },
+    groceriesChecked: {},
+  },
+  budget: {
+    currentBalance: 1200,
+    savingsBalance: 350,
+    startDay: 1,
+    currency: '€',
+    items: [
+      { id: 'b_1', title: 'Salaire / Revenus', amount: 1850, type: 'income', category: 'Revenu', done: false, day: 1 },
+      { id: 'b_2', title: 'Loyer + Charges', amount: 650, type: 'fixed', category: 'Besoins', done: true, day: 5 },
+      { id: 'b_3', title: 'Courses alimentaires', amount: 260, type: 'expense', category: 'Besoins', done: false, day: 15 },
+      { id: 'b_4', title: 'Sorties & Loisirs', amount: 120, type: 'expense', category: 'Envies', done: false, day: 20 },
+      { id: 'b_5', title: 'Épargne mensuelle', amount: 200, type: 'saving', category: 'Épargne', done: false, day: 28 },
+    ],
+    recurring: [
+      { id: 'rec_1', title: 'Loyer + Charges', amount: 650, type: 'fixed', category: 'Besoins', day: 5, done: false },
+      { id: 'rec_2', title: 'Virement Épargne', amount: 200, type: 'saving', category: 'Épargne', day: 28, done: false },
+    ],
+    subs: [
+      { id: 'sub_1', name: 'Salle de sport', price: 29.99, cycle: 'monthly', day: 5, active: true },
+      { id: 'sub_2', name: 'Forfait mobile', price: 15.99, cycle: 'monthly', day: 10, active: true },
+      { id: 'sub_3', name: 'Crunchyroll', price: 59.99, cycle: 'yearly', day: 14, active: true },
+    ],
+    goals: [{ id: 'cg_1', title: 'Projet / Cagnotte', current: 350, target: 1000 }],
+    archives: [],
+  },
+  muscu: {
+    filter: 'ALL',
+    pctLow: 8,
+    pctHigh: 15,
+    defaultStep: 2.5,
+    sessions: ['PEC', 'DB', 'JAMBES', 'ABDOS'],
+    exercises: DEFAULT_MUSCU,
+    history: [],
+    body: {
+      heightCm: 176,
+      age: 23,
+      sex: 'M',
+      activity: 1.55,
+      logs: [{ id: 'bl_1', date: '2026-04-01', weight: 73.5, bf: 15.5, waist: 79, arm: 35.5 }],
+    },
+  },
+  anime: DEFAULT_ANIME,
+  planning: {
+    viewMode: 'list',
+    items: [
+      { id: 'pl_1', day: 0, time: '08:00', title: 'Boulot', cat: 'Boulot' },
+      { id: 'pl_2', day: 0, time: '18:00', title: 'Séance PEC', cat: 'Sport' },
+    ],
+    reminders: [
+      { id: 'rm_1', text: 'Pense à ton shaker !', startH: 17, endH: 21, days: [0, 1, 2, 3, 4, 5, 6] },
+      { id: 'rm_2', text: 'Pesée du matin ?', startH: 6, endH: 11, days: [0, 1, 2, 3, 4, 5, 6] },
+    ],
+  },
+};

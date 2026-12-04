@@ -1,0 +1,6 @@
+{
+  "name": "LifeOS",
+  "description": "Compagnon quotidien tout-en-un : repas & macros, budget & épargne, musculation, planning hebdomadaire, portefeuille sécurisé par PIN et suivi d'animés.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
