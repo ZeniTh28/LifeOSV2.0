@@ -203,6 +203,13 @@
     .launch-ico svg { width:20px; height:20px; }
     .subtab { display:inline-flex; align-items:center; gap:5px; }
     body.no-emojis .ico-svg { display:none !important; }
+    .btn-rec { background:color-mix(in srgb,var(--danger) 18%,transparent) !important; color:var(--danger) !important; border-color:var(--danger) !important; animation:pulseRec 1.2s infinite; }
+    @keyframes pulseRec { 0%,100%{opacity:1;} 50%{opacity:0.65;} }
+    .shk-doses { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+    .shk-btn { padding:7px 5px; border-radius:9px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:0.72rem; font-weight:700; cursor:pointer; text-align:center; display:flex; flex-direction:column; gap:2px; align-items:center; }
+    .shk-btn.best { border-color:var(--pastel-mint); background:color-mix(in srgb,var(--pastel-mint) 14%,var(--surface-2)); }
+    .shk-btn.warn { border-color:var(--pastel-amber); }
+    .shk-btn.over { border-color:color-mix(in srgb,var(--danger) 55%,var(--border)); opacity:0.82; }
   </style>
 </head>
 <body>
@@ -327,7 +334,8 @@ const ICONS = {
   leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.8-5.4 5-6"/>',
   oil: '<circle cx="12" cy="13" r="6"/><path d="M12 7V4"/>',
   cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><line x1="12" y1="12" x2="20" y2="7.5"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="12" y1="12" x2="4" y2="7.5"/>',
-  grain: '<circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/>'
+  grain: '<circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>'
 };
 function svgIco(name, size=15) { const p = ICONS[name]; return p ? `<svg class="ico-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; }
 const ALL_SLOTS = [
@@ -499,6 +507,15 @@ function ensureDefaults(s) {
   const todayStr = new Date().toISOString().slice(0,10);
   if (s.meals.waterDate !== todayStr) { s.meals.waterDate = todayStr; s.meals.waterMl = 0; }
   if (!Array.isArray(s.meals.favorites)) s.meals.favorites = [];
+  if (!Array.isArray(s.meals.shakers) || !s.meals.shakers.length) {
+    s.meals.shakers = [
+      { id:'shk_prot_bulk', name:'Protéiné Bulk (eau)', foodId:'', kcal:380, prot:35, carb:48, sugar:4, fat:4, sat:1.5, fiber:2, salt:0.4 },
+      { id:'shk_whey_lait', name:'Whey + Lait', foodId:'', kcal:245, prot:33, carb:16, sugar:14, fat:5, sat:2.8, fiber:0.3, salt:0.45 },
+      { id:'shk_bulk_lait', name:'Bulk + Lait', foodId:'', kcal:510, prot:43, carb:62, sugar:18, fat:8.5, sat:4.2, fiber:2, salt:0.65 },
+      { id:'shk_whey_eau', name:'Whey (eau)', foodId:'', kcal:120, prot:24, carb:2, sugar:1.2, fat:1.5, sat:0.8, fiber:0.3, salt:0.15 }
+    ];
+  }
+  if (!s.meals.shakerDinnerEst) s.meals.shakerDinnerEst = { active:false, kcal:550, prot:38, carb:55, fat:16 };
   s.budget = Object.assign({ currentBalance:1200, savingsBalance:350, startDay:1, currency:'€', items:[], subs:[], recurring:null, goals:null, archives:[] }, s.budget || {});
   if (!s.budget.recurring) s.budget.recurring = [
     { id:'rec_1', title:'Loyer + Charges', amount:650, type:'fixed', category:'Besoins', day:5, done:false },
@@ -572,11 +589,11 @@ function syncChrome() {
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
 function openModal(title, html, icoName='') { document.getElementById('modalTitle').innerHTML=(!state.settings.noEmojis&&icoName?svgIco(icoName,17)+' ':'')+esc(title); document.getElementById('modalBody').innerHTML=html; document.getElementById('modalBg').classList.add('open'); }
-function closeModal() { stopScanner(); document.getElementById('modalBg').classList.remove('open'); }
+function closeModal() { stopScanner(); stopVoiceRec(); document.getElementById('modalBg').classList.remove('open'); }
 
 let walletUnlocked = false, pinEntry = '';
 function showScreen(name) {
-  stopScanner();
+  stopScanner(); stopVoiceRec();
   if (currentScreen === 'wallet' && name !== 'wallet') { walletUnlocked = false; pinEntry = ''; }
   currentScreen = name;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -883,7 +900,7 @@ function renderMeals() {
       return `<div class="card"><div class="card-row" style="margin-bottom:${entries.length?8:0}px;"><div><strong>${lbl}</strong> <span class="muted">(${Math.round(sKcal)} kcal)</span></div><button class="btn btn-accent btn-sm" onclick="openAddMealEntryModal(${d},'${sId}')">+ Ajouter</button></div>${itemsHtml}</div>`;
     }).join('');
 
-    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button></div>
+    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
       <div class="days-strip">${daysHtml}</div>
       <div class="card"><div class="ring-grid">${svgRing(m.kcal,g.kcal,'#7dd3fc','Kcal','',g.kcalMin||0,g.kcalMax||0)}${svgRing(m.prot,g.prot,'#7dd3fc','Prot','g',g.protMin||0)}${svgRing(m.carb,g.carb,'#7dd3fc','Gluc','g',g.carbMin||0)}${svgRing(m.fat,g.fat,'#7dd3fc','Lip','g',g.fatMin||0)}</div>
       ${state.meals.showMicros?`<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">${pbarMax(e('oil')+'Saturés',m.sat,g.sat||25,'g')}${pbarMax(e('cube')+'Sucre',m.sugar,g.sugar,'g')}${pbarMin(e('leaf')+'Fibres',m.fiber,g.fiberMin||25,g.fiber||35,'g')}${pbarMax(e('grain')+'Sel',m.salt,g.salt,'g')}</div>`:''}</div>
@@ -1047,6 +1064,7 @@ function openMealEntryDetailModal(dayIdx, slotId, idx) {
       <div style="font-size:0.74rem;font-weight:800;color:var(--pastel-lav);margin-bottom:6px;">${e('sparkle')}Modifier / Revoir avec l'IA</div>
       <div style="display:flex;gap:6px;margin-bottom:6px;">
         <input id="det_ai_msg" placeholder="Ex: revois tes calculs, petit format, sans sauce...">
+        <button class="btn btn-ghost btn-sm" id="detVoiceBtn" title="Dicter à l'IA" onclick="toggleVoiceInput('det_ai_msg','detVoiceBtn')">${svgIco('mic',14)}</button>
         <button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="recalcDetWithAI()">Recalculer</button>
       </div>
       <label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="det_ai_search" style="width:auto;"> Vérifier sur Google</label>
@@ -1240,7 +1258,7 @@ function openAddMealEntryModal(dayIdx, slotId) {
 }
 let mealUnitMode = 'g';
 function switchAddMealTab(tab) {
-  stopScanner(); window._aiPhotoB64 = null; window._selMealItem = null; mealUnitMode = 'g';
+  stopScanner(); stopVoiceRec(); window._aiPhotoB64 = null; window._selMealItem = null; mealUnitMode = 'g';
   ['existing','barcode','ai'].forEach(t => document.getElementById('mt_'+t)?.classList.toggle('active', t===tab));
   const body = document.getElementById('mealModalTabBody');
   if (tab === 'existing') {
@@ -1255,9 +1273,244 @@ function switchAddMealTab(tab) {
   } else {
     body.innerHTML = `<input type="file" id="aiMealCam" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhoto(this)"><input type="file" id="aiMealGal" accept="image/*" style="display:none;" onchange="handleMealPhoto(this)">
       <div style="display:flex;gap:6px;margin-bottom:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealCam').click()">${e('camera')}Appareil photo</button><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealGal').click()">${e('image')}Galerie</button><button class="btn btn-danger btn-sm" id="aiPhotoClear" style="display:none;" onclick="window._aiPhotoB64=null;document.getElementById('aiPhotoPrev').style.display='none';this.style.display='none';">✕</button></div>
-      <img id="aiPhotoPrev" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px;border:1px solid var(--border);"><div class="fg"><label>Description (précise l'enseigne / taille France si besoin)</label><textarea id="aiMealDesc" rows="2" placeholder="Ex: Sundae vanille praliné McDo France"></textarea></div>
+      <img id="aiPhotoPrev" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px;border:1px solid var(--border);"><div class="fg"><div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Description ou commande vocale (FR)</label><button class="btn btn-ghost btn-sm" id="aiVoiceBtn" onclick="toggleVoiceInput('aiMealDesc','aiVoiceBtn',{onFinal:()=>{if(document.getElementById('aiVoiceAuto')?.checked)analyzeMealWithAI();}})">${e('mic')}Dicter</button></div><textarea id="aiMealDesc" rows="2" placeholder="Ex: Sundae vanille praliné McDo France ou dicte ton repas..."></textarea><label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--muted);cursor:pointer;margin-top:4px;"><input type="checkbox" id="aiVoiceAuto" style="width:auto;" checked> Analyser automatiquement après la phrase</label></div>
       <div class="card-row" style="margin-bottom:8px;"><div class="fg" style="flex:1;margin:0;"><label>Portion mangée en g (opt)</label><input id="aiMealPortion" type="number" placeholder="Vide = entier"></div><label style="display:flex;align-items:center;gap:6px;font-size:0.75rem;cursor:pointer;padding-top:16px;"><input type="checkbox" id="aiUseSearch" style="width:auto;"> Vérifier Google</label></div>
       <button class="btn btn-accent" style="width:100%;margin-bottom:8px;" onclick="analyzeMealWithAI()">Analyser (références FR)</button><div id="aiMealOut"></div>`;
+  }
+}
+
+/* === COMMANDE VOCALE & CONSEILLER SHAKER === */
+let voiceRec = null, voiceInputId = null, voiceBtnId = null;
+function stopVoiceRec() {
+  if (voiceRec) { try { voiceRec.onend = null; voiceRec.onerror = null; voiceRec.abort(); } catch(err){} voiceRec = null; }
+  if (voiceBtnId) {
+    const b = document.getElementById(voiceBtnId);
+    if (b) b.classList.remove('btn-rec');
+  }
+  voiceInputId = null; voiceBtnId = null;
+}
+function toggleVoiceInput(inputId, btnId, opts = {}) {
+  if (voiceRec && voiceInputId === inputId) { stopVoiceRec(); return; }
+  stopVoiceRec();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Commande vocale non supportée sur ce navigateur.');
+  const inp = document.getElementById(inputId), btn = document.getElementById(btnId);
+  if (!inp) return;
+  const r = new SR();
+  r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  const prefix = inp.value.trim();
+  let finalTxt = '';
+  voiceRec = r; voiceInputId = inputId; voiceBtnId = btnId;
+  if (btn) btn.classList.add('btn-rec');
+  toast('Parle maintenant...');
+  r.onresult = (ev) => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const tr = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) finalTxt += tr + ' ';
+      else interim += tr;
+    }
+    const combined = (finalTxt + interim).trim();
+    inp.value = prefix ? (prefix + ' ' + combined).trim() : combined;
+  };
+  r.onerror = (ev) => {
+    const msg = ev.error === 'not-allowed' ? 'Accès au micro refusé.' : ev.error === 'no-speech' ? 'Aucune voix détectée.' : 'Erreur micro : ' + ev.error;
+    toast(msg);
+    stopVoiceRec();
+  };
+  r.onend = () => {
+    const done = finalTxt.trim() || inp.value.trim();
+    stopVoiceRec();
+    if (done && typeof opts.onFinal === 'function') opts.onFinal(done);
+  };
+  try { r.start(); } catch(err) { stopVoiceRec(); toast('Impossible de démarrer le micro.'); }
+}
+function openVoiceMealModal(dayIdx) {
+  const h = new Date().getHours(), active = state.meals.activeSlots;
+  const pref = h < 11 ? 'matin' : h < 15 ? 'midi' : h < 18 ? 'gouter' : 'soir';
+  const slot = active.includes(pref) ? pref : (active[0] || 'midi');
+  openAddMealEntryModal(dayIdx, slot);
+  switchAddMealTab('ai');
+  setTimeout(() => toggleVoiceInput('aiMealDesc', 'aiVoiceBtn', {
+    onFinal: () => { if (document.getElementById('aiVoiceAuto')?.checked) analyzeMealWithAI(); }
+  }), 120);
+}
+
+function getShakerBaseMacros(shk) {
+  if (shk.foodId) {
+    const f = getFood(shk.foodId);
+    if (f) return { kcal:f.kcal||0, prot:f.prot||0, carb:f.carb||0, sugar:f.sugar||0, fat:f.fat||0, sat:f.sat||0, fiber:f.fiber||0, salt:f.salt||0, linkedName:f.name };
+  }
+  return { kcal:shk.kcal||0, prot:shk.prot||0, carb:shk.carb||0, sugar:shk.sugar||0, fat:shk.fat||0, sat:shk.sat||0, fiber:shk.fiber||0, salt:shk.salt||0, linkedName:null };
+}
+let shakerModalTab = 'advisor';
+function openShakerAdvisorModal(dayIdx) {
+  shakerModalTab = 'advisor';
+  window._shkDay = dayIdx;
+  const soirEntries = (state.meals.plan[String(dayIdx)] || {}).soir || [];
+  window._shkSoirEmpty = soirEntries.length === 0;
+  openModal(`Conseiller Shaker (${DAYS[dayIdx]})`, `<div class="subtabs" style="margin-bottom:10px;"><button class="subtab active" id="st_adv" onclick="shakerModalTab='advisor';renderShakerModalBody()">${e('cup')}Comparateur</button><button class="subtab" id="st_cfg" onclick="shakerModalTab='cfg';renderShakerModalBody()">${e('sliders')}Mes shakers (100g)</button></div><div id="shakerModalBody"></div>`);
+  renderShakerModalBody();
+}
+function renderShakerModalBody() {
+  document.getElementById('st_adv')?.classList.toggle('active', shakerModalTab === 'advisor');
+  document.getElementById('st_cfg')?.classList.toggle('active', shakerModalTab === 'cfg');
+  const box = document.getElementById('shakerModalBody'); if (!box) return;
+  const d = window._shkDay ?? state.meals.selectedDay, g = state.meals.goals, est = state.meals.shakerDinnerEst;
+  if (shakerModalTab === 'advisor') {
+    const slotOpts = state.meals.activeSlots.map(s => {
+      const meta = ALL_SLOTS.find(x => x.id === s);
+      const def = state.meals.activeSlots.includes('soir') ? 'soir' : state.meals.activeSlots[state.meals.activeSlots.length-1];
+      return `<option value="${s}" ${s===def?'selected':''}>${meta?.label || s}</option>`;
+    }).join('');
+    box.innerHTML = `
+      <div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+        <div class="card-row" style="margin-bottom:6px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="shk_est_on" ${est.active?'checked':''} style="width:auto;" onchange="state.meals.shakerDinnerEst.active=this.checked;saveState();updateShakerAdvisorList();">
+            Prévoir un dîner ce soir ${window._shkSoirEmpty ? '<span class="muted">(Soir vide)</span>' : '<span class="muted">(Soir déjà saisi)</span>'}
+          </label>
+          <select id="shk_target_slot" style="width:auto;padding:4px 8px;font-size:0.75rem;">${slotOpts}</select>
+        </div>
+        <div id="shk_est_inputs" class="grid-2" style="display:${est.active?'grid':'none'};gap:6px;">
+          <div class="fg" style="margin:0;"><label>Dîner Kcal</label><input id="shk_dk" type="number" value="${est.kcal||0}" oninput="state.meals.shakerDinnerEst.kcal=+this.value||0;saveState();updateShakerAdvisorList();"></div>
+          <div class="fg" style="margin:0;"><label>Dîner Prot (g)</label><input id="shk_dp" type="number" value="${est.prot||0}" oninput="state.meals.shakerDinnerEst.prot=+this.value||0;saveState();updateShakerAdvisorList();"></div>
+          <div class="fg" style="margin:0;"><label>Dîner Gluc (g)</label><input id="shk_dc" type="number" value="${est.carb||0}" oninput="state.meals.shakerDinnerEst.carb=+this.value||0;saveState();updateShakerAdvisorList();"></div>
+          <div class="fg" style="margin:0;"><label>Dîner Lip (g)</label><input id="shk_df" type="number" value="${est.fat||0}" oninput="state.meals.shakerDinnerEst.fat=+this.value||0;saveState();updateShakerAdvisorList();"></div>
+        </div>
+      </div>
+      <div id="shakerAdvisorList"></div>`;
+    updateShakerAdvisorList();
+  } else {
+    const foodOpts = (selId) => `<option value="">— Valeurs manuelles ci-dessous —</option>` + state.meals.foods.map(f => `<option value="${f.id}" ${selId===f.id?'selected':''}>${esc(f.name)} (${Math.round(f.kcal)}kcal / P:${f.prot}g)</option>`).join('');
+    box.innerHTML = `<div class="muted" style="font-size:0.74rem;margin-bottom:10px;">Chaque shaker est configuré pour <strong>100g = 1 shaker entier</strong> (demi = 50g, double = 200g). Tu peux lier directement tes aliments calculés dans ta Banque.</div>` +
+      state.meals.shakers.map((shk, i) => {
+        const bm = getShakerBaseMacros(shk), linked = !!bm.linkedName;
+        return `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:8px;">
+          <div class="card-row" style="margin-bottom:6px;">
+            <input value="${esc(shk.name)}" style="font-weight:800;padding:6px 8px;" onchange="state.meals.shakers[${i}].name=this.value.trim()||'Shaker';saveState();">
+            ${state.meals.shakers.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="state.meals.shakers.splice(${i},1);saveState();renderShakerModalBody();">✕</button>` : ''}
+          </div>
+          <div class="fg" style="margin-bottom:6px;"><label>Lier à un aliment de la Banque (100g = 1 shaker)</label>
+            <select onchange="state.meals.shakers[${i}].foodId=this.value;saveState();renderShakerModalBody();">${foodOpts(shk.foodId)}</select>
+          </div>
+          ${linked ? `<div class="muted" style="font-size:0.73rem;">Lié à <strong>${esc(bm.linkedName)}</strong> : ${Math.round(bm.kcal)} kcal • P:${bm.prot}g G:${bm.carb}g S:${bm.sugar}g L:${bm.fat}g</div>` :
+          `<div class="grid-3" style="gap:6px;">
+            <div class="fg" style="margin:0;"><label>Kcal</label><input type="number" value="${shk.kcal}" onchange="state.meals.shakers[${i}].kcal=+this.value||0;saveState();"></div>
+            <div class="fg" style="margin:0;"><label>Prot(g)</label><input type="number" step="0.1" value="${shk.prot}" onchange="state.meals.shakers[${i}].prot=+this.value||0;saveState();"></div>
+            <div class="fg" style="margin:0;"><label>Gluc(g)</label><input type="number" step="0.1" value="${shk.carb}" onchange="state.meals.shakers[${i}].carb=+this.value||0;saveState();"></div>
+            <div class="fg" style="margin:0;"><label>Sucre(g)</label><input type="number" step="0.1" value="${shk.sugar||0}" onchange="state.meals.shakers[${i}].sugar=+this.value||0;saveState();"></div>
+            <div class="fg" style="margin:0;"><label>Lip(g)</label><input type="number" step="0.1" value="${shk.fat}" onchange="state.meals.shakers[${i}].fat=+this.value||0;saveState();"></div>
+            <div class="fg" style="margin:0;"><label>Sat(g)</label><input type="number" step="0.1" value="${shk.sat||0}" onchange="state.meals.shakers[${i}].sat=+this.value||0;saveState();"></div>
+          </div>`}
+        </div>`;
+      }).join('') +
+      `<button class="btn btn-ghost" style="width:100%;" onclick="state.meals.shakers.push({id:'shk_'+Date.now(),name:'Nouveau shaker',foodId:'',kcal:200,prot:30,carb:10,sugar:4,fat:3,sat:1,fiber:1,salt:0.2});saveState();renderShakerModalBody();">+ Ajouter un type de shaker</button>`;
+  }
+}
+function updateShakerAdvisorList() {
+  const estWrap = document.getElementById('shk_est_inputs');
+  if (estWrap) estWrap.style.display = state.meals.shakerDinnerEst.active ? 'grid' : 'none';
+  const out = document.getElementById('shakerAdvisorList'); if (!out) return;
+  const d = window._shkDay ?? state.meals.selectedDay, cur = calcDayMacros(d), g = state.meals.goals;
+  const est = state.meals.shakerDinnerEst;
+  const base = {
+    kcal: cur.kcal + (est.active ? (est.kcal||0) : 0),
+    prot: cur.prot + (est.active ? (est.prot||0) : 0),
+    carb: cur.carb + (est.active ? (est.carb||0) : 0),
+    fat: cur.fat + (est.active ? (est.fat||0) : 0),
+    sugar: cur.sugar, sat: cur.sat
+  };
+  const remK = g.kcal - base.kcal, remP = g.prot - base.prot;
+  const minP = g.protMin || g.prot, minK = g.kcalMin || 0, maxK = g.kcalMax > 0 ? g.kcalMax : (g.kcal * 1.15);
+
+  const evalCandidate = (add) => {
+    const tk = base.kcal + add.kcal, tp = base.prot + add.prot, ts = base.sugar + (add.sugar||0);
+    const hitProtMin = tp >= minP - 2, hitKcalMin = minK <= 0 || tk >= minK - 40, underMaxK = tk <= maxK;
+    const overSugar = g.sugar > 0 && ts > g.sugar * 1.15;
+    let status = 'warn', tag = '';
+    if (hitProtMin && hitKcalMin && underMaxK && !overSugar) { status = 'best'; tag = 'Dans la cible'; }
+    else if (!underMaxK) { status = 'over'; tag = '+' + Math.round(tk - g.kcal) + ' kcal'; }
+    else if (overSugar) { status = 'warn'; tag = 'Sucre haut'; }
+    else if (tp < minP - 2) { status = 'warn'; tag = '-' + Math.round(minP - tp) + 'g prot'; }
+    else if (minK > 0 && tk < minK - 40) { status = 'warn'; tag = '-' + Math.round(minK - tk) + ' kcal'; }
+    // Lower score = better fit
+    const kcalDiff = Math.abs(g.kcal - tk);
+    const protPenalty = tp < minP ? (minP - tp) * 18 : Math.abs(g.prot - tp) * 4;
+    const capPenalty = !underMaxK ? (tk - maxK) * 15 : 0;
+    const minKPenalty = (minK > 0 && tk < minK) ? (minK - tk) * 6 : 0;
+    const sugPenalty = overSugar ? (ts - g.sugar) * 10 : 0;
+    const score = kcalDiff + protPenalty + capPenalty + minKPenalty + sugPenalty;
+    return { tk:Math.round(tk), tp:Math.round(tp), status, tag, score };
+  };
+
+  const noneEval = evalCandidate({ kcal:0, prot:0, sugar:0 });
+  const cands = [];
+  state.meals.shakers.forEach((shk, idx) => {
+    const bm = getShakerBaseMacros(shk);
+    [0.5, 1, 2].forEach(mult => {
+      const ev = evalCandidate({ kcal:bm.kcal*mult, prot:bm.prot*mult, sugar:(bm.sugar||0)*mult });
+      cands.push({ idx, shk, bm, mult, label: mult===0.5?'Demi (50g)':mult===1?'Normal (100g)':'Double (200g)', ...ev });
+    });
+  });
+  cands.sort((a,b) => a.score - b.score);
+  const noShakerBest = noneEval.status === 'best' && noneEval.score <= (cands[0]?.score ?? 9999) + 35;
+
+  const summaryHtml = `<div class="card" style="background:var(--surface-2);padding:10px;margin-bottom:10px;font-size:0.78rem;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span><strong>Base ${est.active?'(avec dîner prévu)':'(actuelle)'} :</strong> ${Math.round(base.kcal)} kcal • ${Math.round(base.prot)}g prot</span>
+    </div>
+    <div class="muted" style="margin-bottom:6px;">Reste cible : <strong style="color:var(--text);">${remK>=0?'+':''}${Math.round(remK)} kcal</strong> • <strong style="color:var(--text);">${remP>=0?'+':''}${Math.round(remP)}g prot</strong></div>
+    ${noShakerBest ?
+      `<div style="padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--pastel-mint) 15%,transparent);border:1px solid var(--pastel-mint);color:var(--pastel-mint);font-weight:800;">Pas besoin de shaker aujourd'hui — tes macros sont déjà dans la cible (${noneEval.tk} kcal, ${noneEval.tp}g prot).</div>` :
+      cands[0] ? `<div style="padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--pastel-mint) 14%,transparent);border:1px solid var(--pastel-mint);">
+        <div style="font-weight:800;color:var(--pastel-mint);">Recommandé : ${esc(cands[0].shk.name)} — ${cands[0].label}</div>
+        <div class="muted" style="font-size:0.72rem;margin-top:2px;">Total jour : ${cands[0].tk}/${g.kcal} kcal • ${cands[0].tp}/${g.prot}g prot (${cands[0].tag})</div>
+        <button class="btn btn-accent btn-sm" style="width:100%;margin-top:6px;" onclick="addShakerDose(${cands[0].idx},${cands[0].mult})">+ Ajouter ce shaker</button>
+      </div>` : ''
+    }
+  </div>`;
+
+  const noneCard = `<div class="card" style="padding:9px 11px;margin-bottom:8px;border-color:${noShakerBest?'var(--pastel-mint)':'var(--border)'};">
+    <div class="card-row" style="font-size:0.8rem;">
+      <div><strong>Aucun shaker (0g)</strong><div class="muted" style="font-size:0.71rem;">Total : ${noneEval.tk} kcal • ${noneEval.tp}g prot</div></div>
+      <span class="pill" style="${noneEval.status==='best'?'border-color:var(--pastel-mint);color:var(--pastel-mint);':''}">${noneEval.tag}</span>
+    </div>
+  </div>`;
+
+  const cardsHtml = state.meals.shakers.map((shk, idx) => {
+    const bm = getShakerBaseMacros(shk);
+    const btns = [0.5, 1, 2].map(mult => {
+      const ev = evalCandidate({ kcal:bm.kcal*mult, prot:bm.prot*mult, sugar:(bm.sugar||0)*mult });
+      const title = mult===0.5?'Demi (50g)':mult===1?'Normal (100g)':'Double (200g)';
+      return `<button class="shk-btn ${ev.status}" onclick="addShakerDose(${idx},${mult})">
+        <span>${title}</span>
+        <span class="muted" style="font-size:0.66rem;">+${Math.round(bm.kcal*mult)}kcal • +${Math.round(bm.prot*mult)}g P</span>
+        <span style="font-size:0.66rem;color:${ev.status==='best'?'var(--pastel-mint)':ev.status==='over'?'var(--danger)':'var(--pastel-amber)'};">${ev.tag}</span>
+      </button>`;
+    }).join('');
+    return `<div class="card" style="padding:10px 12px;margin-bottom:8px;">
+      <div class="card-row"><strong>${esc(shk.name)}</strong><span class="muted" style="font-size:0.7rem;">100g = ${Math.round(bm.kcal)}kcal / ${Math.round(bm.prot)}g P</span></div>
+      <div class="shk-doses">${btns}</div>
+    </div>`;
+  }).join('');
+
+  out.innerHTML = summaryHtml + noneCard + cardsHtml;
+}
+function addShakerDose(shkIdx, mult) {
+  const shk = state.meals.shakers[shkIdx]; if (!shk) return;
+  const d = window._shkDay ?? state.meals.selectedDay;
+  const slot = document.getElementById('shk_target_slot')?.value || (state.meals.activeSlots.includes('soir') ? 'soir' : state.meals.activeSlots[0] || 'soir');
+  const grams = Math.round(mult * 100);
+  const qtyLabel = mult === 0.5 ? '0.5 shaker' : mult === 1 ? '1 shaker' : '2 shakers';
+  if (shk.foodId && getFood(shk.foodId)) {
+    pushMealEntry(d, slot, { type:'food', refId:shk.foodId, grams, qtyLabel });
+  } else {
+    const bm = getShakerBaseMacros(shk);
+    pushMealEntry(d, slot, {
+      type:'custom', name: `${shk.name} (${qtyLabel})`, grams,
+      macros:{ kcal:Math.round(bm.kcal*mult), prot:+(bm.prot*mult).toFixed(1), carb:+(bm.carb*mult).toFixed(1), sugar:+((bm.sugar||0)*mult).toFixed(1), fat:+(bm.fat*mult).toFixed(1), sat:+((bm.sat||0)*mult).toFixed(1), fiber:+((bm.fiber||0)*mult).toFixed(1), salt:+((bm.salt||0)*mult).toFixed(2) }
+    });
   }
 }
 function setMealUnit(mode) {
