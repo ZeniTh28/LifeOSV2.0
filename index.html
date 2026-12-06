@@ -507,13 +507,22 @@ function ensureDefaults(s) {
   const todayStr = new Date().toISOString().slice(0,10);
   if (s.meals.waterDate !== todayStr) { s.meals.waterDate = todayStr; s.meals.waterMl = 0; }
   if (!Array.isArray(s.meals.favorites)) s.meals.favorites = [];
-  if (!Array.isArray(s.meals.shakers) || !s.meals.shakers.length) {
+  if (!s.meals.shakerBases) {
+    s.meals.shakerBases = {
+      bulkG: 100, wheyG: 30, laitMl: 350,
+      bulk: { kcal:369, fat:5.1, sat:1, carb:67, sugar:0.7, fiber:5.5, prot:11, salt:0.06 },
+      whey: { kcal:372, fat:5.9, sat:4.9, carb:4, sugar:4.2, fiber:0.6, prot:74, salt:0.67 },
+      lait: { kcal:46, fat:1.5, sat:0.9, carb:4.8, sugar:4.8, fiber:0, prot:3.3, salt:0.12 }
+    };
+  }
+  if (s.meals.shakerBases?.lait && s.meals.shakerBases.lait.prot === undefined) s.meals.shakerBases.lait.prot = 3.3;
+  if (!s.meals.shakersV2 || !Array.isArray(s.meals.shakers) || !s.meals.shakers.length) {
     s.meals.shakers = [
-      { id:'shk_prot_bulk', name:'Protéiné Bulk (eau)', foodId:'', kcal:380, prot:35, carb:48, sugar:4, fat:4, sat:1.5, fiber:2, salt:0.4 },
-      { id:'shk_whey_lait', name:'Whey + Lait', foodId:'', kcal:245, prot:33, carb:16, sugar:14, fat:5, sat:2.8, fiber:0.3, salt:0.45 },
-      { id:'shk_bulk_lait', name:'Bulk + Lait', foodId:'', kcal:510, prot:43, carb:62, sugar:18, fat:8.5, sat:4.2, fiber:2, salt:0.65 },
-      { id:'shk_whey_eau', name:'Whey (eau)', foodId:'', kcal:120, prot:24, carb:2, sugar:1.2, fat:1.5, sat:0.8, fiber:0.3, salt:0.15 }
+      { id:'shk_blw', name:'Bulk + Lait + Whey', useBulk:true, useWhey:true, useLait:true, foodId:'' },
+      { id:'shk_wl',  name:'Whey + Lait',        useBulk:false, useWhey:true, useLait:true, foodId:'' },
+      { id:'shk_bl',  name:'Bulk + Lait',        useBulk:true, useWhey:false, useLait:true, foodId:'' }
     ];
+    s.meals.shakersV2 = true;
   }
   if (!s.meals.shakerDinnerEst) s.meals.shakerDinnerEst = { active:false, kcal:550, prot:38, carb:55, fat:16 };
   s.budget = Object.assign({ currentBalance:1200, savingsBalance:350, startDay:1, currency:'€', items:[], subs:[], recurring:null, goals:null, archives:[] }, s.budget || {});
@@ -632,7 +641,7 @@ async function callOnlineAI(promptText, imgB64 = null, jsonMode = true, opts = {
   if (!key) throw new Error('Aucune clé API enregistrée (va dans Options).');
   const prov = state.settings.aiProvider || 'gemini';
   const fetchT = async (url, fOpts = {}) => {
-    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), (imgB64||opts.useSearch) ? 20000 : 10000);
+    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), (imgB64||opts.audioB64||opts.useSearch) ? 24000 : 10000);
     try { return await fetch(url, { ...fOpts, signal: ctrl.signal }); }
     catch (err) { throw new Error(err.name === 'AbortError' ? 'Connexion trop lente (timeout)' : 'Pas de réseau'); }
     finally { clearTimeout(tid); }
@@ -641,6 +650,7 @@ async function callOnlineAI(promptText, imgB64 = null, jsonMode = true, opts = {
   if (prov === 'gemini') {
     const parts = [{ text: promptText }];
     if (imgB64) parts.push({ inlineData:{ mimeType:'image/jpeg', data:imgB64 } });
+    if (opts.audioB64) parts.push({ inlineData:{ mimeType:opts.audioMime || 'audio/webm', data:opts.audioB64 } });
     const tryModel = async (model, withSearch) => {
       const cleanModel = model.replace(/^models\//, '');
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${encodeURIComponent(key)}`;
@@ -675,6 +685,25 @@ async function callOnlineAI(promptText, imgB64 = null, jsonMode = true, opts = {
   } else {
     const url = prov === 'groq' ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
     const model = prov === 'groq' ? 'llama-3.1-8b-instant' : 'gpt-4o-mini';
+    if (opts.audioB64) {
+      if (prov === 'groq') {
+        const bin = atob(opts.audioB64), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ext = (opts.audioMime || '').includes('mp4') ? 'm4a' : (opts.audioMime || '').includes('ogg') ? 'ogg' : 'webm';
+        const fd = new FormData();
+        fd.append('file', new Blob([bytes], { type: opts.audioMime || 'audio/webm' }), 'voice.' + ext);
+        fd.append('model', 'whisper-large-v3-turbo');
+        fd.append('language', 'fr');
+        const wr = await fetchT('https://api.groq.com/openai/v1/audio/transcriptions', { method:'POST', headers:{'Authorization':'Bearer '+key}, body:fd });
+        const wj = await wr.json().catch(() => ({}));
+        if (!wr.ok) throw new Error(wj.error?.message || `HTTP ${wr.status}`);
+        const heard = (wj.text || '').trim();
+        if (opts.transcribeOnly) return heard;
+        promptText = promptText + (heard ? `\nRepas dicté : "${heard}"` : '');
+      } else {
+        throw new Error('Analyse audio directe supportée avec Gemini ou Groq (ou utilise la dictée clavier).');
+      }
+    }
     if (imgB64 && prov === 'groq') throw new Error('Photos supportées avec Gemini ou OpenAI.');
     const msgs = [];
     if (opts.system) msgs.push({ role:'system', content:opts.system });
@@ -1064,7 +1093,7 @@ function openMealEntryDetailModal(dayIdx, slotId, idx) {
       <div style="font-size:0.74rem;font-weight:800;color:var(--pastel-lav);margin-bottom:6px;">${e('sparkle')}Modifier / Revoir avec l'IA</div>
       <div style="display:flex;gap:6px;margin-bottom:6px;">
         <input id="det_ai_msg" placeholder="Ex: revois tes calculs, petit format, sans sauce...">
-        <button class="btn btn-ghost btn-sm" id="detVoiceBtn" title="Dicter à l'IA" onclick="toggleVoiceInput('det_ai_msg','detVoiceBtn')">${svgIco('mic',14)}</button>
+        <button class="btn btn-ghost btn-sm" id="detVoiceBtn" title="Dicter à l'IA" onclick="toggleVoiceInput('det_ai_msg','detVoiceBtn',{transcribeOnly:true})">${svgIco('mic',14)}</button>
         <button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="recalcDetWithAI()">Recalculer</button>
       </div>
       <label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--muted);cursor:pointer;"><input type="checkbox" id="det_ai_search" style="width:auto;"> Vérifier sur Google</label>
@@ -1258,7 +1287,7 @@ function openAddMealEntryModal(dayIdx, slotId) {
 }
 let mealUnitMode = 'g';
 function switchAddMealTab(tab) {
-  stopScanner(); stopVoiceRec(); window._aiPhotoB64 = null; window._selMealItem = null; mealUnitMode = 'g';
+  stopScanner(); stopVoiceRec(); window._aiPhotoB64 = null; window._aiAudioB64 = null; window._aiAudioMime = null; window._selMealItem = null; mealUnitMode = 'g';
   ['existing','barcode','ai'].forEach(t => document.getElementById('mt_'+t)?.classList.toggle('active', t===tab));
   const body = document.getElementById('mealModalTabBody');
   if (tab === 'existing') {
@@ -1271,39 +1300,134 @@ function switchAddMealTab(tab) {
   } else if (tab === 'barcode') {
     body.innerHTML = `<div id="scannerBox"><video id="scannerVideo" playsinline autoplay muted></video></div><button class="btn btn-accent" style="width:100%;margin-bottom:10px;" onclick="startBarcodeScanner(true)">Scanner caméra</button><div class="fg"><label>Code-barres ou nom</label><div style="display:flex;gap:6px;"><input id="offQuery" placeholder="3017620422003 ou Skyr"><button class="btn btn-ghost" onclick="searchOpenFoodFacts(true)">Chercher</button></div></div><div class="fg"><label>Grammage (g)</label><input id="offMealGrams" type="number" value="100"></div><div id="offResults" style="max-height:200px;overflow-y:auto;"></div>`;
   } else {
-    body.innerHTML = `<input type="file" id="aiMealCam" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhoto(this)"><input type="file" id="aiMealGal" accept="image/*" style="display:none;" onchange="handleMealPhoto(this)">
-      <div style="display:flex;gap:6px;margin-bottom:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealCam').click()">${e('camera')}Appareil photo</button><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealGal').click()">${e('image')}Galerie</button><button class="btn btn-danger btn-sm" id="aiPhotoClear" style="display:none;" onclick="window._aiPhotoB64=null;document.getElementById('aiPhotoPrev').style.display='none';this.style.display='none';">✕</button></div>
-      <img id="aiPhotoPrev" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px;border:1px solid var(--border);"><div class="fg"><div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Description ou commande vocale (FR)</label><button class="btn btn-ghost btn-sm" id="aiVoiceBtn" onclick="toggleVoiceInput('aiMealDesc','aiVoiceBtn',{onFinal:()=>{if(document.getElementById('aiVoiceAuto')?.checked)analyzeMealWithAI();}})">${e('mic')}Dicter</button></div><textarea id="aiMealDesc" rows="2" placeholder="Ex: Sundae vanille praliné McDo France ou dicte ton repas..."></textarea><label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--muted);cursor:pointer;margin-top:4px;"><input type="checkbox" id="aiVoiceAuto" style="width:auto;" checked> Analyser automatiquement après la phrase</label></div>
+    body.innerHTML = `<input type="file" id="aiMealCam" accept="image/*" capture="environment" style="display:none;" onchange="handleMealPhoto(this)"><input type="file" id="aiMealGal" accept="image/*" style="display:none;" onchange="handleMealPhoto(this)"><input type="file" id="aiMealAud" accept="audio/*" capture="microphone" style="display:none;" onchange="handleMealAudioFile(this)">
+      <div style="display:flex;gap:6px;margin-bottom:8px;"><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealCam').click()">${e('camera')}Photo</button><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealGal').click()">${e('image')}Galerie</button><button class="btn btn-ghost" style="flex:1;" onclick="document.getElementById('aiMealAud').click()">${e('mic')}Mémo</button><button class="btn btn-danger btn-sm" id="aiPhotoClear" style="display:none;" onclick="window._aiPhotoB64=null;document.getElementById('aiPhotoPrev').style.display='none';this.style.display='none';">✕</button></div>
+      <img id="aiPhotoPrev" style="display:none;width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px;border:1px solid var(--border);"><div class="fg"><div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Description ou commande vocale (FR)</label><button class="btn btn-ghost btn-sm" id="aiVoiceBtn" onclick="toggleVoiceInput('aiMealDesc','aiVoiceBtn',{onFinal:()=>{if(document.getElementById('aiVoiceAuto')?.checked)analyzeMealWithAI();}})">${e('mic')}<span>Dicter</span></button></div><textarea id="aiMealDesc" rows="2" placeholder="Ex: Sundae vanille praliné McDo France ou dicte ton repas..."></textarea><div id="aiVoiceHint" class="muted" style="font-size:0.71rem;margin-top:3px;display:none;"></div><label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--muted);cursor:pointer;margin-top:4px;"><input type="checkbox" id="aiVoiceAuto" style="width:auto;" checked> Analyser automatiquement après la phrase</label></div>
       <div class="card-row" style="margin-bottom:8px;"><div class="fg" style="flex:1;margin:0;"><label>Portion mangée en g (opt)</label><input id="aiMealPortion" type="number" placeholder="Vide = entier"></div><label style="display:flex;align-items:center;gap:6px;font-size:0.75rem;cursor:pointer;padding-top:16px;"><input type="checkbox" id="aiUseSearch" style="width:auto;"> Vérifier Google</label></div>
       <button class="btn btn-accent" style="width:100%;margin-bottom:8px;" onclick="analyzeMealWithAI()">Analyser (références FR)</button><div id="aiMealOut"></div>`;
   }
 }
 
 /* === COMMANDE VOCALE & CONSEILLER SHAKER === */
-let voiceRec = null, voiceInputId = null, voiceBtnId = null;
+let voiceRec = null, voiceMedRec = null, voiceStream = null, voiceInputId = null, voiceBtnId = null;
+function setVoiceBtnState(btnId, active) {
+  const b = btnId ? document.getElementById(btnId) : null;
+  if (!b) return;
+  b.classList.toggle('btn-rec', active);
+  const sp = b.querySelector('span');
+  if (sp) sp.textContent = active ? 'Stop' : 'Dicter';
+}
 function stopVoiceRec() {
   if (voiceRec) { try { voiceRec.onend = null; voiceRec.onerror = null; voiceRec.abort(); } catch(err){} voiceRec = null; }
-  if (voiceBtnId) {
-    const b = document.getElementById(voiceBtnId);
-    if (b) b.classList.remove('btn-rec');
+  if (voiceMedRec) {
+    try { if (voiceMedRec.state !== 'inactive') voiceMedRec.stop(); } catch(err){}
+    voiceMedRec = null;
   }
+  if (voiceStream) { try { voiceStream.getTracks().forEach(t => t.stop()); } catch(err){} voiceStream = null; }
+  if (voiceBtnId) setVoiceBtnState(voiceBtnId, false);
   voiceInputId = null; voiceBtnId = null;
 }
+function showVoiceHint(msg) {
+  const h = document.getElementById('aiVoiceHint');
+  if (h) { h.style.display = 'block'; h.style.color = 'var(--pastel-amber)'; h.textContent = msg; }
+}
+async function startMediaRecorderVoice(inputId, btnId, opts = {}) {
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    showVoiceHint('Micro en direct indisponible ici : utilise "Mémo" ou le micro du clavier.');
+    document.getElementById(inputId)?.focus();
+    return toast('Micro indisponible, utilise Mémo ou le clavier.');
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    voiceStream = stream;
+    const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+    const mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    const chunks = [];
+    voiceMedRec = mr; voiceInputId = inputId; voiceBtnId = btnId;
+    setVoiceBtnState(btnId, true);
+    showVoiceHint('Enregistrement audio en cours... appuie sur Stop quand tu as fini.');
+    mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+    mr.onstop = () => {
+      const actualMime = (mr.mimeType || mime || 'audio/webm').split(';')[0];
+      if (voiceStream) { try { voiceStream.getTracks().forEach(t => t.stop()); } catch(e){} voiceStream = null; }
+      voiceMedRec = null;
+      setVoiceBtnState(btnId, false);
+      voiceInputId = null; voiceBtnId = null;
+      if (!chunks.length) return;
+      const blob = new Blob(chunks, { type: actualMime });
+      const rd = new FileReader();
+      rd.onloadend = async () => {
+        const b64 = String(rd.result || '').split(',')[1];
+        if (!b64) return;
+        await processAudioWithGemini(b64, actualMime, inputId, opts);
+      };
+      rd.readAsDataURL(blob);
+    };
+    mr.start();
+  } catch (err) {
+    stopVoiceRec();
+    const blocked = /denied|notallowed|permission/i.test(err.name + ' ' + err.message);
+    const msg = blocked
+      ? 'Micro bloqué par le navigateur/aperçu : autorise le micro, ouvre en nouvel onglet, ou utilise "Mémo" / le micro du clavier.'
+      : 'Micro impossible (' + (err.message || err.name) + ') — utilise "Mémo" ou le clavier.';
+    showVoiceHint(msg);
+    toast(blocked ? 'Micro bloqué (permissions)' : 'Erreur micro');
+    document.getElementById(inputId)?.focus();
+  }
+}
+async function processAudioWithGemini(b64, mimeType, inputId, opts = {}) {
+  const inp = document.getElementById(inputId);
+  if (opts.transcribeOnly) {
+    toast('Transcription audio...');
+    try {
+      const txt = await callOnlineAI('Transcris exactement cette phrase vocale en français, sans guillemets ni commentaire.', null, false, { audioB64: b64, audioMime: mimeType, transcribeOnly: true });
+      if (inp) inp.value = (inp.value ? inp.value + ' ' : '') + txt.trim();
+      toast('Dictée ajoutée !');
+    } catch (err) { toast(err.message); }
+    return;
+  }
+  window._aiAudioB64 = b64;
+  window._aiAudioMime = mimeType;
+  const h = document.getElementById('aiVoiceHint');
+  if (h) { h.style.display = 'block'; h.style.color = 'var(--pastel-mint)'; h.textContent = 'Audio prêt — analyse Gemini en cours...'; }
+  if (document.getElementById('aiVoiceAuto')?.checked) analyzeMealWithAI();
+  else toast('Audio enregistré, clique sur Analyser !');
+}
+function handleMealAudioFile(inp) {
+  const f = inp.files?.[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = async (ev) => {
+    const res = String(ev.target.result || '');
+    const b64 = res.split(',')[1];
+    const mime = (f.type || 'audio/mp4').split(';')[0];
+    if (b64) await processAudioWithGemini(b64, mime, 'aiMealDesc', {});
+  };
+  rd.readAsDataURL(f);
+  inp.value = '';
+}
 function toggleVoiceInput(inputId, btnId, opts = {}) {
+  if (voiceMedRec && voiceInputId === inputId) {
+    try { voiceMedRec.stop(); } catch(e) { stopVoiceRec(); }
+    return;
+  }
   if (voiceRec && voiceInputId === inputId) { stopVoiceRec(); return; }
   stopVoiceRec();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast('Commande vocale non supportée sur ce navigateur.');
-  const inp = document.getElementById(inputId), btn = document.getElementById(btnId);
+  if (!SR || window._srDisabled) {
+    startMediaRecorderVoice(inputId, btnId, opts);
+    return;
+  }
+  const inp = document.getElementById(inputId);
   if (!inp) return;
   const r = new SR();
   r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
   const prefix = inp.value.trim();
-  let finalTxt = '';
+  let finalTxt = '', gotResult = false;
   voiceRec = r; voiceInputId = inputId; voiceBtnId = btnId;
-  if (btn) btn.classList.add('btn-rec');
-  toast('Parle maintenant...');
+  setVoiceBtnState(btnId, true);
+  showVoiceHint('Écoute vocale active... parle maintenant.');
   r.onresult = (ev) => {
+    gotResult = true;
     let interim = '';
     for (let i = ev.resultIndex; i < ev.results.length; i++) {
       const tr = ev.results[i][0].transcript;
@@ -1314,16 +1438,32 @@ function toggleVoiceInput(inputId, btnId, opts = {}) {
     inp.value = prefix ? (prefix + ' ' + combined).trim() : combined;
   };
   r.onerror = (ev) => {
-    const msg = ev.error === 'not-allowed' ? 'Accès au micro refusé.' : ev.error === 'no-speech' ? 'Aucune voix détectée.' : 'Erreur micro : ' + ev.error;
-    toast(msg);
+    const code = ev.error || '';
     stopVoiceRec();
+    if (/service-not-allowed|network|language-not-supported|audio-capture/.test(code)) {
+      window._srDisabled = true;
+      startMediaRecorderVoice(inputId, btnId, opts);
+      return;
+    }
+    if (code === 'not-allowed') {
+      startMediaRecorderVoice(inputId, btnId, opts);
+      return;
+    }
+    if (code === 'no-speech') {
+      showVoiceHint('Aucune voix détectée — réessaie ou utilise "Mémo".');
+      toast('Aucune voix détectée');
+    } else {
+      showVoiceHint('Erreur dictée (' + code + ') — essaie "Mémo" ou le clavier.');
+      toast('Erreur dictée : ' + code);
+    }
   };
   r.onend = () => {
-    const done = finalTxt.trim() || inp.value.trim();
+    const done = finalTxt.trim() || (gotResult ? inp.value.trim() : '');
+    const hadActive = !!voiceRec;
     stopVoiceRec();
-    if (done && typeof opts.onFinal === 'function') opts.onFinal(done);
+    if (hadActive && done && typeof opts.onFinal === 'function') opts.onFinal(done);
   };
-  try { r.start(); } catch(err) { stopVoiceRec(); toast('Impossible de démarrer le micro.'); }
+  try { r.start(); } catch(err) { stopVoiceRec(); startMediaRecorderVoice(inputId, btnId, opts); }
 }
 function openVoiceMealModal(dayIdx) {
   const h = new Date().getHours(), active = state.meals.activeSlots;
@@ -1331,15 +1471,34 @@ function openVoiceMealModal(dayIdx) {
   const slot = active.includes(pref) ? pref : (active[0] || 'midi');
   openAddMealEntryModal(dayIdx, slot);
   switchAddMealTab('ai');
-  setTimeout(() => toggleVoiceInput('aiMealDesc', 'aiVoiceBtn', {
+  toggleVoiceInput('aiMealDesc', 'aiVoiceBtn', {
     onFinal: () => { if (document.getElementById('aiVoiceAuto')?.checked) analyzeMealWithAI(); }
-  }), 120);
+  });
 }
 
+function calcShakerFromBases(useBulk, useWhey, useLait) {
+  const bs = state.meals.shakerBases;
+  const kb = useBulk ? (bs.bulkG||0)/100 : 0, kw = useWhey ? (bs.wheyG||0)/100 : 0, kl = useLait ? (bs.laitMl||0)/100 : 0;
+  const sum = (m) => (bs.bulk[m]||0)*kb + (bs.whey[m]||0)*kw + (bs.lait[m]||0)*kl;
+  return {
+    kcal: Math.round(sum('kcal')),
+    prot: +sum('prot').toFixed(1),
+    carb: +sum('carb').toFixed(1),
+    sugar: +sum('sugar').toFixed(1),
+    fat: +sum('fat').toFixed(1),
+    sat: +sum('sat').toFixed(1),
+    fiber: +sum('fiber').toFixed(1),
+    salt: +sum('salt').toFixed(2),
+    compDesc: [useBulk?`${bs.bulkG}g Bulk`:'', useWhey?`${bs.wheyG}g Whey`:'', useLait?`${bs.laitMl}mL Lait`:''].filter(Boolean).join(' + ')
+  };
+}
 function getShakerBaseMacros(shk) {
   if (shk.foodId) {
     const f = getFood(shk.foodId);
     if (f) return { kcal:f.kcal||0, prot:f.prot||0, carb:f.carb||0, sugar:f.sugar||0, fat:f.fat||0, sat:f.sat||0, fiber:f.fiber||0, salt:f.salt||0, linkedName:f.name };
+  }
+  if (shk.useBulk !== undefined || shk.useWhey !== undefined || shk.useLait !== undefined) {
+    return { ...calcShakerFromBases(!!shk.useBulk, !!shk.useWhey, !!shk.useLait), linkedName:null };
   }
   return { kcal:shk.kcal||0, prot:shk.prot||0, carb:shk.carb||0, sugar:shk.sugar||0, fat:shk.fat||0, sat:shk.sat||0, fiber:shk.fiber||0, salt:shk.salt||0, linkedName:null };
 }
@@ -1349,14 +1508,14 @@ function openShakerAdvisorModal(dayIdx) {
   window._shkDay = dayIdx;
   const soirEntries = (state.meals.plan[String(dayIdx)] || {}).soir || [];
   window._shkSoirEmpty = soirEntries.length === 0;
-  openModal(`Conseiller Shaker (${DAYS[dayIdx]})`, `<div class="subtabs" style="margin-bottom:10px;"><button class="subtab active" id="st_adv" onclick="shakerModalTab='advisor';renderShakerModalBody()">${e('cup')}Comparateur</button><button class="subtab" id="st_cfg" onclick="shakerModalTab='cfg';renderShakerModalBody()">${e('sliders')}Mes shakers (100g)</button></div><div id="shakerModalBody"></div>`);
+  openModal(`Conseiller Shaker (${DAYS[dayIdx]})`, `<div class="subtabs" style="margin-bottom:10px;"><button class="subtab active" id="st_adv" onclick="shakerModalTab='advisor';renderShakerModalBody()">${e('cup')}Comparateur</button><button class="subtab" id="st_cfg" onclick="shakerModalTab='cfg';renderShakerModalBody()">${e('sliders')}Bases & Versions</button></div><div id="shakerModalBody"></div>`);
   renderShakerModalBody();
 }
 function renderShakerModalBody() {
   document.getElementById('st_adv')?.classList.toggle('active', shakerModalTab === 'advisor');
   document.getElementById('st_cfg')?.classList.toggle('active', shakerModalTab === 'cfg');
   const box = document.getElementById('shakerModalBody'); if (!box) return;
-  const d = window._shkDay ?? state.meals.selectedDay, g = state.meals.goals, est = state.meals.shakerDinnerEst;
+  const d = window._shkDay ?? state.meals.selectedDay, est = state.meals.shakerDinnerEst;
   if (shakerModalTab === 'advisor') {
     const slotOpts = state.meals.activeSlots.map(s => {
       const meta = ALL_SLOTS.find(x => x.id === s);
@@ -1382,30 +1541,39 @@ function renderShakerModalBody() {
       <div id="shakerAdvisorList"></div>`;
     updateShakerAdvisorList();
   } else {
-    const foodOpts = (selId) => `<option value="">— Valeurs manuelles ci-dessous —</option>` + state.meals.foods.map(f => `<option value="${f.id}" ${selId===f.id?'selected':''}>${esc(f.name)} (${Math.round(f.kcal)}kcal / P:${f.prot}g)</option>`).join('');
-    box.innerHTML = `<div class="muted" style="font-size:0.74rem;margin-bottom:10px;">Chaque shaker est configuré pour <strong>100g = 1 shaker entier</strong> (demi = 50g, double = 200g). Tu peux lier directement tes aliments calculés dans ta Banque.</div>` +
+    const bs = state.meals.shakerBases;
+    const foodOpts = (selId) => `<option value="">— Calculé depuis tes bases ci-dessus —</option>` + state.meals.foods.map(f => `<option value="${f.id}" ${selId===f.id?'selected':''}>${esc(f.name)} (${Math.round(f.kcal)}kcal / P:${f.prot}g)</option>`).join('');
+    box.innerHTML = `
+      <div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+        <div class="section-lbl" style="margin-top:0;">Quantités de base par shaker entier (100%)</div>
+        <div class="grid-3" style="gap:6px;margin-bottom:8px;">
+          <div class="fg" style="margin:0;"><label>Bulk (g)</label><input type="number" value="${bs.bulkG}" onchange="state.meals.shakerBases.bulkG=+this.value||0;saveState();renderShakerModalBody();"></div>
+          <div class="fg" style="margin:0;"><label>Whey (g)</label><input type="number" value="${bs.wheyG}" onchange="state.meals.shakerBases.wheyG=+this.value||0;saveState();renderShakerModalBody();"></div>
+          <div class="fg" style="margin:0;"><label>Lait (mL)</label><input type="number" value="${bs.laitMl}" onchange="state.meals.shakerBases.laitMl=+this.value||0;saveState();renderShakerModalBody();"></div>
+        </div>
+        <div class="muted" style="font-size:0.71rem;">Bulk 100g: ${bs.bulk.kcal}kcal P:${bs.bulk.prot}g G:${bs.bulk.carb}g S:${bs.bulk.sugar}g L:${bs.bulk.fat}g (Sat:${bs.bulk.sat}g) Fib:${bs.bulk.fiber}g Sel:${bs.bulk.salt}g</div>
+        <div class="muted" style="font-size:0.71rem;margin-top:2px;">Whey 100g: ${bs.whey.kcal}kcal P:${bs.whey.prot}g G:${bs.whey.carb}g S:${bs.whey.sugar}g L:${bs.whey.fat}g (Sat:${bs.whey.sat}g) Fib:${bs.whey.fiber}g Sel:${bs.whey.salt}g</div>
+      </div>` +
       state.meals.shakers.map((shk, i) => {
-        const bm = getShakerBaseMacros(shk), linked = !!bm.linkedName;
+        const bm = getShakerBaseMacros(shk);
         return `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:8px;">
           <div class="card-row" style="margin-bottom:6px;">
             <input value="${esc(shk.name)}" style="font-weight:800;padding:6px 8px;" onchange="state.meals.shakers[${i}].name=this.value.trim()||'Shaker';saveState();">
             ${state.meals.shakers.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="state.meals.shakers.splice(${i},1);saveState();renderShakerModalBody();">✕</button>` : ''}
           </div>
-          <div class="fg" style="margin-bottom:6px;"><label>Lier à un aliment de la Banque (100g = 1 shaker)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            ${[['useBulk','Bulk'],['useWhey','Whey'],['useLait','Lait']].map(([k,lbl])=>{
+              const on = !!shk[k];
+              return `<div class="check-pill ${on?'done':''}" onclick="state.meals.shakers[${i}].${k}=!state.meals.shakers[${i}].${k};saveState();renderShakerModalBody();">${on?'✓':'○'} ${lbl}</div>`;
+            }).join('')}
+          </div>
+          <div class="fg" style="margin-bottom:6px;"><label>Ou lier à un aliment existant (100g = 1 shaker)</label>
             <select onchange="state.meals.shakers[${i}].foodId=this.value;saveState();renderShakerModalBody();">${foodOpts(shk.foodId)}</select>
           </div>
-          ${linked ? `<div class="muted" style="font-size:0.73rem;">Lié à <strong>${esc(bm.linkedName)}</strong> : ${Math.round(bm.kcal)} kcal • P:${bm.prot}g G:${bm.carb}g S:${bm.sugar}g L:${bm.fat}g</div>` :
-          `<div class="grid-3" style="gap:6px;">
-            <div class="fg" style="margin:0;"><label>Kcal</label><input type="number" value="${shk.kcal}" onchange="state.meals.shakers[${i}].kcal=+this.value||0;saveState();"></div>
-            <div class="fg" style="margin:0;"><label>Prot(g)</label><input type="number" step="0.1" value="${shk.prot}" onchange="state.meals.shakers[${i}].prot=+this.value||0;saveState();"></div>
-            <div class="fg" style="margin:0;"><label>Gluc(g)</label><input type="number" step="0.1" value="${shk.carb}" onchange="state.meals.shakers[${i}].carb=+this.value||0;saveState();"></div>
-            <div class="fg" style="margin:0;"><label>Sucre(g)</label><input type="number" step="0.1" value="${shk.sugar||0}" onchange="state.meals.shakers[${i}].sugar=+this.value||0;saveState();"></div>
-            <div class="fg" style="margin:0;"><label>Lip(g)</label><input type="number" step="0.1" value="${shk.fat}" onchange="state.meals.shakers[${i}].fat=+this.value||0;saveState();"></div>
-            <div class="fg" style="margin:0;"><label>Sat(g)</label><input type="number" step="0.1" value="${shk.sat||0}" onchange="state.meals.shakers[${i}].sat=+this.value||0;saveState();"></div>
-          </div>`}
+          <div class="muted" style="font-size:0.73rem;">1 shaker : <strong>${Math.round(bm.kcal)} kcal</strong> • P:${bm.prot}g • G:${bm.carb}g (S:${bm.sugar}g) • L:${bm.fat}g (Sat:${bm.sat}g) • Fib:${bm.fiber}g • Sel:${bm.salt}g</div>
         </div>`;
       }).join('') +
-      `<button class="btn btn-ghost" style="width:100%;" onclick="state.meals.shakers.push({id:'shk_'+Date.now(),name:'Nouveau shaker',foodId:'',kcal:200,prot:30,carb:10,sugar:4,fat:3,sat:1,fiber:1,salt:0.2});saveState();renderShakerModalBody();">+ Ajouter un type de shaker</button>`;
+      `<button class="btn btn-ghost" style="width:100%;" onclick="state.meals.shakers.push({id:'shk_'+Date.now(),name:'Autre shaker',useBulk:false,useWhey:true,useLait:false,foodId:''});saveState();renderShakerModalBody();">+ Ajouter une variante</button>`;
   }
 }
 function updateShakerAdvisorList() {
@@ -1490,7 +1658,7 @@ function updateShakerAdvisorList() {
       </button>`;
     }).join('');
     return `<div class="card" style="padding:10px 12px;margin-bottom:8px;">
-      <div class="card-row"><strong>${esc(shk.name)}</strong><span class="muted" style="font-size:0.7rem;">100g = ${Math.round(bm.kcal)}kcal / ${Math.round(bm.prot)}g P</span></div>
+      <div class="card-row"><div><strong>${esc(shk.name)}</strong>${bm.compDesc?`<div class="muted" style="font-size:0.69rem;">${esc(bm.compDesc)}</div>`:''}</div><span class="muted" style="font-size:0.7rem;text-align:right;">1 shaker = ${Math.round(bm.kcal)} kcal<br>P:${bm.prot}g • G:${bm.carb}g • L:${bm.fat}g</span></div>
       <div class="shk-doses">${btns}</div>
     </div>`;
   }).join('');
@@ -1583,15 +1751,19 @@ function handleMealPhoto(inp) {
   r.onload = (ev) => { const img = new Image(); img.onload = () => { const max=800, ratio=Math.min(1,max/Math.max(img.width,img.height)), cv=document.createElement('canvas'); cv.width=img.width*ratio; cv.height=img.height*ratio; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); const dUrl = cv.toDataURL('image/jpeg',0.75); window._aiPhotoB64 = dUrl.split(',')[1]; const prev=document.getElementById('aiPhotoPrev'); prev.src=dUrl; prev.style.display='block'; document.getElementById('aiPhotoClear').style.display='inline-flex'; }; img.src = ev.target.result; }; r.readAsDataURL(file);
 }
 async function analyzeMealWithAI() {
-  const desc = document.getElementById('aiMealDesc').value.trim(), hasImg = !!window._aiPhotoB64;
-  if (!desc && !hasImg) return alert('Décris ton plat ou ajoute une photo.');
+  const desc = document.getElementById('aiMealDesc').value.trim(), hasImg = !!window._aiPhotoB64, hasAud = !!window._aiAudioB64;
+  if (!desc && !hasImg && !hasAud) return alert('Décris ton plat, dicte un message ou ajoute une photo.');
   const useSearch = !!document.getElementById('aiUseSearch')?.checked;
   const out = document.getElementById('aiMealOut'); out.innerHTML = '<div class="muted">Recherche valeurs officielles...</div>';
-  const prompt = `${hasImg?'Identifie ce repas (portion France)'+(desc?' ('+desc+')':''):'Valeurs nutritionnelles officielles France pour: "'+desc+'"'}. JSON strict: {"name":"...","grams":160,"kcal":270,"prot":4,"carb":40,"sugar":34,"fat":10,"sat":6,"fiber":1,"salt":0.3}`;
+  const prompt = hasAud && !desc
+    ? `Écoute ce mémo vocal en français décrivant un repas et extrais les valeurs nutritionnelles officielles France. JSON strict: {"name":"...","grams":160,"kcal":270,"prot":4,"carb":40,"sugar":34,"fat":10,"sat":6,"fiber":1,"salt":0.3}`
+    : `${hasImg?'Identifie ce repas (portion France)'+(desc?' ('+desc+')':''):'Valeurs nutritionnelles officielles France pour: "'+desc+'"'}. JSON strict: {"name":"...","grams":160,"kcal":270,"prot":4,"carb":40,"sugar":34,"fat":10,"sat":6,"fiber":1,"salt":0.3}`;
   try {
-    const raw = await callOnlineAI(prompt, window._aiPhotoB64, true, { system:NUTRITION_SYS, temp:0.1, useSearch });
+    const raw = await callOnlineAI(prompt, window._aiPhotoB64, true, { system:NUTRITION_SYS, temp:0.1, useSearch, audioB64:window._aiAudioB64, audioMime:window._aiAudioMime });
     const match = raw.match(/\{[\s\S]*\}/);
     const d = JSON.parse(match ? match[0] : raw.replace(/```json|```/g,'').trim());
+    if (hasAud && !desc && d.name) { const di = document.getElementById('aiMealDesc'); if (di) di.value = d.name; }
+    window._aiAudioB64 = null; window._aiAudioMime = null;
     const totG=Number(d.grams)||100, pInp=parseFloat(document.getElementById('aiMealPortion').value), finalG=(!isNaN(pInp)&&pInp>0)?pInp:totG, ratio=finalG/totG;
     window._aiMealRes = { name:d.name||(desc?desc.slice(0,28):'Repas photo'), grams:Math.round(finalG), macros:{ kcal:Math.round((d.kcal||0)*ratio), prot:+((d.prot||0)*ratio).toFixed(1), carb:+((d.carb||0)*ratio).toFixed(1), sugar:+((d.sugar||0)*ratio).toFixed(1), fat:+((d.fat||0)*ratio).toFixed(1), sat:+((d.sat||0)*ratio).toFixed(1), fiber:+((d.fiber||0)*ratio).toFixed(1), salt:+((d.salt||0)*ratio).toFixed(2) } };
     const m = window._aiMealRes.macros;
