@@ -289,15 +289,21 @@
     .chip-btn.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
     .pc-spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.74rem; }
     @media (max-width:540px) { .pc-spec-grid { grid-template-columns:1fr; } }
+    .layout-picker-grid { display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px; }
+    @media (min-width:540px) { .layout-picker-grid { grid-template-columns:1fr 1fr; } }
 
-    /* === FORMES & DISPOSITIONS CHOISISSABLES (COCKPIT BENTO / ATELIER GRILLE) === */
+    /* === FORMES & DISPOSITIONS CHOISISSABLES (CLASSEMENT VISUEL DISTINCT) === */
+    /* 1. Cockpit Bento : mosaïque asymétrique mobile+desktop + barre segmentée */
     body.layout-bento .topbar, body.layout-architect .topbar { background:var(--bg); backdrop-filter:none; }
     body.layout-bento .bottom-nav, body.layout-architect .bottom-nav { background:var(--surface); backdrop-filter:none; }
-    body.layout-bento .subtab { border-radius:6px; }
+    body.layout-bento .subtabs { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:4px; gap:4px; }
+    body.layout-bento .subtab { border-radius:6px; border:none; background:transparent; padding:6px 11px; }
+    body.layout-bento .subtab.active { background:var(--accent); color:var(--accent-text); }
     body.layout-bento .pill { border-radius:4px; background:var(--surface-2); }
     body.layout-bento .btn { border-radius:6px; }
-    body.layout-bento .launch-card { border-radius:6px; padding:14px; min-height:112px; }
-    body.layout-bento .launch-ico { width:36px; height:36px; border-radius:6px; background:var(--surface-2) !important; border:1px solid var(--border); }
+    body.layout-bento .launch-card { border-radius:6px; padding:13px; min-height:98px; }
+    body.layout-bento .launch-app-0 { grid-column:1 / -1; flex-direction:row; align-items:center; min-height:auto; border-left:3px solid var(--accent); }
+    body.layout-bento .launch-ico { width:36px; height:36px; border-radius:6px; background:var(--surface-2) !important; border:1px solid var(--border); flex-shrink:0; }
     body.layout-bento .kpi, body.layout-bento .card, body.layout-bento .banner-day { border-radius:6px; }
     body.layout-bento .check-pill { border-radius:5px; }
     @media (min-width:780px) {
@@ -306,18 +312,53 @@
       body.layout-bento .banner-day { grid-column:span 7 !important; margin-bottom:0; }
       body.layout-bento .coach-bento { grid-column:span 5 !important; margin-bottom:0; }
       body.layout-bento .launch-card { grid-column:span 4; }
+      body.layout-bento .launch-app-0 { grid-column:span 8; min-height:98px; }
       body.layout-bento .launch-card.launch-wide { grid-column:1 / -1; min-height:auto; }
     }
+
+    /* 2. Atelier Grille : liste d'index 1 colonne collée + onglets soulignés */
     body.layout-architect { --radius:2px; }
     body.layout-architect .card, body.layout-architect .kpi, body.layout-architect .launch-card, body.layout-architect .banner-day,
-    body.layout-architect .btn, body.layout-architect .subtab, body.layout-architect .pill, body.layout-architect .sg-cell,
+    body.layout-architect .btn, body.layout-architect .pill, body.layout-architect .sg-cell,
     body.layout-architect .modal-sheet, body.layout-architect input, body.layout-architect select, body.layout-architect textarea { border-radius:2px !important; }
-    body.layout-architect .launch-ico { border-radius:2px; background:var(--surface-2) !important; border:1px solid var(--border); }
+    body.layout-architect .subtabs { border-bottom:1px solid var(--border); padding-bottom:0; gap:12px; }
+    body.layout-architect .subtab { border-radius:0 !important; background:transparent; border:none; border-bottom:2px solid transparent; padding:8px 2px; }
+    body.layout-architect .subtab.active { background:transparent; color:var(--accent); border-bottom-color:var(--accent); }
+    body.layout-architect .launcher-grid { grid-template-columns:1fr !important; gap:0; }
+    body.layout-architect .banner-day, body.layout-architect .coach-bento { margin-bottom:10px; border-left:3px solid var(--accent); }
+    body.layout-architect .launch-card { flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; min-height:auto; padding:11px 12px; border-bottom:none; }
+    body.layout-architect .launch-card.launch-wide { border-bottom:1px solid var(--border); }
+    body.layout-architect .launch-ico { width:34px; height:34px; border-radius:2px; background:var(--surface-2) !important; border:1px solid var(--border); flex-shrink:0; }
     body.layout-architect .bento-cover-banner { border-radius:2px; }
     @media (min-width:780px) {
-      body.layout-architect .app-wrap { max-width:1120px; }
-      body.layout-architect .launcher-grid { grid-template-columns:repeat(3, 1fr); gap:8px; }
-      body.layout-architect .banner-day, body.layout-architect .coach-bento { grid-column:1 / -1; }
+      body.layout-architect .app-wrap { max-width:1080px; }
+    }
+
+    /* 3. Journal Éditorial (Nouveau) : dock flottant + carrousel horizontal d'applis + filets haut */
+    body.layout-editorial { --radius:10px; padding-bottom:96px; }
+    body.layout-editorial .topbar { background:var(--bg); border-bottom:1px solid var(--border); }
+    body.layout-editorial .bottom-nav {
+      left:12px; right:12px; bottom:10px; max-width:696px; margin:0 auto;
+      border-radius:18px; border:1px solid var(--border);
+      box-shadow:0 12px 28px rgba(0,0,0,0.42);
+    }
+    body.layout-editorial .banner-day, body.layout-editorial .kpi { border-top:2px solid var(--accent); border-left:1px solid var(--border); }
+    body.layout-editorial .card { padding:16px; }
+    body.layout-editorial .subtabs { gap:8px; }
+    body.layout-editorial .subtab { border-radius:8px; background:transparent; border:1px solid transparent; padding:6px 10px; }
+    body.layout-editorial .subtab.active { background:var(--surface-2); color:var(--accent); border-color:var(--accent); }
+    .editorial-apps-strip { grid-column:1 / -1; display:flex; gap:10px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none; scroll-snap-type:x mandatory; }
+    .editorial-apps-strip::-webkit-scrollbar { display:none; }
+    .editorial-app-tile {
+      min-width:146px; max-width:162px; flex-shrink:0; scroll-snap-align:start;
+      background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--accent);
+      border-radius:10px; padding:13px 12px; text-align:left; cursor:pointer; color:var(--text);
+      display:flex; flex-direction:column; justify-content:space-between; gap:14px; min-height:118px;
+    }
+    .editorial-app-tile:active { transform:scale(0.97); }
+    @media (min-width:780px) {
+      body.layout-editorial .app-wrap { max-width:960px; }
+      body.layout-editorial .bottom-nav { max-width:936px; }
     }
   </style>
 </head>
@@ -673,7 +714,10 @@ function ensureDefaults(s) {
   if (!Array.isArray(s.settings.navTabs) || !s.settings.navTabs.length) s.settings.navTabs = ['meals','budget','muscu','planning'];
   if (!Array.isArray(s.settings.coachHistory)) s.settings.coachHistory = [];
   if (!Array.isArray(s.settings.homeBlocks) || !s.settings.homeBlocks.length) s.settings.homeBlocks = [{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}];
-  s.meals = Object.assign({ activeSlots:['matin','midi','soir'], selectedDay:0, showMicros:true, waterMl:0, waterDate:'', waterGoalMl:2000, waterUnitMl:500, favorites:[], archives:[] }, s.meals || {});
+  s.meals = Object.assign({ activeSlots:['matin','midi','soir'], selectedDay:0, showMicros:true, waterMl:0, waterDate:'', waterGoalMl:2000, waterUnitMl:500, favorites:[], archives:[], foods:[], recipes:[], plan:{} }, s.meals || {});
+  if (!Array.isArray(s.meals.foods)) s.meals.foods = [];
+  if (!Array.isArray(s.meals.recipes)) s.meals.recipes = [];
+  if (!s.meals.plan || typeof s.meals.plan !== 'object') s.meals.plan = {};
   const g = s.meals.goals = Object.assign({ kcal:2400, kcalMin:2100, kcalMax:0, prot:160, protMin:125, carb:270, carbMin:200, fat:75, fatMin:55, sat:25, sugar:60, sugarWarn:40, fiberMin:25, fiber:35, salt:5, saltWarn:3.5 }, s.meals.goals || {});
   if (g.fiberMin && !g.fiber) g.fiber = g.fiberMin + 10;
   if (!Array.isArray(s.meals.archives)) s.meals.archives = [];
@@ -709,7 +753,9 @@ function ensureDefaults(s) {
   ];
   if (!s.budget.goals) s.budget.goals = s.budget.goal ? [{ id:'cg_1', ...s.budget.goal }] : [{ id:'cg_1', title:'Projet / Cagnotte', current:350, target:1000 }];
   if (!Array.isArray(s.budget.archives)) s.budget.archives = [];
-  s.muscu = Object.assign({ filter:'ALL', pctLow:8, pctHigh:15, defaultStep:2.5, sessions:['PEC','DB','JAMBES','ABDOS'], history:[] }, s.muscu || {});
+  s.muscu = Object.assign({ filter:'ALL', pctLow:8, pctHigh:15, defaultStep:2.5, sessions:['PEC','DB','JAMBES','ABDOS'], history:[], exercises:[], body:{ heightCm:175, age:25, sex:'M', activity:1.55, logs:[] } }, s.muscu || {});
+  if (!Array.isArray(s.muscu.exercises)) s.muscu.exercises = [];
+  if (!s.muscu.body || typeof s.muscu.body !== 'object') s.muscu.body = { heightCm:175, age:25, sex:'M', activity:1.55, logs:[] };
   if (!Array.isArray(s.muscu.sessions)) s.muscu.sessions = ['PEC','DB','JAMBES','ABDOS'];
   if (!Array.isArray(s.muscu.history)) s.muscu.history = [];
   if (!s.planning) s.planning = {
@@ -740,6 +786,10 @@ function ensureDefaults(s) {
   }
   s.anime.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.anime.aiConfig || {});
   s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.anime.ui || {});
+  if ((s.anime.sgCacheVer || 0) < 2) {
+    s.anime.seriesGraphCache = {};
+    s.anime.sgCacheVer = 2;
+  }
   if (!s.anime.seriesGraphCache || typeof s.anime.seriesGraphCache !== 'object') s.anime.seriesGraphCache = {};
   if (!Array.isArray(s.anime.globalRecs)) s.anime.globalRecs = [];
   (s.anime.watchlist || []).forEach((w, idx) => { if (w.priority === undefined) w.priority = idx + 1; if (!Array.isArray(w.platforms)) w.platforms = ['Streaming']; });
@@ -800,7 +850,7 @@ function renderNav() {
 }
 
 function applyTheme() {
-  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','no-emojis'];
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','no-emojis'];
   document.body.classList.remove(...allThemeCls);
   const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
@@ -1072,13 +1122,21 @@ function renderLauncher() {
   const lm = state.settings.layoutMode || 'bento';
 
   const cardKeys = Object.keys(ALL_APPS).filter(k => !state.settings.hideNavCardsOnHome || !state.settings.navTabs.includes(k));
-  const cardsHtml = cardKeys.map(k => {
-    const a = ALL_APPS[k];
-    const icoCol = unified ? 'var(--accent)' : a.bg;
-    const icoBg = (lm === 'bento' || lm === 'architect' || unified) ? 'var(--surface-2)' : `color-mix(in srgb,${icoCol} 16%,var(--surface))`;
-    const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés • ${state.games.backlog.length} à faire`:`${planToday.length} prévu(s) auj.`;
-    return `<button class="launch-card" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:${icoBg};color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
-  }).join('');
+  const cardsHtml = lm === 'editorial'
+    ? `<div class="editorial-apps-strip">${cardKeys.map(k => {
+        const a = ALL_APPS[k];
+        const icoCol = unified ? 'var(--accent)' : a.bg;
+        const sub = k==='wallet'?'Papiers (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés`:`${planToday.length} auj.`;
+        return `<button class="editorial-app-tile" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title" style="font-size:0.92rem;">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
+      }).join('')}</div>`
+    : cardKeys.map((k, idx) => {
+        const a = ALL_APPS[k];
+        const icoCol = unified ? 'var(--accent)' : a.bg;
+        const icoBg = (lm === 'bento' || lm === 'architect' || unified) ? 'var(--surface-2)' : `color-mix(in srgb,${icoCol} 16%,var(--surface))`;
+        const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés • ${state.games.backlog.length} à faire`:`${planToday.length} prévu(s) auj.`;
+        const extraCls = (lm === 'bento' && idx === 0 && cardKeys.length % 2 === 1) ? ' launch-app-0' : '';
+        return `<button class="launch-card${extraCls}" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:${icoBg};color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
+      }).join('');
 
   const chatHtml = (state.settings.coachHistory || []).map(m => `<div class="chat-msg ${m.role==='u'?'chat-u':'chat-a'}">${esc(m.text)}</div>`).join('');
 
@@ -2406,7 +2464,7 @@ function cacheSeriesGraphData(key, data) {
   if (!state.anime.seriesGraphCache) state.anime.seriesGraphCache = {};
   const k = normalizeStr(key || data?.title || '');
   if (!k) return;
-  state.anime.seriesGraphCache[k] = data;
+  state.anime.seriesGraphCache[k] = Object.assign({ v: 2 }, data);
   const keys = Object.keys(state.anime.seriesGraphCache);
   if (keys.length > 25) {
     keys.sort((a,b) => (state.anime.seriesGraphCache[a]?.fetchedAt||0) - (state.anime.seriesGraphCache[b]?.fetchedAt||0));
@@ -2416,7 +2474,10 @@ function cacheSeriesGraphData(key, data) {
 }
 function getCachedSeriesGraph(name) {
   const cache = state.anime.seriesGraphCache || {};
-  return cache[normalizeStr(name || '')] || null;
+  const item = cache[normalizeStr(name || '')];
+  if (!item || item.v !== 2) return null;
+  if (!item.imdbScore && !item.malScore && !(item.seasons || []).length) return null;
+  return item;
 }
 
 async function callAnimeAI(promptText, opts = {}) {
@@ -2462,6 +2523,87 @@ async function callAnimeAI(promptText, opts = {}) {
   }
 }
 
+async function fetchJsonSafe(url, opts = {}, timeoutMs = 5500) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { ...opts, signal: ctrl.signal });
+    if (!r.ok) return null;
+    return await r.json().catch(() => null);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(tid);
+  }
+}
+const ANIME_TITLE_ALIASES_CLIENT = {
+  'attaque des titans':'Attack on Titan', "l'attaque des titans":'Attack on Titan', 'evangelion':'Neon Genesis Evangelion',
+  'jujitsu kaisen':'Jujutsu Kaisen', "jojo's bizarre adventures":"JoJo's Bizarre Adventure", 'valkyrie apocalypse':'Record of Ragnarok',
+  'fullmetal alchemist brotherhood':'Fullmetal Alchemist: Brotherhood', 'fullmetal alchemist 2003':'Fullmetal Alchemist',
+  'hxh 1999':'Hunter x Hunter', 'demon slayer':'Demon Slayer: Kimetsu no Yaiba', 're:zero':'Re:Zero - Starting Life in Another World',
+  "les carnets de l'apothicaire":'The Apothecary Diaries', 'oshi no ko':'Oshi no Ko'
+};
+async function fetchSeriesGraphClientFallback(title, apiDiag = '') {
+  const norm = title.trim().replace(/[’‘]/g, "'");
+  const clean = ANIME_TITLE_ALIASES_CLIENT[norm.toLowerCase()] || norm.replace(/\([^)]*\)/g, '').trim() || norm;
+  const gql = `query ($search: String) { Media(search: $search, type: ANIME, sort: POPULARITY_DESC) { id idMal title { romaji english } coverImage { extraLarge large } bannerImage description(asHtml: false) genres averageScore episodes seasonYear studios(isMain: true) { nodes { name } } recommendations(perPage: 8, sort: RATING_DESC) { nodes { mediaRecommendation { id idMal title { romaji english } coverImage { large medium } averageScore genres } } } } }`;
+  const alResp = await fetchJsonSafe('https://graphql.anilist.co', {
+    method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({ query:gql, variables:{ search:clean } })
+  }, 6000);
+  const al = alResp?.data?.Media || null;
+  const enTitle = al?.title?.english || clean;
+  let imdbId = null, tmdbId = null;
+  if (al?.id) {
+    const arm = await fetchJsonSafe('https://arm.haglund.dev/api/v2/ids?source=anilist&id=' + al.id, {}, 4000);
+    if (arm?.imdb && /^tt\d+/i.test(arm.imdb)) imdbId = arm.imdb;
+    if (arm?.themoviedb) tmdbId = Number(arm.themoviedb) || null;
+  }
+  let tvmShow = null;
+  if (imdbId) tvmShow = await fetchJsonSafe('https://api.tvmaze.com/lookup/shows?imdb=' + encodeURIComponent(imdbId), {}, 4500);
+  if (!tvmShow?.id) tvmShow = await fetchJsonSafe('https://api.tvmaze.com/singlesearch/shows?q=' + encodeURIComponent(enTitle), {}, 4500);
+  let seasons = [];
+  if (tvmShow?.id) {
+    if (!imdbId && tvmShow.externals?.imdb) imdbId = tvmShow.externals.imdb;
+    const eps = await fetchJsonSafe(`https://api.tvmaze.com/shows/${tvmShow.id}/episodes`, {}, 5000);
+    if (Array.isArray(eps)) {
+      const map = new Map();
+      eps.forEach(ep => {
+        const sNum = ep.season || 1, eNum = ep.number || 0;
+        if (!eNum) return;
+        if (!map.has(sNum)) map.set(sNum, []);
+        map.get(sNum).push({ ep:eNum, title:ep.name||('Épisode '+eNum), rating:typeof ep.rating?.average==='number'?+ep.rating.average.toFixed(1):null, votes:null });
+      });
+      seasons = [...map.entries()].sort((a,b)=>a[0]-b[0]).map(([season,episodes])=>({season,episodes:episodes.sort((a,b)=>a.ep-b.ep)})).filter(s=>s.episodes.some(e=>e.rating!==null));
+    }
+  }
+  if (!al && !tvmShow) throw new Error('Impossible de contacter SeriesGraph / AniList' + (apiDiag ? ' (' + apiDiag + ')' : '.'));
+  const recs = (al?.recommendations?.nodes || []).map(n => n?.mediaRecommendation).filter(Boolean).map(mr => ({
+    title: mr.title?.english || mr.title?.romaji || '',
+    anilistId: mr.id || null, malId: mr.idMal || null,
+    cover: mr.coverImage?.large || mr.coverImage?.medium || null,
+    score: typeof mr.averageScore === 'number' ? mr.averageScore : null, genres: (mr.genres || []).slice(0,3)
+  })).filter(x => x.title);
+  return {
+    query: title,
+    title: al?.title?.romaji || al?.title?.english || tvmShow?.name || title,
+    titleEn: al?.title?.english || tvmShow?.name || null,
+    cover: al?.coverImage?.extraLarge || al?.coverImage?.large || tvmShow?.image?.medium || null,
+    banner: al?.bannerImage || null,
+    synopsis: typeof al?.description === 'string' ? al.description.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() : null,
+    genres: al?.genres || [],
+    studio: al?.studios?.nodes?.[0]?.name || null,
+    year: al?.seasonYear || null,
+    episodesCount: al?.episodes || null,
+    imdbId, imdbScore: typeof tvmShow?.rating?.average === 'number' ? +tvmShow.rating.average.toFixed(1) : null, imdbVotes: null,
+    malId: al?.idMal || null, malScore: null, anilistId: al?.id || null, anilistScore: al?.averageScore ?? null, tmdbId,
+    imdbUrl: imdbId ? `https://www.imdb.com/title/${imdbId}/` : null,
+    seriesGraphUrl: tmdbId ? `https://seriesgraph.com/show/${tmdbId}` : (imdbId ? `https://www.imdb.com/title/${imdbId}/episodes/` : null),
+    sourceLabel: (seasons.length ? 'AniList + TVMaze' : 'AniList') + (apiDiag ? ' · ' + apiDiag : ''),
+    seasons, similar: recs, fetchedAt: Date.now()
+  };
+}
+
 async function fetchSeriesGraphData(title, force = false) {
   const k = normalizeStr(title || '');
   if (!k) throw new Error('Titre manquant');
@@ -2476,17 +2618,25 @@ async function fetchSeriesGraphData(title, force = false) {
   if (seenMatch?.tmdbId) qs.set('tmdbId', String(seenMatch.tmdbId));
   if (force) qs.set('force', '1');
   const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), 14000);
-  let r;
+  const tid = setTimeout(() => ctrl.abort(), 8000);
+  let d = null, apiDiag = '';
   try {
-    r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal });
+    const r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal });
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    if (r.ok && ct.includes('application/json')) {
+      d = await r.json();
+    } else {
+      apiDiag = `API ${r.status || 'non-JSON'}`;
+    }
   } catch (err) {
-    throw new Error(err.name === 'AbortError' ? 'Temps dépassé (14s) pour SeriesGraph — réessaie.' : 'Erreur réseau SeriesGraph');
+    d = null;
+    apiDiag = err?.name === 'AbortError' ? 'API timeout' : 'API inaccessible';
   } finally {
     clearTimeout(tid);
   }
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || 'Impossible de récupérer SeriesGraph / IMDb');
+  if (!d || (!d.imdbScore && !d.malScore && !d.anilistScore && !(d.seasons || []).length)) {
+    d = await fetchSeriesGraphClientFallback(title, apiDiag);
+  }
   cacheSeriesGraphData(title, d);
   if (seenMatch) {
     if (d.imdbId) seenMatch.imdbId = d.imdbId;
@@ -4673,9 +4823,10 @@ const STYLE_PACKS = [
   { id:'kyoto',     name:'Kyoto Matcha',    desc:'Encre verte & bois sombre naturel',   bg:'#0b100c', surf:'#121914', acc:'#a3c987', font:'jakarta',   rad:12 }
 ];
 const LAYOUT_OPTIONS = [
-  { id:'bento',     name:'Cockpit Bento',  desc:'Blocs nets (6px), grille modulaire & bannières fiches (Aperçu 3)' },
-  { id:'architect', name:'Atelier Grille', desc:'Lignes droites 2px, zéro flou, style technique suisse (Aperçu 1)' },
-  { id:'classic',   name:'Classique',      desc:'Cartes empilées classiques avec arrondi au choix' }
+  { id:'bento',     name:'Cockpit Bento',     desc:'Mosaïque asymétrique + onglets segmentés + bannières fiches' },
+  { id:'editorial', name:'Journal Éditorial', desc:'Carrousel d\'applis horizontal + dock flottant + style magazine' },
+  { id:'architect', name:'Atelier Grille',    desc:'Liste d\'index 1-colonne pleine largeur + onglets soulignés' },
+  { id:'classic',   name:'Classique',         desc:'Cartes 2 colonnes classiques avec arrondi personnalisable' }
 ];
 const FONT_OPTIONS = [
   { id:'studio',    name:'Space Grotesk + Manrope (Studio)' },
@@ -4721,7 +4872,7 @@ function renderSettings() {
 
     <div class="card">
       <div class="section-lbl" style="margin-top:0;">Forme & Disposition de l'app</div>
-      <div class="grid-3" style="margin-bottom:12px;">
+      <div class="layout-picker-grid">
         ${LAYOUT_OPTIONS.map(lo => {
           const act = curLayout === lo.id;
           return `<button type="button" onclick="state.settings.layoutMode='${lo.id}';saveState();applyTheme();renderSettings();" style="text-align:left;padding:10px;border-radius:var(--radius);background:var(--surface-2);border:2px solid ${act?'var(--accent)':'var(--border)'};color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:4px;">
@@ -4789,9 +4940,9 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.0</span></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.3</span></div>
       <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
-      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="location.replace(location.pathname+'?v='+Date.now())">Forcer l'actualisation (GitHub)</button>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
     </div>`;
 }

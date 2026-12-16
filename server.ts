@@ -258,9 +258,14 @@ async function fetchTextTimeout(url: string, opts: RequestInit = {}, timeoutMs =
 
 const ANIME_SEARCH_ALIASES: Record<string, string> = {
   'attaque des titans': 'Attack on Titan',
+  "l'attaque des titans": 'Attack on Titan',
+  'shingeki no kyojin': 'Attack on Titan',
   'evangelion': 'Neon Genesis Evangelion',
   'jujitsu kaisen': 'Jujutsu Kaisen',
-  'jojo\'s bizarre adventures': 'JoJo\'s Bizarre Adventure',
+  'jujutsu kaisen': 'Jujutsu Kaisen',
+  'jjk': 'Jujutsu Kaisen',
+  "jojo's bizarre adventures": "JoJo's Bizarre Adventure",
+  'jojo': "JoJo's Bizarre Adventure",
   'valkyrie apocalypse': 'Record of Ragnarok',
   'seraph of the end': 'Seraph of the End',
   'seven deadly sins': 'The Seven Deadly Sins',
@@ -277,12 +282,21 @@ const ANIME_SEARCH_ALIASES: Record<string, string> = {
   'aot': 'Attack on Titan',
   'snk': 'Attack on Titan',
   'fmab': 'Fullmetal Alchemist: Brotherhood',
+  "les carnets de l'apothicaire": 'The Apothecary Diaries',
+  'carnets de lapothicaire': 'The Apothecary Diaries',
+  'moi quand je me reincarne en slime': 'That Time I Got Reincarnated as a Slime',
+  'slime': 'That Time I Got Reincarnated as a Slime',
+  'oshi no ko': 'Oshi no Ko',
+  'frieren': 'Frieren: Beyond Journey\'s End',
+  'violet evergarden': 'Violet Evergarden',
+  'kaguya sama': 'Kaguya-sama: Love Is War',
+  'cyberpunk edgerunners': 'Cyberpunk: Edgerunners',
 };
 
 function cleanQueryTitle(raw: string): string {
-  const lower = raw.trim().toLowerCase();
+  const lower = raw.trim().replace(/[’‘]/g, "'").toLowerCase();
   if (ANIME_SEARCH_ALIASES[lower]) return ANIME_SEARCH_ALIASES[lower];
-  return raw.replace(/\([^)]*\)/g, '').trim();
+  return raw.replace(/[’‘]/g, "'").replace(/\([^)]*\)/g, '').trim();
 }
 
 async function fetchAniListData(searchName: string) {
@@ -855,6 +869,15 @@ app.get('/api/games/lookup', async (req, res) => {
 });
 
 async function startServer() {
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html') || !path.extname(req.path)) && !req.path.startsWith('/api/')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    }
+    next();
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -864,8 +887,15 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
+      },
+    }));
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
