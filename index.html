@@ -77,13 +77,19 @@
       border-left:3px solid var(--accent);
       border-radius:var(--radius); padding:12px 14px; margin-bottom:14px; font-size:0.8rem;
     }
-    .st-pill { font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:6px; border:1px solid transparent; display:inline-block; }
-    .st-fini { background:rgba(226,232,240,0.12); color:#e2e8f0; }
-    .st-pasfini { background:rgba(248,113,113,0.16); color:#f87171; border-color:rgba(248,113,113,0.3); }
-    .st-commence { background:rgba(251,146,60,0.16); color:#fb923c; border-color:rgba(251,146,60,0.3); }
-    .st-att-a { background:rgba(45,212,191,0.16); color:#2dd4bf; border-color:rgba(45,212,191,0.3); }
-    .st-att-f { background:rgba(96,165,250,0.16); color:#60a5fa; border-color:rgba(96,165,250,0.3); }
-    .st-att-b { background:rgba(192,132,252,0.16); color:#c084fc; border-color:rgba(192,132,252,0.3); }
+    .st-pill { font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); display:inline-block; }
+    .st-fini { background:#27272a; color:#f4f4f5; border-color:#3f3f46; }
+    .st-pasfini { background:#7f1d1d; color:#fecaca; border-color:#991b1b; }
+    .st-commence { background:#3f2814; color:#fed7aa; border-color:#7c2d12; }
+    .st-att-a { background:#113328; color:#99f6e4; border-color:#115e59; }
+    .st-att-f { background:#172554; color:#bfdbfe; border-color:#1e40af; }
+    .st-att-b { background:#2e1065; color:#ddd6fe; border-color:#5b21b6; }
+    body.theme-light .st-fini, body.theme-paperlight .st-fini { background:#e7e5e4; color:#1c1917; border-color:#d6d3d1; }
+    body.theme-light .st-pasfini, body.theme-paperlight .st-pasfini { background:#dc2626; color:#ffffff; border-color:#b91c1c; }
+    body.theme-light .st-commence, body.theme-paperlight .st-commence { background:#ea580c; color:#ffffff; border-color:#c2410c; }
+    body.theme-light .st-att-a, body.theme-paperlight .st-att-a { background:#0f766e; color:#ffffff; border-color:#115e59; }
+    body.theme-light .st-att-f, body.theme-paperlight .st-att-f { background:#1d4ed8; color:#ffffff; border-color:#1e40af; }
+    body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     body {
       font-family:var(--font-body);
@@ -242,39 +248,77 @@
     .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { position:sticky; left:0; background:var(--surface); z-index:2; min-width:150px; max-width:200px; white-space:normal; border-right:1px solid var(--border); }
     .anime-tbl th.sticky-col { background:var(--surface-2); z-index:3; }
     .crit-inp { width:52px !important; padding:4px 3px !important; text-align:center; font-size:0.74rem !important; font-weight:800; border-radius:7px !important; }
-    .mismatch-note { margin-top:6px; padding:7px 10px; border-radius:10px; border:1px solid color-mix(in srgb,var(--pastel-amber) 45%,var(--border)); background:color-mix(in srgb,var(--pastel-amber) 9%,var(--surface-2)); font-size:0.74rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+    .mismatch-note { margin-top:6px; padding:7px 10px; border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--accent) 55%,var(--border)); background:var(--surface-2); font-size:0.74rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
     .sg-wrap { overflow-x:auto; padding-bottom:4px; }
     .sg-season { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; }
     .sg-slbl { min-width:44px; font-size:0.72rem; font-weight:800; color:var(--muted); padding-top:8px; font-variant-numeric:tabular-nums; }
     .sg-eps { display:flex; flex-wrap:wrap; gap:4px; }
-    .sg-cell { min-width:42px; min-height:38px; padding:4px 5px; border-radius:8px; border:1px solid transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform 0.12s ease; }
+    .sg-cell { min-width:42px; min-height:38px; padding:4px 5px; border-radius:5px; border:1px solid rgba(0,0,0,0.28); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform 0.12s ease; }
     .sg-cell:active { transform:scale(0.95); }
-    .sg-cell .epn { font-size:0.61rem; opacity:0.8; }
-    .sg-cell .epv { font-size:0.78rem; font-weight:900; }
-    .sg-sn { background:rgba(16,185,129,0.22); color:#6ee7b7; border-color:rgba(16,185,129,0.45); }
-    .sg-gr { background:rgba(56,189,248,0.18); color:#7dd3fc; border-color:rgba(56,189,248,0.38); }
-    .sg-ok { background:rgba(251,191,36,0.18); color:#fde68a; border-color:rgba(251,191,36,0.38); }
-    .sg-low { background:rgba(244,63,94,0.20); color:#fda4af; border-color:rgba(244,63,94,0.40); }
-    .sg-na { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
-    body.theme-light .sg-sn { color:#065f46; }
-    body.theme-light .sg-gr { color:#075985; }
-    body.theme-light .sg-ok { color:#92400e; }
-    body.theme-light .sg-low { color:#9f1239; }
+    .sg-cell .epn { font-size:0.60rem; opacity:0.86; font-weight:700; }
+    .sg-cell .epv { font-size:0.79rem; font-weight:900; }
+    /* Authentique palette SeriesGraph / IMDb (aplats francs 100% opaques) */
+    .sg-abs { background:#1d4ed8; color:#ffffff; border-color:#f5c518; }
+    .sg-sn  { background:#186a3b; color:#ffffff; border-color:#14532d; }
+    .sg-gr  { background:#22a559; color:#ffffff; border-color:#16803d; }
+    .sg-ok  { background:#f5c518; color:#111111; border-color:#ca8a04; }
+    .sg-reg { background:#f97316; color:#111111; border-color:#c2410c; }
+    .sg-low { background:#dc2626; color:#ffffff; border-color:#991b1b; }
+    .sg-na  { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
+    .imdb-chip { background:#f5c518; color:#000000; font-weight:900; padding:1px 6px; border-radius:4px; font-size:0.68rem; letter-spacing:-0.02em; display:inline-block; vertical-align:middle; }
     .fiche-hero { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; }
-    .fiche-poster { width:92px; height:132px; border-radius:12px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:linear-gradient(135deg,var(--surface-2),var(--bg)); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
-    .game-hero-img { width:132px; height:76px; border-radius:12px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:linear-gradient(135deg,var(--surface-2),var(--bg)); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
+    .fiche-poster { width:92px; height:132px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
+    .game-hero-img { width:132px; height:76px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
+    .bento-cover-banner { position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); min-height:142px; margin-bottom:12px; display:flex; align-items:flex-end; background:var(--surface-2); }
+    .bento-cover-banner img.bg-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .bento-cover-scrim { position:relative; z-index:2; width:100%; padding:28px 14px 12px; background:linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.88) 78%); color:#ffffff; }
+    .crit-bar-list { display:grid; grid-template-columns:1fr; gap:6px; }
+    @media (min-width:560px) { .crit-bar-list { grid-template-columns:1fr 1fr; gap:8px 14px; } }
+    .crit-bar-row { font-size:0.73rem; }
+    .crit-bar-track { height:6px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); overflow:hidden; margin-top:3px; }
+    .crit-bar-fill { height:100%; background:var(--accent); }
     .sim-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; }
-    .sim-card { min-width:148px; max-width:156px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; flex-shrink:0; }
-    .sim-img { width:100%; height:90px; border-radius:8px; object-fit:cover; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.72rem; }
+    .sim-card { min-width:148px; max-width:156px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; flex-shrink:0; }
+    .sim-img { width:100%; height:90px; border-radius:4px; object-fit:cover; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.72rem; }
     .prio-inp { width:46px !important; padding:5px 4px !important; text-align:center; font-weight:900; font-size:0.8rem !important; font-variant-numeric:tabular-nums; }
-    .anime-grid-cards { display:grid; grid-template-columns:1fr; gap:10px; }
-    @media (min-width:860px) { .anime-grid-cards { grid-template-columns:1fr 1fr; } }
-    .scale-legend { display:flex; flex-wrap:wrap; gap:6px; font-size:0.71rem; padding:8px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); margin-bottom:10px; }
+    .anime-grid-cards, .bento-tier-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:860px) { .anime-grid-cards, .bento-tier-grid { grid-template-columns:1fr 1fr; } }
+    .scale-legend { display:flex; flex-wrap:wrap; gap:6px; font-size:0.71rem; padding:8px 10px; border-radius:var(--radius); background:var(--bg); border:1px solid var(--border); margin-bottom:10px; }
     .chip-row { display:flex; flex-wrap:wrap; gap:5px; }
-    .chip-btn { padding:5px 10px; border-radius:9px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:0.73rem; font-weight:700; cursor:pointer; }
-    .chip-btn.active { background:color-mix(in srgb,var(--accent) 18%,var(--surface-2)); color:var(--accent); border-color:var(--accent); }
+    .chip-btn { padding:5px 10px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:0.73rem; font-weight:700; cursor:pointer; }
+    .chip-btn.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
     .pc-spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.74rem; }
     @media (max-width:540px) { .pc-spec-grid { grid-template-columns:1fr; } }
+
+    /* === FORMES & DISPOSITIONS CHOISISSABLES (COCKPIT BENTO / ATELIER GRILLE) === */
+    body.layout-bento .topbar, body.layout-architect .topbar { background:var(--bg); backdrop-filter:none; }
+    body.layout-bento .bottom-nav, body.layout-architect .bottom-nav { background:var(--surface); backdrop-filter:none; }
+    body.layout-bento .subtab { border-radius:6px; }
+    body.layout-bento .pill { border-radius:4px; background:var(--surface-2); }
+    body.layout-bento .btn { border-radius:6px; }
+    body.layout-bento .launch-card { border-radius:6px; padding:14px; min-height:112px; }
+    body.layout-bento .launch-ico { width:36px; height:36px; border-radius:6px; background:var(--surface-2) !important; border:1px solid var(--border); }
+    body.layout-bento .kpi, body.layout-bento .card, body.layout-bento .banner-day { border-radius:6px; }
+    body.layout-bento .check-pill { border-radius:5px; }
+    @media (min-width:780px) {
+      body.layout-bento .app-wrap { max-width:1120px; }
+      body.layout-bento .launcher-grid { grid-template-columns:repeat(12, 1fr); gap:10px; }
+      body.layout-bento .banner-day { grid-column:span 7 !important; margin-bottom:0; }
+      body.layout-bento .coach-bento { grid-column:span 5 !important; margin-bottom:0; }
+      body.layout-bento .launch-card { grid-column:span 4; }
+      body.layout-bento .launch-card.launch-wide { grid-column:1 / -1; min-height:auto; }
+    }
+    body.layout-architect { --radius:2px; }
+    body.layout-architect .card, body.layout-architect .kpi, body.layout-architect .launch-card, body.layout-architect .banner-day,
+    body.layout-architect .btn, body.layout-architect .subtab, body.layout-architect .pill, body.layout-architect .sg-cell,
+    body.layout-architect .modal-sheet, body.layout-architect input, body.layout-architect select, body.layout-architect textarea { border-radius:2px !important; }
+    body.layout-architect .launch-ico { border-radius:2px; background:var(--surface-2) !important; border:1px solid var(--border); }
+    body.layout-architect .bento-cover-banner { border-radius:2px; }
+    @media (min-width:780px) {
+      body.layout-architect .app-wrap { max-width:1120px; }
+      body.layout-architect .launcher-grid { grid-template-columns:repeat(3, 1fr); gap:8px; }
+      body.layout-architect .banner-day, body.layout-architect .coach-bento { grid-column:1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -541,7 +585,7 @@ const DEFAULT_MUSCU = [
 ];
 
 const DEFAULT_STATE = {
-  settings: { theme:'carbone', accent:'#e5a95c', fontStyle:'studio', cardRadius:12, styleV2:true, aiKey:'', aiProvider:'gemini' },
+  settings: { theme:'carbone', accent:'#e5a95c', fontStyle:'studio', layoutMode:'bento', colorHarmony:'unified', cardRadius:8, styleV2:true, aiKey:'', aiProvider:'gemini' },
   meals: {
     activeSlots:['matin','midi','soir'], selectedDay:0,
     goals:{ kcal:2400, prot:160, carb:270, sugar:60, fat:75, fiber:30, salt:5 },
@@ -615,15 +659,17 @@ let animeSearch = '', gameSearch = '';
 let scanStream = null, scanTimer = null;
 
 function ensureDefaults(s) {
-  s.settings = Object.assign({ theme:'carbone', accent:'#e5a95c', fontStyle:'studio', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:12, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
+  s.settings = Object.assign({ theme:'carbone', accent:'#e5a95c', fontStyle:'studio', layoutMode:'bento', colorHarmony:'unified', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:8, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
   if (!s.settings.styleV2) {
     s.settings.styleV2 = true;
     if (s.settings.theme === 'amoled' || s.settings.theme === 'slate') s.settings.theme = 'carbone';
     if (!s.settings.accent || s.settings.accent === '#a7f3d0') s.settings.accent = '#e5a95c';
     if (!s.settings.fontStyle) s.settings.fontStyle = 'studio';
-    if (!s.settings.cardRadius || s.settings.cardRadius === 16) s.settings.cardRadius = 12;
+    if (!s.settings.cardRadius || s.settings.cardRadius === 16) s.settings.cardRadius = 8;
   }
   if (!s.settings.fontStyle) s.settings.fontStyle = 'studio';
+  if (!s.settings.layoutMode) s.settings.layoutMode = 'bento';
+  if (!s.settings.colorHarmony) s.settings.colorHarmony = 'unified';
   if (!Array.isArray(s.settings.navTabs) || !s.settings.navTabs.length) s.settings.navTabs = ['meals','budget','muscu','planning'];
   if (!Array.isArray(s.settings.coachHistory)) s.settings.coachHistory = [];
   if (!Array.isArray(s.settings.homeBlocks) || !s.settings.homeBlocks.length) s.settings.homeBlocks = [{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}];
@@ -754,18 +800,35 @@ function renderNav() {
 }
 
 function applyTheme() {
-  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','no-emojis'];
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','no-emojis'];
   document.body.classList.remove(...allThemeCls);
   const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
   const f = state.settings.fontStyle || 'studio';
   document.body.classList.add('font-' + f);
+  const lm = state.settings.layoutMode || 'bento';
+  document.body.classList.add('layout-' + lm);
   if (state.settings.noEmojis) document.body.classList.add('no-emojis');
   const acc = state.settings.accent || '#e5a95c';
-  document.documentElement.style.setProperty('--accent', acc);
+  const rootSt = document.documentElement.style;
+  rootSt.setProperty('--accent', acc);
   const isLight = (t === 'light' || t === 'paperlight');
-  document.documentElement.style.setProperty('--accent-text', isLight ? '#fffdf9' : '#11100d');
-  document.documentElement.style.setProperty('--radius', (state.settings.cardRadius ?? 12) + 'px');
+  rootSt.setProperty('--accent-text', isLight ? '#fffdf9' : '#11100d');
+  const rad = lm === 'architect' ? 2 : (lm === 'bento' ? Math.min(8, Number(state.settings.cardRadius ?? 8)) : (state.settings.cardRadius ?? 12));
+  rootSt.setProperty('--radius', rad + 'px');
+
+  if (state.settings.colorHarmony !== 'multi') {
+    // Unifie les blocs secondaires autour de la couleur choisie (supprime tout jaune/orange résiduel)
+    rootSt.setProperty('--pastel-amber', acc);
+    rootSt.setProperty('--pastel-peach', `color-mix(in srgb, ${acc} 82%, var(--text))`);
+    rootSt.setProperty('--pastel-mint', acc);
+    rootSt.setProperty('--pastel-sky', `color-mix(in srgb, ${acc} 76%, var(--text))`);
+    rootSt.setProperty('--pastel-lav', `color-mix(in srgb, ${acc} 66%, var(--muted))`);
+    rootSt.setProperty('--pastel-rose', `color-mix(in srgb, ${acc} 72%, var(--danger))`);
+  } else {
+    ['--pastel-amber','--pastel-peach','--pastel-mint','--pastel-sky','--pastel-lav','--pastel-rose'].forEach(v => rootSt.removeProperty(v));
+  }
+
   const metaTm = document.querySelector('meta[name="theme-color"]');
   if (metaTm) metaTm.setAttribute('content', isLight ? '#f5f1e8' : '#09090b');
   const sizes = { compact:'14px', normal:'16px', large:'17.5px' };
@@ -959,25 +1022,28 @@ function svgLineChart(points, unit='') {
   const vals = points.map(p=>p.v), minV=Math.min(...vals)-1, maxV=Math.max(...vals)+1, range=(maxV-minV)||1;
   const coords = points.map((p,i)=>({ x:padL+(i/(points.length-1))*(W-padL-padR), y:padT+((maxV-p.v)/range)*(H-padT-padB), ...p }));
   const path = coords.map((c,i)=>`${i===0?'M':'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-  return `<svg viewBox="0 0 ${W} ${H}" class="svg-box"><text x="${padL-5}" y="${padT+8}" text-anchor="end" fill="#8b95a7" font-size="9">${maxV.toFixed(1)}${unit}</text><text x="${padL-5}" y="${H-padB}" text-anchor="end" fill="#8b95a7" font-size="9">${minV.toFixed(1)}${unit}</text><path d="${path}" fill="none" stroke="var(--pastel-sky)" stroke-width="2.5" stroke-linecap="round"/>${coords.map(c=>`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--accent)"/><text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#8b95a7" font-size="8.5">${esc(c.lbl)}</text>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="svg-box"><text x="${padL-5}" y="${padT+8}" text-anchor="end" fill="var(--muted)" font-size="9">${maxV.toFixed(1)}${unit}</text><text x="${padL-5}" y="${H-padB}" text-anchor="end" fill="var(--muted)" font-size="9">${minV.toFixed(1)}${unit}</text><path d="${path}" fill="none" stroke="var(--pastel-sky)" stroke-width="2.5" stroke-linecap="round"/>${coords.map(c=>`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--accent)"/><text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="middle" fill="var(--muted)" font-size="8.5">${esc(c.lbl)}</text>`).join('')}</svg>`;
 }
 
 function svgRing(val, target, color, label, unit='', minVal=0, maxVal=0) {
   const v = Math.round(val), pct = Math.min(1, target > 0 ? v / target : 0), R = 27, C = 2 * Math.PI * R, dash = pct * C;
-  let strokeCol = '#7dd3fc', extra = '';
+  let strokeCol = color || 'var(--accent)', extra = '';
+  const unified = state.settings.colorHarmony !== 'multi';
+  const colLow = unified ? 'var(--muted)' : '#7eb6d9';
+  const colOk = unified ? 'var(--accent)' : '#22a559';
   const overMax = maxVal > 0 && v > maxVal;
   if (overMax) {
-    strokeCol = '#f87171';
+    strokeCol = 'var(--danger)';
   } else if (minVal > 0) {
-    strokeCol = v < minVal ? '#7dd3fc' : (v < target ? '#bef264' : '#4ade80');
+    strokeCol = v < minVal ? colLow : colOk;
     const ang = (Math.min(1, minVal / (target || 1)) * 2 * Math.PI) - Math.PI / 2;
     const x1 = 33 + (R-5)*Math.cos(ang), y1 = 33 + (R-5)*Math.sin(ang);
     const x2 = 33 + (R+5)*Math.cos(ang), y2 = 33 + (R+5)*Math.sin(ang);
     extra = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>`;
   } else {
-    strokeCol = v >= target ? '#4ade80' : '#7dd3fc';
+    strokeCol = v >= target ? colOk : (unified ? 'var(--accent)' : colLow);
   }
-  const subTxt = overMax ? `<div style="font-size:0.58rem;color:#f87171;font-weight:800;">+${v-maxVal}${unit} (&gt;${maxVal})</div>` : (minVal > 0 ? `<div style="font-size:0.58rem;color:${v>=minVal?'#bef264':'var(--muted)'};">Min ${minVal}${unit}</div>` : '');
+  const subTxt = overMax ? `<div style="font-size:0.58rem;color:var(--danger);font-weight:800;">+${v-maxVal}${unit} (&gt;${maxVal})</div>` : (minVal > 0 ? `<div style="font-size:0.58rem;color:${v>=minVal?'var(--pastel-mint)':'var(--muted)'};">Min ${minVal}${unit}</div>` : '');
   return `<div class="ring-item"><svg width="66" height="66" viewBox="0 0 66 66">
     <circle cx="33" cy="33" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="6.5"/>
     <circle cx="33" cy="33" r="${R}" fill="none" stroke="${strokeCol}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 33 33)"/>
@@ -1002,12 +1068,16 @@ function renderLauncher() {
   const planToday = (state.planning?.items || []).filter(p => p.day === dayIdx).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
   const dism = state._dism || {};
   const activeRems = (state.planning?.reminders || []).filter(r => !dism[todayStr+'_'+r.id] && (r.days||[]).includes(dayIdx) && h >= r.startH && h <= r.endH);
+  const unified = state.settings.colorHarmony !== 'multi';
+  const lm = state.settings.layoutMode || 'bento';
 
   const cardKeys = Object.keys(ALL_APPS).filter(k => !state.settings.hideNavCardsOnHome || !state.settings.navTabs.includes(k));
   const cardsHtml = cardKeys.map(k => {
     const a = ALL_APPS[k];
+    const icoCol = unified ? 'var(--accent)' : a.bg;
+    const icoBg = (lm === 'bento' || lm === 'architect' || unified) ? 'var(--surface-2)' : `color-mix(in srgb,${icoCol} 16%,var(--surface))`;
     const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés • ${state.games.backlog.length} à faire`:`${planToday.length} prévu(s) auj.`;
-    return `<button class="launch-card" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:color-mix(in srgb,${a.bg} 20%,transparent);color:${a.bg}">${svgIco(a.ico, 20)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
+    return `<button class="launch-card" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:${icoBg};color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
   }).join('');
 
   const chatHtml = (state.settings.coachHistory || []).map(m => `<div class="chat-msg ${m.role==='u'?'chat-u':'chat-a'}">${esc(m.text)}</div>`).join('');
@@ -1015,17 +1085,17 @@ function renderLauncher() {
   const sections = {
     banner: `<div class="banner-day" style="grid-column:1/-1;">
       <div style="display:flex;justify-content:space-around;margin-bottom:10px;">
-        ${svgRing(dayM.kcal, g.kcal, 'var(--pastel-mint)', 'Calories', '', g.kcalMin||0, g.kcalMax||0)}
+        ${svgRing(dayM.kcal, g.kcal, 'var(--accent)', 'Calories', '', g.kcalMin||0, g.kcalMax||0)}
         ${svgRing(dayM.prot, g.prot, 'var(--pastel-sky)', 'Protéines', 'g', g.protMin||125)}
       </div>
       <div style="border-top:1px solid var(--border);padding-top:8px;font-size:0.78rem;">
         <div><strong>${e('calendar')}Aujourd'hui (${DAYS[dayIdx]}) :</strong> ${planToday.length ? planToday.map(p=>`${p.time?p.time+' ':''}${esc(p.title)}`).join(' • ') : '<span class="muted">Rien de noté</span>'}</div>
-        ${activeRems.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:5px 8px;background:color-mix(in srgb,var(--pastel-amber) 14%,transparent);border-radius:8px;color:var(--pastel-amber);"><span>${e('bell')}${esc(r.text)}</span><button class="btn btn-ghost btn-sm" style="padding:2px 6px;" onclick="state._dism=state._dism||{};state._dism['${todayStr}_${r.id}']=true;renderLauncher();">OK</button></div>`).join('')}
+        ${activeRems.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:6px 9px;background:var(--surface-2);border:1px solid var(--accent);border-radius:var(--radius);color:var(--text);"><span>${e('bell')}${esc(r.text)}</span><button class="btn btn-accent btn-sm" style="padding:2px 8px;" onclick="state._dism=state._dism||{};state._dism['${todayStr}_${r.id}']=true;renderLauncher();">OK</button></div>`).join('')}
       </div>
     </div>`,
-    coach: `<div class="card" style="grid-column:1/-1;margin-bottom:2px;">
+    coach: `<div class="card coach-bento" style="grid-column:1/-1;margin-bottom:2px;">
       <div class="card-row" style="margin-bottom:6px;">
-        <strong style="font-size:0.84rem;">${e('bot')}Coach IA (Nutrition & Muscu)</strong>
+        <strong style="font-size:0.84rem;">${e('bot')}Coach (Nutrition & Muscu)</strong>
         ${state.settings.coachHistory.length ? `<button class="btn btn-ghost btn-sm" onclick="state.settings.coachHistory=[];saveState();renderLauncher();">Vider</button>` : ''}
       </div>
       ${chatHtml ? `<div class="chat-box" id="coachBox">${chatHtml}</div>` : ''}
@@ -1035,11 +1105,12 @@ function renderLauncher() {
   };
 
   const blocksHtml = (state.settings.homeBlocks || []).filter(b => b.show).map(b => sections[b.id] || '').join('');
+  const setCol = unified ? 'var(--accent)' : 'var(--pastel-rose)';
   document.getElementById('launcherGrid').innerHTML = blocksHtml + `
     <button class="launch-card launch-wide" onclick="showScreen('settings')">
       <div style="display:flex;align-items:center;gap:12px;">
-        ${state.settings.noEmojis?'':`<div class="launch-ico" style="background:color-mix(in srgb,var(--pastel-rose) 20%,transparent);color:var(--pastel-rose)">${svgIco('sliders', 20)}</div>`}
-        <div><div class="launch-title">Apparence, Menus & Clé IA</div><div class="launch-sub">Ordre des onglets • Accueil • Sauvegarde JSON</div></div>
+        ${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);border:1px solid var(--border);color:${setCol}">${svgIco('sliders', 19)}</div>`}
+        <div><div class="launch-title">Style, Couleurs, Menus & Clé IA</div><div class="launch-sub">Forme (Bento / Grille / Classique) • Couleurs • Polices • Sauvegarde</div></div>
       </div><span style="color:var(--muted);font-weight:800;">›</span>
     </button>`;
   const cb = document.getElementById('coachBox'); if (cb) cb.scrollTop = cb.scrollHeight;
@@ -2172,11 +2243,11 @@ function renderMuscu() {
     const f = state.muscu.filter, list = f==='ALL'?state.muscu.exercises:state.muscu.exercises.filter(x=>x.session===f), std = list.filter(x=>!x.assisted);
     el.innerHTML = `<div class="kpi-3"><div class="kpi"><div class="lbl">Exos</div><div class="val">${list.length}</div></div><div class="kpi"><div class="lbl">Prêts +kg</div><div class="val" style="color:var(--pastel-amber);">${list.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length}</div></div><div class="kpi"><div class="lbl">Paliers</div><div class="val" style="color:var(--pastel-mint);">${state.muscu.history.length}</div></div></div>
       <div class="subtabs">${['ALL',...state.muscu.sessions].map(k=>`<button class="subtab ${f===k?'active':''}" onclick="state.muscu.filter='${k}';saveState();renderMuscu()">${k==='ALL'?'Tout':esc(k)}</button>`).join('')}</div>
-      <div class="card"><div class="card-row" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Charges vs Cible (kg)</strong><button class="btn btn-accent btn-sm" onclick="openAddExModal()">+ Exo</button></div>${svgBarChart(std.map(x=>x.name.split('(')[0].trim()),std.map(x=>x.weight),std.map(x=>x.nextWeight),'var(--pastel-sky)','rgba(253,230,138,0.45)','kg')}</div>` +
+      <div class="card"><div class="card-row" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Charges vs Cible (kg)</strong><button class="btn btn-accent btn-sm" onclick="openAddExModal()">+ Exo</button></div>${svgBarChart(std.map(x=>x.name.split('(')[0].trim()),std.map(x=>x.weight),std.map(x=>x.nextWeight),'var(--pastel-sky)','color-mix(in srgb,var(--accent) 45%,var(--surface-2))','kg')}</div>` +
       list.map(ex => {
         const adv = getProgressionAdvice(ex), ready = ex.sessionsDone[0]&&ex.sessionsDone[1], u = ex.unitSuffix||'kg';
         return `<div class="card" style="border-color:${ready?'var(--pastel-amber)':'var(--border)'};"><div class="card-row"><div><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.72rem;">${esc(ex.muscle)} • <span style="color:var(--pastel-lav);">${esc(ex.session)}</span></div></div><div style="display:flex;align-items:center;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',-${ex.step||state.muscu.defaultStep||2.5})">-</button><button class="btn btn-ghost btn-sm" style="min-width:64px;font-weight:900;" onclick="openEditExModal('${ex.id}')">${ex.weight} ${u}</button><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',${ex.step||state.muscu.defaultStep||2.5})">+</button></div></div>
-          <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--surface-2);font-size:0.78rem;"><div>${e('target')}Saut <strong>${ex.nextWeight} ${u}</strong> (<span style="color:var(--pastel-mint);font-weight:800;">${adv.pctLabel}</span>)</div><div style="color:var(--pastel-amber);font-weight:700;margin-top:2px;">➔ ${adv.rule}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;"><div style="display:flex;gap:6px;"><div class="check-pill ${ex.sessionsDone[0]?'done':''}" onclick="toggleExSession('${ex.id}',0)">${ex.sessionsDone[0]?'✓':'○'} S1</div><div class="check-pill ${ex.sessionsDone[1]?'done':''}" onclick="toggleExSession('${ex.id}',1)">${ex.sessionsDone[1]?'✓':'○'} S2</div></div>${ready?`<button class="btn btn-accent btn-sm" onclick="levelUpEx('${ex.id}')">${e('arrowUp')}Passer à ${ex.nextWeight} ${u}</button>`:''}</div></div>${ex.note?`<div class="muted" style="font-size:0.73rem;margin-top:7px;">${e('info')}${esc(ex.note)}</div>`:''}</div>`;
+          <div style="margin-top:10px;padding:9px 11px;border-radius:var(--radius);background:var(--surface-2);font-size:0.78rem;"><div>${e('target')}Saut <strong>${ex.nextWeight} ${u}</strong> (<span style="color:var(--pastel-mint);font-weight:800;">${adv.pctLabel}</span>)</div><div style="color:var(--pastel-amber);font-weight:700;margin-top:2px;">➔ ${adv.rule}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;"><div style="display:flex;gap:6px;"><div class="check-pill ${ex.sessionsDone[0]?'done':''}" onclick="toggleExSession('${ex.id}',0)">${ex.sessionsDone[0]?'✓':'○'} S1</div><div class="check-pill ${ex.sessionsDone[1]?'done':''}" onclick="toggleExSession('${ex.id}',1)">${ex.sessionsDone[1]?'✓':'○'} S2</div></div>${ready?`<button class="btn btn-accent btn-sm" onclick="levelUpEx('${ex.id}')">${e('arrowUp')}Passer à ${ex.nextWeight} ${u}</button>`:''}</div></div>${ex.note?`<div class="muted" style="font-size:0.73rem;margin-top:7px;">${e('info')}${esc(ex.note)}</div>`:''}</div>`;
       }).join('') +
       `<div class="card"><div class="section-lbl" style="margin-top:0;">${e('trophy')}Historique des paliers validés</div>${state.muscu.history.length?[...state.muscu.history].reverse().slice(0,12).map(h=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;"><span><strong>${esc(h.name)}</strong> (${h.from} ➔ <strong style="color:var(--pastel-mint);">${h.to} ${esc(h.unit)}</strong>)</span><span class="muted">${h.date}</span></div>`).join(''):'<div class="muted">Valide S1 + S2 puis clique sur Passer pour enregistrer ton premier palier !</div>'}</div>`;
   }
@@ -2320,9 +2391,11 @@ function checkTierMismatch(a) {
 }
 function sgToneClass(r) {
   if (r === null || r === undefined || isNaN(r)) return 'sg-na';
+  if (r >= 9.6) return 'sg-abs';
   if (r >= 9.0) return 'sg-sn';
   if (r >= 8.0) return 'sg-gr';
   if (r >= 7.0) return 'sg-ok';
+  if (r >= 6.0) return 'sg-reg';
   return 'sg-low';
 }
 function findAnimeRecordByName(name) {
@@ -2458,8 +2531,7 @@ function renderAnime() {
 
   if (sub === 'tiers') {
     const rules = state.anime.tierRules || {};
-    el.innerHTML = hdr + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
-      TIER_META.map(t => {
+    const tierCards = TIER_META.map(t => {
         const r = rules[t.key];
         const rangeTxt = r ? ` · Seuil ${r.min}–${r.max}` : '';
         const l = seen.filter(a=>a.tier===t.key&&a.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
@@ -2478,7 +2550,7 @@ function renderAnime() {
                     <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
                     ${stBadge(a.status)}
                     ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span>`:''}
-                    ${sg?.imdbScore ? `<span class="muted tnum" style="font-size:0.7rem;">IMDb ${sg.imdbScore}</span>` : ''}
+                    ${sg?.imdbScore ? `<span class="imdb-chip tnum">${sg.imdbScore}</span>` : ''}
                   </div>
                 </div>
                 <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
@@ -2492,6 +2564,8 @@ function renderAnime() {
           }).join('') || '<div class="muted">Aucun</div>'}
         </div>`;
       }).join('');
+    el.innerHTML = hdr + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
+      `<div class="${(state.settings.layoutMode||'bento')!=='classic'?'bento-tier-grid':''}">${tierCards}</div>`;
   } else if (sub === 'ranking') {
     renderAnimeRankingTab(el, hdr, seen, q);
   } else if (sub === 'seriesgraph') {
@@ -3004,9 +3078,9 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
   }));
 
   const kpis = `<div class="kpi-3" style="margin-bottom:10px;">
-    <div class="kpi"><div class="lbl">IMDb</div><div class="val tnum" style="color:var(--pastel-amber);">${sgData.imdbScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.imdbVotes?`<div class="sub tnum">${sgData.imdbVotes.toLocaleString('fr-FR')} votes</div>`:''}</div>
+    <div class="kpi"><div class="lbl"><span class="imdb-chip">IMDb</span></div><div class="val tnum" style="color:var(--text);">${sgData.imdbScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.imdbVotes?`<div class="sub tnum">${sgData.imdbVotes.toLocaleString('fr-FR')} votes</div>`:''}</div>
     <div class="kpi"><div class="lbl">MyAnimeList</div><div class="val tnum" style="color:var(--pastel-sky);">${sgData.malScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.anilistScore?`<div class="sub tnum">AniList ${sgData.anilistScore}%</div>`:''}</div>
-    <div class="kpi"><div class="lbl">Ma Note</div><div class="val tnum" style="color:var(--pastel-mint);">${userScore!==null&&userScore!==undefined?fmt1(userScore):'—'}<span style="font-size:0.7rem;">/100</span></div><div class="sub">${esc(sgData.sourceLabel||'')}</div></div>
+    <div class="kpi"><div class="lbl">Ma Note</div><div class="val tnum" style="color:var(--accent);">${userScore!==null&&userScore!==undefined?fmt1(userScore):'—'}<span style="font-size:0.7rem;">/100</span></div><div class="sub">${esc(sgData.sourceLabel||'')}</div></div>
   </div>`;
 
   let curveHtml = '';
@@ -3025,7 +3099,7 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
     curveHtml = `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
       <div class="card-row" style="margin-bottom:6px;font-size:0.75rem;">
         <strong>Courbe des épisodes (${flatEps.length} ép.)</strong>
-        <span class="muted">Pic : <strong style="color:var(--pastel-mint);">${bestEp.label} (${bestEp.rating}/10)</strong></span>
+        <span class="muted">Pic : <strong style="color:var(--text);">${bestEp.label} (${bestEp.rating}/10)</strong></span>
       </div>
       <div class="svg-box"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
         <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="var(--border)" stroke-dasharray="3,3"/>
@@ -3035,19 +3109,27 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
         <polyline fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linejoin="round" points="${pts.join(' ')}"/>
         ${flatEps.length <= 60 ? flatEps.map((e,i) => {
           const [cx, cy] = pts[i].split(',');
-          const col = e.rating >= 9 ? '#10b981' : e.rating >= 8 ? '#38bdf8' : e.rating >= 7 ? '#fbbf24' : '#f43f5e';
-          return `<circle cx="${cx}" cy="${cy}" r="3" fill="${col}"><title>${esc(e.label + ' — ' + e.title + ' : ' + e.rating + '/10')}</title></circle>`;
+          const col = e.rating >= 9.6 ? '#1d4ed8' : e.rating >= 9.0 ? '#186a3b' : e.rating >= 8.0 ? '#22a559' : e.rating >= 7.0 ? '#f5c518' : e.rating >= 6.0 ? '#f97316' : '#dc2626';
+          return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${col}" stroke="var(--bg)" stroke-width="0.8"><title>${esc(e.label + ' — ' + e.title + ' : ' + e.rating + '/10')}</title></circle>`;
         }).join('') : ''}
       </svg></div>
     </div>`;
   }
 
+  const sgDot = (cls, txt) => `<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sg-cell ${cls}" style="min-width:12px;min-height:12px;padding:0;border-radius:3px;"></span><span>${txt}</span></span>`;
   const gridHtml = seasons.length ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
     <div class="card-row" style="margin-bottom:8px;font-size:0.75rem;">
       <strong>SeriesGraph par Saison × Épisode</strong>
       <span class="muted">Tape un épisode</span>
     </div>
-    <div id="sgEpInfo_${uid}" class="muted" style="font-size:0.75rem;margin-bottom:8px;min-height:18px;">Légende : <span style="color:#6ee7b7;">9.0+</span> · <span style="color:#7dd3fc;">8.0–8.9</span> · <span style="color:#fde68a;">7.0–7.9</span> · <span style="color:#fda4af;">&lt;7.0</span></div>
+    <div id="sgEpInfo_${uid}" class="muted" style="font-size:0.72rem;margin-bottom:8px;min-height:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      ${sgDot('sg-abs','9.6+ Chef-d\'œuvre')}
+      ${sgDot('sg-sn','9.0+ Super')}
+      ${sgDot('sg-gr','8.0–8.9 Très bon')}
+      ${sgDot('sg-ok','7.0–7.9 Bon')}
+      ${sgDot('sg-reg','6.0–6.9 Moyen')}
+      ${sgDot('sg-low','&lt;6.0 Faible')}
+    </div>
     <div class="sg-wrap">
       ${seasons.map(s => `<div class="sg-season">
         <div class="sg-slbl">S${s.season}</div>
@@ -3105,8 +3187,8 @@ function renderAnimeSeriesGraphTab(el, hdr, seen) {
       <span class="pill tnum">${cachedItems.length} synchronisé(s)</span>
     </div>
     ${cachedItems.length
-      ? `${svgBarChart(compLabels, compMine, compImdb, 'var(--pastel-mint)', 'var(--pastel-amber)')}
-         <div class="muted" style="font-size:0.72rem;margin-top:4px;">Menthe = Ma note /100 · Ambre = IMDb (ou MAL) ramené sur 100.</div>`
+      ? `${svgBarChart(compLabels, compMine, compImdb, 'var(--accent)', '#f5c518')}
+         <div class="muted" style="font-size:0.72rem;margin-top:4px;"><span style="color:var(--accent);font-weight:800;">Couleur app</span> = Ma note /100 · <span class="imdb-chip">IMDb</span> = Note IMDb/MAL ramenée sur 100.</div>`
       : `<div class="muted" style="font-size:0.78rem;">Clique sur <strong>Charger top S+ / S</strong> ou ouvre quelques fiches d’animés pour comparer tes notes avec IMDb.</div>`}
   </div>`;
 
@@ -3163,17 +3245,21 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
 
   const renderSheet = (sg, errMsg = '') => {
     const genres = (sg?.genres || []).slice(0, 4).join(' · ');
+    const lm = state.settings.layoutMode || 'bento';
+    const artUrl = sg?.banner || sg?.cover || '';
     const posterHtml = sg?.cover
       ? `<img class="fiche-poster" src="${esc(sg.cover)}" alt="${esc(title)}" data-fb="${esc(title)}" referrerpolicy="no-referrer" onerror="const d=document.createElement('div');d.className='fiche-poster';d.textContent=this.dataset.fb;this.replaceWith(d);">`
       : `<div class="fiche-poster">${esc(title)}</div>`;
     const crits = getActiveCriteria();
     const critBars = seenObj && seenObj.criteriaScores
       ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
-          <div class="card-row" style="margin-bottom:6px;"><strong>Détail de tes critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
-          <div class="grid-2" style="gap:6px;">
+          <div class="card-row" style="margin-bottom:8px;"><strong>Détail de tes critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
+          <div class="crit-bar-list">
             ${crits.map(c => {
               const v = seenObj.criteriaScores[c.id];
-              return v !== undefined ? `<div style="font-size:0.74rem;display:flex;justify-content:space-between;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div>` : '';
+              if (v === undefined) return '';
+              const pct = Math.max(0, Math.min(100, (Number(v) / (Number(c.weight) || 10)) * 100));
+              return `<div class="crit-bar-row"><div style="display:flex;justify-content:space-between;gap:6px;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div><div class="crit-bar-track"><div class="crit-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div></div>`;
             }).join('')}
           </div>
         </div>` : '';
@@ -3201,23 +3287,35 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
       <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encodeURIComponent(title)}',true)">Actualiser IMDb</button>
     </div>`;
 
+    const metaLine = [sg?.year, sg?.studio, sg?.episodesCount ? sg.episodesCount + ' ép.' : null].filter(Boolean).join(' · ') || 'Chargement métadonnées...';
+    const badgesLine = seenObj ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;">
+      <span class="pill" style="background:var(--accent);color:var(--accent-text);border-color:var(--accent);">Tier ${esc(seenObj.tier)} · ${seenObj.score!==null&&seenObj.score!==undefined?fmt1(seenObj.score):'—'}/100</span>
+      ${stBadge(seenObj.status)}
+    </div>` : '';
+    const heroBlock = (lm !== 'classic' && artUrl)
+      ? `<div class="bento-cover-banner">
+          <img class="bg-art" src="${esc(artUrl)}" alt="${esc(title)}" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+          <div class="bento-cover-scrim">
+            <div style="font-size:1.12rem;font-weight:900;line-height:1.15;">${esc(sg?.title || title)}</div>
+            ${sg?.titleEn && sg.titleEn !== sg.title ? `<div style="font-size:0.75rem;opacity:0.86;margin-top:2px;">${esc(sg.titleEn)}</div>` : ''}
+            <div class="tnum" style="font-size:0.72rem;opacity:0.85;margin-top:4px;">${esc(metaLine)}${genres ? ' · ' + esc(genres) : ''}</div>
+            ${badgesLine}
+          </div>
+        </div>`
+      : `<div class="fiche-hero">
+          ${posterHtml}
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:1.05rem;font-weight:900;line-height:1.2;">${esc(sg?.title || title)}</div>
+            ${sg?.titleEn && sg.titleEn !== sg.title ? `<div class="muted" style="font-size:0.75rem;margin-top:2px;">${esc(sg.titleEn)}</div>` : ''}
+            <div class="muted tnum" style="font-size:0.73rem;margin-top:5px;">${esc(metaLine)}</div>
+            ${genres ? `<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(genres)}</div>` : ''}
+            ${badgesLine}
+          </div>
+        </div>`;
+
     const mm = seenObj ? checkTierMismatch(seenObj) : null;
     return `
-      <div class="fiche-hero">
-        ${posterHtml}
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:1.05rem;font-weight:900;line-height:1.2;">${esc(sg?.title || title)}</div>
-          ${sg?.titleEn && sg.titleEn !== sg.title ? `<div class="muted" style="font-size:0.75rem;margin-top:2px;">${esc(sg.titleEn)}</div>` : ''}
-          <div class="muted tnum" style="font-size:0.73rem;margin-top:5px;">
-            ${[sg?.year, sg?.studio, sg?.episodesCount ? sg.episodesCount + ' ép.' : null].filter(Boolean).join(' · ') || 'Chargement métadonnées...'}
-          </div>
-          ${genres ? `<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(genres)}</div>` : ''}
-          ${seenObj ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;">
-            <span class="pill">Tier ${esc(seenObj.tier)} · ${seenObj.score!==null&&seenObj.score!==undefined?fmt1(seenObj.score):'—'}/100</span>
-            ${stBadge(seenObj.status)}
-          </div>` : ''}
-        </div>
-      </div>
+      ${heroBlock}
       ${actionsHtml}
       ${mm ? renderMismatchBanner(seenObj, mm) : ''}
       ${sg?.synopsis ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.5;margin-bottom:10px;max-height:120px;overflow-y:auto;">${esc(sg.synopsis)}</div>` : ''}
@@ -3636,8 +3734,7 @@ function renderGames() {
 
   if (sub === 'tiers') {
     const rules = state.games.tierRules || {};
-    el.innerHTML = hdr + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(g=>g.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
-      TIER_META.map(t => {
+    const gameCards = TIER_META.map(t => {
         const r = rules[t.key];
         const l = seen.filter(g=>g.tier===t.key&&g.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
         return `<div class="card">
@@ -3668,6 +3765,8 @@ function renderGames() {
           }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
         </div>`;
       }).join('');
+    el.innerHTML = hdr + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(g=>g.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
+      `<div class="${(state.settings.layoutMode||'bento')!=='classic'?'bento-tier-grid':''}">${gameCards}</div>`;
   } else if (sub === 'ranking') {
     renderGamesRankingTab(el, hdr, seen, q);
   } else if (sub === 'backlog') {
@@ -4261,22 +4360,41 @@ async function openGameIdentity(encodedTitle, seenId = '') {
   const cached = getCachedGameLookup(title);
   const renderSheet = (g, errMsg = '') => {
     const crits = getActiveGameCriteria();
+    const lm = state.settings.layoutMode || 'bento';
+    const artUrl = g?.background || g?.headerImage || '';
     const critBars = seenObj?.criteriaScores ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
-      <div class="card-row" style="margin-bottom:6px;"><strong>Détail critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
-      <div class="grid-2" style="gap:6px;">${crits.map(c => seenObj.criteriaScores[c.id]!==undefined ? `<div style="font-size:0.74rem;display:flex;justify-content:space-between;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(seenObj.criteriaScores[c.id])}/${c.weight}</strong></div>` : '').join('')}</div>
+      <div class="card-row" style="margin-bottom:8px;"><strong>Détail critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
+      <div class="crit-bar-list">${crits.map(c => {
+        const v = seenObj.criteriaScores[c.id];
+        if (v === undefined) return '';
+        const pct = Math.max(0, Math.min(100, (Number(v) / (Number(c.weight) || 10)) * 100));
+        return `<div class="crit-bar-row"><div style="display:flex;justify-content:space-between;gap:6px;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div><div class="crit-bar-track"><div class="crit-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div></div>`;
+      }).join('')}</div>
     </div>` : '';
-    return `
-      <div class="fiche-hero">
-        ${g?.headerImage ? `<img class="game-hero-img" src="${esc(g.headerImage)}" alt="${esc(title)}">` : `<div class="game-hero-img">${esc(title)}</div>`}
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:1.05rem;font-weight:900;">${esc(g?.name || title)}</div>
-          <div class="muted tnum" style="font-size:0.73rem;margin-top:4px;">${[(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null].filter(Boolean).join(' · ') || 'Chargement Steam...'}</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-            ${seenObj ? `<span class="pill">Tier ${esc(seenObj.tier)} · ${fmt1(seenObj.score)}/100</span>` : ''}
-            ${(g?.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
+    const metaTxt = [(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null].filter(Boolean).join(' · ') || 'Chargement Steam...';
+    const badgesTxt = `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+      ${seenObj ? `<span class="pill" style="background:var(--accent);color:var(--accent-text);border-color:var(--accent);">Tier ${esc(seenObj.tier)} · ${fmt1(seenObj.score)}/100</span>` : ''}
+      ${(g?.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
+    </div>`;
+    const heroBlock = (lm !== 'classic' && artUrl)
+      ? `<div class="bento-cover-banner">
+          <img class="bg-art" src="${esc(artUrl)}" alt="${esc(title)}" onerror="this.style.display='none'">
+          <div class="bento-cover-scrim">
+            <div style="font-size:1.12rem;font-weight:900;">${esc(g?.name || title)}</div>
+            <div class="tnum" style="font-size:0.72rem;opacity:0.86;margin-top:4px;">${esc(metaTxt)}</div>
+            ${badgesTxt}
           </div>
-        </div>
-      </div>
+        </div>`
+      : `<div class="fiche-hero">
+          ${g?.headerImage ? `<img class="game-hero-img" src="${esc(g.headerImage)}" alt="${esc(title)}">` : `<div class="game-hero-img">${esc(title)}</div>`}
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:1.05rem;font-weight:900;">${esc(g?.name || title)}</div>
+            <div class="muted tnum" style="font-size:0.73rem;margin-top:4px;">${esc(metaTxt)}</div>
+            ${badgesTxt}
+          </div>
+        </div>`;
+    return `
+      ${heroBlock}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         ${seenObj
           ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">${e('sparkle',12)}Quiz IA</button>`
@@ -4554,6 +4672,11 @@ const STYLE_PACKS = [
   { id:'terminal',  name:'Atelier Brutal',  desc:'Noir mat net, angles carrés, mono',   bg:'#090909', surf:'#121212', acc:'#eab308', font:'mono',      rad:6  },
   { id:'kyoto',     name:'Kyoto Matcha',    desc:'Encre verte & bois sombre naturel',   bg:'#0b100c', surf:'#121914', acc:'#a3c987', font:'jakarta',   rad:12 }
 ];
+const LAYOUT_OPTIONS = [
+  { id:'bento',     name:'Cockpit Bento',  desc:'Blocs nets (6px), grille modulaire & bannières fiches (Aperçu 3)' },
+  { id:'architect', name:'Atelier Grille', desc:'Lignes droites 2px, zéro flou, style technique suisse (Aperçu 1)' },
+  { id:'classic',   name:'Classique',      desc:'Cartes empilées classiques avec arrondi au choix' }
+];
 const FONT_OPTIONS = [
   { id:'studio',    name:'Space Grotesk + Manrope (Studio)' },
   { id:'editorial', name:'Fraunces Serif + Work Sans (Éditorial)' },
@@ -4576,7 +4699,9 @@ function renderSettings() {
   syncChrome();
   const s = state.settings;
   const curFont = s.fontStyle || 'studio';
-  const presets = ['#e5a95c','#e07a5f','#8fb996','#2d6a4f','#eab308','#f4f4f5','#7eb6d9','#c26d3b'];
+  const curLayout = s.layoutMode || 'bento';
+  const curHarm = s.colorHarmony || 'unified';
+  const presets = ['#e5a95c','#e07a5f','#8fb996','#2d6a4f','#7eb6d9','#a78bfa','#f4f4f5','#eab308'];
   document.getElementById('settings-body').innerHTML = `
     <div class="card">
       <div class="section-lbl" style="margin-top:0;">Onglets du bas (cocher + ordre)</div>
@@ -4595,37 +4720,60 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="section-lbl" style="margin-top:0;">Packs de Style complets (Couleurs + Police + Angles)</div>
-      <div class="grid-2" style="margin-bottom:12px;">
-        ${STYLE_PACKS.map(p => {
-          const act = s.theme === p.id;
-          return `<button type="button" onclick="applyStylePack('${p.id}')" style="text-align:left;padding:10px;border-radius:10px;background:${p.surf};border:2px solid ${act?p.acc:'var(--border)'};color:${p.id==='paperlight'?'#1c1917':'#f4f4f5'};cursor:pointer;display:flex;flex-direction:column;gap:5px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:0.82rem;">${esc(p.name)}</strong>
-              <span style="display:inline-flex;gap:3px;"><span style="width:11px;height:11px;border-radius:3px;background:${p.bg};border:1px solid rgba(128,128,128,0.4);"></span><span style="width:11px;height:11px;border-radius:3px;background:${p.acc};"></span></span>
-            </div>
-            <span style="font-size:0.68rem;opacity:0.72;">${esc(p.desc)}</span>
+      <div class="section-lbl" style="margin-top:0;">Forme & Disposition de l'app</div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        ${LAYOUT_OPTIONS.map(lo => {
+          const act = curLayout === lo.id;
+          return `<button type="button" onclick="state.settings.layoutMode='${lo.id}';saveState();applyTheme();renderSettings();" style="text-align:left;padding:10px;border-radius:var(--radius);background:var(--surface-2);border:2px solid ${act?'var(--accent)':'var(--border)'};color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:4px;">
+            <strong style="font-size:0.8rem;">${esc(lo.name)}</strong>
+            <span class="muted" style="font-size:0.67rem;line-height:1.3;">${esc(lo.desc)}</span>
           </button>`;
         }).join('')}
       </div>
 
-      <div class="fg"><label>Police d'écriture (personnalisable indépendamment)</label>
+      <div class="section-lbl">1. Fond & Surface (indépendant de ta couleur)</div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        ${STYLE_PACKS.map(p => {
+          const act = s.theme === p.id;
+          return `<button type="button" onclick="state.settings.theme='${p.id}';saveState();applyTheme();renderSettings();" style="text-align:left;padding:9px 10px;border-radius:var(--radius);background:${p.surf};border:2px solid ${act?'var(--accent)':'var(--border)'};color:${p.id==='paperlight'?'#1c1917':'#f4f4f5'};cursor:pointer;display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.81rem;">${esc(p.name)}</strong>
+              <span style="width:13px;height:13px;border-radius:3px;background:${p.bg};border:1px solid rgba(128,128,128,0.45);"></span>
+            </div>
+            <span style="font-size:0.67rem;opacity:0.75;">${esc(p.desc)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+
+      <div class="section-lbl">2. Couleur d'accent & Harmonie des blocs</div>
+      <div class="fg">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          ${presets.map(c=>`<button onclick="state.settings.accent='${c}';saveState();applyTheme();renderSettings()" style="width:28px;height:28px;border-radius:6px;background:${c};border:2px solid ${s.accent===c?'var(--text)':'var(--border)'};cursor:pointer;"></button>`).join('')}
+          <input type="color" value="${s.accent}" oninput="state.settings.accent=this.value;saveState();applyTheme();" style="width:42px;height:28px;padding:2px;">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <button type="button" class="btn ${curHarm!=='multi'?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.colorHarmony='unified';saveState();applyTheme();renderSettings();">Unifiée sur ma couleur</button>
+        <button type="button" class="btn ${curHarm==='multi'?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.colorHarmony='multi';saveState();applyTheme();renderSettings();">Multi-tons (par module)</button>
+      </div>
+
+      <div class="fg"><label>3. Police d'écriture</label>
         <select onchange="state.settings.fontStyle=this.value;saveState();applyTheme();renderSettings();">
           ${FONT_OPTIONS.map(fo => `<option value="${fo.id}" ${curFont===fo.id?'selected':''}>${esc(fo.name)}</option>`).join('')}
         </select>
       </div>
 
-      <div class="fg"><label>Couleur d'accent (sans pastel néon)</label>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          ${presets.map(c=>`<button onclick="state.settings.accent='${c}';saveState();applyTheme();renderSettings()" style="width:28px;height:28px;border-radius:8px;background:${c};border:2px solid ${s.accent===c?'var(--text)':'var(--border)'};cursor:pointer;"></button>`).join('')}
-          <input type="color" value="${s.accent}" oninput="state.settings.accent=this.value;saveState();applyTheme();" style="width:42px;height:28px;padding:2px;">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="fg"><label>Taille texte</label><select onchange="state.settings.textSize=this.value;saveState();applyTheme();"><option value="compact" ${s.textSize==='compact'?'selected':''}>Compact</option><option value="normal" ${s.textSize==='normal'?'selected':''}>Normal</option><option value="large" ${s.textSize==='large'?'selected':''}>Grand</option></select></div>
+        <div class="fg"><label>Arrondi cartes (mode Classique)</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="6" ${s.cardRadius==6?'selected':''}>Net (6px)</option><option value="8" ${s.cardRadius==8?'selected':''}>Bento (8px)</option><option value="12" ${s.cardRadius==12?'selected':''}>Studio (12px)</option><option value="18" ${s.cardRadius==18?'selected':''}>Doux (18px)</option></select></div>
+      </div>
+
+      <div class="fg" style="margin-bottom:10px;"><label>Ou appliquer un pack tout-en-un (Fond + Couleur + Police)</label>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${STYLE_PACKS.map(p => `<button type="button" class="btn btn-ghost btn-sm" onclick="applyStylePack('${p.id}')">${esc(p.name)}</button>`).join('')}
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="fg"><label>Taille texte</label><select onchange="state.settings.textSize=this.value;saveState();applyTheme();"><option value="compact" ${s.textSize==='compact'?'selected':''}>Compact</option><option value="normal" ${s.textSize==='normal'?'selected':''}>Normal</option><option value="large" ${s.textSize==='large'?'selected':''}>Grand</option></select></div>
-        <div class="fg"><label>Arrondi cartes</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="6" ${s.cardRadius==6?'selected':''}>Net (6px)</option><option value="12" ${s.cardRadius==12?'selected':''}>Studio (12px)</option><option value="18" ${s.cardRadius==18?'selected':''}>Doux (18px)</option></select></div>
-      </div>
       <div class="card-row" style="padding-top:8px;border-top:1px solid var(--border);">
         <div><strong>Afficher les icônes</strong></div>
         <button class="btn ${!s.noEmojis?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.noEmojis=!state.settings.noEmojis;saveState();applyTheme();renderSettings();">${!s.noEmojis?'Avec icônes':'Sans icônes'}</button>
