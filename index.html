@@ -210,6 +210,51 @@
     .shk-btn.best { border-color:var(--pastel-mint); background:color-mix(in srgb,var(--pastel-mint) 14%,var(--surface-2)); }
     .shk-btn.warn { border-color:var(--pastel-amber); }
     .shk-btn.over { border-color:color-mix(in srgb,var(--danger) 55%,var(--border)); opacity:0.82; }
+    @media (min-width:860px) { body.wide-view .app-wrap { max-width:1080px; } }
+    .tnum { font-variant-numeric:tabular-nums; }
+    .anime-tap { cursor:pointer; transition:color 0.15s ease; }
+    .anime-tap:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    .anime-tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin-bottom:12px; }
+    .anime-tbl { width:100%; border-collapse:collapse; font-size:0.77rem; font-variant-numeric:tabular-nums; }
+    .anime-tbl th { position:sticky; top:0; background:var(--surface-2); color:var(--muted); font-weight:800; text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); white-space:nowrap; cursor:pointer; }
+    .anime-tbl td { padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:middle; white-space:nowrap; }
+    .anime-tbl tr:last-child td { border-bottom:none; }
+    .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { position:sticky; left:0; background:var(--surface); z-index:2; min-width:150px; max-width:200px; white-space:normal; border-right:1px solid var(--border); }
+    .anime-tbl th.sticky-col { background:var(--surface-2); z-index:3; }
+    .crit-inp { width:52px !important; padding:4px 3px !important; text-align:center; font-size:0.74rem !important; font-weight:800; border-radius:7px !important; }
+    .mismatch-note { margin-top:6px; padding:7px 10px; border-radius:10px; border:1px solid color-mix(in srgb,var(--pastel-amber) 45%,var(--border)); background:color-mix(in srgb,var(--pastel-amber) 9%,var(--surface-2)); font-size:0.74rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+    .sg-wrap { overflow-x:auto; padding-bottom:4px; }
+    .sg-season { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; }
+    .sg-slbl { min-width:44px; font-size:0.72rem; font-weight:800; color:var(--muted); padding-top:8px; font-variant-numeric:tabular-nums; }
+    .sg-eps { display:flex; flex-wrap:wrap; gap:4px; }
+    .sg-cell { min-width:42px; min-height:38px; padding:4px 5px; border-radius:8px; border:1px solid transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform 0.12s ease; }
+    .sg-cell:active { transform:scale(0.95); }
+    .sg-cell .epn { font-size:0.61rem; opacity:0.8; }
+    .sg-cell .epv { font-size:0.78rem; font-weight:900; }
+    .sg-sn { background:rgba(16,185,129,0.22); color:#6ee7b7; border-color:rgba(16,185,129,0.45); }
+    .sg-gr { background:rgba(56,189,248,0.18); color:#7dd3fc; border-color:rgba(56,189,248,0.38); }
+    .sg-ok { background:rgba(251,191,36,0.18); color:#fde68a; border-color:rgba(251,191,36,0.38); }
+    .sg-low { background:rgba(244,63,94,0.20); color:#fda4af; border-color:rgba(244,63,94,0.40); }
+    .sg-na { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
+    body.theme-light .sg-sn { color:#065f46; }
+    body.theme-light .sg-gr { color:#075985; }
+    body.theme-light .sg-ok { color:#92400e; }
+    body.theme-light .sg-low { color:#9f1239; }
+    .fiche-hero { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .fiche-poster { width:92px; height:132px; border-radius:12px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:linear-gradient(135deg,var(--surface-2),var(--bg)); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
+    .game-hero-img { width:132px; height:76px; border-radius:12px; object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:linear-gradient(135deg,var(--surface-2),var(--bg)); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
+    .sim-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; }
+    .sim-card { min-width:148px; max-width:156px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; flex-shrink:0; }
+    .sim-img { width:100%; height:90px; border-radius:8px; object-fit:cover; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.72rem; }
+    .prio-inp { width:46px !important; padding:5px 4px !important; text-align:center; font-weight:900; font-size:0.8rem !important; font-variant-numeric:tabular-nums; }
+    .anime-grid-cards { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:860px) { .anime-grid-cards { grid-template-columns:1fr 1fr; } }
+    .scale-legend { display:flex; flex-wrap:wrap; gap:6px; font-size:0.71rem; padding:8px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); margin-bottom:10px; }
+    .chip-row { display:flex; flex-wrap:wrap; gap:5px; }
+    .chip-btn { padding:5px 10px; border-radius:9px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:0.73rem; font-weight:700; cursor:pointer; }
+    .chip-btn.active { background:color-mix(in srgb,var(--accent) 18%,var(--surface-2)); color:var(--accent); border-color:var(--accent); }
+    .pc-spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.74rem; }
+    @media (max-width:540px) { .pc-spec-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -272,13 +317,28 @@
     </section>
 
     <section id="screen-anime" class="screen">
-      <div class="subtabs">
-        <button class="subtab active" onclick="setSub('anime','tiers',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3"/><path d="M18 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg><span>Tiers</span></button>
-        <button class="subtab" onclick="setSub('anime','history',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Ordre</span></button>
-        <button class="subtab" onclick="setSub('anime','pending',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="18" y2="3"/><line x1="6" y1="21" x2="18" y2="21"/><path d="M7 3v3l5 5 5-5V3"/><path d="M7 21v-3l5-5 5 5v3"/></svg><span>Attentes</span></button>
-        <button class="subtab" onclick="setSub('anime','watchlist',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/></svg><span>À voir</span></button>
+      <div class="subtabs" id="animeSubtabs">
+        <button class="subtab active" data-sub="tiers" onclick="setSub('anime','tiers',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3"/><path d="M18 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg><span>Tiers</span></button>
+        <button class="subtab" data-sub="ranking" onclick="setSub('anime','ranking',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau & Quiz</span></button>
+        <button class="subtab" data-sub="seriesgraph" onclick="setSub('anime','seriesgraph',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="16 7 21 7 21 12"/></svg><span>SeriesGraph</span></button>
+        <button class="subtab" data-sub="history" onclick="setSub('anime','history',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Ordre</span></button>
+        <button class="subtab" data-sub="pending" onclick="setSub('anime','pending',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="18" y2="3"/><line x1="6" y1="21" x2="18" y2="21"/><path d="M7 3v3l5 5 5-5V3"/><path d="M7 21v-3l5-5 5 5v3"/></svg><span>Attentes</span></button>
+        <button class="subtab" data-sub="watchlist" onclick="setSub('anime','watchlist',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/></svg><span>À voir</span></button>
+        <button class="subtab" data-sub="settings" data-icon-only="1" onclick="setSub('anime','settings',this)"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span></span></button>
       </div>
       <div id="anime-body"></div>
+    </section>
+
+    <section id="screen-games" class="screen">
+      <div class="subtabs" id="gamesSubtabs">
+        <button class="subtab active" data-sub="tiers" onclick="setSub('games','tiers',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3"/><path d="M18 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg><span>Tiers</span></button>
+        <button class="subtab" data-sub="ranking" onclick="setSub('games','ranking',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau & Quiz</span></button>
+        <button class="subtab" data-sub="backlog" onclick="setSub('games','backlog',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/></svg><span>À faire</span></button>
+        <button class="subtab" data-sub="discover" onclick="setSub('games','discover',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg><span>Découvrir & OLED</span></button>
+        <button class="subtab" data-sub="pc" onclick="setSub('games','pc',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Can I Run It</span></button>
+        <button class="subtab" data-sub="settings" data-icon-only="1" onclick="setSub('games','settings',this)"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span></span></button>
+      </div>
+      <div id="games-body"></div>
     </section>
     <section id="screen-wallet" class="screen"><div id="wallet-body"></div></section>
     <section id="screen-settings" class="screen"><div id="settings-body"></div></section>
@@ -335,7 +395,12 @@ const ICONS = {
   oil: '<circle cx="12" cy="13" r="6"/><path d="M12 7V4"/>',
   cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><line x1="12" y1="12" x2="20" y2="7.5"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="12" y1="12" x2="4" y2="7.5"/>',
   grain: '<circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/>',
-  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>'
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>',
+  chart: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="16 7 21 7 21 12"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  gamepad: '<rect x="2" y="7" width="20" height="10" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'
 };
 function svgIco(name, size=15) { const p = ICONS[name]; return p ? `<svg class="ico-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; }
 const ALL_SLOTS = [
@@ -386,7 +451,7 @@ const DEFAULT_ANIME = {
   ],
   seen: [
     { id:'s_1', order:1, name:'Cyberpunk Edgerunners', date:'11/24', tier:'S', score:90, status:'Terminé' },
-    { id:'s_2', order:2, name:'Attaque des Titans', date:'11/24', tier:'S+', score:96, status:'Terminé' },
+    { id:'s_2', order:2, name:'Attaque des Titans', date:'11/24', tier:'S+', score:93.9, status:'Terminé', criteriaScores:{ concept:9.8, narrative:11.5, pacing:9.5, protag:9.2, cast:9.1, bonds:8.3, tension:9.8, psych:9.3, visual:8.4, sound:9.0 } },
     { id:'s_3', order:3, name:'Tokyo Revengers', date:'12/24', tier:'Non Noté', score:72, status:'Pas Fini' },
     { id:'s_4', order:4, name:'Hunter X Hunter', date:'12/24', tier:'S', score:92, status:'Terminé' },
     { id:'s_5', order:5, name:'Death Note', date:'01/25', tier:'B', score:82, status:'Terminé' },
@@ -395,17 +460,17 @@ const DEFAULT_ANIME = {
     { id:'s_8', order:8, name:'Spy X Family', date:'01/25', tier:'B', score:78, status:'Terminé' },
     { id:'s_9', order:9, name:'Assassination Classroom', date:'01/25', tier:'Non Noté', score:76, status:'Pas Fini' },
     { id:'s_10', order:10, name:'Jujitsu Kaisen', date:'02/25', tier:'S', score:88, status:'Anime en Attente' },
-    { id:'s_11', order:11, name:'Fullmetal Alchemist 2003', date:'03/25', tier:'S+', score:89, status:'Terminé' },
-    { id:'s_12', order:12, name:'Fullmetal Alchemist Brotherhood', date:'03/25', tier:'S+', score:95, status:'Terminé' },
+    { id:'s_11', order:11, name:'Fullmetal Alchemist 2003', date:'03/25', tier:'A', score:84.1, status:'Terminé', criteriaScores:{ concept:8.6, narrative:8.6, pacing:8.1, protag:8.7, cast:8.3, bonds:8.6, tension:8.4, psych:9.2, visual:7.1, sound:8.5 } },
+    { id:'s_12', order:12, name:'Fullmetal Alchemist Brotherhood', date:'03/25', tier:'S+', score:92.4, status:'Terminé', criteriaScores:{ concept:9.4, narrative:11.0, pacing:8.7, protag:9.1, cast:9.5, bonds:9.2, tension:9.2, psych:9.2, visual:8.4, sound:8.7 } },
     { id:'s_13', order:13, name:'My Hero Academia', date:'06/25', tier:'S', score:84, status:'Terminé' },
     { id:'s_14', order:14, name:'Chainsaw Man', date:'11/25', tier:'S', score:86, status:'Anime en Attente' },
-    { id:'s_15', order:15, name:'Code Geass', date:'12/25', tier:'S+', score:94, status:'Terminé' },
+    { id:'s_15', order:15, name:'Code Geass', date:'12/25', tier:'S', score:88.3, status:'Terminé', criteriaScores:{ concept:7.5, narrative:11.8, pacing:7.6, protag:9.6, cast:8.4, bonds:9.5, tension:9.1, psych:8.8, visual:7.8, sound:8.2 } },
     { id:'s_16', order:16, name:'Demon Slayer', date:'12/25', tier:'S', score:86, status:'Film et Anime en Attente' },
     { id:'s_17', order:17, name:'Dr Stone', date:'01/26', tier:'S', score:85, status:'Anime en Attente' },
-    { id:'s_18', order:18, name:'The Eminence in Shadow', date:'01/26', tier:'S', score:84, status:'Film en Attente' },
+    { id:'s_18', order:18, name:'The Eminence in Shadow', date:'01/26', tier:'A', score:78.4, status:'Film en Attente', criteriaScores:{ concept:8.1, narrative:8.8, pacing:8.0, protag:8.0, cast:7.4, bonds:7.0, tension:8.6, psych:6.8, visual:8.3, sound:7.4 } },
     { id:'s_19', order:19, name:'Overlord', date:'01/26', tier:'A', score:80, status:'Commencé' },
     { id:'s_20', order:20, name:'Seven Deadly Sins', date:'01/26', tier:'S', score:82, status:'Terminé' },
-    { id:'s_21', order:21, name:'Neon Genesis Evangelion', date:'02/26', tier:'S+', score:93, status:'Terminé' },
+    { id:'s_21', order:21, name:'Neon Genesis Evangelion', date:'02/26', tier:'S+', score:94.8, status:'Terminé', criteriaScores:{ concept:9.8, narrative:10.2, pacing:9.0, protag:10.0, cast:9.2, bonds:9.7, tension:9.4, psych:10.0, visual:8.8, sound:8.7 } },
     { id:'s_22', order:22, name:'HxH 1999', date:'02/26', tier:'Non Noté', score:83, status:'Commencé' },
     { id:'s_23', order:23, name:'Frieren', date:'02/26', tier:'A', score:91, status:'Commencé' },
     { id:'s_24', order:24, name:'Dandadan', date:'02/26', tier:'A', score:86, status:'Commencé' },
@@ -414,8 +479,9 @@ const DEFAULT_ANIME = {
     { id:'s_27', order:27, name:'Valkyrie Apocalypse', date:'03/26', tier:'B', score:73, status:'Commencé' },
     { id:'s_28', order:28, name:'Vinland Saga', date:'03/26', tier:'Non Noté', score:88, status:'Pas Fini' },
     { id:'s_29', order:29, name:'Re:Zero', date:'03/26', tier:'S', score:89, status:'Terminé' },
-    { id:'s_30', order:30, name:'Jojo\'s Bizarre Adventures', date:'04/26', tier:'S+', score:93, status:'Terminé' },
-    { id:'s_31', order:31, name:'Tokyo Ghoul', date:'08/26', tier:'S', score:83, status:'Terminé' }
+    { id:'s_30', order:30, name:'Jojo\'s Bizarre Adventures', date:'04/26', tier:'S', score:89.6, status:'Terminé', criteriaScores:{ concept:9.5, narrative:10.3, pacing:7.8, protag:9.1, cast:9.2, bonds:8.5, tension:9.6, psych:7.8, visual:8.8, sound:9.0 } },
+    { id:'s_31', order:31, name:'Tokyo Ghoul', date:'08/26', tier:'S', score:83, status:'Terminé' },
+    { id:'s_32', order:32, name:'Steins;Gate', date:'08/26', tier:'S+', score:93.2, status:'Terminé', criteriaScores:{ concept:9.6, narrative:11.6, pacing:8.8, protag:9.8, cast:8.0, bonds:9.8, tension:9.5, psych:9.2, visual:8.2, sound:8.7 } }
   ],
   toFinish: [
     { id:'tf_1', name:'Jujitsu Kaisen S3', platforms:['Crunchyroll'], eta:'' },
@@ -485,10 +551,47 @@ const DEFAULT_STATE = {
   anime: DEFAULT_ANIME
 };
 
+const ANIME_CRITERIA_V2 = [
+  { id:'concept',   label:'Concept & Lore',    weight:10, enabled:true, question:"Originalité de l'univers, richesse/cohérence des règles (ex: systèmes de pouvoir) et effet puzzle." },
+  { id:'narrative', label:'Construction & Fin', weight:12, enabled:true, question:"Maîtrise de l'intrigue globale, retournements de situation, qualité d'écriture et réussite de la fin." },
+  { id:'pacing',    label:'Rythme (Binge)',     weight:10, enabled:true, question:"Cadence et fluidité en visionnage d'une traite (binge-watching), sans longueurs ni passages rushés." },
+  { id:'protag',    label:'Protagoniste',       weight:10, enabled:true, question:"Charisme, évolution, écriture et intérêt du personnage principal (ou du duo central)." },
+  { id:'cast',      label:'Cast & Antag.',      weight:10, enabled:true, question:"Profondeur des personnages secondaires, qualité des rivaux et envergure des méchants." },
+  { id:'bonds',     label:'Liens & Romance',    weight:10, enabled:true, question:"Force des relations (amitié, loyauté, famille) et impact des romances ou tensions amoureuses." },
+  { id:'tension',   label:'Tension & Hype',     weight:10, enabled:true, question:"Intensité des enjeux, suspense, moments de bravoure, frissons et capacité à tenir en haleine." },
+  { id:'psych',     label:'Psy & Thèmes',       weight:10, enabled:true, question:"Pertinence et intensité avec laquelle l'œuvre pousse sa philosophie, morale ou psychologie." },
+  { id:'visual',    label:'DA & Mise en scène', weight:9,  enabled:true, question:"Direction artistique, chara-design, décors, fluidité de l'animation et mise en scène." },
+  { id:'sound',     label:'OST & Doublage',     weight:9,  enabled:true, question:"Richesse de l'OST, sound design, jeu des doubleurs (seiyū/VF) et impact des OP/ED." }
+];
+
+const ANIME_CALIBRATION_REFS = [
+  { name:'Neon Genesis Evangelion', tier:'S+', score:94.8, criteriaScores:{ concept:9.8, narrative:10.2, pacing:9.0, protag:10.0, cast:9.2, bonds:9.7, tension:9.4, psych:10.0, visual:8.8, sound:8.7 } },
+  { name:'Attaque des Titans', tier:'S+', score:93.9, criteriaScores:{ concept:9.8, narrative:11.5, pacing:9.5, protag:9.2, cast:9.1, bonds:8.3, tension:9.8, psych:9.3, visual:8.4, sound:9.0 } },
+  { name:'Steins;Gate', tier:'S+', score:93.2, criteriaScores:{ concept:9.6, narrative:11.6, pacing:8.8, protag:9.8, cast:8.0, bonds:9.8, tension:9.5, psych:9.2, visual:8.2, sound:8.7 } },
+  { name:'Fullmetal Alchemist Brotherhood', tier:'S+', score:92.4, criteriaScores:{ concept:9.4, narrative:11.0, pacing:8.7, protag:9.1, cast:9.5, bonds:9.2, tension:9.2, psych:9.2, visual:8.4, sound:8.7 } },
+  { name:"Jojo's Bizarre Adventures", tier:'S', score:89.6, criteriaScores:{ concept:9.5, narrative:10.3, pacing:7.8, protag:9.1, cast:9.2, bonds:8.5, tension:9.6, psych:7.8, visual:8.8, sound:9.0 } },
+  { name:'Code Geass', tier:'S', score:88.3, criteriaScores:{ concept:7.5, narrative:11.8, pacing:7.6, protag:9.6, cast:8.4, bonds:9.5, tension:9.1, psych:8.8, visual:7.8, sound:8.2 } },
+  { name:'Fullmetal Alchemist 2003', tier:'A', score:84.1, criteriaScores:{ concept:8.6, narrative:8.6, pacing:8.1, protag:8.7, cast:8.3, bonds:8.6, tension:8.4, psych:9.2, visual:7.1, sound:8.5 } },
+  { name:'The Eminence in Shadow', tier:'A', score:78.4, criteriaScores:{ concept:8.1, narrative:8.8, pacing:8.0, protag:8.0, cast:7.4, bonds:7.0, tension:8.6, psych:6.8, visual:8.3, sound:7.4 } }
+];
+
+const GAME_CRITERIA_DEFAULT = [
+  { id:'gameplay', label:'Gameplay & Feeling', weight:14, enabled:true, question:"Prise en main (manette ou clavier/souris), réactivité, gunplay/combats et plaisir immédiat." },
+  { id:'graphics', label:'Graphismes & OLED',  weight:12, enabled:true, question:"Claque visuelle, direction artistique, éclairages, noirs/HDR et rendu sur écran OLED." },
+  { id:'story',    label:'Scénario & Univers', weight:12, enabled:true, question:"Qualité de l'intrigue, lore, mise en scène narrative et marquance de la fin." },
+  { id:'pacing',   label:'Rythme & Fluidité',  weight:10, enabled:true, question:"Progression bien dosée sans remplissage artificiel, farm pénible ni longueurs." },
+  { id:'chars',    label:'Persos & Méchants',  weight:10, enabled:true, question:"Charisme du protagoniste, alliés, dialogues et qualité des antagonistes/boss." },
+  { id:'emotion',  label:'Tension & Immersion',weight:10, enabled:true, question:"Enjeux, adrénaline, moments marquants, frissons et immersion totale." },
+  { id:'sound',    label:'OST & Sound Design', weight:9,  enabled:true, question:"Mémorabilité des musiques, spatialisation audio, bruitages d'armes/impacts et doublage." },
+  { id:'level',    label:'Level Design & Mod', weight:9,  enabled:true, question:"Intelligence des niveaux, exploration/secrets, et intérêt en Solo, Duo ou PvP." },
+  { id:'perf',     label:'Opti PC (3060)',     weight:7,  enabled:true, question:"Fluidité sur Ryzen 7 5600X + RTX 3060 12Go, stabilité FPS et propreté technique." },
+  { id:'impact',   label:'Addiction & Impact', weight:7,  enabled:true, question:"Envie d'y rejouer, plaisir pur et trace laissée après le générique." }
+];
+
 let state = loadState();
 let currentScreen = 'launcher';
-let subTabs = { meals:'planner', budget:'forecast', muscu:'workouts', anime:'tiers' };
-let animeSearch = '';
+let subTabs = { meals:'planner', budget:'forecast', muscu:'workouts', anime:'tiers', games:'tiers' };
+let animeSearch = '', gameSearch = '';
 let scanStream = null, scanTimer = null;
 
 function ensureDefaults(s) {
@@ -540,6 +643,59 @@ function ensureDefaults(s) {
     reminders:[{ id:'rm_1', text:'Pense à ton shaker !', startH:17, endH:21, days:[0,1,2,3,4,5,6] },{ id:'rm_2', text:'Pesée du matin ?', startH:6, endH:11, days:[0,1,2,3,4,5,6] }]
   };
   if (!s.planning.viewMode) s.planning.viewMode = 'list';
+
+  /* Animés V2 : grille 100 pts exacte au dixième + 8 référentiels */
+  s.anime = Object.assign({ classics:[], seen:[], toFinish:[], ideas:[], watchlist:[] }, s.anime || {});
+  if ((s.anime.criteriaVersion || 0) < 2) {
+    s.anime.criteria = JSON.parse(JSON.stringify(ANIME_CRITERIA_V2));
+    s.anime.criteriaVersion = 2;
+    ANIME_CALIBRATION_REFS.forEach(ref => {
+      const hit = s.anime.seen.find(a => a.name.toLowerCase().replace(/[^a-z0-9]/g,'') === ref.name.toLowerCase().replace(/[^a-z0-9]/g,''));
+      if (hit) {
+        if (!hit.criteriaScores) hit.criteriaScores = { ...ref.criteriaScores };
+        hit.score = ref.score;
+      } else if (ref.name === 'Steins;Gate') {
+        const maxOrd = s.anime.seen.reduce((m,b)=>Math.max(m,b.order||0),0);
+        s.anime.seen.push({ id:'s_sg_ref', order:maxOrd+1, name:ref.name, date:'08/26', tier:ref.tier, score:ref.score, status:'Terminé', criteriaScores:{ ...ref.criteriaScores } });
+      }
+    });
+  }
+  if (!Array.isArray(s.anime.criteria) || !s.anime.criteria.length) s.anime.criteria = JSON.parse(JSON.stringify(ANIME_CRITERIA_V2));
+  if (!s.anime.tierRules) {
+    s.anime.tierRules = { 'S+':{ min:92.0, max:100 }, 'S':{ min:85.0, max:91.9 }, 'A':{ min:78.0, max:84.9 }, 'B':{ min:70.0, max:77.9 }, 'C':{ min:0, max:69.9 } };
+  }
+  s.anime.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.anime.aiConfig || {});
+  s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.anime.ui || {});
+  if (!s.anime.seriesGraphCache || typeof s.anime.seriesGraphCache !== 'object') s.anime.seriesGraphCache = {};
+  if (!Array.isArray(s.anime.globalRecs)) s.anime.globalRecs = [];
+  (s.anime.watchlist || []).forEach((w, idx) => { if (w.priority === undefined) w.priority = idx + 1; if (!Array.isArray(w.platforms)) w.platforms = ['Streaming']; });
+
+  /* Jeux Vidéo */
+  s.games = Object.assign({ seen:[], backlog:[], globalRecs:[], lookupCache:{} }, s.games || {});
+  if (!Array.isArray(s.games.criteria) || !s.games.criteria.length) s.games.criteria = JSON.parse(JSON.stringify(GAME_CRITERIA_DEFAULT));
+  if (!s.games.tierRules) {
+    s.games.tierRules = { 'S+':{ min:92.0, max:100 }, 'S':{ min:85.0, max:91.9 }, 'A':{ min:78.0, max:84.9 }, 'B':{ min:70.0, max:77.9 }, 'C':{ min:0, max:69.9 } };
+  }
+  s.games.pcSpecs = Object.assign({
+    cpu: 'AMD Ryzen 7 5600X',
+    gpu: 'NVIDIA RTX 3060 12 Go OC',
+    ram: '32 Go RAM',
+    storage: 'SSD SATA',
+    display: 'Écran OLED (HDR / Noirs profonds)'
+  }, s.games.pcSpecs || {});
+  s.games.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.games.aiConfig || {});
+  s.games.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.games.ui || {});
+  s.games.recPrefs = Object.assign({
+    mode: 'Solo',
+    genre: 'TPS / FPS',
+    input: 'Manette',
+    oled: 'Maxé par OLED',
+    focus: 'Claque graphique & nerveux',
+    freeText: ''
+  }, s.games.recPrefs || {});
+  if (!s.games.lookupCache || typeof s.games.lookupCache !== 'object') s.games.lookupCache = {};
+  if (!Array.isArray(s.games.globalRecs)) s.games.globalRecs = [];
+  (s.games.backlog || []).forEach((b, idx) => { if (b.priority === undefined) b.priority = idx + 1; });
   return s;
 }
 function loadState() {
@@ -558,7 +714,8 @@ const ALL_APPS = {
   muscu:{ ico:'dumbbell', lbl:'Muscu', title:'Muscu & Corps', bg:'var(--pastel-peach)' },
   planning:{ ico:'calendar', lbl:'Planning', title:'Planning Hebdo', bg:'var(--pastel-amber)' },
   wallet:{ ico:'idcard', lbl:'Papiers', title:'Portefeuille', bg:'var(--pastel-rose)' },
-  anime:{ ico:'film', lbl:'Animés', title:'Animés', bg:'var(--pastel-lav)' }
+  anime:{ ico:'film', lbl:'Animés', title:'Animés', bg:'var(--pastel-lav)' },
+  games:{ ico:'gamepad', lbl:'Jeux', title:'Jeux Vidéo', bg:'var(--pastel-sky)' }
 };
 
 function renderNav() {
@@ -605,10 +762,21 @@ function showScreen(name) {
   stopScanner(); stopVoiceRec();
   if (currentScreen === 'wallet' && name !== 'wallet') { walletUnlocked = false; pinEntry = ''; }
   currentScreen = name;
+  document.body.classList.toggle('wide-view', name === 'anime' || name === 'games');
+  if (name === 'anime' && state.anime?.ui?.defaultSub && !window._animeInitTabDone) {
+    window._animeInitTabDone = true;
+    subTabs.anime = state.anime.ui.defaultSub;
+    document.querySelectorAll('#animeSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === subTabs.anime));
+  }
+  if (name === 'games' && state.games?.ui?.defaultSub && !window._gamesInitTabDone) {
+    window._gamesInitTabDone = true;
+    subTabs.games = state.games.ui.defaultSub;
+    document.querySelectorAll('#gamesSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === subTabs.games));
+  }
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + name).classList.add('active');
   document.getElementById('btnHome').style.display = name==='launcher' ? 'none' : 'inline-flex';
-  const titles = { launcher:['','LifeOS'], meals:['utensils','Repas & Macros'], budget:['card','Budget & Épargne'], muscu:['dumbbell','Muscu & Corps'], planning:['calendar','Planning'], wallet:['idcard','Portefeuille'], anime:['film','Animés'], settings:['sliders','Apparence & Paramètres'] };
+  const titles = { launcher:['','LifeOS'], meals:['utensils','Repas & Macros'], budget:['card','Budget & Épargne'], muscu:['dumbbell','Muscu & Corps'], planning:['calendar','Planning'], wallet:['idcard','Portefeuille'], anime:['film','Animés'], games:['gamepad','Jeux Vidéo'], settings:['sliders','Apparence & Paramètres'] };
   const [ic, tx] = titles[name] || ['','LifeOS'];
   const tt = document.getElementById('topTitle'); tt.dataset.ico = ic; tt.dataset.raw = tx; syncChrome();
   renderNav(); renderCurrent(); window.scrollTo(0,0);
@@ -626,6 +794,7 @@ function renderCurrent() {
   else if (currentScreen==='planning') renderPlanning();
   else if (currentScreen==='wallet') renderWallet();
   else if (currentScreen==='anime') renderAnime();
+  else if (currentScreen==='games') renderGames();
   else if (currentScreen==='settings') renderSettings();
 }
 
@@ -641,7 +810,7 @@ async function callOnlineAI(promptText, imgB64 = null, jsonMode = true, opts = {
   if (!key) throw new Error('Aucune clé API enregistrée (va dans Options).');
   const prov = state.settings.aiProvider || 'gemini';
   const fetchT = async (url, fOpts = {}) => {
-    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), (imgB64||opts.audioB64||opts.useSearch) ? 24000 : 10000);
+    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), (imgB64||opts.audioB64||opts.useSearch) ? 24000 : 12000);
     try { return await fetch(url, { ...fOpts, signal: ctrl.signal }); }
     catch (err) { throw new Error(err.name === 'AbortError' ? 'Connexion trop lente (timeout)' : 'Pas de réseau'); }
     finally { clearTimeout(tid); }
@@ -666,7 +835,7 @@ async function callOnlineAI(promptText, imgB64 = null, jsonMode = true, opts = {
       }
       return { ok:false, status:r.status, err:j.error?.message || `HTTP ${r.status}` };
     };
-    const initial = state.settings.geminiModel ? [state.settings.geminiModel] : ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'];
+    const initial = state.settings.geminiModel ? [state.settings.geminiModel] : ['gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
     let lastErr = '';
     for (const m of initial) {
       let res = await tryModel(m, !!opts.useSearch);
@@ -802,7 +971,7 @@ function renderLauncher() {
   const cardKeys = Object.keys(ALL_APPS).filter(k => !state.settings.hideNavCardsOnHome || !state.settings.navTabs.includes(k));
   const cardsHtml = cardKeys.map(k => {
     const a = ALL_APPS[k];
-    const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:`${planToday.length} prévu(s) auj.`;
+    const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés • ${state.games.backlog.length} à faire`:`${planToday.length} prévu(s) auj.`;
     return `<button class="launch-card" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:color-mix(in srgb,${a.bg} 20%,transparent);color:${a.bg}">${svgIco(a.ico, 20)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
   }).join('');
 
@@ -2066,46 +2235,2112 @@ function incAnimeEp(id) {
   a.ep = (a.ep||0) + 1;
   saveState(); renderAnime(); toast(`${a.name} : Ép. ${a.ep}${a.epTotal?'/'+a.epTotal:''}`);
 }
+function fmt1(v) {
+  if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
+  const n = +Number(v).toFixed(1);
+  return String(n).replace('.', ',');
+}
+function getActiveCriteria() {
+  return (state.anime.criteria || []).filter(c => c.enabled !== false && Number(c.weight) > 0);
+}
+function calcAnimeCriteriaScore(a) {
+  const crits = getActiveCriteria();
+  if (!crits.length || !a?.criteriaScores) return { hasCriteria:false, score:a?.score ?? 0, filled:0, total:crits.length };
+  let filledWeight = 0, rawSum = 0, filled = 0;
+  crits.forEach(c => {
+    const w = Number(c.weight) || 10;
+    const v = parseFloat(a.criteriaScores[c.id]);
+    if (!isNaN(v)) {
+      const clamped = Math.max(0, Math.min(w, v));
+      filledWeight += w;
+      rawSum += clamped;
+      filled++;
+    }
+  });
+  if (!filled || !filledWeight) return { hasCriteria:false, score:a?.score ?? 0, filled:0, total:crits.length };
+  const score = +((rawSum / filledWeight) * 100).toFixed(1);
+  return { hasCriteria:true, score, filled, total:crits.length };
+}
+function getExpectedTierForScore(score) {
+  const sc = Number(score);
+  if (isNaN(sc)) return 'Non Noté';
+  const rules = state.anime.tierRules || {};
+  const keys = ['S+','S','A','B','C'];
+  for (const k of keys) {
+    const r = rules[k];
+    if (r && sc >= Number(r.min) && sc <= Number(r.max)) return k;
+  }
+  if (sc >= Number(rules['S+']?.max ?? 100)) return 'S+';
+  return 'C';
+}
+function checkTierMismatch(a) {
+  if (!a || a.tier === 'Non Noté' || a.score === null || a.score === undefined || a.score === '') return null;
+  const r = (state.anime.tierRules || {})[a.tier];
+  if (!r) return null;
+  const sc = Number(a.score), mn = Number(r.min), mx = Number(r.max);
+  if (sc >= mn && sc <= mx) return null;
+  const exp = getExpectedTierForScore(sc);
+  const dir = sc < mn ? `${fmt1(sc)} < min ${fmt1(mn)}` : `${fmt1(sc)} > max ${fmt1(mx)}`;
+  return { currentTier:a.tier, min:mn, max:mx, expectedTier:exp, dir };
+}
+function sgToneClass(r) {
+  if (r === null || r === undefined || isNaN(r)) return 'sg-na';
+  if (r >= 9.0) return 'sg-sn';
+  if (r >= 8.0) return 'sg-gr';
+  if (r >= 7.0) return 'sg-ok';
+  return 'sg-low';
+}
+function findAnimeRecordByName(name) {
+  const n = normalizeStr(name || '');
+  return state.anime.seen.find(a => normalizeStr(a.name) === n) || null;
+}
+function cacheSeriesGraphData(key, data) {
+  if (!state.anime.seriesGraphCache) state.anime.seriesGraphCache = {};
+  const k = normalizeStr(key || data?.title || '');
+  if (!k) return;
+  state.anime.seriesGraphCache[k] = data;
+  const keys = Object.keys(state.anime.seriesGraphCache);
+  if (keys.length > 25) {
+    keys.sort((a,b) => (state.anime.seriesGraphCache[a]?.fetchedAt||0) - (state.anime.seriesGraphCache[b]?.fetchedAt||0));
+    while (keys.length > 25) delete state.anime.seriesGraphCache[keys.shift()];
+  }
+  saveState();
+}
+function getCachedSeriesGraph(name) {
+  const cache = state.anime.seriesGraphCache || {};
+  return cache[normalizeStr(name || '')] || null;
+}
+
+async function callAnimeAI(promptText, opts = {}) {
+  const cfg = state.anime.aiConfig || {};
+  const useSep = !!(cfg.useSeparateKey && (cfg.key || '').trim());
+  const prov = useSep ? (cfg.provider || 'gemini') : (state.settings.aiProvider || 'gemini');
+  const key = useSep ? cfg.key.trim() : (state.settings.aiKey || '').trim();
+
+  if (prov === 'gemini') {
+    try {
+      const resp = await fetch('/api/anime/ai', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({
+          prompt: promptText,
+          systemInstruction: opts.system || '',
+          jsonMode: opts.jsonMode !== false,
+          customApiKey: useSep ? key : (key || undefined)
+        })
+      });
+      const j = await resp.json().catch(() => ({}));
+      if (resp.ok && j.text) return j.text;
+      if (!key) throw new Error(j.error || `Erreur serveur IA (${resp.status})`);
+    } catch (err) {
+      if (!key) throw err;
+    }
+    const prevKey = state.settings.aiKey, prevProv = state.settings.aiProvider;
+    try {
+      state.settings.aiKey = key; state.settings.aiProvider = 'gemini';
+      return await callOnlineAI(promptText, null, opts.jsonMode !== false, { system:opts.system });
+    } finally {
+      state.settings.aiKey = prevKey; state.settings.aiProvider = prevProv;
+    }
+  } else {
+    if (!key) throw new Error('Clé API manquante pour le fournisseur Animés sélectionné.');
+    const prevKey = state.settings.aiKey, prevProv = state.settings.aiProvider;
+    try {
+      state.settings.aiKey = key; state.settings.aiProvider = prov;
+      return await callOnlineAI(promptText, null, opts.jsonMode !== false, { system:opts.system });
+    } finally {
+      state.settings.aiKey = prevKey; state.settings.aiProvider = prevProv;
+    }
+  }
+}
+
+async function fetchSeriesGraphData(title, force = false) {
+  const k = normalizeStr(title || '');
+  if (!k) throw new Error('Titre manquant');
+  const existing = getCachedSeriesGraph(title);
+  if (!force && existing && (Date.now() - (existing.fetchedAt || 0) < 1000 * 60 * 60 * 12)) {
+    return existing;
+  }
+  const seenMatch = findAnimeRecordByName(title);
+  const qs = new URLSearchParams({ q: title });
+  if (seenMatch?.malId) qs.set('malId', String(seenMatch.malId));
+  if (seenMatch?.imdbId) qs.set('imdbId', String(seenMatch.imdbId));
+  const r = await fetch('/api/anime/seriesgraph?' + qs.toString());
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Impossible de récupérer SeriesGraph / IMDb');
+  cacheSeriesGraphData(title, d);
+  if (seenMatch) {
+    if (d.imdbId) seenMatch.imdbId = d.imdbId;
+    if (d.malId) seenMatch.malId = d.malId;
+    if (d.anilistId) seenMatch.anilistId = d.anilistId;
+    saveState();
+  }
+  return d;
+}
+
+function renderAnimeHeader(seen, q) {
+  const avg = seen.length ? fmt1(seen.reduce((s,a)=>s+(Number(a.score)||0),0)/seen.length) : '—';
+  const mismatches = seen.filter(a => !!checkTierMismatch(a)).length;
+  return `<div class="kpi-3">
+      <div class="kpi"><div class="lbl">Vus</div><div class="val tnum">${seen.length}</div></div>
+      <div class="kpi"><div class="lbl">Moyenne</div><div class="val tnum" style="color:var(--pastel-mint);">${avg}<span style="font-size:0.7rem;">/100</span></div></div>
+      <div class="kpi"><div class="lbl">À voir</div><div class="val tnum" style="color:var(--pastel-lav);">${state.anime.watchlist.length}</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <input type="text" style="flex:1;min-width:160px;" value="${esc(animeSearch)}" placeholder="Chercher un animé..." oninput="animeSearch=this.value;renderAnime()">
+      <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal()">${e('sparkle',13)}Quiz IA</button>
+      <button class="btn btn-ghost btn-sm" onclick="openAddAnimeModal()">+ Animé</button>
+    </div>
+    ${mismatches ? `<div class="mismatch-note" style="margin-top:0;margin-bottom:10px;">
+      <span><strong>${mismatches}</strong> animé(s) hors seuil Min/Max de leur Tier</span>
+      <button class="btn btn-ghost btn-sm" onclick="state.anime.ui.showMismatchOnly=true;switchAnimeSub('ranking');">Voir & Conseils IA</button>
+    </div>` : ''}`;
+}
+
+function switchAnimeSub(sub) {
+  subTabs.anime = sub;
+  document.querySelectorAll('#animeSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  renderAnime();
+}
 
 function renderAnime() {
   syncChrome();
-  const sub = subTabs.anime, el = document.getElementById('anime-body'), seen = state.anime.seen, q = animeSearch.toLowerCase();
-  const avg = seen.length ? (seen.reduce((s,a)=>s+(Number(a.score)||0),0)/seen.length).toFixed(1) : '—';
-  const hdr = `<div class="kpi-3"><div class="kpi"><div class="lbl">Vus</div><div class="val">${seen.length}</div></div><div class="kpi"><div class="lbl">Moyenne</div><div class="val" style="color:var(--pastel-mint);">${avg}<span style="font-size:0.7rem;">/100</span></div></div><div class="kpi"><div class="lbl">À voir</div><div class="val" style="color:var(--pastel-lav);">${state.anime.watchlist.length}</div></div></div><div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" value="${esc(animeSearch)}" placeholder="Chercher un animé..." oninput="animeSearch=this.value;renderAnime()"><button class="btn btn-accent btn-sm" onclick="openAddAnimeModal()">+ Animé</button></div>`;
+  const sub = subTabs.anime || 'tiers', el = document.getElementById('anime-body'), seen = state.anime.seen, q = animeSearch.toLowerCase();
+  const hdr = renderAnimeHeader(seen, q);
   const legend = `<div class="card" style="padding:10px;display:flex;flex-wrap:wrap;gap:5px;">${ANIME_STATUSES.map(s=>stBadge(s)).join('')}</div>`;
 
-  if (sub==='tiers') {
+  if (sub === 'tiers') {
+    const rules = state.anime.tierRules || {};
     el.innerHTML = hdr + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
-      TIER_META.map(t=>{const l=seen.filter(a=>a.tier===t.key&&a.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));return `<div class="card"><div class="card-row" style="margin-bottom:8px;"><strong style="color:${t.color};">${t.label}</strong><span class="pill">${l.length}</span></div>${l.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.84rem;"><div><div style="font-weight:700;">${esc(a.name)}</div><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted" style="font-size:0.71rem;">${esc(a.date||'—')}</span>${stBadge(a.status)}${a.status!=='Terminé'?`<span class="pill">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span>`:''}</div></div><div style="display:flex;gap:4px;align-items:center;">${a.status!=='Terminé'?`<button class="btn btn-ghost btn-sm" onclick="incAnimeEp('${a.id}')">+1</button>`:''}<button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score??'—'}</strong>/100</button></div></div>`).join('')||'<div class="muted">Aucun</div>'}</div>`;}).join('');
-  } else if (sub==='history') {
+      TIER_META.map(t => {
+        const r = rules[t.key];
+        const rangeTxt = r ? ` · Seuil ${r.min}–${r.max}` : '';
+        const l = seen.filter(a=>a.tier===t.key&&a.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
+        return `<div class="card">
+          <div class="card-row" style="margin-bottom:8px;">
+            <div><strong style="color:${t.color};">${t.label}</strong><span class="muted" style="font-size:0.71rem;">${rangeTxt}</span></div>
+            <span class="pill tnum">${l.length}</span>
+          </div>
+          ${l.map(a => {
+            const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
+            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
+              <div class="card-row">
+                <div style="min-width:0;flex:1;">
+                  <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</div>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;">
+                    <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
+                    ${stBadge(a.status)}
+                    ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span>`:''}
+                    ${sg?.imdbScore ? `<span class="muted tnum" style="font-size:0.7rem;">IMDb ${sg.imdbScore}</span>` : ''}
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
+                  ${a.status!=='Terminé'?`<button class="btn btn-ghost btn-sm" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
+                  <button class="btn btn-ghost btn-sm" title="Quiz critères" onclick="openAnimeQuizModal('${a.id}')">${e('sparkle',12)}</button>
+                  <button class="btn btn-ghost btn-sm tnum" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
+                </div>
+              </div>
+              ${renderMismatchBanner(a, mm)}
+            </div>`;
+          }).join('') || '<div class="muted">Aucun</div>'}
+        </div>`;
+      }).join('');
+  } else if (sub === 'ranking') {
+    renderAnimeRankingTab(el, hdr, seen, q);
+  } else if (sub === 'seriesgraph') {
+    renderAnimeSeriesGraphTab(el, hdr, seen);
+  } else if (sub === 'history') {
     const l = seen.filter(a=>a.name.toLowerCase().includes(q));
-    el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;"><div><strong>${a.order}. ${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div></div><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">${a.score??'—'}/100</button></div>`).join('')}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
-  } else if (sub==='pending') {
+    el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;">
+      <div>
+        <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button class="btn btn-ghost btn-sm" onclick="openAnimeQuizModal('${a.id}')">Quiz</button>
+        <button class="btn btn-ghost btn-sm tnum" onclick="openEditAnimeModal('${a.id}')">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</button>
+      </div>
+    </div>`).join('')}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
+  } else if (sub === 'pending') {
     const pend = seen.filter(a=>a.status!=='Terminé'&&a.name.toLowerCase().includes(q));
     el.innerHTML = hdr + `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
-      state.anime.toFinish.map(tf=>`<div class="card"><div class="card-row"><div><strong>${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div>`).join('') +
+      state.anime.toFinish.map(tf=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div>`).join('') +
       `<div class="section-lbl">En cours / En attente (${pend.length})</div>` +
-      pend.map(a=>`<div class="card"><div class="card-row"><div><strong>${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted" style="font-size:0.72rem;">${a.score??'—'}/100</span></div></div><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
-  } else {
-    const wl = state.anime.watchlist.filter(w=>w.name.toLowerCase().includes(q));
-    el.innerHTML = hdr + `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openAddWatchModal()">+ À regarder</button></div>` +
-      wl.map(w=>`<div class="card"><div class="card-row"><div><strong>${esc(w.name)}</strong><div class="muted" style="font-size:0.74rem;">${w.platforms.join(', ')}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-accent btn-sm" onclick="openAddAnimeModal('${esc(w.name)}','${w.id}')">✓ Vu</button><button class="btn btn-danger btn-sm" onclick="state.anime.watchlist=state.anime.watchlist.filter(x=>x.id!=='${w.id}');saveState();renderAnime();">✕</button></div></div></div>`).join('');
+      pend.map(a=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
+  } else if (sub === 'watchlist') {
+    renderAnimeWatchlistTab(el, hdr, q);
+  } else if (sub === 'settings') {
+    renderAnimeSettingsTab(el, hdr);
   }
 }
+
+function renderMismatchBanner(a, mm) {
+  if (!mm) return '';
+  const adv = a.aiAdvice && a.aiAdvice.scoreAtAdvice === a.score ? a.aiAdvice : null;
+  return `<div class="mismatch-note">
+    <div style="flex:1;min-width:180px;">
+      <span style="color:var(--pastel-amber);font-weight:800;">Hors seuil ${esc(mm.currentTier)} (${mm.dir})</span>
+      ${adv ? `<div class="muted" style="font-size:0.72rem;margin-top:2px;">Conseil IA : <strong>Tier ${esc(adv.suggestedTier)}</strong> — ${esc(adv.reason)}</div>` : ''}
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      ${adv && adv.suggestedTier && adv.suggestedTier !== a.tier
+        ? `<button class="btn btn-accent btn-sm" onclick="applyAnimeTier('${a.id}','${esc(adv.suggestedTier)}')">Passer en ${esc(adv.suggestedTier)}</button>`
+        : `<button class="btn btn-accent btn-sm" onclick="applyAnimeTier('${a.id}','${esc(mm.expectedTier)}')">→ ${esc(mm.expectedTier)}</button>`}
+      <button class="btn btn-ghost btn-sm" id="advBtn_${a.id}" onclick="askAnimeTierAdvice('${a.id}')">${e('bot',12)}Conseil IA</button>
+    </div>
+  </div>`;
+}
+function applyAnimeTier(id, newTier) {
+  const a = state.anime.seen.find(x=>x.id===id); if (!a) return;
+  a.tier = newTier; saveState(); renderAnime(); toast(`${a.name} déplacé en Tier ${newTier}`);
+}
+async function askAnimeTierAdvice(id) {
+  const a = state.anime.seen.find(x=>x.id===id); if (!a) return;
+  const btn = document.getElementById('advBtn_'+id);
+  if (btn) { btn.disabled = true; btn.textContent = 'Analyse...'; }
+  const crits = getActiveCriteria().map(c => `${c.label}: ${a.criteriaScores?.[c.id] ?? '—'}/${c.weight}`).join(', ');
+  const rulesTxt = Object.entries(state.anime.tierRules || {}).map(([k,r]) => `${k}: ${r.min}-${r.max}`).join(' | ');
+  const refsTxt = Object.entries(ANIME_CALIBRATION_REFS).map(([n,sc])=>`${n} (${sc})`).join(', ');
+  const custom = (state.anime.aiConfig?.customPrompt || '').trim();
+  const prompt = `Animé: "${a.name}". Note actuelle: ${a.score}/100. Tier actuel: "${a.tier}". Statut: "${a.status}".
+Seuils configurés: ${rulesTxt}.
+Références étalons: ${refsTxt}.
+Critères détaillés: ${crits || 'non renseignés'}.
+${custom ? 'Consignes personnelles utilisateur: ' + custom : ''}
+Analyse si l'animé doit changer de Tier ("vous pourriez le mettre dans le tier X à la place") ou rester comme exception assumée.
+Réponds UNIQUEMENT en JSON strict: {"suggestedTier":"S+ ou S ou A ou B ou C","reason":"Explication courte et directe en français (max 22 mots)"}`;
+  try {
+    const raw = await callAnimeAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    const validTiers = ['S+','S','A','B','C'];
+    const st = validTiers.includes(d.suggestedTier) ? d.suggestedTier : getExpectedTierForScore(a.score);
+    a.aiAdvice = { suggestedTier: st, reason: d.reason || `Note ${a.score}/100 plus adaptée au Tier ${st}.`, scoreAtAdvice: a.score, ts: Date.now() };
+    saveState(); renderAnime(); toast(`Conseil IA prêt : Tier ${st}`);
+  } catch (err) {
+    toast(err.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Conseil IA'; }
+  }
+}
+
+/* === 4.1 TABLEAU DYNAMIQUE & QUIZ 10 QUESTIONS === */
+function setAnimeSort(col) {
+  const ui = state.anime.ui;
+  if (ui.sortCol === col) ui.sortDir = ui.sortDir === 'desc' ? 'asc' : 'desc';
+  else { ui.sortCol = col; ui.sortDir = (col === 'name' || col === 'order') ? 'asc' : 'desc'; }
+  saveState(); renderAnime();
+}
+function updateAnimeCriterion(id, critId, rawVal) {
+  const a = state.anime.seen.find(x=>x.id===id); if (!a) return;
+  const crit = (state.anime.criteria || []).find(c => c.id === critId);
+  const maxW = Number(crit?.weight) || 10;
+  if (!a.criteriaScores) a.criteriaScores = {};
+  const v = parseFloat(String(rawVal).replace(',', '.'));
+  if (isNaN(v)) delete a.criteriaScores[critId];
+  else a.criteriaScores[critId] = Math.max(0, Math.min(maxW, +v.toFixed(1)));
+  const calc = calcAnimeCriteriaScore(a);
+  if (calc.hasCriteria) a.score = calc.score;
+  saveState(); renderAnime();
+}
+function renderAnimeRankingTab(el, hdr, seen, q) {
+  const ui = state.anime.ui, crits = getActiveCriteria();
+  const filters = ['ALL','S+','S','A','B','C','Non Noté'];
+  let rows = seen.filter(a => a.name.toLowerCase().includes(q));
+  if (ui.tableFilter && ui.tableFilter !== 'ALL') rows = rows.filter(a => a.tier === ui.tableFilter);
+  if (ui.showMismatchOnly) rows = rows.filter(a => !!checkTierMismatch(a));
+
+  const dir = ui.sortDir === 'asc' ? 1 : -1;
+  rows.sort((a, b) => {
+    const col = ui.sortCol || 'score';
+    if (col === 'name') return a.name.localeCompare(b.name) * dir;
+    if (col === 'order') return ((a.order||0) - (b.order||0)) * dir;
+    if (col === 'imdb') {
+      const ia = getCachedSeriesGraph(a.name)?.imdbScore ?? -1;
+      const ib = getCachedSeriesGraph(b.name)?.imdbScore ?? -1;
+      return (ia - ib) * dir;
+    }
+    if (col.startsWith('crit_')) {
+      const cid = col.slice(5);
+      return ((a.criteriaScores?.[cid] ?? -1) - (b.criteriaScores?.[cid] ?? -1)) * dir;
+    }
+    return ((a.score ?? -1) - (b.score ?? -1)) * dir;
+  });
+
+  const controls = `<div class="card" style="padding:10px 12px;">
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        ${filters.map(f => `<button class="subtab ${ui.tableFilter===f?'active':''}" style="padding:4px 10px;font-size:0.73rem;" onclick="state.anime.ui.tableFilter='${f}';saveState();renderAnime();">${f==='ALL'?'Tous':f}</button>`).join('')}
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="btn ${ui.showMismatchOnly?'btn-accent':'btn-ghost'} btn-sm" onclick="state.anime.ui.showMismatchOnly=!state.anime.ui.showMismatchOnly;saveState();renderAnime();">Hors seuils</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchAnimeSub('settings')">Grille (${crits.length})</button>
+      </div>
+    </div>
+    <div class="scale-legend" style="margin-bottom:6px;">
+      <span><strong>Barème (/10) :</strong></span>
+      <span><strong style="color:var(--pastel-mint);">9,5–10</strong> Chef-d'œuvre</span>
+      <span><strong style="color:var(--pastel-lav);">8,5–9,4</strong> Exceptionnel</span>
+      <span><strong style="color:var(--pastel-sky);">7,5–8,4</strong> Très bon</span>
+      <span><strong style="color:var(--pastel-amber);">6,5–7,4</strong> Correct</span>
+      <span><strong style="color:var(--pastel-rose);">&lt;6,5</strong> Décevant</span>
+    </div>
+    <div class="muted" style="font-size:0.72rem;">Saisie au dixième (0,1) sur le barème propre à chaque critère (/10, /12, /9). Total sur 100 pts recalcule auto.</div>
+  </div>`;
+
+  const sortArrow = (c) => ui.sortCol === c ? (ui.sortDir === 'desc' ? ' ▼' : ' ▲') : '';
+  const tableHtml = `<div class="anime-tbl-wrap">
+    <table class="anime-tbl">
+      <thead>
+        <tr>
+          <th class="sticky-col" onclick="setAnimeSort('name')">Animé${sortArrow('name')}</th>
+          <th onclick="setAnimeSort('score')">Score${sortArrow('score')}</th>
+          <th>Tier</th>
+          <th onclick="setAnimeSort('imdb')">IMDb${sortArrow('imdb')}</th>
+          ${crits.map(c => `<th onclick="setAnimeSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(a => {
+          const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
+          const exp = mm ? mm.expectedTier : null;
+          return `<tr>
+            <td class="sticky-col">
+              <div class="anime-tap" style="font-weight:800;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</div>
+              <div class="muted" style="font-size:0.68rem;">#${a.order||'?'} · ${esc(a.status)}</div>
+              ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil (${mm.dir}) → <span class="anime-tap" onclick="applyAnimeTier('${a.id}','${esc(exp)}')">passer ${esc(exp)}</span></div>` : ''}
+            </td>
+            <td><strong style="font-size:0.88rem;">${fmt1(a.score)}</strong><span class="muted">/100</span></td>
+            <td>
+              <select style="width:auto;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyAnimeTier('${a.id}',this.value)">
+                ${TIER_META.map(t => `<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}
+              </select>
+            </td>
+            <td>${sg?.imdbScore ? `<strong>${sg.imdbScore}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">Charger</button>`}</td>
+            ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${a.criteriaScores?.[c.id] ?? ''}" onchange="updateAnimeCriterion('${a.id}','${c.id}',this.value)"></td>`).join('')}
+            <td>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal('${a.id}')">Quiz IA</button>
+                ${mm ? `<button class="btn btn-ghost btn-sm" id="advBtn_${a.id}" onclick="askAnimeTierAdvice('${a.id}')">Conseil</button>` : ''}
+                <button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">✎</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('') || `<tr><td colspan="${crits.length+5}" class="muted" style="padding:16px;text-align:center;">Aucun animé ne correspond à ce filtre.</td></tr>`}
+      </tbody>
+    </table>
+  </div>`;
+
+  el.innerHTML = hdr + controls + tableHtml;
+}
+
+const DEFAULT_ANIME_INTERVIEW_QS = [
+  { id:'q1', label:'1. Univers, concept & effet "puzzle"', hint:"Originalité du monde, règles/pouvoirs, mystères et cohérence." },
+  { id:'q2', label:'2. Histoire, rythme (binge) & fin', hint:"Intrigue, twists, longueurs éventuelles enchaînées et qualité de la conclusion." },
+  { id:'q3', label:'3. Protagoniste, secondaires & méchants', hint:"Charisme/évolution du noyau dur, profondeur du cast secondaire et des antagonistes." },
+  { id:'q4', label:'4. Liens humains & dimension affective', hint:"Amitiés, loyauté, drame familial, romances ou tensions amoureuses." },
+  { id:'q5', label:'5. Tension, frissons & psychologie/thèmes', hint:"Moments de hype/suspense et jusqu'où l'œuvre pousse ses thématiques." },
+  { id:'q6', label:'6. Visuel (DA/animation) & son (OST/voix)', hint:"Direction artistique, mise en scène, OST, openings/endings et doublage." }
+];
+
+function computeAnimeRankingContext(name, score) {
+  const sorted = [...state.anime.seen]
+    .filter(x => normalizeStr(x.name) !== normalizeStr(name) && x.score !== null && x.score !== undefined && !isNaN(Number(x.score)))
+    .sort((a,b) => Number(b.score) - Number(a.score));
+  const above = sorted.filter(x => Number(x.score) >= score);
+  const rank = above.length + 1;
+  const prev = above[above.length - 1];
+  const next = sorted[above.length];
+  if (prev && next) return `#${rank}/${sorted.length+1} — juste entre ${prev.name} (${fmt1(prev.score)}) et ${next.name} (${fmt1(next.score)})`;
+  if (!prev && next) return `#1/${sorted.length+1} — passe devant ${next.name} (${fmt1(next.score)})`;
+  if (prev && !next) return `#${rank}/${sorted.length+1} — juste après ${prev.name} (${fmt1(prev.score)})`;
+  return `#${rank}`;
+}
+
+function openAnimeQuizModal(idOrName = '', fromWatchId = '') {
+  const byId = idOrName ? state.anime.seen.find(x => x.id === idOrName) : null;
+  const crits = getActiveCriteria();
+  if (!crits.length) return toast('Active au moins 1 critère dans Réglages Animés.');
+  window._quizState = {
+    editId: byId?.id || null,
+    fromWatchId: fromWatchId || '',
+    scores: { ...(byId?.criteriaScores || {}) },
+    justifications: { ...(byId?.justifications || {}) },
+    questions: DEFAULT_ANIME_INTERVIEW_QS.map(q => ({ ...q })),
+    answers: { ...(byId?.interviewAnswers || {}) },
+    mode: 'interview'
+  };
+  const preName = byId ? byId.name : (typeof idOrName === 'string' && !idOrName.startsWith('s_') ? idOrName : '');
+  const titleText = byId ? `Évaluation · ${byId.name}` : 'Noter un animé (Questions ouvertes IA)';
+
+  const body = `
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="fg" style="margin:0;"><label>Nom de l'animé</label><input id="qz_name" value="${esc(preName)}" placeholder="Ex: Vinland Saga"></div>
+      <div class="fg" style="margin:0;"><label>Statut</label><select id="qz_status">${ANIME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+      <button type="button" class="subtab active" id="qzTabInt" onclick="switchQuizMode('interview')">Questions ouvertes (IA)</button>
+      <button type="button" class="subtab" id="qzTabMan" onclick="switchQuizMode('manual')">Grille 10 critères (/100)</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="qzGenQsBtn" onclick="generateCustomAnimeQuestions()">${e('sparkle',12)}Questions ciblées IA</button>
+    </div>
+
+    <div id="qzPaneInterview">
+      <div class="muted" style="font-size:0.72rem;margin-bottom:8px;">Donne ton ressenti libre avec tes mots (aucun chiffre demandé) : l'IA note les 10 critères au dixième d'après ton barème et tes animés référentiels.</div>
+      <div id="qzQuestionsWrap" style="max-height:39vh;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
+    </div>
+
+    <div id="qzPaneManual" style="display:none;">
+      <div class="muted" style="font-size:0.72rem;margin-bottom:8px;">Ajustement précis au dixième (0,1). Laisse vide si tu veux qu'un critère soit estimé par l'IA.</div>
+      <div id="qzManualWrap" style="max-height:39vh;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
+    </div>
+
+    <div id="qz_result" style="margin-bottom:8px;"></div>
+    <div class="grid-2">
+      <button class="btn btn-accent" id="qzRunBtn" onclick="runAnimeQuizAI()">${e('sparkle',14)}Calculer mes notes (IA)</button>
+      <button class="btn btn-ghost" onclick="saveAnimeFromQuiz()">Enregistrer</button>
+    </div>`;
+  openModal(titleText, body, 'sparkle');
+  renderAnimeQuizPanes();
+}
+
+function renderAnimeQuizPanes() {
+  const qs = window._quizState?.questions || [];
+  const qWrap = document.getElementById('qzQuestionsWrap');
+  if (qWrap) {
+    qWrap.innerHTML = qs.map((q, idx) => {
+      const inpId = 'qz_ans_' + idx;
+      const btnId = 'qz_vbtn_' + idx;
+      const ansVal = window._quizState.answers[q.id] || '';
+      return `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:7px;">
+        <div class="card-row" style="margin-bottom:4px;">
+          <strong style="font-size:0.78rem;">${esc(q.label)}</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="${btnId}" style="padding:3px 7px;" onclick="toggleVoiceInput('${inpId}','${btnId}',{transcribeOnly:true})">${e('mic',12)}<span>Dicter</span></button>
+        </div>
+        ${q.hint ? `<div class="muted" style="font-size:0.7rem;margin-bottom:5px;">${esc(q.hint)}</div>` : ''}
+        <textarea id="${inpId}" rows="2" placeholder="Ton ressenti libre..." oninput="window._quizState.answers['${q.id}']=this.value">${esc(ansVal)}</textarea>
+      </div>`;
+    }).join('');
+  }
+  const mWrap = document.getElementById('qzManualWrap');
+  if (mWrap) {
+    const crits = getActiveCriteria();
+    mWrap.innerHTML = crits.map((c, idx) => {
+      const val = window._quizState.scores[c.id];
+      const just = window._quizState.justifications?.[c.id];
+      return `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:7px;">
+        <div class="card-row" style="margin-bottom:4px;">
+          <strong style="font-size:0.8rem;">${idx+1}. ${esc(c.label)} <span class="muted">(/ ${c.weight})</span></strong>
+          <span class="tnum" id="qz_lbl_${c.id}" style="font-weight:900;color:var(--accent);">${val!==undefined?fmt1(val)+'/'+c.weight:'Auto IA'}</span>
+        </div>
+        <div class="muted" style="font-size:0.71rem;margin-bottom:5px;">${esc(c.question)}</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="range" min="0" max="${c.weight}" step="0.1" value="${val ?? +(c.weight*0.85).toFixed(1)}" style="flex:1;" oninput="setQuizCritVal('${c.id}',this.value,true)">
+          <input id="qz_num_${c.id}" class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" value="${val ?? ''}" placeholder="—" onchange="setQuizCritVal('${c.id}',this.value,true)">
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 6px;" onclick="setQuizCritVal('${c.id}',null,true)">IA</button>
+        </div>
+        ${just ? `<div class="muted" style="font-size:0.7rem;margin-top:5px;">${esc(just)}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+}
+
+function switchQuizMode(m) {
+  if (!window._quizState) return;
+  window._quizState.mode = m;
+  document.getElementById('qzTabInt')?.classList.toggle('active', m === 'interview');
+  document.getElementById('qzTabMan')?.classList.toggle('active', m === 'manual');
+  const pi = document.getElementById('qzPaneInterview'), pm = document.getElementById('qzPaneManual');
+  if (pi) pi.style.display = m === 'interview' ? 'block' : 'none';
+  if (pm) pm.style.display = m === 'manual' ? 'block' : 'none';
+}
+
+function setQuizCritVal(critId, val, refreshSummary = false) {
+  if (!window._quizState) return;
+  const crit = (state.anime.criteria || []).find(c => c.id === critId);
+  const maxW = Number(crit?.weight) || 10;
+  const lbl = document.getElementById('qz_lbl_' + critId);
+  const num = document.getElementById('qz_num_' + critId);
+  if (val === null || val === '') {
+    delete window._quizState.scores[critId];
+    if (lbl) lbl.textContent = 'Auto IA';
+    if (num) num.value = '';
+  } else {
+    const n = Math.max(0, Math.min(maxW, +parseFloat(String(val).replace(',', '.')).toFixed(1)));
+    if (isNaN(n)) return;
+    window._quizState.scores[critId] = n;
+    if (lbl) lbl.textContent = fmt1(n) + '/' + maxW;
+    if (num) num.value = n;
+  }
+  if (refreshSummary) {
+    const scEl = document.getElementById('qzTotalLive');
+    if (scEl) scEl.textContent = fmt1(calcAnimeCriteriaScore({ criteriaScores: window._quizState.scores }).score) + '/100';
+  }
+}
+
+async function generateCustomAnimeQuestions() {
+  const name = document.getElementById('qz_name')?.value.trim();
+  if (!name) return toast("Entre d'abord le nom de l'animé.");
+  const btn = document.getElementById('qzGenQsBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Génération...'; }
+  const prompt = `Tu prépares un court entretien d'évaluation pour l'animé "${name}".
+Génère exactement 6 questions ouvertes ciblées (sans jamais demander de chiffre ou note) pour sonder le ressenti de l'utilisateur sur :
+1) Concept, univers, règles/pouvoirs, effet puzzle
+2) Construction narrative, binge-pacing et fin
+3) Protagoniste / duo central, cast secondaire et antagonistes
+4) Liens humains, loyauté, tensions amoureuses / romances
+5) Tension dramatique, frissons et profondeur psychologique/thèmes
+6) Identité visuelle/DA/mise en scène et univers sonore/OST/doublage
+Adapte les questions avec des repères précis de "${name}" sans spoiler majeur si possible.
+JSON strict: {"questions":[{"id":"q1","label":"1. ...","hint":"Critères couverts"}]}`;
+  try {
+    const raw = await callAnimeAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    if (Array.isArray(d.questions) && d.questions.length >= 4) {
+      window._quizState.questions = d.questions.slice(0, 6).map((q, i) => ({
+        id: q.id || ('q' + (i + 1)),
+        label: q.label || `Question ${i+1}`,
+        hint: q.hint || ''
+      }));
+      renderAnimeQuizPanes();
+      switchQuizMode('interview');
+      toast('Questions personnalisées prêtes !');
+    }
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = `${e('sparkle',12)}Questions ciblées IA`; }
+  }
+}
+
+async function runAnimeQuizAI() {
+  const name = document.getElementById('qz_name')?.value.trim();
+  if (!name) return toast('Entre le nom de l’animé.');
+  (window._quizState?.questions || []).forEach((q, idx) => {
+    const ta = document.getElementById('qz_ans_' + idx);
+    if (ta) window._quizState.answers[q.id] = ta.value.trim();
+  });
+  const interviewText = (window._quizState?.questions || [])
+    .map(q => `- ${q.label}\n  Réponse: "${window._quizState.answers[q.id] || '(non renseignée)'}"`)
+    .join('\n');
+
+  const crits = getActiveCriteria();
+  const btn = document.getElementById('qzRunBtn'), resBox = document.getElementById('qz_result');
+  if (btn) { btn.disabled = true; btn.textContent = 'Notation IA...'; }
+  if (resBox) resBox.innerHTML = '<div class="muted">L’IA traduit ton ressenti au dixième, vérifie les 8 référentiels et situe l’animé...</div>';
+
+  const partialTxt = crits.map(c => {
+    const given = window._quizState?.scores?.[c.id];
+    return `- id="${c.id}" | "${c.label}" (note max STRICTEMENT sur ${c.weight}) | Définition: ${c.question} | Saisie manuelle: ${given !== undefined ? given + '/' + c.weight : 'aucune (à évaluer au dixième 0.1)'}`;
+  }).join('\n');
+  const refsTxt = ANIME_CALIBRATION_REFS.map(r => `${r.name}: ${r.score}/100`).join(' | ');
+  const userRankingTxt = [...state.anime.seen]
+    .filter(x => x.score)
+    .sort((a,b) => (b.score||0) - (a.score||0))
+    .slice(0, 12)
+    .map(x => `${x.name} (${x.score})`)
+    .join(', ');
+  const rulesTxt = Object.entries(state.anime.tierRules || {}).map(([k,r]) => `${k}: ${r.min}-${r.max}`).join(' | ');
+  const custom = (state.anime.aiConfig?.customPrompt || '').trim();
+
+  const prompt = `Évalue l'animé "${name}" selon ma grille exacte sur 100 points au dixième (0,1).
+BARÈME D'ÉTALONNAGE STRICT (ramené sur 10, à adapter proportionnellement pour /12 et /9) :
+- 9,5 à 10 : Chef-d'œuvre absolu / référence intouchable
+- 8,5 à 9,4 : Exceptionnel / très grande maîtrise avec infimes réserves
+- 7,5 à 8,4 : Très bon / solide mais défauts ou limites notables
+- 6,5 à 7,4 : Correct / sympa sans plus, classique ou inégal
+- < 6,5 : Décevant, pénible ou raté
+
+MES RÉFÉRENTIELS DE CALIBRATION : ${refsTxt}
+MON CLASSEMENT ACTUEL : ${userRankingTxt}
+SEUILS TIERS : ${rulesTxt}
+${custom ? 'CONSIGNES PERMANENTES UTILISATEUR : ' + custom : ''}
+
+RÉPONSES LIBRES DE L'UTILISATEUR AUX QUESTIONS OUVERTES :
+${interviewText}
+
+CRITÈRES À NOTER AU DIXIÈME (respecer le max de chaque critère) :
+${partialTxt}
+
+Consignes de sortie :
+1. Traduis chaque nuance du ressenti en note au dixième (ex: 8.7, 10.6, 8.2).
+2. Justifie brièvement CHAQUE critère (1 phrase courte) en citant explicitement les arguments de l'utilisateur.
+3. Retourne UNIQUEMENT un JSON strict :
+{"scores":{${crits.map(c=>`"${c.id}":${+(c.weight*0.85).toFixed(1)}`).join(',')}},"justifications":{${crits.map(c=>`"${c.id}":"..."`).join(',')}},"recommendedTier":"S","advice":"Bilan en 1-2 phrases expliquant le tier conseillé"}`;
+
+  try {
+    const raw = await callAnimeAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    crits.forEach(c => {
+      const s = parseFloat(d.scores?.[c.id]);
+      if (!isNaN(s)) setQuizCritVal(c.id, Math.max(0, Math.min(c.weight, +s.toFixed(1))));
+      if (d.justifications?.[c.id]) window._quizState.justifications[c.id] = String(d.justifications[c.id]);
+    });
+    renderAnimeQuizPanes();
+    const calc = calcAnimeCriteriaScore({ criteriaScores: window._quizState.scores });
+    const expTier = ['S+','S','A','B','C'].includes(d.recommendedTier) ? d.recommendedTier : getExpectedTierForScore(calc.score);
+    const rankPos = computeAnimeRankingContext(name, calc.score);
+    window._quizState.aiRecTier = expTier;
+    window._quizState.aiAdvice = d.advice || '';
+    if (resBox) {
+      resBox.innerHTML = `<div class="card" style="background:var(--surface-2);padding:10px;">
+        <div class="card-row" style="margin-bottom:4px;">
+          <strong>Score calculé : <span id="qzTotalLive" style="color:var(--pastel-mint);">${fmt1(calc.score)}/100</span></strong>
+          <select id="qz_tier" style="width:auto;padding:4px 8px;font-weight:800;">
+            ${TIER_META.map(t=>`<option value="${t.key}" ${expTier===t.key?'selected':''}>Tier ${t.key}</option>`).join('')}
+          </select>
+        </div>
+        <div style="font-size:0.75rem;color:var(--pastel-sky);font-weight:700;margin-bottom:5px;">Classement : ${esc(rankPos)}</div>
+        <div class="muted" style="font-size:0.73rem;margin-bottom:6px;">${esc(d.advice || '')}</div>
+        <div style="max-height:140px;overflow-y:auto;border-top:1px solid var(--border);padding-top:6px;">
+          ${crits.map(c => {
+            const v = window._quizState.scores[c.id];
+            const j = window._quizState.justifications[c.id];
+            return `<div style="font-size:0.72rem;margin-bottom:4px;"><strong class="tnum">${esc(c.label)} (${fmt1(v)}/${c.weight}) :</strong> <span class="muted">${esc(j||'—')}</span></div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+    toast(`Score calculé : ${fmt1(calc.score)}/100 (Tier ${expTier})`);
+  } catch (err) {
+    if (resBox) resBox.innerHTML = `<div style="color:var(--danger);font-size:0.78rem;">${esc(err.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = `${e('sparkle',14)}Recalculer (IA)`; }
+  }
+}
+
+function saveAnimeFromQuiz() {
+  const name = document.getElementById('qz_name')?.value.trim();
+  if (!name) return toast('Nom requis');
+  const status = document.getElementById('qz_status')?.value || 'Terminé';
+  (window._quizState?.questions || []).forEach((q, idx) => {
+    const ta = document.getElementById('qz_ans_' + idx);
+    if (ta) window._quizState.answers[q.id] = ta.value.trim();
+  });
+  const scores = { ...(window._quizState?.scores || {}) };
+  const justifications = { ...(window._quizState?.justifications || {}) };
+  const interviewAnswers = { ...(window._quizState?.answers || {}) };
+  const calc = calcAnimeCriteriaScore({ criteriaScores: scores });
+  const chosenTier = document.getElementById('qz_tier')?.value || window._quizState?.aiRecTier || (calc.hasCriteria ? getExpectedTierForScore(calc.score) : 'Non Noté');
+  const now = new Date(), defD = `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getFullYear()).slice(-2)}`;
+
+  if (window._quizState?.editId) {
+    const a = state.anime.seen.find(x => x.id === window._quizState.editId);
+    if (a) {
+      a.name = name; a.status = status; a.criteriaScores = scores; a.justifications = justifications; a.interviewAnswers = interviewAnswers;
+      if (calc.hasCriteria) a.score = calc.score;
+      if (chosenTier) a.tier = chosenTier;
+      if (window._quizState?.aiAdvice) a.aiAdvice = { suggestedTier: chosenTier, reason: window._quizState.aiAdvice, scoreAtAdvice: a.score, ts: Date.now() };
+    }
+  } else {
+    const maxOrd = state.anime.seen.reduce((m,b)=>Math.max(m,b.order||0),0);
+    state.anime.seen.push({
+      id:'s_'+Date.now(), order:maxOrd+1, name, date:defD,
+      tier: chosenTier, score: calc.hasCriteria ? calc.score : 80,
+      status, ep:0, criteriaScores: scores, justifications, interviewAnswers
+    });
+    if (window._quizState?.fromWatchId) {
+      state.anime.watchlist = state.anime.watchlist.filter(w => w.id !== window._quizState.fromWatchId);
+    }
+  }
+  saveState(); closeModal(); switchAnimeSub('ranking'); toast(`${name} enregistré (${fmt1(calc.score)}/100) !`);
+}
+
+/* === 4.2 SERIESGRAPH INTERNE & CHARTS IMDB === */
+function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
+  if (!sgData) return '<div class="muted">Aucune donnée chargée.</div>';
+  const seasons = Array.isArray(sgData.seasons) ? sgData.seasons : [];
+  const flatEps = [];
+  seasons.forEach(s => (s.episodes||[]).forEach(ep => {
+    if (typeof ep.rating === 'number') flatEps.push({ label:`S${s.season}E${ep.ep}`, rating:ep.rating, title:ep.title, votes:ep.votes });
+  }));
+
+  const kpis = `<div class="kpi-3" style="margin-bottom:10px;">
+    <div class="kpi"><div class="lbl">IMDb</div><div class="val tnum" style="color:var(--pastel-amber);">${sgData.imdbScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.imdbVotes?`<div class="sub tnum">${sgData.imdbVotes.toLocaleString('fr-FR')} votes</div>`:''}</div>
+    <div class="kpi"><div class="lbl">MyAnimeList</div><div class="val tnum" style="color:var(--pastel-sky);">${sgData.malScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.anilistScore?`<div class="sub tnum">AniList ${sgData.anilistScore}%</div>`:''}</div>
+    <div class="kpi"><div class="lbl">Ma Note</div><div class="val tnum" style="color:var(--pastel-mint);">${userScore!==null&&userScore!==undefined?fmt1(userScore):'—'}<span style="font-size:0.7rem;">/100</span></div><div class="sub">${esc(sgData.sourceLabel||'')}</div></div>
+  </div>`;
+
+  let curveHtml = '';
+  if (flatEps.length >= 2) {
+    const W = 560, H = 138, pL = 32, pR = 12, pT = 14, pB = 22;
+    const vals = flatEps.map(e => e.rating);
+    const minV = Math.max(4, Math.floor(Math.min(...vals) * 2) / 2 - 0.5);
+    const maxV = Math.min(10, Math.ceil(Math.max(...vals) * 2) / 2 + 0.2);
+    const range = (maxV - minV) || 1;
+    const pts = flatEps.map((e, i) => {
+      const x = pL + (i / (flatEps.length - 1)) * (W - pL - pR);
+      const y = pT + ((maxV - e.rating) / range) * (H - pT - pB);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const bestEp = flatEps.reduce((a,b) => b.rating > a.rating ? b : a, flatEps[0]);
+    curveHtml = `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+      <div class="card-row" style="margin-bottom:6px;font-size:0.75rem;">
+        <strong>Courbe des épisodes (${flatEps.length} ép.)</strong>
+        <span class="muted">Pic : <strong style="color:var(--pastel-mint);">${bestEp.label} (${bestEp.rating}/10)</strong></span>
+      </div>
+      <div class="svg-box"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+        <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="var(--border)" stroke-dasharray="3,3"/>
+        <line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="var(--border)"/>
+        <text x="${pL-4}" y="${pT+4}" text-anchor="end" fill="var(--muted)" font-size="9">${maxV.toFixed(1)}</text>
+        <text x="${pL-4}" y="${H-pB+3}" text-anchor="end" fill="var(--muted)" font-size="9">${minV.toFixed(1)}</text>
+        <polyline fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linejoin="round" points="${pts.join(' ')}"/>
+        ${flatEps.length <= 60 ? flatEps.map((e,i) => {
+          const [cx, cy] = pts[i].split(',');
+          const col = e.rating >= 9 ? '#10b981' : e.rating >= 8 ? '#38bdf8' : e.rating >= 7 ? '#fbbf24' : '#f43f5e';
+          return `<circle cx="${cx}" cy="${cy}" r="3" fill="${col}"><title>${esc(e.label + ' — ' + e.title + ' : ' + e.rating + '/10')}</title></circle>`;
+        }).join('') : ''}
+      </svg></div>
+    </div>`;
+  }
+
+  const gridHtml = seasons.length ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+    <div class="card-row" style="margin-bottom:8px;font-size:0.75rem;">
+      <strong>SeriesGraph par Saison × Épisode</strong>
+      <span class="muted">Tape un épisode</span>
+    </div>
+    <div id="sgEpInfo_${uid}" class="muted" style="font-size:0.75rem;margin-bottom:8px;min-height:18px;">Légende : <span style="color:#6ee7b7;">9.0+</span> · <span style="color:#7dd3fc;">8.0–8.9</span> · <span style="color:#fde68a;">7.0–7.9</span> · <span style="color:#fda4af;">&lt;7.0</span></div>
+    <div class="sg-wrap">
+      ${seasons.map(s => `<div class="sg-season">
+        <div class="sg-slbl">S${s.season}</div>
+        <div class="sg-eps">
+          ${(s.episodes||[]).map(ep => {
+            const cls = sgToneClass(ep.rating);
+            const infoTxt = `S${s.season}E${ep.ep} — ${ep.title} : ${ep.rating!==null?ep.rating+'/10':'—'}${ep.votes?' ('+ep.votes.toLocaleString('fr-FR')+' votes)':''}`;
+            return `<button type="button" class="sg-cell ${cls}" data-info="${esc(infoTxt)}" onclick="document.getElementById('sgEpInfo_${uid}').textContent=this.dataset.info">
+              <span class="epn">E${ep.ep}</span>
+              <span class="epv">${ep.rating!==null?ep.rating.toFixed(1):'—'}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>` : `<div class="card" style="background:var(--bg);font-size:0.78rem;margin-bottom:10px;">Notes détaillées par épisode indisponibles pour ce titre (film ou fiche sans notes par épisode sur IMDb/TVMaze). Notes globales IMDb/MAL affichées ci-dessus.</div>`;
+
+  const links = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+    ${sgData.imdbUrl ? `<a href="${esc(sgData.imdbUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page IMDb</a>` : ''}
+    ${sgData.seriesGraphUrl ? `<a href="${esc(sgData.seriesGraphUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('chart',12)}SeriesGraph.com</a>` : ''}
+  </div>`;
+
+  return kpis + curveHtml + gridHtml + links;
+}
+
+let sgSelectedQuery = '';
+function renderAnimeSeriesGraphTab(el, hdr, seen) {
+  if (!sgSelectedQuery) sgSelectedQuery = seen[0]?.name || 'Attaque des Titans';
+  const cachedItems = seen.map(a => ({ a, sg: getCachedSeriesGraph(a.name) })).filter(x => x.sg?.imdbScore || x.sg?.malScore);
+
+  const compLabels = cachedItems.slice(0, 10).map(x => x.a.name.slice(0, 10));
+  const compMine = cachedItems.slice(0, 10).map(x => Number(x.a.score) || 0);
+  const compImdb = cachedItems.slice(0, 10).map(x => Math.round((x.sg.imdbScore || x.sg.malScore || 0) * 10));
+
+  const selectorCard = `<div class="card">
+    <div class="card-row" style="margin-bottom:8px;">
+      <strong>Explorateur SeriesGraph & IMDb</strong>
+      <button class="btn btn-ghost btn-sm" id="sgBatchBtn" onclick="batchLoadTopImdb()">Charger top S+ / S</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <select style="flex:1;min-width:160px;" onchange="if(this.value){sgSelectedQuery=this.value;loadMainSeriesGraph(this.value);}">
+        <option value="">Choisir dans ma liste...</option>
+        ${seen.map(a => `<option value="${esc(a.name)}" ${normalizeStr(sgSelectedQuery)===normalizeStr(a.name)?'selected':''}>${esc(a.name)} (${a.tier})</option>`).join('')}
+        ${state.anime.watchlist.map(w => `<option value="${esc(w.name)}" ${normalizeStr(sgSelectedQuery)===normalizeStr(w.name)?'selected':''}>À voir : ${esc(w.name)}</option>`).join('')}
+      </select>
+      <input id="sgFreeSearch" style="flex:1;min-width:140px;" value="${esc(sgSelectedQuery)}" placeholder="Ou taper un animé...">
+      <button class="btn btn-accent btn-sm" onclick="const v=document.getElementById('sgFreeSearch').value.trim();if(v){sgSelectedQuery=v;loadMainSeriesGraph(v,true);}">Afficher</button>
+    </div>
+    <div id="sgMainViewport"></div>
+  </div>`;
+
+  const globalChartCard = `<div class="card">
+    <div class="card-row" style="margin-bottom:8px;">
+      <strong>Comparatif : Ma Note (/100) vs IMDb (×10)</strong>
+      <span class="pill tnum">${cachedItems.length} synchronisé(s)</span>
+    </div>
+    ${cachedItems.length
+      ? `${svgBarChart(compLabels, compMine, compImdb, 'var(--pastel-mint)', 'var(--pastel-amber)')}
+         <div class="muted" style="font-size:0.72rem;margin-top:4px;">Menthe = Ma note /100 · Ambre = IMDb (ou MAL) ramené sur 100.</div>`
+      : `<div class="muted" style="font-size:0.78rem;">Clique sur <strong>Charger top S+ / S</strong> ou ouvre quelques fiches d’animés pour comparer tes notes avec IMDb.</div>`}
+  </div>`;
+
+  el.innerHTML = hdr + selectorCard + globalChartCard;
+  const cached = getCachedSeriesGraph(sgSelectedQuery);
+  const vp = document.getElementById('sgMainViewport');
+  if (vp) {
+    if (cached) {
+      const rec = findAnimeRecordByName(sgSelectedQuery);
+      vp.innerHTML = buildSeriesGraphVisual(cached, rec?.score ?? null, 'tab');
+    } else {
+      loadMainSeriesGraph(sgSelectedQuery);
+    }
+  }
+}
+
+async function loadMainSeriesGraph(title, force = false) {
+  const vp = document.getElementById('sgMainViewport');
+  if (vp) vp.innerHTML = '<div class="muted" style="padding:10px 0;">Récupération des notes IMDb / SeriesGraph & épisodes...</div>';
+  try {
+    const data = await fetchSeriesGraphData(title, force);
+    const vpNow = document.getElementById('sgMainViewport');
+    if (vpNow && subTabs.anime === 'seriesgraph') {
+      const rec = findAnimeRecordByName(title);
+      vpNow.innerHTML = buildSeriesGraphVisual(data, rec?.score ?? null, 'tab');
+    }
+  } catch (err) {
+    const vpNow = document.getElementById('sgMainViewport');
+    if (vpNow) vpNow.innerHTML = `<div style="color:var(--danger);font-size:0.8rem;">${esc(err.message)}</div>`;
+  }
+}
+
+async function batchLoadTopImdb() {
+  const btn = document.getElementById('sgBatchBtn');
+  const targets = state.anime.seen.filter(a => (a.tier==='S+' || a.tier==='S') && !getCachedSeriesGraph(a.name)).slice(0, 8);
+  if (!targets.length) {
+    toast('Tes S+ / S prioritaires sont déjà en cache !');
+    renderAnime(); return;
+  }
+  for (let i = 0; i < targets.length; i++) {
+    if (btn) { btn.disabled = true; btn.textContent = `${i+1}/${targets.length}...`; }
+    try { await fetchSeriesGraphData(targets[i].name); } catch {}
+  }
+  toast('Comparatif IMDb mis à jour !');
+  renderAnime();
+}
+
+/* === 4.3 FICHE IDENTITAIRE + VOUS POURRIEZ AIMER === */
+async function openAnimeIdentity(encodedTitle, seenId = '') {
+  const title = decodeURIComponent(encodedTitle);
+  const seenObj = seenId ? state.anime.seen.find(x => x.id === seenId) : findAnimeRecordByName(title);
+  const watchObj = state.anime.watchlist.find(w => normalizeStr(w.name) === normalizeStr(title));
+  const cached = getCachedSeriesGraph(title);
+
+  const renderSheet = (sg, errMsg = '') => {
+    const genres = (sg?.genres || []).slice(0, 4).join(' · ');
+    const posterHtml = sg?.cover
+      ? `<img class="fiche-poster" src="${esc(sg.cover)}" alt="${esc(title)}" data-fb="${esc(title)}" referrerpolicy="no-referrer" onerror="const d=document.createElement('div');d.className='fiche-poster';d.textContent=this.dataset.fb;this.replaceWith(d);">`
+      : `<div class="fiche-poster">${esc(title)}</div>`;
+    const crits = getActiveCriteria();
+    const critBars = seenObj && seenObj.criteriaScores
+      ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+          <div class="card-row" style="margin-bottom:6px;"><strong>Détail de tes critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
+          <div class="grid-2" style="gap:6px;">
+            ${crits.map(c => {
+              const v = seenObj.criteriaScores[c.id];
+              return v !== undefined ? `<div style="font-size:0.74rem;display:flex;justify-content:space-between;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div>` : '';
+            }).join('')}
+          </div>
+        </div>` : '';
+
+    const simHtml = sg?.similar?.length
+      ? `<div class="section-lbl">Vous pourriez aimer (similaires)</div>
+         <div class="sim-strip">
+           ${sg.similar.filter(s => !findAnimeRecordByName(s.title)).slice(0, 8).map(s => {
+             const inWl = state.anime.watchlist.some(w => normalizeStr(w.name) === normalizeStr(s.title));
+             return `<div class="sim-card">
+               ${s.cover ? `<img class="sim-img" src="${esc(s.cover)}" alt="${esc(s.title)}" referrerpolicy="no-referrer" onerror="const d=document.createElement('div');d.className='sim-img';d.textContent='Animé';this.replaceWith(d);">` : `<div class="sim-img">Animé</div>`}
+               <div class="anime-tap" style="font-weight:800;font-size:0.75rem;line-height:1.25;" onclick="openAnimeIdentity('${encodeURIComponent(s.title)}')">${esc(s.title)}</div>
+               <div class="muted tnum" style="font-size:0.68rem;">${s.score ? s.score + '% AniList' : 'Recommandé'}</div>
+               <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" style="width:100%;" onclick="addWatchFromSuggestion('${encodeURIComponent(s.title)}')">${inWl?'Dans À voir':'+ À voir'}</button>
+             </div>`;
+           }).join('') || '<div class="muted" style="font-size:0.76rem;">Tu as déjà vu la majorité des titres similaires !</div>'}
+         </div>` : '';
+
+    const actionsHtml = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      ${seenObj
+        ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openAnimeQuizModal('${seenObj.id}')">${e('sparkle',13)}Quiz IA</button>
+           <button class="btn btn-ghost btn-sm" onclick="closeModal();openEditAnimeModal('${seenObj.id}')">Éditer fiche</button>`
+        : `<button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(title)}')">${watchObj?'Déjà dans À voir':'+ Ajouter à À voir'}</button>
+           <button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal(decodeURIComponent('${encodeURIComponent(title)}'),'${watchObj?.id||''}')">Noter (Quiz IA)</button>`}
+      <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encodeURIComponent(title)}',true)">Actualiser IMDb</button>
+    </div>`;
+
+    const mm = seenObj ? checkTierMismatch(seenObj) : null;
+    return `
+      <div class="fiche-hero">
+        ${posterHtml}
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:1.05rem;font-weight:900;line-height:1.2;">${esc(sg?.title || title)}</div>
+          ${sg?.titleEn && sg.titleEn !== sg.title ? `<div class="muted" style="font-size:0.75rem;margin-top:2px;">${esc(sg.titleEn)}</div>` : ''}
+          <div class="muted tnum" style="font-size:0.73rem;margin-top:5px;">
+            ${[sg?.year, sg?.studio, sg?.episodesCount ? sg.episodesCount + ' ép.' : null].filter(Boolean).join(' · ') || 'Chargement métadonnées...'}
+          </div>
+          ${genres ? `<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(genres)}</div>` : ''}
+          ${seenObj ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;">
+            <span class="pill">Tier ${esc(seenObj.tier)} · ${seenObj.score!==null&&seenObj.score!==undefined?fmt1(seenObj.score):'—'}/100</span>
+            ${stBadge(seenObj.status)}
+          </div>` : ''}
+        </div>
+      </div>
+      ${actionsHtml}
+      ${mm ? renderMismatchBanner(seenObj, mm) : ''}
+      ${sg?.synopsis ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.5;margin-bottom:10px;max-height:120px;overflow-y:auto;">${esc(sg.synopsis)}</div>` : ''}
+      ${critBars}
+      ${sg ? buildSeriesGraphVisual(sg, seenObj?.score ?? null, 'fiche') : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;margin-bottom:8px;">${esc(errMsg)}</div>` : `<div class="muted" style="padding:12px 0;">Chargement du SeriesGraph & des notes IMDb...</div>`)}
+      ${simHtml}`;
+  };
+
+  openModal('Fiche · ' + title, `<div id="ficheBodyWrap">${renderSheet(cached)}</div>`, 'film');
+  if (!cached) loadIdentitySG(encodeURIComponent(title), false, renderSheet);
+}
+
+async function loadIdentitySG(encodedTitle, force = false, customRender = null) {
+  const title = decodeURIComponent(encodedTitle);
+  const wrap = document.getElementById('ficheBodyWrap');
+  if (force && wrap) wrap.innerHTML = '<div class="muted" style="padding:14px 0;">Mise à jour IMDb / SeriesGraph...</div>';
+  try {
+    const sg = await fetchSeriesGraphData(title, force);
+    if (customRender && document.getElementById('ficheBodyWrap')) {
+      document.getElementById('ficheBodyWrap').innerHTML = customRender(sg);
+    } else if (document.getElementById('ficheBodyWrap')) {
+      openAnimeIdentity(encodedTitle);
+    }
+  } catch (err) {
+    if (customRender && document.getElementById('ficheBodyWrap')) {
+      document.getElementById('ficheBodyWrap').innerHTML = customRender(null, err.message);
+    } else toast(err.message);
+  }
+}
+
+/* === 4.4 À VOIR NUMÉROTÉE & VOUS POURRIEZ AIMER GLOBAL === */
+function normalizeWatchlistPriorities() {
+  state.anime.watchlist.sort((a,b) => (Number(a.priority)||9999) - (Number(b.priority)||9999));
+  state.anime.watchlist.forEach((w, i) => { w.priority = i + 1; });
+}
+function setWatchPriority(id, newPrio) {
+  const n = Math.max(1, parseInt(newPrio, 10) || 1);
+  const idx = state.anime.watchlist.findIndex(w => w.id === id);
+  if (idx < 0) return;
+  const [item] = state.anime.watchlist.splice(idx, 1);
+  const targetIdx = Math.min(state.anime.watchlist.length, n - 1);
+  state.anime.watchlist.splice(targetIdx, 0, item);
+  normalizeWatchlistPriorities();
+  saveState(); renderAnime();
+}
+function moveWatchPriority(id, dir) {
+  const idx = state.anime.watchlist.findIndex(w => w.id === id);
+  const target = idx + dir;
+  if (idx < 0 || target < 0 || target >= state.anime.watchlist.length) return;
+  [state.anime.watchlist[idx], state.anime.watchlist[target]] = [state.anime.watchlist[target], state.anime.watchlist[idx]];
+  normalizeWatchlistPriorities();
+  saveState(); renderAnime();
+}
+function addWatchFromSuggestion(encodedTitle, platform = 'Crunchyroll / Streaming') {
+  const title = decodeURIComponent(encodedTitle).trim();
+  if (!title) return;
+  if (state.anime.watchlist.some(w => normalizeStr(w.name) === normalizeStr(title))) return toast('Déjà dans ta liste À voir');
+  const maxP = state.anime.watchlist.reduce((m,w) => Math.max(m, Number(w.priority)||0), 0);
+  state.anime.watchlist.push({ id:'w_'+Date.now(), priority:maxP+1, name:title, platforms:[platform] });
+  saveState(); renderAnime(); toast(`#${maxP+1} ${title} ajouté à À voir !`);
+}
+
+async function generateGlobalAnimeRecs() {
+  const btn = document.getElementById('globalRecBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Analyse des goûts...'; }
+  const favs = state.anime.seen.filter(a => a.tier === 'S+' || a.tier === 'S').sort((a,b)=>(b.score||0)-(a.score||0)).slice(0, 10);
+  const seenNames = state.anime.seen.map(a => a.name).join(', ');
+  const wlNames = state.anime.watchlist.map(w => w.name).join(', ');
+  const topCrits = [...getActiveCriteria()].sort((a,b)=>b.weight-a.weight).slice(0,4).map(c=>c.label).join(', ');
+  const custom = (state.anime.aiConfig?.customPrompt || '').trim();
+
+  const prompt = `Top animés S+/S de l'utilisateur: ${favs.map(a=>`${a.name} (${a.score}/100)`).join(', ')}.
+Critères les plus pondérés: ${topCrits}.
+Animés déjà vus (À EXCLURE absolument): ${seenNames}.
+Déjà dans À voir (éviter doublons): ${wlNames}.
+${custom ? 'Consignes utilisateur: ' + custom : ''}
+Propose 6 animés pertinents pour "Vous pourriez aimer".
+JSON strict: {"recs":[{"title":"Nom exact connu","reason":"Pourquoi il va adorer en 12-18 mots","platform":"Crunchyroll ou Netflix ou ADN","match":"96%"}]}`;
+  try {
+    const raw = await callAnimeAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    const seenSet = new Set(state.anime.seen.map(a => normalizeStr(a.name)));
+    state.anime.globalRecs = (d.recs || []).filter(r => r.title && !seenSet.has(normalizeStr(r.title)));
+    saveState(); renderAnime(); toast('Recommandations mises à jour !');
+  } catch (err) {
+    toast(err.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Générer recos IA'; }
+  }
+}
+
+function renderAnimeWatchlistTab(el, hdr, q) {
+  normalizeWatchlistPriorities();
+  const wl = state.anime.watchlist.filter(w => w.name.toLowerCase().includes(q));
+  const recs = state.anime.globalRecs || [];
+
+  const cachedSim = [];
+  state.anime.seen.filter(a=>a.tier==='S+'||a.tier==='S').forEach(a => {
+    const sg = getCachedSeriesGraph(a.name);
+    (sg?.similar || []).forEach(s => {
+      if (!findAnimeRecordByName(s.title) && !cachedSim.some(x=>normalizeStr(x.title)===normalizeStr(s.title))) {
+        cachedSim.push({ title:s.title, reason:`Similaire à ${a.name} (${a.tier})`, score:s.score });
+      }
+    });
+  });
+
+  const recsCard = `<div class="card">
+    <div class="card-row" style="margin-bottom:8px;">
+      <div><strong>Vous pourriez aimer</strong><div class="muted" style="font-size:0.72rem;">Basé sur tes Tiers S+ / S et tes critères</div></div>
+      <button class="btn btn-accent btn-sm" id="globalRecBtn" onclick="generateGlobalAnimeRecs()">${e('sparkle',13)}Recos IA</button>
+    </div>
+    ${recs.length ? `<div class="sim-strip">
+      ${recs.map(r => {
+        const inWl = state.anime.watchlist.some(w => normalizeStr(w.name) === normalizeStr(r.title));
+        return `<div class="sim-card" style="min-width:190px;max-width:210px;">
+          <div>
+            <div class="anime-tap" style="font-weight:800;font-size:0.8rem;" onclick="openAnimeIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</div>
+            <div class="muted" style="font-size:0.7rem;margin-top:3px;">${esc(r.reason)}</div>
+          </div>
+          <div class="card-row" style="margin-top:6px;">
+            <span class="muted tnum" style="font-size:0.68rem;">${esc(r.match||'Match')} · ${esc(r.platform||'Streaming')}</span>
+            <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(r.title)}','${esc(r.platform||'Streaming')}')">${inWl?'Ajouté':'+ #N'}</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : cachedSim.length ? `<div class="sim-strip">
+      ${cachedSim.slice(0,8).map(r => `<div class="sim-card" style="min-width:175px;">
+        <div>
+          <div class="anime-tap" style="font-weight:800;font-size:0.78rem;" onclick="openAnimeIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</div>
+          <div class="muted" style="font-size:0.69rem;margin-top:2px;">${esc(r.reason)}</div>
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(r.title)}')">+ À voir</button>
+      </div>`).join('')}
+    </div>` : `<div class="muted" style="font-size:0.76rem;">Clique sur <strong>Recos IA</strong> pour obtenir une sélection personnalisée d'après tes animés favoris.</div>`}
+  </div>`;
+
+  const listHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div class="section-lbl" style="margin:0;">Liste À voir priorisée (${wl.length})</div>
+    <button class="btn btn-accent btn-sm" onclick="openAddWatchModal()">+ À regarder</button>
+  </div>` +
+  wl.map(w => {
+    const sg = getCachedSeriesGraph(w.name);
+    return `<div class="card" style="padding:10px 12px;">
+      <div class="card-row">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+          <input class="prio-inp" type="number" min="1" value="${w.priority}" title="Ordre de priorité" onchange="setWatchPriority('${w.id}',this.value)">
+          <div style="min-width:0;">
+            <strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(w.name)}')">${esc(w.name)}</strong>
+            <div class="muted tnum" style="font-size:0.73rem;">${esc((w.platforms||[]).join(', '))}${sg?.imdbScore ? ' · IMDb ' + sg.imdbScore + '/10' : ''}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',-1)">▲</button>
+          <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',1)">▼</button>
+          <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal(decodeURIComponent('${encodeURIComponent(w.name)}'),'${w.id}')">✓ Vu</button>
+          <button class="btn btn-danger btn-sm" onclick="state.anime.watchlist=state.anime.watchlist.filter(x=>x.id!=='${w.id}');normalizeWatchlistPriorities();saveState();renderAnime();">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const ideasHtml = state.anime.ideas?.length ? `<div class="section-lbl">Idées rapides (${state.anime.ideas.length})</div>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:6px;">
+      ${state.anime.ideas.map(idItem => `<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:0.76rem;">
+        <span class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(idItem.name.replace(/\?/g,'').trim())}')">${esc(idItem.name)}</span>
+        <button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:0.68rem;" onclick="addWatchFromSuggestion('${encodeURIComponent(idItem.name.replace(/\?/g,'').trim())}');state.anime.ideas=state.anime.ideas.filter(x=>x.id!=='${idItem.id}');saveState();renderAnime();">+ #N</button>
+      </div>`).join('')}
+    </div>` : '';
+
+  el.innerHTML = hdr + recsCard + listHtml + ideasHtml;
+}
+
+/* === 4.5 RÉGLAGES & PERSONNALISATION ANIMÉS === */
+function renderAnimeSettingsTab(el, hdr) {
+  const ac = state.anime.aiConfig, rules = state.anime.tierRules, crits = state.anime.criteria, ui = state.anime.ui;
+  const weightSum = crits.filter(c=>c.enabled!==false).reduce((s,c)=>s+(Number(c.weight)||0), 0);
+
+  el.innerHTML = hdr + `
+    <div class="card">
+      <div class="section-lbl" style="margin-top:0;">Accès & Affichage</div>
+      <div class="fg"><label>Onglet ouvert par défaut dans Animés</label>
+        <select onchange="state.anime.ui.defaultSub=this.value;saveState();toast('Onglet par défaut mis à jour');">
+          <option value="tiers" ${ui.defaultSub==='tiers'?'selected':''}>Tiers</option>
+          <option value="ranking" ${ui.defaultSub==='ranking'?'selected':''}>Tableau & Quiz IA</option>
+          <option value="seriesgraph" ${ui.defaultSub==='seriesgraph'?'selected':''}>SeriesGraph & IMDb</option>
+          <option value="watchlist" ${ui.defaultSub==='watchlist'?'selected':''}>À voir & Recos</option>
+          <option value="history" ${ui.defaultSub==='history'?'selected':''}>Ordre</option>
+          <option value="pending" ${ui.defaultSub==='pending'?'selected':''}>Attentes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-lbl" style="margin-top:0;">IA Animés (2e clé optionnelle & Consignes)</div>
+      <div class="card-row" style="margin-bottom:8px;">
+        <div><strong>Utiliser une 2e clé API dédiée Animés</strong><div class="muted" style="font-size:0.72rem;">Sinon utilise la clé principale (ou le serveur Gemini)</div></div>
+        <button class="btn ${ac.useSeparateKey?'btn-accent':'btn-ghost'} btn-sm" onclick="state.anime.aiConfig.useSeparateKey=!state.anime.aiConfig.useSeparateKey;saveState();renderAnime();">${ac.useSeparateKey?'Activée':'Principale'}</button>
+      </div>
+      ${ac.useSeparateKey ? `<div class="grid-2" style="margin-bottom:8px;">
+        <div class="fg" style="margin:0;"><label>Fournisseur 2e clé</label><select onchange="state.anime.aiConfig.provider=this.value;saveState();"><option value="gemini" ${ac.provider==='gemini'?'selected':''}>Gemini</option><option value="groq" ${ac.provider==='groq'?'selected':''}>Groq</option><option value="openai" ${ac.provider==='openai'?'selected':''}>OpenAI</option></select></div>
+        <div class="fg" style="margin:0;"><label>2e clé API</label><input type="text" value="${esc(ac.key)}" placeholder="Colle la 2e clé..." oninput="state.anime.aiConfig.key=this.value.trim();saveState();"></div>
+      </div>` : ''}
+      <div class="fg"><label>Consignes permanentes au conseiller IA (tiers, préférences, goûts)</label>
+        <textarea rows="2" placeholder="Ex: Privilégie la cohérence du scénario et les fins marquantes ; ne surcote pas les shonen trop lents." oninput="state.anime.aiConfig.customPrompt=this.value;saveState();">${esc(ac.customPrompt||'')}</textarea>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="testAnimeAIKey()">Tester l'IA Animés</button>
+      <span id="animeAiTestOut" class="muted" style="margin-left:8px;"></span>
+    </div>
+
+    <div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div class="section-lbl" style="margin:0;">Seuils Min / Max par Tier</div>
+        <button class="btn btn-ghost btn-sm" onclick="resetAnimeTierRules()">Défaut</button>
+      </div>
+      ${['S+','S','A','B','C'].map(k => {
+        const r = rules[k] || { min:0, max:100 };
+        return `<div class="macro-cfg" style="grid-template-columns:70px 1fr 1fr;">
+          <strong>Tier ${k}</strong>
+          <div><span class="muted" style="font-size:0.68rem;">Min</span><input type="number" step="0.1" min="0" max="100" value="${r.min}" onchange="state.anime.tierRules['${k}'].min=parseFloat(this.value)||0;saveState();"></div>
+          <div><span class="muted" style="font-size:0.68rem;">Max</span><input type="number" step="0.1" min="0" max="100" value="${r.max}" onchange="state.anime.tierRules['${k}'].max=parseFloat(this.value)||0;saveState();"></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div class="section-lbl" style="margin:0;">Critères & Barème (Total actif : ${weightSum} pts)</div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-ghost btn-sm" onclick="resetAnimeCriteria()">Ma grille 100 pts</button>
+          <button class="btn btn-accent btn-sm" onclick="addAnimeCriterion()">+ Critère</button>
+        </div>
+      </div>
+      ${crits.map((c, i) => `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+          <input type="checkbox" style="width:auto;" ${c.enabled!==false?'checked':''} onchange="state.anime.criteria[${i}].enabled=this.checked;saveState();renderAnime();">
+          <input value="${esc(c.label)}" style="flex:1;font-weight:800;padding:5px 8px;" onchange="state.anime.criteria[${i}].label=this.value.trim()||'Critère';saveState();">
+          <input type="number" min="1" max="100" value="${c.weight}" style="width:64px;text-align:center;font-weight:800;padding:5px;" onchange="state.anime.criteria[${i}].weight=+this.value||1;saveState();renderAnime();">
+          ${crits.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="state.anime.criteria.splice(${i},1);saveState();renderAnime();">✕</button>` : ''}
+        </div>
+        <input value="${esc(c.question)}" placeholder="Définition / question..." style="font-size:0.76rem;padding:5px 8px;" onchange="state.anime.criteria[${i}].question=this.value;saveState();">
+      </div>`).join('')}
+    </div>`;
+}
+function resetAnimeTierRules() {
+  state.anime.tierRules = { 'S+':{min:92.0,max:100}, 'S':{min:85.0,max:91.9}, 'A':{min:78.0,max:84.9}, 'B':{min:70.0,max:77.9}, 'C':{min:0,max:69.9} };
+  saveState(); renderAnime(); toast('Seuils réinitialisés');
+}
+function resetAnimeCriteria() {
+  state.anime.criteria = JSON.parse(JSON.stringify(ANIME_CRITERIA_V2));
+  state.anime.criteriaVersion = 2;
+  saveState(); renderAnime(); toast('Grille 100 pts (10 critères) restaurée !');
+}
+function addAnimeCriterion() {
+  state.anime.criteria.push({ id:'cr_'+Date.now(), label:'Nouveau critère', weight:10, enabled:true, question:'Comment notes-tu ce critère ?' });
+  saveState(); renderAnime();
+}
+async function testAnimeAIKey() {
+  const out = document.getElementById('animeAiTestOut'); if (out) out.textContent = 'Test...';
+  try {
+    await callAnimeAI('Réponds strictement en JSON: {"ok":true}', { jsonMode:true });
+    if (out) { out.style.color = 'var(--pastel-mint)'; out.textContent = 'IA Animés opérationnelle !'; }
+  } catch (err) {
+    if (out) { out.style.color = 'var(--danger)'; out.textContent = err.message; }
+  }
+}
+
 function openEditAnimeModal(id) {
   const a=state.anime.seen.find(x=>x.id===id); if(!a) return;
-  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (indépendante)</label><input id="ea_s" type="number" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const v=parseInt(document.getElementById('ea_s').value);x.score=isNaN(v)?null:Math.max(0,Math.min(100,v));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();">OK</button></div>`);
+  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (au dixième)</label><input id="ea_s" type="number" step="0.1" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const v=parseFloat(String(document.getElementById('ea_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();">OK</button></div>`);
 }
 function openAddAnimeModal(prefill='', wId='') {
   const now=new Date(), defD=`${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getFullYear()).slice(-2)}`;
-  openModal('Ajouter un animé vu', `<div class="fg"><label>Nom</label><input id="aa_n" value="${esc(prefill)}"></div><div class="grid-2"><div class="fg"><label>Note /100</label><input id="aa_s" type="number" value="85"></div><div class="fg"><label>Tier</label><select id="aa_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Date</label><input id="aa_d" value="${defD}"></div><div class="fg"><label>Statut</label><select id="aa_st">${ANIME_STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('aa_n').value.trim();if(!n)return;const m=state.anime.seen.reduce((a,b)=>Math.max(a,b.order||0),0);state.anime.seen.push({id:'s_'+Date.now(),order:m+1,name:n,score:parseInt(document.getElementById('aa_s').value)||0,tier:document.getElementById('aa_t').value,date:document.getElementById('aa_d').value.trim(),status:document.getElementById('aa_st').value,ep:0});if('${wId}')state.anime.watchlist=state.anime.watchlist.filter(w=>w.id!=='${wId}');saveState();closeModal();renderAnime();">Ajouter</button>`);
+  openModal('Ajouter un animé vu', `<div class="fg"><label>Nom</label><input id="aa_n" value="${esc(prefill)}"></div><div class="grid-2"><div class="fg"><label>Note /100</label><input id="aa_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="aa_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Date</label><input id="aa_d" value="${defD}"></div><div class="fg"><label>Statut</label><select id="aa_st">${ANIME_STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div></div><div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('aa_n').value.trim();closeModal();openAnimeQuizModal(n,'${wId}')">${e('sparkle',13)}Quiz IA (Questions)</button><button class="btn btn-accent" onclick="const n=document.getElementById('aa_n').value.trim();if(!n)return;const m=state.anime.seen.reduce((a,b)=>Math.max(a,b.order||0),0);const v=parseFloat(String(document.getElementById('aa_s').value).replace(',','.'));state.anime.seen.push({id:'s_'+Date.now(),order:m+1,name:n,score:isNaN(v)?0:+v.toFixed(1),tier:document.getElementById('aa_t').value,date:document.getElementById('aa_d').value.trim(),status:document.getElementById('aa_st').value,ep:0});if('${wId}')state.anime.watchlist=state.anime.watchlist.filter(w=>w.id!=='${wId}');saveState();closeModal();renderAnime();">Ajouter</button></div>`);
 }
 function openAddWatchModal() {
-  openModal('À regarder', `<div class="fg"><label>Nom</label><input id="aw_n"></div><div class="fg"><label>Plateforme</label><input id="aw_p" value="Crunchyroll"></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('aw_n').value.trim();if(!n)return;state.anime.watchlist.push({id:'w_'+Date.now(),name:n,platforms:[document.getElementById('aw_p').value||'Streaming']});saveState();closeModal();renderAnime();">Ajouter</button>`);
+  const nextP = state.anime.watchlist.reduce((m,w)=>Math.max(m,Number(w.priority)||0),0) + 1;
+  openModal('À regarder', `<div class="fg"><label>Nom</label><input id="aw_n"></div><div class="grid-2"><div class="fg"><label>Priorité (#)</label><input id="aw_num" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Plateforme</label><input id="aw_p" value="Crunchyroll"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('aw_n').value.trim();if(!n)return;const id='w_'+Date.now();state.anime.watchlist.push({id,priority:parseInt(document.getElementById('aw_num').value)||${nextP},name:n,platforms:[document.getElementById('aw_p').value||'Streaming']});setWatchPriority(id,parseInt(document.getElementById('aw_num').value)||${nextP});closeModal();">Ajouter</button>`);
 }
 function copyAnimeList() {
-  const lines=['=== ANIMÉS ===']; TIER_META.forEach(t=>{const l=state.anime.seen.filter(a=>a.tier===t.key);if(!l.length)return;lines.push(`\n${t.label}`);l.forEach(a=>lines.push(`- ${a.name} (${a.score??'—'}/100 | ${a.status})`));});
+  const lines=['=== ANIMÉS ===']; TIER_META.forEach(t=>{const l=state.anime.seen.filter(a=>a.tier===t.key);if(!l.length)return;lines.push(`\n${t.label}`);l.forEach(a=>lines.push(`- ${a.name} (${fmt1(a.score)}/100 | ${a.status})`));});
   navigator.clipboard?.writeText(lines.join('\n')).then(()=>toast('Liste copiée !'));
+}
+
+/* === 4C. JEUX VIDÉO (TIERS, QUIZ IA, OLED FINDER, CAN I RUN IT) === */
+const GAME_STATUSES = ['Terminé', 'En cours', 'Multi / Régulier', 'En pause', 'Abandonné'];
+const GAME_MODES = ['Solo', 'Duo / Coop', 'PvP / Multi'];
+const GAME_INPUTS = ['Manette', 'Clavier / Souris', 'Les deux'];
+const GAME_OLED_TAGS = ['Maxé par OLED', 'Normal sur OLED'];
+
+function getActiveGameCriteria() {
+  return (state.games.criteria || []).filter(c => c.enabled !== false && Number(c.weight) > 0);
+}
+function calcGameCriteriaScore(g) {
+  const crits = getActiveGameCriteria();
+  if (!crits.length || !g?.criteriaScores) return { hasCriteria:false, score:g?.score ?? 0, filled:0, total:crits.length };
+  let filledWeight = 0, rawSum = 0, filled = 0;
+  crits.forEach(c => {
+    const w = Number(c.weight) || 10;
+    const v = parseFloat(g.criteriaScores[c.id]);
+    if (!isNaN(v)) {
+      filledWeight += w;
+      rawSum += Math.max(0, Math.min(w, v));
+      filled++;
+    }
+  });
+  if (!filled || !filledWeight) return { hasCriteria:false, score:g?.score ?? 0, filled:0, total:crits.length };
+  return { hasCriteria:true, score:+((rawSum / filledWeight) * 100).toFixed(1), filled, total:crits.length };
+}
+function getExpectedGameTier(score) {
+  const sc = Number(score);
+  if (isNaN(sc)) return 'Non Noté';
+  const rules = state.games.tierRules || {};
+  for (const k of ['S+','S','A','B','C']) {
+    const r = rules[k];
+    if (r && sc >= Number(r.min) && sc <= Number(r.max)) return k;
+  }
+  return sc >= Number(rules['S+']?.max ?? 100) ? 'S+' : 'C';
+}
+function checkGameTierMismatch(g) {
+  if (!g || g.tier === 'Non Noté' || g.score === null || g.score === undefined || g.score === '') return null;
+  const r = (state.games.tierRules || {})[g.tier];
+  if (!r) return null;
+  const sc = Number(g.score), mn = Number(r.min), mx = Number(r.max);
+  if (sc >= mn && sc <= mx) return null;
+  return { currentTier:g.tier, min:mn, max:mx, expectedTier:getExpectedGameTier(sc), dir: sc < mn ? `${fmt1(sc)} < min ${fmt1(mn)}` : `${fmt1(sc)} > max ${fmt1(mx)}` };
+}
+function findGameRecordByName(name) {
+  const n = normalizeStr(name || '');
+  return state.games.seen.find(g => normalizeStr(g.name) === n) || null;
+}
+function getCachedGameLookup(name) {
+  return (state.games.lookupCache || {})[normalizeStr(name || '')] || null;
+}
+function cacheGameLookup(key, data) {
+  if (!state.games.lookupCache) state.games.lookupCache = {};
+  const k = normalizeStr(key || data?.name || '');
+  if (!k) return;
+  state.games.lookupCache[k] = data;
+  const keys = Object.keys(state.games.lookupCache);
+  if (keys.length > 25) {
+    keys.sort((a,b) => (state.games.lookupCache[a]?.fetchedAt||0) - (state.games.lookupCache[b]?.fetchedAt||0));
+    while (keys.length > 25) delete state.games.lookupCache[keys.shift()];
+  }
+  saveState();
+}
+async function fetchGameLookup(title, force = false) {
+  const k = normalizeStr(title || '');
+  if (!k) throw new Error('Nom de jeu requis');
+  const ex = getCachedGameLookup(title);
+  if (!force && ex && (Date.now() - (ex.fetchedAt || 0) < 1000 * 60 * 60 * 12)) return ex;
+  const r = await fetch('/api/games/lookup?q=' + encodeURIComponent(title));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Jeu introuvable sur Steam');
+  cacheGameLookup(title, d);
+  return d;
+}
+
+async function callGameAI(promptText, opts = {}) {
+  const cfg = state.games.aiConfig || {};
+  const useSep = !!(cfg.useSeparateKey && (cfg.key || '').trim());
+  const prov = useSep ? (cfg.provider || 'gemini') : (state.settings.aiProvider || 'gemini');
+  const key = useSep ? cfg.key.trim() : (state.settings.aiKey || '').trim();
+  if (prov === 'gemini') {
+    try {
+      const resp = await fetch('/api/games/ai', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({ prompt:promptText, systemInstruction:opts.system || '', jsonMode:opts.jsonMode !== false, customApiKey:useSep ? key : (key || undefined) })
+      });
+      const j = await resp.json().catch(() => ({}));
+      if (resp.ok && j.text) return j.text;
+      if (!key) throw new Error(j.error || `Erreur serveur IA (${resp.status})`);
+    } catch (err) {
+      if (!key) throw err;
+    }
+    const prevKey = state.settings.aiKey, prevProv = state.settings.aiProvider;
+    try { state.settings.aiKey = key; state.settings.aiProvider = 'gemini'; return await callOnlineAI(promptText, null, opts.jsonMode !== false, { system:opts.system }); }
+    finally { state.settings.aiKey = prevKey; state.settings.aiProvider = prevProv; }
+  } else {
+    if (!key) throw new Error('Clé API manquante pour le fournisseur Jeux.');
+    const prevKey = state.settings.aiKey, prevProv = state.settings.aiProvider;
+    try { state.settings.aiKey = key; state.settings.aiProvider = prov; return await callOnlineAI(promptText, null, opts.jsonMode !== false, { system:opts.system }); }
+    finally { state.settings.aiKey = prevKey; state.settings.aiProvider = prevProv; }
+  }
+}
+
+function switchGamesSub(sub) {
+  subTabs.games = sub;
+  document.querySelectorAll('#gamesSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  renderGames();
+}
+
+function renderGamesHeader(seen) {
+  const avg = seen.length ? fmt1(seen.reduce((s,g)=>s+(Number(g.score)||0),0)/seen.length) : '—';
+  const mmCount = seen.filter(g => !!checkGameTierMismatch(g)).length;
+  return `<div class="kpi-3">
+      <div class="kpi"><div class="lbl">Jeux notés</div><div class="val tnum">${seen.length}</div></div>
+      <div class="kpi"><div class="lbl">Moyenne</div><div class="val tnum" style="color:var(--pastel-sky);">${avg}<span style="font-size:0.7rem;">/100</span></div></div>
+      <div class="kpi"><div class="lbl">À faire</div><div class="val tnum" style="color:var(--pastel-mint);">${state.games.backlog.length}</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <input type="text" style="flex:1;min-width:160px;" value="${esc(gameSearch)}" placeholder="Chercher un jeu..." oninput="gameSearch=this.value;renderGames()">
+      <button class="btn btn-accent btn-sm" onclick="openGameQuizModal()">${e('sparkle',13)}Quiz IA</button>
+      <button class="btn btn-ghost btn-sm" onclick="openAddGameModal()">+ Jeu</button>
+    </div>
+    ${mmCount ? `<div class="mismatch-note" style="margin-top:0;margin-bottom:10px;">
+      <span><strong>${mmCount}</strong> jeu(x) hors seuil Min/Max de leur Tier</span>
+      <button class="btn btn-ghost btn-sm" onclick="state.games.ui.showMismatchOnly=true;switchGamesSub('ranking');">Voir & Conseils IA</button>
+    </div>` : ''}`;
+}
+
+function renderGames() {
+  syncChrome();
+  const sub = subTabs.games || 'tiers', el = document.getElementById('games-body'), seen = state.games.seen, q = gameSearch.toLowerCase();
+  const hdr = renderGamesHeader(seen);
+
+  if (sub === 'tiers') {
+    const rules = state.games.tierRules || {};
+    el.innerHTML = hdr + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(g=>g.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
+      TIER_META.map(t => {
+        const r = rules[t.key];
+        const l = seen.filter(g=>g.tier===t.key&&g.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
+        return `<div class="card">
+          <div class="card-row" style="margin-bottom:8px;">
+            <div><strong style="color:${t.color};">${t.label}</strong><span class="muted" style="font-size:0.71rem;">${r?` · Seuil ${fmt1(r.min)}–${fmt1(r.max)}`:''}</span></div>
+            <span class="pill tnum">${l.length}</span>
+          </div>
+          ${l.map(g => {
+            const mm = checkGameTierMismatch(g);
+            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
+              <div class="card-row">
+                <div style="min-width:0;flex:1;">
+                  <div class="anime-tap" style="font-weight:700;" onclick="openGameIdentity('${encodeURIComponent(g.name)}','${g.id}')">${esc(g.name)}</div>
+                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;">
+                    ${g.mode?`<span class="pill">${esc(g.mode)}</span>`:''}
+                    ${g.input?`<span class="pill">${esc(g.input)}</span>`:''}
+                    ${g.oled?`<span class="pill" style="color:var(--pastel-mint);">${esc(g.oled)}</span>`:''}
+                    <span class="muted" style="font-size:0.71rem;">${esc(g.status||'Terminé')}</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <button class="btn btn-ghost btn-sm" onclick="openGameQuizModal('${g.id}')">${e('sparkle',12)}</button>
+                  <button class="btn btn-ghost btn-sm tnum" onclick="openEditGameModal('${g.id}')"><strong>${fmt1(g.score)}</strong>/100</button>
+                </div>
+              </div>
+              ${renderGameMismatchBanner(g, mm)}
+            </div>`;
+          }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
+        </div>`;
+      }).join('');
+  } else if (sub === 'ranking') {
+    renderGamesRankingTab(el, hdr, seen, q);
+  } else if (sub === 'backlog') {
+    renderGamesBacklogTab(el, hdr, q);
+  } else if (sub === 'discover') {
+    renderGamesDiscoverTab(el, hdr);
+  } else if (sub === 'pc') {
+    renderGamesPcTab(el, hdr);
+  } else if (sub === 'settings') {
+    renderGamesSettingsTab(el, hdr);
+  }
+}
+
+function renderGameMismatchBanner(g, mm) {
+  if (!mm) return '';
+  const adv = g.aiAdvice && g.aiAdvice.scoreAtAdvice === g.score ? g.aiAdvice : null;
+  return `<div class="mismatch-note">
+    <div style="flex:1;min-width:180px;">
+      <span style="color:var(--pastel-amber);font-weight:800;">Hors seuil ${esc(mm.currentTier)} (${mm.dir})</span>
+      ${adv ? `<div class="muted" style="font-size:0.72rem;margin-top:2px;">Conseil IA : <strong>Tier ${esc(adv.suggestedTier)}</strong> — ${esc(adv.reason)}</div>` : ''}
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;">
+      <button class="btn btn-accent btn-sm" onclick="applyGameTier('${g.id}','${esc(adv?.suggestedTier || mm.expectedTier)}')">→ ${esc(adv?.suggestedTier || mm.expectedTier)}</button>
+      <button class="btn btn-ghost btn-sm" id="gAdvBtn_${g.id}" onclick="askGameTierAdvice('${g.id}')">${e('bot',12)}Conseil IA</button>
+    </div>
+  </div>`;
+}
+function applyGameTier(id, newTier) {
+  const g = state.games.seen.find(x=>x.id===id); if (!g) return;
+  g.tier = newTier; saveState(); renderGames(); toast(`${g.name} déplacé en Tier ${newTier}`);
+}
+async function askGameTierAdvice(id) {
+  const g = state.games.seen.find(x=>x.id===id); if (!g) return;
+  const btn = document.getElementById('gAdvBtn_' + id);
+  if (btn) { btn.disabled = true; btn.textContent = 'Analyse...'; }
+  const crits = getActiveGameCriteria().map(c => `${c.label} (/${c.weight}): ${g.criteriaScores?.[c.id] ?? '—'}`).join(', ');
+  const rulesTxt = Object.entries(state.games.tierRules || {}).map(([k,r]) => `${k}: ${r.min}-${r.max}`).join(' | ');
+  const custom = (state.games.aiConfig?.customPrompt || '').trim();
+  const prompt = `Jeu vidéo: "${g.name}". Note actuelle: ${g.score}/100. Tier actuel: "${g.tier}".
+Seuils: ${rulesTxt}. Critères: ${crits || 'non renseignés'}. ${custom ? 'Consignes: ' + custom : ''}
+Dis s'il faut changer de Tier ("vous pourriez le mettre dans le tier X à la place") ou le garder par exception.
+JSON strict: {"suggestedTier":"S+ ou S ou A ou B ou C","reason":"Explication courte en français (max 22 mots)"}`;
+  try {
+    const raw = await callGameAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    const st = ['S+','S','A','B','C'].includes(d.suggestedTier) ? d.suggestedTier : getExpectedGameTier(g.score);
+    g.aiAdvice = { suggestedTier: st, reason: d.reason || `Note ${fmt1(g.score)}/100 adaptée au Tier ${st}.`, scoreAtAdvice: g.score, ts: Date.now() };
+    saveState(); renderGames(); toast(`Conseil IA prêt : Tier ${st}`);
+  } catch (err) {
+    toast(err.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Conseil IA'; }
+  }
+}
+
+function setGameSort(col) {
+  const ui = state.games.ui;
+  if (ui.sortCol === col) ui.sortDir = ui.sortDir === 'desc' ? 'asc' : 'desc';
+  else { ui.sortCol = col; ui.sortDir = (col === 'name' || col === 'order') ? 'asc' : 'desc'; }
+  saveState(); renderGames();
+}
+function updateGameCriterion(id, critId, rawVal) {
+  const g = state.games.seen.find(x=>x.id===id); if (!g) return;
+  const crit = (state.games.criteria || []).find(c => c.id === critId);
+  const maxW = Number(crit?.weight) || 10;
+  if (!g.criteriaScores) g.criteriaScores = {};
+  const v = parseFloat(String(rawVal).replace(',', '.'));
+  if (isNaN(v)) delete g.criteriaScores[critId];
+  else g.criteriaScores[critId] = Math.max(0, Math.min(maxW, +v.toFixed(1)));
+  const calc = calcGameCriteriaScore(g);
+  if (calc.hasCriteria) g.score = calc.score;
+  saveState(); renderGames();
+}
+function renderGamesRankingTab(el, hdr, seen, q) {
+  const ui = state.games.ui, crits = getActiveGameCriteria();
+  const filters = ['ALL','S+','S','A','B','C','Non Noté'];
+  let rows = seen.filter(g => g.name.toLowerCase().includes(q));
+  if (ui.tableFilter && ui.tableFilter !== 'ALL') rows = rows.filter(g => g.tier === ui.tableFilter);
+  if (ui.showMismatchOnly) rows = rows.filter(g => !!checkGameTierMismatch(g));
+  const dir = ui.sortDir === 'asc' ? 1 : -1;
+  rows.sort((a,b) => {
+    const col = ui.sortCol || 'score';
+    if (col === 'name') return a.name.localeCompare(b.name) * dir;
+    if (col.startsWith('crit_')) { const cid = col.slice(5); return ((a.criteriaScores?.[cid]??-1) - (b.criteriaScores?.[cid]??-1)) * dir; }
+    return ((a.score??-1) - (b.score??-1)) * dir;
+  });
+
+  const controls = `<div class="card" style="padding:10px 12px;">
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        ${filters.map(f => `<button class="subtab ${ui.tableFilter===f?'active':''}" style="padding:4px 10px;font-size:0.73rem;" onclick="state.games.ui.tableFilter='${f}';saveState();renderGames();">${f==='ALL'?'Tous':f}</button>`).join('')}
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="btn ${ui.showMismatchOnly?'btn-accent':'btn-ghost'} btn-sm" onclick="state.games.ui.showMismatchOnly=!state.games.ui.showMismatchOnly;saveState();renderGames();">Hors seuils</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('settings')">Grille (${crits.length})</button>
+      </div>
+    </div>
+    <div class="muted" style="font-size:0.72rem;">Notation au dixième (0,1) sur 100 pts. Clique sur un jeu pour voir sa fiche Steam + perfs RTX 3060.</div>
+  </div>`;
+
+  const sortArrow = (c) => ui.sortCol === c ? (ui.sortDir === 'desc' ? ' ▼' : ' ▲') : '';
+  const tableHtml = `<div class="anime-tbl-wrap">
+    <table class="anime-tbl">
+      <thead>
+        <tr>
+          <th class="sticky-col" onclick="setGameSort('name')">Jeu${sortArrow('name')}</th>
+          <th onclick="setGameSort('score')">Score${sortArrow('score')}</th>
+          <th>Tier</th>
+          ${crits.map(c => `<th onclick="setGameSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(g => {
+          const mm = checkGameTierMismatch(g);
+          return `<tr>
+            <td class="sticky-col">
+              <div class="anime-tap" style="font-weight:800;" onclick="openGameIdentity('${encodeURIComponent(g.name)}','${g.id}')">${esc(g.name)}</div>
+              <div class="muted" style="font-size:0.68rem;">${[g.mode,g.input,g.oled].filter(Boolean).join(' · ') || g.status}</div>
+              ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil → <span class="anime-tap" onclick="applyGameTier('${g.id}','${esc(mm.expectedTier)}')">${esc(mm.expectedTier)}</span></div>` : ''}
+            </td>
+            <td><strong style="font-size:0.88rem;">${fmt1(g.score)}</strong><span class="muted">/100</span></td>
+            <td><select style="width:auto;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyGameTier('${g.id}',this.value)">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></td>
+            ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${g.criteriaScores?.[c.id] ?? ''}" onchange="updateGameCriterion('${g.id}','${c.id}',this.value)"></td>`).join('')}
+            <td><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="openGameQuizModal('${g.id}')">Quiz IA</button><button class="btn btn-ghost btn-sm" onclick="openEditGameModal('${g.id}')">✎</button></div></td>
+          </tr>`;
+        }).join('') || `<tr><td colspan="${crits.length+4}" class="muted" style="padding:16px;text-align:center;">Aucun jeu noté pour l'instant — lance un <strong>Quiz IA</strong> ou clique <strong>+ Jeu</strong> !</td></tr>`}
+      </tbody>
+    </table>
+  </div>`;
+  el.innerHTML = hdr + controls + tableHtml;
+}
+
+const DEFAULT_GAME_INTERVIEW_QS = [
+  { id:'gq1', label:'1. Gameplay, feeling & contrôles (Manette / Clavier-Souris)', hint:"Prise en main, sensation des tirs/combats, fluidité." },
+  { id:'gq2', label:'2. Direction artistique, graphismes & rendu OLED', hint:"Beauté des décors, contrastes/HDR sur OLED, ambiance visuelle." },
+  { id:'gq3', label:'3. Scénario, univers & rythme', hint:"Histoire, dialogues, fin et présence ou non de remplissage/longueurs." },
+  { id:'gq4', label:'4. Personnages, tension & frissons', hint:"Héros, antagonistes, immersion et moments marquants." },
+  { id:'gq5', label:'5. OST, sound design & niveau / rejouabilité', hint:"Musiques, bruitages, level design (Solo / Duo / PvP)." },
+  { id:'gq6', label:'6. Fluidité & optimisation sur ton PC (RTX 3060 / 5600X)', hint:"FPS stables, bugs éventuels, confort global." }
+];
+
+function openGameQuizModal(idOrName = '', fromBacklogId = '') {
+  const byId = idOrName ? state.games.seen.find(x => x.id === idOrName) : null;
+  const crits = getActiveGameCriteria();
+  if (!crits.length) return toast('Active au moins 1 critère dans Réglages Jeux.');
+  window._gameQuizState = {
+    editId: byId?.id || null,
+    fromBacklogId: fromBacklogId || '',
+    scores: { ...(byId?.criteriaScores || {}) },
+    justifications: { ...(byId?.justifications || {}) },
+    answers: { ...(byId?.interviewAnswers || {}) },
+    mode: 'interview'
+  };
+  const preName = byId ? byId.name : (typeof idOrName === 'string' && !idOrName.startsWith('g_') ? idOrName : '');
+  const body = `
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="fg" style="margin:0;"><label>Nom du jeu</label><input id="gqz_name" value="${esc(preName)}" placeholder="Ex: Cyberpunk 2077"></div>
+      <div class="fg" style="margin:0;"><label>Statut</label><select id="gqz_status">${GAME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    </div>
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div class="fg" style="margin:0;"><label>Mode</label><select id="gqz_mode">${GAME_MODES.map(m=>`<option value="${m}" ${(byId?.mode||'Solo')===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="fg" style="margin:0;"><label>Joué au</label><select id="gqz_input">${GAME_INPUTS.map(i=>`<option value="${i}" ${(byId?.input||'Manette')===i?'selected':''}>${i}</option>`).join('')}</select></div>
+      <div class="fg" style="margin:0;"><label>OLED</label><select id="gqz_oled">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${(byId?.oled||'Maxé par OLED')===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button type="button" class="subtab active" id="gqzTabInt" onclick="switchGameQuizMode('interview')">Questions ouvertes (IA)</button>
+      <button type="button" class="subtab" id="gqzTabMan" onclick="switchGameQuizMode('manual')">Grille 10 critères (/100)</button>
+    </div>
+    <div id="gqzPaneInt" style="max-height:36vh;overflow-y:auto;padding-right:4px;margin-bottom:10px;">
+      ${DEFAULT_GAME_INTERVIEW_QS.map((q, idx) => `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:7px;">
+        <div class="card-row" style="margin-bottom:4px;">
+          <strong style="font-size:0.78rem;">${esc(q.label)}</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="gqz_vb_${idx}" style="padding:3px 7px;" onclick="toggleVoiceInput('gqz_ans_${idx}','gqz_vb_${idx}',{transcribeOnly:true})">${e('mic',12)}<span>Dicter</span></button>
+        </div>
+        <div class="muted" style="font-size:0.7rem;margin-bottom:5px;">${esc(q.hint)}</div>
+        <textarea id="gqz_ans_${idx}" rows="2" placeholder="Ton ressenti libre..." oninput="window._gameQuizState.answers['${q.id}']=this.value">${esc(window._gameQuizState.answers[q.id]||'')}</textarea>
+      </div>`).join('')}
+    </div>
+    <div id="gqzPaneMan" style="display:none;max-height:36vh;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
+    <div id="gqz_result" style="margin-bottom:8px;"></div>
+    <div class="grid-2">
+      <button class="btn btn-accent" id="gqzRunBtn" onclick="runGameQuizAI()">${e('sparkle',14)}Calculer mes notes (IA)</button>
+      <button class="btn btn-ghost" onclick="saveGameFromQuiz()">Enregistrer</button>
+    </div>`;
+  openModal(byId ? `Évaluation · ${byId.name}` : 'Noter un jeu vidéo (Quiz IA)', body, 'gamepad');
+  renderGameQuizManualPane();
+}
+
+function renderGameQuizManualPane() {
+  const wrap = document.getElementById('gqzPaneMan'); if (!wrap) return;
+  const crits = getActiveGameCriteria();
+  wrap.innerHTML = crits.map((c, idx) => {
+    const val = window._gameQuizState.scores[c.id];
+    const just = window._gameQuizState.justifications?.[c.id];
+    return `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:7px;">
+      <div class="card-row" style="margin-bottom:4px;">
+        <strong style="font-size:0.8rem;">${idx+1}. ${esc(c.label)} <span class="muted">(/ ${c.weight})</span></strong>
+        <span class="tnum" id="gqz_lbl_${c.id}" style="font-weight:900;color:var(--accent);">${val!==undefined?fmt1(val)+'/'+c.weight:'Auto IA'}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <input type="range" min="0" max="${c.weight}" step="0.1" value="${val ?? +(c.weight*0.85).toFixed(1)}" style="flex:1;" oninput="setGameQuizCritVal('${c.id}',this.value)">
+        <input id="gqz_num_${c.id}" class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" value="${val ?? ''}" placeholder="—" onchange="setGameQuizCritVal('${c.id}',this.value)">
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 6px;" onclick="setGameQuizCritVal('${c.id}',null)">IA</button>
+      </div>
+      ${just ? `<div class="muted" style="font-size:0.7rem;margin-top:4px;">${esc(just)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+function switchGameQuizMode(m) {
+  document.getElementById('gqzTabInt')?.classList.toggle('active', m==='interview');
+  document.getElementById('gqzTabMan')?.classList.toggle('active', m==='manual');
+  const pi = document.getElementById('gqzPaneInt'), pm = document.getElementById('gqzPaneMan');
+  if (pi) pi.style.display = m==='interview' ? 'block' : 'none';
+  if (pm) pm.style.display = m==='manual' ? 'block' : 'none';
+}
+function setGameQuizCritVal(critId, val) {
+  if (!window._gameQuizState) return;
+  const crit = (state.games.criteria || []).find(c => c.id === critId);
+  const maxW = Number(crit?.weight) || 10;
+  const lbl = document.getElementById('gqz_lbl_' + critId), num = document.getElementById('gqz_num_' + critId);
+  if (val === null || val === '') {
+    delete window._gameQuizState.scores[critId];
+    if (lbl) lbl.textContent = 'Auto IA'; if (num) num.value = '';
+  } else {
+    const n = Math.max(0, Math.min(maxW, +parseFloat(String(val).replace(',','.')).toFixed(1)));
+    if (isNaN(n)) return;
+    window._gameQuizState.scores[critId] = n;
+    if (lbl) lbl.textContent = fmt1(n) + '/' + maxW; if (num) num.value = n;
+  }
+}
+
+async function runGameQuizAI() {
+  const name = document.getElementById('gqz_name')?.value.trim();
+  if (!name) return toast('Entre le nom du jeu.');
+  DEFAULT_GAME_INTERVIEW_QS.forEach((q, idx) => {
+    const ta = document.getElementById('gqz_ans_' + idx);
+    if (ta) window._gameQuizState.answers[q.id] = ta.value.trim();
+  });
+  const interviewText = DEFAULT_GAME_INTERVIEW_QS.map(q => `- ${q.label}\n  Réponse: "${window._gameQuizState.answers[q.id] || '(non renseignée)'}"`).join('\n');
+  const crits = getActiveGameCriteria();
+  const btn = document.getElementById('gqzRunBtn'), resBox = document.getElementById('gqz_result');
+  if (btn) { btn.disabled = true; btn.textContent = 'Notation IA...'; }
+  if (resBox) resBox.innerHTML = '<div class="muted">L’IA traduit ton ressenti au dixième...</div>';
+
+  const partialTxt = crits.map(c => `- id="${c.id}" | "${c.label}" (max STRICTEMENT sur ${c.weight}) | ${c.question}`).join('\n');
+  const existingTxt = state.games.seen.map(g => `${g.name} (${g.score})`).join(', ') || 'aucun encore';
+  const custom = (state.games.aiConfig?.customPrompt || '').trim();
+  const prompt = `Évalue le jeu vidéo "${name}" sur ma grille exacte sur 100 pts au dixième (0,1).
+Barème strict: 9,5-10 Chef-d'œuvre | 8,5-9,4 Exceptionnel | 7,5-8,4 Très bon | 6,5-7,4 Correct | <6,5 Décevant.
+Mon PC: ${state.games.pcSpecs.cpu}, ${state.games.pcSpecs.gpu}, ${state.games.pcSpecs.ram}, ${state.games.pcSpecs.storage}, ${state.games.pcSpecs.display}.
+Classement jeux actuel: ${existingTxt}.
+${custom ? 'Consignes: ' + custom : ''}
+Réponses libres utilisateur:
+${interviewText}
+Critères:
+${partialTxt}
+JSON strict: {"scores":{${crits.map(c=>`"${c.id}":${+(c.weight*0.85).toFixed(1)}`).join(',')}},"justifications":{${crits.map(c=>`"${c.id}":"..."`).join(',')}},"recommendedTier":"S","advice":"Bilan court"}`;
+
+  try {
+    const raw = await callGameAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    crits.forEach(c => {
+      const s = parseFloat(d.scores?.[c.id]);
+      if (!isNaN(s)) setGameQuizCritVal(c.id, Math.max(0, Math.min(c.weight, +s.toFixed(1))));
+      if (d.justifications?.[c.id]) window._gameQuizState.justifications[c.id] = String(d.justifications[c.id]);
+    });
+    renderGameQuizManualPane();
+    const calc = calcGameCriteriaScore({ criteriaScores: window._gameQuizState.scores });
+    const expTier = ['S+','S','A','B','C'].includes(d.recommendedTier) ? d.recommendedTier : getExpectedGameTier(calc.score);
+    window._gameQuizState.aiRecTier = expTier;
+    window._gameQuizState.aiAdvice = d.advice || '';
+    if (resBox) {
+      resBox.innerHTML = `<div class="card" style="background:var(--surface-2);padding:10px;">
+        <div class="card-row" style="margin-bottom:4px;">
+          <strong>Score : <span style="color:var(--pastel-mint);">${fmt1(calc.score)}/100</span></strong>
+          <select id="gqz_tier" style="width:auto;padding:4px 8px;font-weight:800;">${TIER_META.map(t=>`<option value="${t.key}" ${expTier===t.key?'selected':''}>Tier ${t.key}</option>`).join('')}</select>
+        </div>
+        <div class="muted" style="font-size:0.73rem;">${esc(d.advice || '')}</div>
+      </div>`;
+    }
+    toast(`Score jeu : ${fmt1(calc.score)}/100 (Tier ${expTier})`);
+  } catch (err) {
+    if (resBox) resBox.innerHTML = `<div style="color:var(--danger);font-size:0.78rem;">${esc(err.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = `${e('sparkle',14)}Recalculer`; }
+  }
+}
+
+function saveGameFromQuiz() {
+  const name = document.getElementById('gqz_name')?.value.trim();
+  if (!name) return toast('Nom du jeu requis');
+  const status = document.getElementById('gqz_status')?.value || 'Terminé';
+  const mode = document.getElementById('gqz_mode')?.value || 'Solo';
+  const input = document.getElementById('gqz_input')?.value || 'Manette';
+  const oled = document.getElementById('gqz_oled')?.value || 'Maxé par OLED';
+  DEFAULT_GAME_INTERVIEW_QS.forEach((q, idx) => {
+    const ta = document.getElementById('gqz_ans_' + idx);
+    if (ta) window._gameQuizState.answers[q.id] = ta.value.trim();
+  });
+  const scores = { ...(window._gameQuizState?.scores || {}) };
+  const justifications = { ...(window._gameQuizState?.justifications || {}) };
+  const interviewAnswers = { ...(window._gameQuizState?.answers || {}) };
+  const calc = calcGameCriteriaScore({ criteriaScores: scores });
+  const chosenTier = document.getElementById('gqz_tier')?.value || window._gameQuizState?.aiRecTier || (calc.hasCriteria ? getExpectedGameTier(calc.score) : 'Non Noté');
+  if (window._gameQuizState?.editId) {
+    const g = state.games.seen.find(x => x.id === window._gameQuizState.editId);
+    if (g) {
+      g.name = name; g.status = status; g.mode = mode; g.input = input; g.oled = oled;
+      g.criteriaScores = scores; g.justifications = justifications; g.interviewAnswers = interviewAnswers;
+      if (calc.hasCriteria) g.score = calc.score;
+      if (chosenTier) g.tier = chosenTier;
+    }
+  } else {
+    state.games.seen.push({ id:'g_'+Date.now(), name, status, mode, input, oled, tier:chosenTier, score:calc.hasCriteria?calc.score:80, criteriaScores:scores, justifications, interviewAnswers });
+    if (window._gameQuizState?.fromBacklogId) state.games.backlog = state.games.backlog.filter(b => b.id !== window._gameQuizState.fromBacklogId);
+  }
+  saveState(); closeModal(); switchGamesSub('ranking'); toast(`${name} enregistré !`);
+}
+
+function normalizeGameBacklogPriorities() {
+  state.games.backlog.sort((a,b) => (Number(a.priority)||9999) - (Number(b.priority)||9999));
+  state.games.backlog.forEach((b, i) => { b.priority = i + 1; });
+}
+function setGameBacklogPriority(id, newPrio) {
+  const n = Math.max(1, parseInt(newPrio, 10) || 1);
+  const idx = state.games.backlog.findIndex(b => b.id === id); if (idx < 0) return;
+  const [it] = state.games.backlog.splice(idx, 1);
+  state.games.backlog.splice(Math.min(state.games.backlog.length, n - 1), 0, it);
+  normalizeGameBacklogPriorities(); saveState(); renderGames();
+}
+function moveGameBacklogPriority(id, dir) {
+  const idx = state.games.backlog.findIndex(b => b.id === id), target = idx + dir;
+  if (idx < 0 || target < 0 || target >= state.games.backlog.length) return;
+  [state.games.backlog[idx], state.games.backlog[target]] = [state.games.backlog[target], state.games.backlog[idx]];
+  normalizeGameBacklogPriorities(); saveState(); renderGames();
+}
+function addGameToBacklog(encodedTitle, meta = {}) {
+  const title = decodeURIComponent(encodedTitle).trim(); if (!title) return;
+  if (state.games.backlog.some(b => normalizeStr(b.name) === normalizeStr(title))) return toast('Déjà dans À faire');
+  const maxP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0), 0);
+  state.games.backlog.push({
+    id:'gb_'+Date.now(), priority:maxP+1, name:title,
+    mode: meta.mode || 'Solo', input: meta.input || 'Manette',
+    oled: meta.oled || 'Maxé par OLED', note: meta.note || '', hype: meta.hype || 8
+  });
+  saveState(); renderGames(); toast(`#${maxP+1} ${title} ajouté à À faire !`);
+}
+
+function renderGamesBacklogTab(el, hdr, q) {
+  normalizeGameBacklogPriorities();
+  const bl = state.games.backlog.filter(b => b.name.toLowerCase().includes(q));
+  el.innerHTML = hdr + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div class="section-lbl" style="margin:0;">Jeux à faire (${bl.length})</div>
+    <div style="display:flex;gap:5px;">
+      <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('discover')">${e('sparkle',12)}Trouver un jeu</button>
+      <button class="btn btn-accent btn-sm" onclick="openAddGameBacklogModal()">+ À faire</button>
+    </div>
+  </div>` + (bl.map(b => `<div class="card" style="padding:10px 12px;">
+    <div class="card-row">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+        <input class="prio-inp" type="number" min="1" value="${b.priority}" onchange="setGameBacklogPriority('${b.id}',this.value)">
+        <div style="min-width:0;">
+          <strong class="anime-tap" onclick="openGameIdentity('${encodeURIComponent(b.name)}')">${esc(b.name)}</strong>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">
+            <span class="pill">${esc(b.mode||'Solo')}</span>
+            <span class="pill">${esc(b.input||'Manette')}</span>
+            <span class="pill" style="color:var(--pastel-mint);">${esc(b.oled||'OLED')}</span>
+            ${b.hype?`<span class="muted tnum" style="font-size:0.71rem;">Envie ${b.hype}/10</span>`:''}
+          </div>
+          ${b.note?`<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(b.note)}</div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',-1)">▲</button>
+        <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',1)">▼</button>
+        <button class="btn btn-accent btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encodeURIComponent(b.name)}'),'${b.id}')">✓ Noter</button>
+        <button class="btn btn-danger btn-sm" onclick="state.games.backlog=state.games.backlog.filter(x=>x.id!=='${b.id}');normalizeGameBacklogPriorities();saveState();renderGames();">✕</button>
+      </div>
+    </div>
+  </div>`).join('') || `<div class="card muted">Aucun jeu dans ta liste À faire. Va dans <strong>Découvrir & OLED</strong> ou clique <strong>+ À faire</strong> !</div>`);
+}
+
+function renderGamesDiscoverTab(el, hdr) {
+  const p = state.games.recPrefs, pc = state.games.pcSpecs;
+  const chip = (field, opts) => `<div class="chip-row">${opts.map(o => `<button type="button" class="chip-btn ${p[field]===o?'active':''}" onclick="state.games.recPrefs.${field}='${esc(o)}';saveState();renderGames();">${esc(o)}</button>`).join('')}</div>`;
+  const recs = state.games.globalRecs || [];
+
+  el.innerHTML = hdr + `
+    <div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div><strong>Trouver un jeu selon mes kiffs</strong><div class="muted" style="font-size:0.71rem;">Calibré sur ${esc(pc.cpu)} · ${esc(pc.gpu)} · ${esc(pc.display)}</div></div>
+        <button class="btn btn-accent btn-sm" id="gameRecBtn" onclick="generateGameRecs()">${e('sparkle',13)}Proposer (IA)</button>
+      </div>
+      <div class="fg"><label>Mode</label>${chip('mode', ['Solo','Duo / Coop','PvP / Multi','Peu importe'])}</div>
+      <div class="fg"><label>Style / Caméra</label>${chip('genre', ['TPS / FPS','TPS Action-Aventure','FPS Nerveux','Action-RPG','Narratif / Cinématique','Horreur / Survie','Indé / Roguelite'])}</div>
+      <div class="fg"><label>Contrôleur</label>${chip('input', ['Manette','Clavier / Souris','Peu importe'])}</div>
+      <div class="fg"><label>Rendu Écran OLED</label>${chip('oled', ['Maxé par OLED','Normal sur OLED','Peu importe'])}</div>
+      <div class="fg"><label>Priorité du moment</label>${chip('focus', ['Claque graphique & nerveux','Histoire & immersion','Fun immédiat duo/PvP','Longue aventure'])}</div>
+      <div class="fg" style="margin-bottom:0;">
+        <div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Précision ou envie libre (optionnel)</label><button class="btn btn-ghost btn-sm" id="gRecVoiceBtn" onclick="toggleVoiceInput('gRecFreeInp','gRecVoiceBtn',{transcribeOnly:true})">${e('mic',12)}<span>Dicter</span></button></div>
+        <input id="gRecFreeInp" value="${esc(p.freeText||'')}" placeholder="Ex: Un jeu sombre ambiance cyberpunk ou TPS comme Gears / Max Payne..." oninput="state.games.recPrefs.freeText=this.value;saveState();">
+      </div>
+    </div>
+
+    ${recs.length ? `<div class="anime-grid-cards">
+      ${recs.map(r => {
+        const inBl = state.games.backlog.some(b => normalizeStr(b.name) === normalizeStr(r.title));
+        return `<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div>
+            <div class="card-row" style="margin-bottom:4px;">
+              <strong class="anime-tap" style="font-size:0.94rem;" onclick="openGameIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</strong>
+              <span class="pill" style="color:var(--pastel-mint);">${esc(r.match||'Match')}</span>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="pill">${esc(r.mode||p.mode)}</span>
+              <span class="pill">${esc(r.input||p.input)}</span>
+              <span class="pill" style="color:var(--pastel-sky);">${esc(r.oledTag||p.oled)}</span>
+            </div>
+            <div style="font-size:0.76rem;line-height:1.45;margin-bottom:6px;">${esc(r.reason||'')}</div>
+            <div class="card" style="background:var(--bg);padding:7px 9px;margin-bottom:0;font-size:0.72rem;">
+              <div><strong>OLED :</strong> <span class="muted">${esc(r.oledWhy||'—')}</span></div>
+              <div style="margin-top:3px;"><strong>RTX 3060 12Go :</strong> <span style="color:var(--pastel-mint);">${esc(r.pcPerf||'—')}</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encodeURIComponent(r.title)}')">Fiche & Specs</button>
+            <button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encodeURIComponent(r.title)}" data-m="${esc(r.mode||p.mode)}" data-i="${esc(r.input||p.input)}" data-o="${esc(r.oledTag||p.oled)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,oled:this.dataset.o})">${inBl?'Dans À faire':'+ #N À faire'}</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : `<div class="card muted" style="font-size:0.78rem;">Sélectionne tes envies ci-dessus et clique sur <strong>Proposer (IA)</strong> : l'IA te sort 6 jeux adaptés à ton style, ton écran OLED et ta RTX 3060 12Go.</div>`}`;
+}
+
+async function generateGameRecs() {
+  const inp = document.getElementById('gRecFreeInp');
+  if (inp) state.games.recPrefs.freeText = inp.value.trim();
+  const btn = document.getElementById('gameRecBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Recherche IA...'; }
+  const p = state.games.recPrefs, pc = state.games.pcSpecs;
+  const favs = state.games.seen.filter(g=>g.tier==='S+'||g.tier==='S').map(g=>`${g.name} (${g.score})`).join(', ');
+  const excl = [...state.games.seen.map(g=>g.name), ...state.games.backlog.map(b=>b.name)].join(', ');
+  const custom = (state.games.aiConfig?.customPrompt || '').trim();
+  const prompt = `Recommande 6 jeux vidéo PC précis correspondant exactement aux goûts suivants :
+- Mode : ${p.mode}
+- Genre / Caméra : ${p.genre}
+- Contrôleur souhaité : ${p.input}
+- Rendu OLED : ${p.oled}
+- Priorité : ${p.focus}
+- Envie libre : ${p.freeText || 'Aucune précision supplémentaire'}
+- Config PC exacte : ${pc.cpu}, ${pc.gpu}, ${pc.ram}, ${pc.storage}, ${pc.display}
+- Jeux déjà aimés (S+/S) : ${favs || 'aucun encore'}
+- Exclure ces jeux déjà notés/dans backlog : ${excl || 'aucun'}
+${custom ? '- Consignes permanentes : ' + custom : ''}
+
+Pour chaque jeu indique :
+1) Pourquoi il colle au kiff (graphismes/gameplay)
+2) Pourquoi il est "Maxé par OLED" (HDR, noirs purs, néons, contrastes) ou "Normal sur OLED"
+3) Estimation réaliste Can I Run It sur Ryzen 7 5600X + RTX 3060 12Go OC + 32Go RAM (résolution, preset, DLSS, FPS estimés).
+JSON strict: {"recs":[{"title":"Nom exact Steam","mode":"Solo","input":"Manette","oledTag":"Maxé par OLED","match":"96%","reason":"15 mots max","oledWhy":"15 mots max","pcPerf":"1440p Élevé + DLSS Qualité ~75 FPS"}]}`;
+  try {
+    const raw = await callGameAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    state.games.globalRecs = Array.isArray(d.recs) ? d.recs : [];
+    saveState(); renderGames(); toast('Propositions prêtes !');
+  } catch (err) {
+    toast(err.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Proposer (IA)'; }
+  }
+}
+
+let pcQueryName = '';
+function renderGamesPcTab(el, hdr) {
+  const pc = state.games.pcSpecs;
+  if (!pcQueryName) pcQueryName = state.games.backlog[0]?.name || 'Cyberpunk 2077';
+  const cached = getCachedGameLookup(pcQueryName);
+
+  const pcCard = `<div class="card">
+    <div class="card-row" style="margin-bottom:8px;">
+      <strong>${e('monitor',14)}Ma Config PC & Écran ("Can I Run It")</strong>
+      <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('settings')">Modifier specs</button>
+    </div>
+    <div class="pc-spec-grid">
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;"><div class="muted" style="font-size:0.68rem;">CPU</div><strong>${esc(pc.cpu)}</strong></div>
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;"><div class="muted" style="font-size:0.68rem;">GPU</div><strong>${esc(pc.gpu)}</strong></div>
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;"><div class="muted" style="font-size:0.68rem;">Mémoire / Disque</div><strong>${esc(pc.ram)} · ${esc(pc.storage)}</strong></div>
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;"><div class="muted" style="font-size:0.68rem;">Écran</div><strong>${esc(pc.display)}</strong></div>
+    </div>
+  </div>`;
+
+  const searchCard = `<div class="card">
+    <div class="section-lbl" style="margin-top:0;">Tester un jeu sur Steam + IA</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <input id="pcSearchInp" style="flex:1;min-width:170px;" value="${esc(pcQueryName)}" placeholder="Nom du jeu (ex: Alan Wake 2, Red Dead 2...)" onkeydown="if(event.key==='Enter'){pcQueryName=this.value.trim();runSteamPcCheck(pcQueryName,true);}">
+      <button class="btn btn-accent btn-sm" onclick="const v=document.getElementById('pcSearchInp').value.trim();if(v){pcQueryName=v;runSteamPcCheck(v,true);}">Vérifier Steam</button>
+      <button class="btn btn-ghost btn-sm" id="pcAiBtn" onclick="const v=document.getElementById('pcSearchInp').value.trim();if(v){pcQueryName=v;runGameAiBenchmark(v);}">${e('sparkle',12)}Benchmark IA</button>
+    </div>
+    <div id="pcResultWrap"></div>
+  </div>`;
+
+  el.innerHTML = hdr + pcCard + searchCard;
+  const wrap = document.getElementById('pcResultWrap');
+  if (wrap) {
+    if (cached) wrap.innerHTML = buildGamePcVisual(cached);
+    else runSteamPcCheck(pcQueryName, false);
+  }
+}
+
+function buildGamePcVisual(gData) {
+  if (!gData) return '';
+  const aiBench = gData._aiBench || null;
+  return `
+    <div class="fiche-hero">
+      ${gData.headerImage ? `<img class="game-hero-img" src="${esc(gData.headerImage)}" alt="${esc(gData.name)}">` : `<div class="game-hero-img">${esc(gData.name)}</div>`}
+      <div style="min-width:0;flex:1;">
+        <strong style="font-size:0.98rem;">${esc(gData.name)}</strong>
+        <div class="muted tnum" style="font-size:0.72rem;margin-top:3px;">${[(gData.genres||[]).slice(0,3).join(', '), gData.metacritic?'Metacritic '+gData.metacritic:null, gData.priceText].filter(Boolean).join(' · ')}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
+          ${(gData.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
+          <span class="pill">${gData.controllerSupport==='full'?'Manette complète':gData.controllerSupport?'Manette partielle':'Clavier/Souris'}</span>
+          ${gData.storageGb?`<span class="pill tnum">${gData.storageGb} Go</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:8px;">
+      <strong style="font-size:0.78rem;color:var(--pastel-mint);">Verdict R7 5600X + RTX 3060 12Go OC + 32Go + SSD SATA :</strong>
+      <div style="font-size:0.76rem;margin-top:4px;line-height:1.45;">${esc(aiBench?.verdict || gData.specVerdict)}</div>
+      ${aiBench ? `<div class="pc-spec-grid" style="margin-top:8px;">
+        <div><strong>1080p :</strong> <span class="muted">${esc(aiBench.fps1080||'—')}</span></div>
+        <div><strong>1440p :</strong> <span class="muted">${esc(aiBench.fps1440||'—')}</span></div>
+        <div><strong>Réglages conseillés :</strong> <span class="muted">${esc(aiBench.settings||'—')}</span></div>
+        <div><strong>Rendu OLED :</strong> <span style="color:var(--pastel-sky);">${esc(aiBench.oled||'—')}</span></div>
+      </div>` : ''}
+    </div>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;font-size:0.71rem;white-space:pre-line;"><strong style="display:block;margin-bottom:4px;">Config Min Steam</strong><span class="muted">${esc(gData.pcMin || 'Non fournie sur Steam')}</span></div>
+      <div class="card" style="background:var(--bg);padding:8px;margin:0;font-size:0.71rem;white-space:pre-line;"><strong style="display:block;margin-bottom:4px;">Config Reco Steam</strong><span class="muted">${esc(gData.pcRec || 'Non fournie sur Steam')}</span></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a href="${esc(gData.steamUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page Steam</a>
+      <button class="btn btn-accent btn-sm" data-t="${encodeURIComponent(gData.name)}" data-m="${esc(gData.modes?.[0]||'Solo')}" data-i="${gData.controllerSupport==='full'?'Manette':'Clavier / Souris'}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i})">+ À faire</button>
+    </div>`;
+}
+
+async function runSteamPcCheck(title, force = false) {
+  const wrap = document.getElementById('pcResultWrap');
+  if (wrap) wrap.innerHTML = '<div class="muted">Recherche Steam & analyse des specs PC...</div>';
+  try {
+    const d = await fetchGameLookup(title, force);
+    if (document.getElementById('pcResultWrap')) document.getElementById('pcResultWrap').innerHTML = buildGamePcVisual(d);
+  } catch (err) {
+    if (document.getElementById('pcResultWrap')) document.getElementById('pcResultWrap').innerHTML = `<div style="color:var(--danger);font-size:0.78rem;">${esc(err.message)}</div>`;
+  }
+}
+
+async function runGameAiBenchmark(title) {
+  const btn = document.getElementById('pcAiBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Benchmark...'; }
+  let gData = null;
+  try { gData = await fetchGameLookup(title, false); } catch {}
+  const pc = state.games.pcSpecs;
+  const prompt = `Analyse "Can I Run It" et rendu OLED pour le jeu "${gData?.name || title}" sur ce PC exact :
+CPU: ${pc.cpu} | GPU: ${pc.gpu} (12 Go VRAM) | RAM: ${pc.ram} | Stockage: ${pc.storage} | Écran: ${pc.display}.
+${gData?.pcRec ? 'Specs recommandées Steam : ' + gData.pcRec : ''}
+Donne des estimations réalistes (DLSS inclus si dispo, impact SSD SATA si jeu DirectStorage, et si le jeu est Maxé par OLED ou Normal sur OLED).
+JSON strict: {"verdict":"Synthèse claire 1-2 phrases","fps1080":"Ex: 85-110 FPS Ultra","fps1440":"Ex: 60-75 FPS Élevé + DLSS Qualité","settings":"Réglages clés à baisser ou activer","oled":"Maxé par OLED : HDR / noirs / conseils calib."}`;
+  try {
+    const raw = await callGameAI(prompt, { jsonMode:true });
+    const m = raw.match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : raw);
+    if (!gData) {
+      gData = { name:title, headerImage:null, genres:[], modes:['Solo'], controllerSupport:null, metacritic:null, priceText:null, pcMin:null, pcRec:null, specVerdict:d.verdict, steamUrl:`https://store.steampowered.com/search/?term=${encodeURIComponent(title)}`, fetchedAt:Date.now() };
+    }
+    gData._aiBench = d;
+    cacheGameLookup(title, gData);
+    const wrap = document.getElementById('pcResultWrap');
+    if (wrap) wrap.innerHTML = buildGamePcVisual(gData);
+    toast('Benchmark RTX 3060 + OLED prêt !');
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = `${e('sparkle',12)}Benchmark IA`; }
+  }
+}
+
+async function openGameIdentity(encodedTitle, seenId = '') {
+  const title = decodeURIComponent(encodedTitle);
+  const seenObj = seenId ? state.games.seen.find(x => x.id === seenId) : findGameRecordByName(title);
+  const cached = getCachedGameLookup(title);
+  const renderSheet = (g, errMsg = '') => {
+    const crits = getActiveGameCriteria();
+    const critBars = seenObj?.criteriaScores ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
+      <div class="card-row" style="margin-bottom:6px;"><strong>Détail critères</strong><button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">Modifier Quiz</button></div>
+      <div class="grid-2" style="gap:6px;">${crits.map(c => seenObj.criteriaScores[c.id]!==undefined ? `<div style="font-size:0.74rem;display:flex;justify-content:space-between;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(seenObj.criteriaScores[c.id])}/${c.weight}</strong></div>` : '').join('')}</div>
+    </div>` : '';
+    return `
+      <div class="fiche-hero">
+        ${g?.headerImage ? `<img class="game-hero-img" src="${esc(g.headerImage)}" alt="${esc(title)}">` : `<div class="game-hero-img">${esc(title)}</div>`}
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:1.05rem;font-weight:900;">${esc(g?.name || title)}</div>
+          <div class="muted tnum" style="font-size:0.73rem;margin-top:4px;">${[(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null].filter(Boolean).join(' · ') || 'Chargement Steam...'}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+            ${seenObj ? `<span class="pill">Tier ${esc(seenObj.tier)} · ${fmt1(seenObj.score)}/100</span>` : ''}
+            ${(g?.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        ${seenObj
+          ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">${e('sparkle',12)}Quiz IA</button>`
+          : `<button class="btn btn-accent btn-sm" onclick="addGameToBacklog('${encodeURIComponent(title)}')">+ À faire</button>
+             <button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal(decodeURIComponent('${encodeURIComponent(title)}'))">Noter (Quiz IA)</button>`}
+        <button class="btn btn-ghost btn-sm" onclick="pcQueryName=decodeURIComponent('${encodeURIComponent(title)}');closeModal();switchGamesSub('pc');">Tester Can I Run It</button>
+      </div>
+      ${g?.shortDescription ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.45;margin-bottom:10px;">${esc(g.shortDescription)}</div>` : ''}
+      ${critBars}
+      ${g ? buildGamePcVisual(g) : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;">${esc(errMsg)}</div>` : '<div class="muted">Chargement fiche Steam...</div>')}`;
+  };
+  openModal('Fiche · ' + title, `<div id="gameFicheWrap">${renderSheet(cached)}</div>`, 'gamepad');
+  if (!cached) {
+    try {
+      const g = await fetchGameLookup(title, false);
+      const wrap = document.getElementById('gameFicheWrap');
+      if (wrap) wrap.innerHTML = renderSheet(g);
+    } catch (err) {
+      const wrap = document.getElementById('gameFicheWrap');
+      if (wrap) wrap.innerHTML = renderSheet(null, err.message);
+    }
+  }
+}
+
+function renderGamesSettingsTab(el, hdr) {
+  const pc = state.games.pcSpecs, ac = state.games.aiConfig, rules = state.games.tierRules, crits = state.games.criteria, ui = state.games.ui;
+  const wSum = crits.filter(c=>c.enabled!==false).reduce((s,c)=>s+(Number(c.weight)||0), 0);
+  el.innerHTML = hdr + `
+    <div class="card">
+      <div class="section-lbl" style="margin-top:0;">Ma Config PC & Écran</div>
+      <div class="grid-2">
+        <div class="fg"><label>CPU</label><input value="${esc(pc.cpu)}" onchange="state.games.pcSpecs.cpu=this.value;saveState();"></div>
+        <div class="fg"><label>GPU</label><input value="${esc(pc.gpu)}" onchange="state.games.pcSpecs.gpu=this.value;saveState();"></div>
+        <div class="fg"><label>RAM</label><input value="${esc(pc.ram)}" onchange="state.games.pcSpecs.ram=this.value;saveState();"></div>
+        <div class="fg"><label>Stockage</label><input value="${esc(pc.storage)}" onchange="state.games.pcSpecs.storage=this.value;saveState();"></div>
+      </div>
+      <div class="fg" style="margin-bottom:0;"><label>Écran</label><input value="${esc(pc.display)}" onchange="state.games.pcSpecs.display=this.value;saveState();"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-lbl" style="margin-top:0;">Affichage & IA Jeux Vidéo</div>
+      <div class="fg"><label>Onglet ouvert par défaut</label>
+        <select onchange="state.games.ui.defaultSub=this.value;saveState();toast('Enregistré');">
+          <option value="tiers" ${ui.defaultSub==='tiers'?'selected':''}>Tiers</option>
+          <option value="ranking" ${ui.defaultSub==='ranking'?'selected':''}>Tableau & Quiz IA</option>
+          <option value="backlog" ${ui.defaultSub==='backlog'?'selected':''}>À faire</option>
+          <option value="discover" ${ui.defaultSub==='discover'?'selected':''}>Découvrir & OLED</option>
+          <option value="pc" ${ui.defaultSub==='pc'?'selected':''}>Can I Run It</option>
+        </select>
+      </div>
+      <div class="card-row" style="margin-bottom:8px;">
+        <div><strong>Utiliser une 2e clé API dédiée Jeux</strong><div class="muted" style="font-size:0.72rem;">Sinon utilise la clé principale (ou le serveur Gemini)</div></div>
+        <button class="btn ${ac.useSeparateKey?'btn-accent':'btn-ghost'} btn-sm" onclick="state.games.aiConfig.useSeparateKey=!state.games.aiConfig.useSeparateKey;saveState();renderGames();">${ac.useSeparateKey?'Activée':'Principale'}</button>
+      </div>
+      ${ac.useSeparateKey ? `<div class="grid-2" style="margin-bottom:8px;">
+        <div class="fg" style="margin:0;"><label>Fournisseur</label><select onchange="state.games.aiConfig.provider=this.value;saveState();"><option value="gemini" ${ac.provider==='gemini'?'selected':''}>Gemini</option><option value="groq" ${ac.provider==='groq'?'selected':''}>Groq</option><option value="openai" ${ac.provider==='openai'?'selected':''}>OpenAI</option></select></div>
+        <div class="fg" style="margin:0;"><label>Clé API</label><input type="text" value="${esc(ac.key)}" oninput="state.games.aiConfig.key=this.value.trim();saveState();"></div>
+      </div>` : ''}
+      <div class="fg" style="margin-bottom:0;"><label>Consignes permanentes IA (goûts JV, préférences OLED/FPS/manette)</label>
+        <textarea rows="2" placeholder="Ex: J'aime les FPS/TPS nerveux avec grosse claque graphique OLED, j'évite les RPG à 150h trop bavards." oninput="state.games.aiConfig.customPrompt=this.value;saveState();">${esc(ac.customPrompt||'')}</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-lbl" style="margin-top:0;">Seuils Min / Max par Tier (Jeux)</div>
+      ${['S+','S','A','B','C'].map(k => {
+        const r = rules[k] || { min:0, max:100 };
+        return `<div class="macro-cfg" style="grid-template-columns:70px 1fr 1fr;"><strong>Tier ${k}</strong>
+          <div><span class="muted" style="font-size:0.68rem;">Min</span><input type="number" step="0.1" value="${r.min}" onchange="state.games.tierRules['${k}'].min=parseFloat(this.value)||0;saveState();"></div>
+          <div><span class="muted" style="font-size:0.68rem;">Max</span><input type="number" step="0.1" value="${r.max}" onchange="state.games.tierRules['${k}'].max=parseFloat(this.value)||0;saveState();"></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div class="section-lbl" style="margin:0;">Critères Jeux (Total actif : ${wSum} pts)</div>
+        <button class="btn btn-accent btn-sm" onclick="state.games.criteria.push({id:'gc_'+Date.now(),label:'Nouveau critère',weight:10,enabled:true,question:'Note sur ce critère ?'});saveState();renderGames();">+ Critère</button>
+      </div>
+      ${crits.map((c, i) => `<div class="card" style="background:var(--bg);padding:9px 10px;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+          <input type="checkbox" style="width:auto;" ${c.enabled!==false?'checked':''} onchange="state.games.criteria[${i}].enabled=this.checked;saveState();renderGames();">
+          <input value="${esc(c.label)}" style="flex:1;font-weight:800;padding:5px 8px;" onchange="state.games.criteria[${i}].label=this.value.trim()||'Critère';saveState();">
+          <input type="number" min="1" max="100" value="${c.weight}" style="width:64px;text-align:center;font-weight:800;padding:5px;" onchange="state.games.criteria[${i}].weight=+this.value||1;saveState();renderGames();">
+          ${crits.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="state.games.criteria.splice(${i},1);saveState();renderGames();">✕</button>` : ''}
+        </div>
+        <input value="${esc(c.question)}" style="font-size:0.76rem;padding:5px 8px;" onchange="state.games.criteria[${i}].question=this.value;saveState();">
+      </div>`).join('')}
+    </div>`;
+}
+
+function openAddGameModal() {
+  openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2"></div>
+    <div class="grid-3"><div class="fg"><label>Note /100</label><input id="ag_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="ag_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="ag_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value,oled:document.getElementById('ag_o').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
+}
+function openEditGameModal(id) {
+  const g = state.games.seen.find(x=>x.id===id); if (!g) return;
+  openModal('Modifier ' + g.name, `<div class="fg"><label>Note /100</label><input id="eg_s" type="number" step="0.1" min="0" max="100" value="${g.score??''}"></div>
+    <div class="grid-2"><div class="fg"><label>Tier</label><select id="eg_t">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="eg_st">${GAME_STATUSES.map(s=>`<option value="${s}" ${g.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <div class="grid-3"><div class="fg"><label>Mode</label><select id="eg_m">${GAME_MODES.map(m=>`<option value="${m}" ${g.mode===m?'selected':''}>${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="eg_i">${GAME_INPUTS.map(i=>`<option value="${i}" ${g.input===i?'selected':''}>${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="eg_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${g.oled===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><button class="btn btn-danger" onclick="state.games.seen=state.games.seen.filter(x=>x.id!=='${g.id}');saveState();closeModal();renderGames();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.games.seen.find(i=>i.id==='${g.id}');const v=parseFloat(String(document.getElementById('eg_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('eg_t').value;x.status=document.getElementById('eg_st').value;x.mode=document.getElementById('eg_m').value;x.input=document.getElementById('eg_i').value;x.oled=document.getElementById('eg_o').value;saveState();closeModal();renderGames();">OK</button></div>`);
+}
+function openAddGameBacklogModal() {
+  const nextP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0),0) + 1;
+  openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2"></div>
+    <div class="grid-2"><div class="fg"><label>Priorité (#)</label><input id="agb_p" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Envie (/10)</label><input id="agb_h" type="number" min="1" max="10" value="9"></div></div>
+    <div class="grid-3"><div class="fg"><label>Mode</label><select id="agb_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="agb_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="agb_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
+    <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS sur OLED"></div>
+    <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('agb_n').value.trim();if(!n)return;const id='gb_'+Date.now();const pr=parseInt(document.getElementById('agb_p').value)||${nextP};state.games.backlog.push({id,priority:pr,name:n,hype:parseInt(document.getElementById('agb_h').value)||8,mode:document.getElementById('agb_m').value,input:document.getElementById('agb_i').value,oled:document.getElementById('agb_o').value,note:document.getElementById('agb_note').value.trim()});setGameBacklogPriority(id,pr);closeModal();">Ajouter</button>`);
 }
 
 /* === 4B. PLANNING & RAPPELS === */
