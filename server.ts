@@ -209,6 +209,10 @@ interface SeriesGraphPayload {
   studio: string | null;
   year: number | null;
   episodesCount: number | null;
+  sgScore: number | null;
+  sgScoreExact: number | null;
+  sgVotes: number | null;
+  ratingSource: 'seriesgraph' | 'public' | 'tvmaze';
   imdbId: string | null;
   imdbScore: number | null;
   imdbVotes: number | null;
@@ -221,6 +225,8 @@ interface SeriesGraphPayload {
   seriesGraphUrl: string | null;
   sourceLabel: string;
   seasons: SeasonBlock[];
+  sgSeasons: SeasonBlock[];
+  publicSeasons: SeasonBlock[];
   similar: SimilarAnime[];
   fetchedAt: number;
 }
@@ -381,14 +387,83 @@ async function searchSeriesGraphShow(queries: string[]): Promise<SgSearchResult 
   return null;
 }
 
+function parseSgSeasonBlocks(raw: unknown, mode: 'community' | 'public'): SeasonBlock[] {
+  const bySeason = new Map<number, EpisodePoint[]>();
+  if (!Array.isArray(raw)) return [];
+  for (const sb of raw as Array<{
+    season_number?: number;
+    episodes?: Array<{
+      episode_number?: number;
+      season_number?: number;
+      name?: string;
+      vote_average?: number | null;
+      num_votes?: number | null;
+      imdb_rating?: number | null;
+      imdb_votes?: number | null;
+      community_avg?: number | null;
+      community_count?: number | null;
+    }>;
+  }>) {
+    const blockSeason = typeof sb.season_number === 'number' ? sb.season_number : null;
+    for (const ep of sb.episodes || []) {
+      const sNum = typeof ep.season_number === 'number' && ep.season_number > 0
+        ? ep.season_number
+        : (blockSeason ?? 1);
+      if (sNum <= 0) continue; // skip Specials S0
+      const epNum = typeof ep.episode_number === 'number' ? ep.episode_number : 0;
+      if (!epNum) continue;
+
+      let rawRating: number | null = null;
+      let votes: number | null = null;
+      if (mode === 'community') {
+        rawRating = typeof ep.community_avg === 'number' && ep.community_avg > 0
+          ? ep.community_avg
+          : (typeof ep.vote_average === 'number' && ep.vote_average > 0 ? ep.vote_average : null);
+        votes = typeof ep.community_count === 'number'
+          ? ep.community_count
+          : (typeof ep.num_votes === 'number' ? ep.num_votes : null);
+      } else {
+        rawRating = typeof ep.imdb_rating === 'number' && ep.imdb_rating > 0
+          ? ep.imdb_rating
+          : (typeof ep.vote_average === 'number' && ep.vote_average > 0 ? ep.vote_average : null);
+        votes = typeof ep.imdb_votes === 'number'
+          ? ep.imdb_votes
+          : (typeof ep.num_votes === 'number' ? ep.num_votes : null);
+      }
+
+      if (!bySeason.has(sNum)) bySeason.set(sNum, []);
+      bySeason.get(sNum)!.push({
+        ep: epNum,
+        title: ep.name || `Épisode ${epNum}`,
+        rating: rawRating !== null ? +rawRating.toFixed(1) : null,
+        votes,
+      });
+    }
+  }
+  const seasons: SeasonBlock[] = [];
+  for (const [season, eps] of [...bySeason.entries()].sort((a, b) => a[0] - b[0])) {
+    eps.sort((a, b) => a.ep - b.ep);
+    if (eps.some((e) => e.rating !== null)) {
+      seasons.push({ season, episodes: eps });
+    }
+  }
+  return seasons;
+}
+
 async function fetchSeriesGraphShowAndSeasons(tmdbId: number): Promise<{
   show: { name?: string; vote_average?: number; vote_count?: number; poster_path?: string; backdrop_path?: string; first_air_date?: string; overview?: string } | null;
+  sgScore: number | null;
+  sgScoreExact: number | null;
+  sgVotes: number | null;
   malScore: number | null;
   malIdFromSg: number | null;
-  seasons: SeasonBlock[];
+  sgSeasons: SeasonBlock[];
+  publicSeasons: SeasonBlock[];
 }> {
   const sgHeaders = { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } };
-  const [showRaw, seasonsRaw, pageHtml] = await Promise.all([
+  const [communityRaw, communitySeasonsRaw, showRaw, publicSeasonsRaw, pageHtml] = await Promise.all([
+    fetchJsonTimeout(`https://seriesgraph.com/api/community-ratings/${tmdbId}`, sgHeaders, 4500),
+    fetchJsonTimeout(`https://seriesgraph.com/api/community-ratings/${tmdbId}/season-ratings`, sgHeaders, 4500),
     fetchJsonTimeout(`https://seriesgraph.com/api/shows/${tmdbId}`, sgHeaders, 4000),
     fetchJsonTimeout(`https://seriesgraph.com/api/shows/${tmdbId}/season-ratings`, sgHeaders, 4500),
     fetchTextTimeout(`https://seriesgraph.com/show/${tmdbId}`, { headers: { 'User-Agent': 'Mozilla/5.0' } }, 3500),
@@ -407,6 +482,15 @@ async function fetchSeriesGraphShowAndSeasons(tmdbId: number): Promise<{
     }
   }
 
+  const comm = (communityRaw && typeof communityRaw === 'object' ? communityRaw : null) as {
+    overallAvg?: number | string | null;
+    totalRaters?: number | null;
+  } | null;
+  const rawSgAvg = comm?.overallAvg !== undefined && comm?.overallAvg !== null ? parseFloat(String(comm.overallAvg)) : NaN;
+  const sgScoreExact = !isNaN(rawSgAvg) && rawSgAvg > 0 ? +rawSgAvg.toFixed(2) : null;
+  const sgScore = sgScoreExact !== null ? +sgScoreExact.toFixed(1) : null;
+  const sgVotes = typeof comm?.totalRaters === 'number' && comm.totalRaters > 0 ? comm.totalRaters : null;
+
   const show = (showRaw && typeof showRaw === 'object' ? showRaw : null) as {
     name?: string;
     vote_average?: number;
@@ -417,40 +501,14 @@ async function fetchSeriesGraphShowAndSeasons(tmdbId: number): Promise<{
     overview?: string;
   } | null;
 
-  const seasons: SeasonBlock[] = [];
-  if (Array.isArray(seasonsRaw)) {
-    for (const sb of seasonsRaw as Array<{
-      season_number?: number;
-      episodes?: Array<{
-        episode_number?: number;
-        season_number?: number;
-        name?: string;
-        vote_average?: number | null;
-        num_votes?: number | null;
-      }>;
-    }>) {
-      const sNum = typeof sb.season_number === 'number' ? sb.season_number : 1;
-      if (sNum <= 0) continue; // skip Specials S0 unless needed
-      const eps: EpisodePoint[] = [];
-      for (const ep of sb.episodes || []) {
-        const epNum = typeof ep.episode_number === 'number' ? ep.episode_number : 0;
-        if (!epNum) continue;
-        const rating = typeof ep.vote_average === 'number' && ep.vote_average > 0 ? +ep.vote_average.toFixed(1) : null;
-        eps.push({
-          ep: epNum,
-          title: ep.name || `Épisode ${epNum}`,
-          rating,
-          votes: typeof ep.num_votes === 'number' ? ep.num_votes : null,
-        });
-      }
-      eps.sort((a, b) => a.ep - b.ep);
-      if (eps.some((e) => e.rating !== null)) {
-        seasons.push({ season: sNum, episodes: eps });
-      }
-    }
-    seasons.sort((a, b) => a.season - b.season);
+  let sgSeasons = parseSgSeasonBlocks(communitySeasonsRaw, 'community');
+  const publicSeasons = parseSgSeasonBlocks(publicSeasonsRaw, 'public');
+  const sgFromPublicLayout = parseSgSeasonBlocks(publicSeasonsRaw, 'community');
+  if (sgFromPublicLayout.length > sgSeasons.length) {
+    sgSeasons = sgFromPublicLayout;
   }
-  return { show, malScore, malIdFromSg, seasons };
+
+  return { show, sgScore, sgScoreExact, sgVotes, malScore, malIdFromSg, sgSeasons, publicSeasons };
 }
 
 async function resolveImdbIdFallback(titleCandidates: string[], externalLinks: Array<{ url?: string }> = []): Promise<string | null> {
@@ -576,9 +634,20 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
 
     let imdbId: string | null = reqImdb || armFromMal?.imdb || armFromAl?.imdb || null;
 
-    // Phase 2: Fetch SeriesGraph show + episode ratings + MAL score (+ IMDb fallback ID if needed) in parallel (~180ms)
+    // Phase 2: Fetch SeriesGraph Community Rating + Public IMDb + MAL (+ IMDb fallback ID if needed) in parallel (~180ms)
     const [sgBundle, fallbackImdb] = await Promise.all([
-      tmdbId ? fetchSeriesGraphShowAndSeasons(tmdbId) : Promise.resolve({ show: null, malScore: null, malIdFromSg: null, seasons: [] as SeasonBlock[] }),
+      tmdbId
+        ? fetchSeriesGraphShowAndSeasons(tmdbId)
+        : Promise.resolve({
+            show: null,
+            sgScore: null,
+            sgScoreExact: null,
+            sgVotes: null,
+            malScore: null,
+            malIdFromSg: null,
+            sgSeasons: [] as SeasonBlock[],
+            publicSeasons: [] as SeasonBlock[],
+          }),
       !imdbId ? resolveImdbIdFallback([alTitle.english || '', searchTitle], extLinks) : Promise.resolve(null),
     ]);
 
@@ -587,7 +656,7 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
     let jikanData: Record<string, unknown> | null = null;
     const jikanRecs: Array<{ entry?: { mal_id?: number; title?: string; images?: { jpg?: { image_url?: string } } } }> = [];
     // Only try Jikan with a tight 1.5s timeout if neither AniList nor SeriesGraph had data
-    if (!al && !sgBundle.show && searchTitle) {
+    if (!al && !sgBundle.show && !sgBundle.sgScore && searchTitle) {
       const js = (await fetchJsonTimeout(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(searchTitle)}&limit=1`, {}, 1500)) as {
         data?: Array<Record<string, unknown>>;
       } | null;
@@ -601,17 +670,37 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
     let imdbVotes: number | null = typeof sgShow?.vote_count === 'number' && sgShow.vote_count > 0
       ? sgShow.vote_count
       : null;
-    let seasons: SeasonBlock[] = sgBundle.seasons;
-    let sourceLabel = seasons.length ? 'SeriesGraph / IMDb' : 'AniList + MyAnimeList';
 
-    // Phase 3: Only hit TVMaze if SeriesGraph returned no episode ratings
+    const sgSeasons = sgBundle.sgSeasons;
+    const publicSeasons = sgBundle.publicSeasons;
+    let sgScore = sgBundle.sgScore;
+    let sgScoreExact = sgBundle.sgScoreExact;
+    const sgVotes = sgBundle.sgVotes;
+
+    // If community episode ratings exist without an overallAvg, derive average from episodes
+    if (sgScore === null && sgSeasons.length) {
+      const rated = sgSeasons.flatMap((s) => s.episodes).map((e) => e.rating).filter((r): r is number => typeof r === 'number');
+      if (rated.length) {
+        sgScoreExact = +(rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(2);
+        sgScore = +sgScoreExact.toFixed(1);
+      }
+    }
+
+    let seasons: SeasonBlock[] = sgSeasons.length ? sgSeasons : publicSeasons;
+    let ratingSource: 'seriesgraph' | 'public' | 'tvmaze' = sgSeasons.length ? 'seriesgraph' : 'public';
+    let sourceLabel = (sgScore !== null || sgSeasons.length)
+      ? 'SeriesGraph Rating'
+      : (publicSeasons.length ? 'Public / IMDb' : 'AniList + MyAnimeList');
+
+    // Phase 3: Only hit TVMaze if SeriesGraph returned no episode ratings at all
     if (!seasons.length) {
       const tvm = await fetchTvMazeFallback(imdbId, alTitle.english || sgShow?.name || searchTitle || rawQ);
       if (!imdbId && tvm.imdbId) imdbId = tvm.imdbId;
       if (!imdbScore && tvm.score) imdbScore = tvm.score;
       if (tvm.seasons.length) {
         seasons = tvm.seasons;
-        sourceLabel = 'TVMaze + AniList';
+        ratingSource = 'tvmaze';
+        sourceLabel = sgScore !== null ? 'SeriesGraph + TVMaze' : 'TVMaze + AniList';
       }
     }
 
@@ -675,6 +764,10 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
       episodesCount: typeof al?.episodes === 'number'
         ? al.episodes
         : (typeof jikanData?.episodes === 'number' ? jikanData.episodes : (totalEpsFromSeasons || null)),
+      sgScore,
+      sgScoreExact,
+      sgVotes,
+      ratingSource,
       imdbId,
       imdbScore,
       imdbVotes,
@@ -687,6 +780,8 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
       seriesGraphUrl: tmdbId ? `https://seriesgraph.com/show/${tmdbId}` : (imdbId ? `https://www.imdb.com/title/${imdbId}/episodes/` : null),
       sourceLabel,
       seasons,
+      sgSeasons,
+      publicSeasons,
       similar: [...similarMap.values()].slice(0, 10),
       fetchedAt: Date.now(),
     };

@@ -266,6 +266,7 @@
     .sg-low { background:#dc2626; color:#ffffff; border-color:#991b1b; }
     .sg-na  { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
     .imdb-chip { background:#f5c518; color:#000000; font-weight:900; padding:1px 6px; border-radius:4px; font-size:0.68rem; letter-spacing:-0.02em; display:inline-block; vertical-align:middle; }
+    .sg-chip { background:#186a3b; color:#ffffff; font-weight:900; padding:1px 6px; border-radius:4px; font-size:0.68rem; letter-spacing:-0.01em; display:inline-block; vertical-align:middle; }
     .fiche-hero { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; }
     .fiche-poster { width:92px; height:132px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
     .game-hero-img { width:132px; height:76px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
@@ -786,9 +787,9 @@ function ensureDefaults(s) {
   }
   s.anime.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.anime.aiConfig || {});
   s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.anime.ui || {});
-  if ((s.anime.sgCacheVer || 0) < 2) {
+  if ((s.anime.sgCacheVer || 0) < 3) {
     s.anime.seriesGraphCache = {};
-    s.anime.sgCacheVer = 2;
+    s.anime.sgCacheVer = 3;
   }
   if (!s.anime.seriesGraphCache || typeof s.anime.seriesGraphCache !== 'object') s.anime.seriesGraphCache = {};
   if (!Array.isArray(s.anime.globalRecs)) s.anime.globalRecs = [];
@@ -2465,20 +2466,32 @@ function cacheSeriesGraphData(key, data) {
   if (!state.anime.seriesGraphCache) state.anime.seriesGraphCache = {};
   const k = normalizeStr(key || data?.title || '');
   if (!k) return;
-  state.anime.seriesGraphCache[k] = Object.assign({ v: 2 }, data);
+  state.anime.seriesGraphCache[k] = Object.assign({ v: 3 }, data);
   const keys = Object.keys(state.anime.seriesGraphCache);
-  if (keys.length > 25) {
+  if (keys.length > 35) {
     keys.sort((a,b) => (state.anime.seriesGraphCache[a]?.fetchedAt||0) - (state.anime.seriesGraphCache[b]?.fetchedAt||0));
-    while (keys.length > 25) delete state.anime.seriesGraphCache[keys.shift()];
+    while (keys.length > 35) delete state.anime.seriesGraphCache[keys.shift()];
   }
   saveState();
 }
 function getCachedSeriesGraph(name) {
   const cache = state.anime.seriesGraphCache || {};
   const item = cache[normalizeStr(name || '')];
-  if (!item || item.v !== 2) return null;
-  if (!item.imdbScore && !item.malScore && !(item.seasons || []).length) return null;
+  if (!item || item.v !== 3) return null;
+  if (!item.sgScore && !item.imdbScore && !item.malScore && !(item.seasons || []).length) return null;
   return item;
+}
+function getPrimarySgScore(sg) {
+  if (!sg) return null;
+  if (typeof sg.sgScore === 'number' && sg.sgScore > 0) return sg.sgScore;
+  if (typeof sg.imdbScore === 'number' && sg.imdbScore > 0) return sg.imdbScore;
+  return null;
+}
+function getPrimarySgChip(sg) {
+  if (!sg) return '';
+  if (typeof sg.sgScore === 'number' && sg.sgScore > 0) return `<span class="sg-chip tnum" title="SeriesGraph Rating${sg.imdbScore?' · Public IMDb '+sg.imdbScore:''}">SG ${sg.sgScore.toFixed(1)}</span>`;
+  if (typeof sg.imdbScore === 'number' && sg.imdbScore > 0) return `<span class="imdb-chip tnum" title="Public IMDb">${sg.imdbScore.toFixed(1)}</span>`;
+  return '';
 }
 
 async function callAnimeAI(promptText, opts = {}) {
@@ -2635,7 +2648,7 @@ async function fetchSeriesGraphData(title, force = false) {
   } finally {
     clearTimeout(tid);
   }
-  if (!d || (!d.imdbScore && !d.malScore && !d.anilistScore && !(d.seasons || []).length)) {
+  if (!d || (!d.sgScore && !d.imdbScore && !d.malScore && !d.anilistScore && !(d.seasons || []).length)) {
     d = await fetchSeriesGraphClientFallback(title, apiDiag);
   }
   cacheSeriesGraphData(title, d);
@@ -2701,7 +2714,7 @@ function renderAnime() {
                     <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
                     ${stBadge(a.status)}
                     ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span>`:''}
-                    ${sg?.imdbScore ? `<span class="imdb-chip tnum">${sg.imdbScore}</span>` : ''}
+                    ${getPrimarySgChip(sg)}
                   </div>
                 </div>
                 <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
@@ -2827,8 +2840,8 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
     if (col === 'name') return a.name.localeCompare(b.name) * dir;
     if (col === 'order') return ((a.order||0) - (b.order||0)) * dir;
     if (col === 'imdb') {
-      const ia = getCachedSeriesGraph(a.name)?.imdbScore ?? -1;
-      const ib = getCachedSeriesGraph(b.name)?.imdbScore ?? -1;
+      const ia = getPrimarySgScore(getCachedSeriesGraph(a.name)) ?? -1;
+      const ib = getPrimarySgScore(getCachedSeriesGraph(b.name)) ?? -1;
       return (ia - ib) * dir;
     }
     if (col.startsWith('crit_')) {
@@ -2867,7 +2880,7 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
           <th class="sticky-col" onclick="setAnimeSort('name')">Animé${sortArrow('name')}</th>
           <th onclick="setAnimeSort('score')">Score${sortArrow('score')}</th>
           <th>Tier</th>
-          <th onclick="setAnimeSort('imdb')">IMDb${sortArrow('imdb')}</th>
+          <th onclick="setAnimeSort('imdb')">SeriesGraph${sortArrow('imdb')}</th>
           ${crits.map(c => `<th onclick="setAnimeSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
           <th>Actions</th>
         </tr>
@@ -2876,6 +2889,7 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
         ${rows.map(a => {
           const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
           const exp = mm ? mm.expectedTier : null;
+          const sgVal = getPrimarySgScore(sg);
           return `<tr>
             <td class="sticky-col">
               <div class="anime-tap" style="font-weight:800;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
@@ -2888,7 +2902,7 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
                 ${TIER_META.map(t => `<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}
               </select>
             </td>
-            <td>${sg?.imdbScore ? `<strong>${sg.imdbScore}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">Charger</button>`}</td>
+            <td>${sgVal ? `<strong title="${sg?.sgScore?'SeriesGraph Rating':'Public IMDb'}${sg?.sgScore && sg?.imdbScore ? ' · Public IMDb '+sg.imdbScore : ''}">${sgVal.toFixed(1)}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">Charger</button>`}</td>
             ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${a.criteriaScores?.[c.id] ?? ''}" onchange="updateAnimeCriterion('${a.id}','${c.id}',this.value)"></td>`).join('')}
             <td>
               <div style="display:flex;gap:4px;">
@@ -3219,19 +3233,53 @@ function saveAnimeFromQuiz() {
   saveState(); closeModal(); switchAnimeSub('ranking'); toast(`${name} enregistré (${fmt1(calc.score)}/100) !`);
 }
 
-/* === 4.2 SERIESGRAPH INTERNE & CHARTS IMDB === */
-function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
+/* === 4.2 SERIESGRAPH RATING & COURBES ÉPISODES === */
+window._sgVisualReg = {};
+function switchSgVisualMode(uid, mode) {
+  const entry = window._sgVisualReg[uid];
+  const wrap = document.getElementById('sgVisWrap_' + uid);
+  if (!entry || !wrap) return;
+  wrap.outerHTML = buildSeriesGraphVisual(entry.sgData, entry.userScore, uid, mode);
+}
+
+function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main', forcedMode = null) {
   if (!sgData) return '<div class="muted">Aucune donnée chargée.</div>';
-  const seasons = Array.isArray(sgData.seasons) ? sgData.seasons : [];
+  window._sgVisualReg[uid] = { sgData, userScore };
+
+  const hasSgSeasons = Array.isArray(sgData.sgSeasons) && sgData.sgSeasons.length > 0;
+  const hasPubSeasons = Array.isArray(sgData.publicSeasons) && sgData.publicSeasons.length > 0;
+  const hasSgScore = typeof sgData.sgScore === 'number' && sgData.sgScore > 0;
+  const mode = forcedMode || ((hasSgSeasons || hasSgScore) ? 'seriesgraph' : 'public');
+  const isSgMode = mode === 'seriesgraph';
+
+  const seasons = isSgMode
+    ? (hasSgSeasons ? sgData.sgSeasons : (Array.isArray(sgData.seasons) ? sgData.seasons : []))
+    : (hasPubSeasons ? sgData.publicSeasons : (Array.isArray(sgData.seasons) ? sgData.seasons : []));
+
   const flatEps = [];
   seasons.forEach(s => (s.episodes||[]).forEach(ep => {
     if (typeof ep.rating === 'number') flatEps.push({ label:`S${s.season}E${ep.ep}`, rating:ep.rating, title:ep.title, votes:ep.votes });
   }));
 
+  const showScore = isSgMode ? (sgData.sgScore ?? sgData.imdbScore ?? null) : (sgData.imdbScore ?? sgData.sgScore ?? null);
+  const showVotes = isSgMode ? (sgData.sgVotes ?? null) : (sgData.imdbVotes ?? null);
+  const scoreBadge = (isSgMode && hasSgScore)
+    ? `<span class="sg-chip">SeriesGraph</span>`
+    : `<span class="imdb-chip">Public IMDb</span>`;
+  const scoreSub = (isSgMode && hasSgScore)
+    ? [showVotes ? showVotes.toLocaleString('fr-FR') + ' votes' : null, sgData.imdbScore ? 'Public ' + sgData.imdbScore : null].filter(Boolean).join(' · ')
+    : (showVotes ? showVotes.toLocaleString('fr-FR') + ' votes' : '');
+
+  const modeSwitch = (hasSgSeasons && hasPubSeasons)
+    ? `<div style="display:flex;gap:4px;align-items:center;">
+        <button type="button" class="btn ${isSgMode?'btn-accent':'btn-ghost'} btn-sm" style="padding:3px 8px;font-size:0.68rem;" onclick="switchSgVisualMode('${uid}','seriesgraph')">SeriesGraph</button>
+        <button type="button" class="btn ${!isSgMode?'btn-accent':'btn-ghost'} btn-sm" style="padding:3px 8px;font-size:0.68rem;" onclick="switchSgVisualMode('${uid}','public')">Public IMDb</button>
+      </div>` : '';
+
   const kpis = `<div class="kpi-3" style="margin-bottom:10px;">
-    <div class="kpi"><div class="lbl"><span class="imdb-chip">IMDb</span></div><div class="val tnum" style="color:var(--text);">${sgData.imdbScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.imdbVotes?`<div class="sub tnum">${sgData.imdbVotes.toLocaleString('fr-FR')} votes</div>`:''}</div>
+    <div class="kpi"><div class="lbl">${scoreBadge}</div><div class="val tnum" style="color:var(--text);">${showScore !== null ? Number(showScore).toFixed(1) : '—'}<span style="font-size:0.7rem;">/10</span></div>${scoreSub?`<div class="sub tnum">${esc(scoreSub)}</div>`:''}</div>
     <div class="kpi"><div class="lbl">MyAnimeList</div><div class="val tnum" style="color:var(--pastel-sky);">${sgData.malScore ?? '—'}<span style="font-size:0.7rem;">/10</span></div>${sgData.anilistScore?`<div class="sub tnum">AniList ${sgData.anilistScore}%</div>`:''}</div>
-    <div class="kpi"><div class="lbl">Ma Note</div><div class="val tnum" style="color:var(--accent);">${userScore!==null&&userScore!==undefined?fmt1(userScore):'—'}<span style="font-size:0.7rem;">/100</span></div><div class="sub">${esc(sgData.sourceLabel||'')}</div></div>
+    <div class="kpi"><div class="lbl">Ma Note</div><div class="val tnum" style="color:var(--accent);">${userScore!==null&&userScore!==undefined?fmt1(userScore):'—'}<span style="font-size:0.7rem;">/100</span></div><div class="sub">${esc(isSgMode && hasSgScore ? 'SeriesGraph Rating' : (sgData.sourceLabel||''))}</div></div>
   </div>`;
 
   let curveHtml = '';
@@ -3249,7 +3297,7 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
     const bestEp = flatEps.reduce((a,b) => b.rating > a.rating ? b : a, flatEps[0]);
     curveHtml = `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
       <div class="card-row" style="margin-bottom:6px;font-size:0.75rem;">
-        <strong>Courbe des épisodes (${flatEps.length} ép.)</strong>
+        <strong>Courbe ${isSgMode && hasSgSeasons ? 'SeriesGraph' : 'Public'} (${flatEps.length} ép.)</strong>
         <span class="muted">Pic : <strong style="color:var(--text);">${bestEp.label} (${bestEp.rating}/10)</strong></span>
       </div>
       <div class="svg-box"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
@@ -3269,9 +3317,9 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
 
   const sgDot = (cls, txt) => `<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sg-cell ${cls}" style="min-width:12px;min-height:12px;padding:0;border-radius:3px;"></span><span>${txt}</span></span>`;
   const gridHtml = seasons.length ? `<div class="card" style="background:var(--bg);padding:10px;margin-bottom:10px;">
-    <div class="card-row" style="margin-bottom:8px;font-size:0.75rem;">
-      <strong>SeriesGraph par Saison × Épisode</strong>
-      <span class="muted">Tape un épisode</span>
+    <div class="card-row" style="margin-bottom:8px;font-size:0.75rem;flex-wrap:wrap;gap:6px;">
+      <strong>${isSgMode && hasSgSeasons ? 'SeriesGraph Rating' : 'Notes Public'} · Saison × Épisode</strong>
+      ${modeSwitch || '<span class="muted">Tape un épisode</span>'}
     </div>
     <div id="sgEpInfo_${uid}" class="muted" style="font-size:0.72rem;margin-bottom:8px;min-height:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       ${sgDot('sg-abs','9.6+ Chef-d\'œuvre')}
@@ -3296,28 +3344,28 @@ function buildSeriesGraphVisual(sgData, userScore = null, uid = 'main') {
         </div>
       </div>`).join('')}
     </div>
-  </div>` : `<div class="card" style="background:var(--bg);font-size:0.78rem;margin-bottom:10px;">Notes détaillées par épisode indisponibles pour ce titre (film ou fiche sans notes par épisode sur IMDb/TVMaze). Notes globales IMDb/MAL affichées ci-dessus.</div>`;
+  </div>` : `<div class="card" style="background:var(--bg);font-size:0.78rem;margin-bottom:10px;">Notes détaillées par épisode indisponibles pour ce titre (film ou fiche sans notes par épisode sur SeriesGraph). Notes globales affichées ci-dessus.</div>`;
 
   const links = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-    ${sgData.imdbUrl ? `<a href="${esc(sgData.imdbUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page IMDb</a>` : ''}
     ${sgData.seriesGraphUrl ? `<a href="${esc(sgData.seriesGraphUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('chart',12)}SeriesGraph.com</a>` : ''}
+    ${sgData.imdbUrl ? `<a href="${esc(sgData.imdbUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page IMDb</a>` : ''}
   </div>`;
 
-  return kpis + curveHtml + gridHtml + links;
+  return `<div id="sgVisWrap_${uid}">${kpis + curveHtml + gridHtml + links}</div>`;
 }
 
 let sgSelectedQuery = '';
 function renderAnimeSeriesGraphTab(el, hdr, seen) {
   if (!sgSelectedQuery) sgSelectedQuery = seen[0]?.name || 'Attaque des Titans';
-  const cachedItems = seen.map(a => ({ a, sg: getCachedSeriesGraph(a.name) })).filter(x => x.sg?.imdbScore || x.sg?.malScore);
+  const cachedItems = seen.map(a => ({ a, sg: getCachedSeriesGraph(a.name) })).filter(x => x.sg?.sgScore || x.sg?.imdbScore || x.sg?.malScore);
 
   const compLabels = cachedItems.slice(0, 10).map(x => x.a.name.slice(0, 10));
   const compMine = cachedItems.slice(0, 10).map(x => Number(x.a.score) || 0);
-  const compImdb = cachedItems.slice(0, 10).map(x => Math.round((x.sg.imdbScore || x.sg.malScore || 0) * 10));
+  const compSg = cachedItems.slice(0, 10).map(x => Math.round((x.sg.sgScoreExact || x.sg.sgScore || x.sg.imdbScore || x.sg.malScore || 0) * 10));
 
   const selectorCard = `<div class="card">
     <div class="card-row" style="margin-bottom:8px;">
-      <strong>Explorateur SeriesGraph & IMDb</strong>
+      <strong>Explorateur SeriesGraph Rating</strong>
       <button class="btn btn-ghost btn-sm" id="sgBatchBtn" onclick="batchLoadTopImdb()">Charger top S+ / S</button>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
@@ -3334,13 +3382,13 @@ function renderAnimeSeriesGraphTab(el, hdr, seen) {
 
   const globalChartCard = `<div class="card">
     <div class="card-row" style="margin-bottom:8px;">
-      <strong>Comparatif : Ma Note (/100) vs IMDb (×10)</strong>
+      <strong>Comparatif : Ma Note (/100) vs SeriesGraph (×10)</strong>
       <span class="pill tnum">${cachedItems.length} synchronisé(s)</span>
     </div>
     ${cachedItems.length
-      ? `${svgBarChart(compLabels, compMine, compImdb, 'var(--accent)', '#f5c518')}
-         <div class="muted" style="font-size:0.72rem;margin-top:4px;"><span style="color:var(--accent);font-weight:800;">Couleur app</span> = Ma note /100 · <span class="imdb-chip">IMDb</span> = Note IMDb/MAL ramenée sur 100.</div>`
-      : `<div class="muted" style="font-size:0.78rem;">Clique sur <strong>Charger top S+ / S</strong> ou ouvre quelques fiches d’animés pour comparer tes notes avec IMDb.</div>`}
+      ? `${svgBarChart(compLabels, compMine, compSg, 'var(--accent)', '#22a559')}
+         <div class="muted" style="font-size:0.72rem;margin-top:4px;"><span style="color:var(--accent);font-weight:800;">Couleur app</span> = Ma note /100 · <span class="sg-chip">SeriesGraph</span> = SeriesGraph Rating ramené sur 100.</div>`
+      : `<div class="muted" style="font-size:0.78rem;">Clique sur <strong>Charger top S+ / S</strong> ou ouvre quelques fiches d’animés pour comparer tes notes avec SeriesGraph Rating.</div>`}
   </div>`;
 
   el.innerHTML = hdr + selectorCard + globalChartCard;
@@ -3358,7 +3406,7 @@ function renderAnimeSeriesGraphTab(el, hdr, seen) {
 
 async function loadMainSeriesGraph(title, force = false) {
   const vp = document.getElementById('sgMainViewport');
-  if (vp) vp.innerHTML = '<div class="muted" style="padding:10px 0;">Récupération des notes IMDb / SeriesGraph & épisodes...</div>';
+  if (vp) vp.innerHTML = '<div class="muted" style="padding:10px 0;">Récupération des notes SeriesGraph Rating & épisodes...</div>';
   try {
     const data = await fetchSeriesGraphData(title, force);
     const vpNow = document.getElementById('sgMainViewport');
@@ -3383,7 +3431,7 @@ async function batchLoadTopImdb() {
     if (btn) { btn.disabled = true; btn.textContent = `${Math.min(i+3, targets.length)}/${targets.length}...`; }
     await Promise.all(targets.slice(i, i + 3).map(t => fetchSeriesGraphData(t.name).catch(() => null)));
   }
-  toast('Comparatif SeriesGraph / IMDb mis à jour !');
+  toast('Comparatif SeriesGraph Rating mis à jour !');
   renderAnime();
 }
 
@@ -3435,7 +3483,7 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
            <button class="btn btn-ghost btn-sm" onclick="closeModal();openEditAnimeModal('${seenObj.id}')">Éditer fiche</button>`
         : `<button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encArg(title)}')">${watchObj?'Déjà dans À voir':'+ Ajouter à À voir'}</button>
            <button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal(decodeURIComponent('${encArg(title)}'),'${watchObj?.id||''}')">Noter (Quiz IA)</button>`}
-      <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encArg(title)}',true)">Actualiser IMDb</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encArg(title)}',true)">Actualiser SG</button>
     </div>`;
 
     const metaLine = [sg?.year, sg?.studio, sg?.episodesCount ? sg.episodesCount + ' ép.' : null].filter(Boolean).join(' · ') || 'Chargement métadonnées...';
@@ -3471,7 +3519,7 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
       ${mm ? renderMismatchBanner(seenObj, mm) : ''}
       ${sg?.synopsis ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.5;margin-bottom:10px;max-height:120px;overflow-y:auto;">${esc(sg.synopsis)}</div>` : ''}
       ${critBars}
-      ${sg ? buildSeriesGraphVisual(sg, seenObj?.score ?? null, 'fiche') : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;margin-bottom:8px;">${esc(errMsg)}</div>` : `<div class="muted" style="padding:12px 0;">Chargement du SeriesGraph & des notes IMDb...</div>`)}
+      ${sg ? buildSeriesGraphVisual(sg, seenObj?.score ?? null, 'fiche') : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;margin-bottom:8px;">${esc(errMsg)}</div>` : `<div class="muted" style="padding:12px 0;">Chargement du SeriesGraph Rating...</div>`)}
       ${simHtml}`;
   };
 
@@ -3482,7 +3530,7 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
 async function loadIdentitySG(encodedTitle, force = false, customRender = null) {
   const title = decodeURIComponent(encodedTitle);
   const wrap = document.getElementById('ficheBodyWrap');
-  if (force && wrap) wrap.innerHTML = '<div class="muted" style="padding:14px 0;">Mise à jour IMDb / SeriesGraph...</div>';
+  if (force && wrap) wrap.innerHTML = '<div class="muted" style="padding:14px 0;">Mise à jour SeriesGraph Rating...</div>';
   try {
     const sg = await fetchSeriesGraphData(title, force);
     if (customRender && document.getElementById('ficheBodyWrap')) {
@@ -3617,7 +3665,7 @@ function renderAnimeWatchlistTab(el, hdr, q) {
           <input class="prio-inp" type="number" min="1" value="${w.priority}" title="Ordre de priorité" onchange="setWatchPriority('${w.id}',this.value)">
           <div style="min-width:0;">
             <strong class="anime-tap" onclick="openAnimeIdentity('${encArg(w.name)}')">${esc(w.name)}</strong>
-            <div class="muted tnum" style="font-size:0.73rem;">${esc((w.platforms||[]).join(', '))}${sg?.imdbScore ? ' · IMDb ' + sg.imdbScore + '/10' : ''}</div>
+            <div class="muted tnum" style="font-size:0.73rem;">${esc((w.platforms||[]).join(', '))}${sg?.sgScore ? ' · SG ' + sg.sgScore.toFixed(1) + '/10' : (sg?.imdbScore ? ' · Public ' + sg.imdbScore + '/10' : '')}</div>
           </div>
         </div>
         <div style="display:flex;gap:4px;align-items:center;">
@@ -3653,7 +3701,7 @@ function renderAnimeSettingsTab(el, hdr) {
         <select onchange="state.anime.ui.defaultSub=this.value;saveState();toast('Onglet par défaut mis à jour');">
           <option value="tiers" ${ui.defaultSub==='tiers'?'selected':''}>Tiers</option>
           <option value="ranking" ${ui.defaultSub==='ranking'?'selected':''}>Tableau & Quiz IA</option>
-          <option value="seriesgraph" ${ui.defaultSub==='seriesgraph'?'selected':''}>SeriesGraph & IMDb</option>
+          <option value="seriesgraph" ${ui.defaultSub==='seriesgraph'?'selected':''}>SeriesGraph Rating</option>
           <option value="watchlist" ${ui.defaultSub==='watchlist'?'selected':''}>À voir & Recos</option>
           <option value="history" ${ui.defaultSub==='history'?'selected':''}>Ordre</option>
           <option value="pending" ${ui.defaultSub==='pending'?'selected':''}>Attentes</option>
