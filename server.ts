@@ -257,19 +257,26 @@ async function fetchTextTimeout(url: string, opts: RequestInit = {}, timeoutMs =
 }
 
 const ANIME_SEARCH_ALIASES: Record<string, string> = {
-  'attaque des titans': 'Shingeki no Kyojin Attack on Titan',
+  'attaque des titans': 'Attack on Titan',
+  'evangelion': 'Neon Genesis Evangelion',
   'jujitsu kaisen': 'Jujutsu Kaisen',
-  'jojo\'s bizarre adventures': 'JoJo no Kimyou na Bouken',
+  'jojo\'s bizarre adventures': 'JoJo\'s Bizarre Adventure',
   'valkyrie apocalypse': 'Record of Ragnarok',
-  'seraph of the end': 'Owari no Seraph',
-  'seven deadly sins': 'Nanatsu no Taizai',
-  'the eminence in shadow': 'Kage no Jitsuryokusha ni Naritakute',
+  'seraph of the end': 'Seraph of the End',
+  'seven deadly sins': 'The Seven Deadly Sins',
+  'the eminence in shadow': 'The Eminence in Shadow',
   'fullmetal alchemist brotherhood': 'Fullmetal Alchemist: Brotherhood',
   'fullmetal alchemist 2003': 'Fullmetal Alchemist',
-  'hxh 1999': 'Hunter x Hunter 1999',
-  'hunter x hunter': 'Hunter x Hunter 2011',
-  'demon slayer': 'Kimetsu no Yaiba Demon Slayer',
-  're:zero': 'Re:Zero kara Hajimeru Isekai Seikatsu',
+  'hxh 1999': 'Hunter x Hunter',
+  'hunter x hunter': 'Hunter x Hunter',
+  'demon slayer': 'Demon Slayer: Kimetsu no Yaiba',
+  're:zero': 'Re:Zero - Starting Life in Another World',
+  'rezero': 'Re:Zero - Starting Life in Another World',
+  'my hero academia': 'My Hero Academia',
+  'mha': 'My Hero Academia',
+  'aot': 'Attack on Titan',
+  'snk': 'Attack on Titan',
+  'fmab': 'Fullmetal Alchemist: Brotherhood',
 };
 
 function cleanQueryTitle(raw: string): string {
@@ -309,23 +316,142 @@ async function fetchAniListData(searchName: string) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ query: gql, variables: { search: searchName } }),
-  })) as { data?: { Media?: Record<string, unknown> } } | null;
+  }, 4500)) as { data?: { Media?: Record<string, unknown> } } | null;
   return res?.data?.Media ?? null;
 }
 
-async function resolveImdbId(titleCandidates: string[], externalLinks: Array<{ url?: string }> = []): Promise<string | null> {
+async function fetchArmIds(source: 'anilist' | 'myanimelist', id: number): Promise<{ imdb?: string; themoviedb?: number; myanimelist?: number } | null> {
+  const d = (await fetchJsonTimeout(`https://arm.haglund.dev/api/v2/ids?source=${source}&id=${id}`, {}, 3500)) as Record<string, unknown> | null;
+  if (!d) return null;
+  return {
+    imdb: typeof d.imdb === 'string' && /^tt\d+$/i.test(d.imdb) ? d.imdb : undefined,
+    themoviedb: typeof d.themoviedb === 'number' ? d.themoviedb : (typeof d.themoviedb === 'string' ? parseInt(d.themoviedb, 10) || undefined : undefined),
+    myanimelist: typeof d.myanimelist === 'number' ? d.myanimelist : undefined,
+  };
+}
+
+interface SgSearchResult {
+  id?: number;
+  name?: string;
+  original_name?: string;
+  original_language?: string;
+  genre_ids?: number[];
+  vote_count?: number;
+  vote_average?: number;
+  first_air_date?: string;
+  poster_path?: string;
+  backdrop_path?: string;
+  overview?: string;
+}
+
+async function searchSeriesGraphShow(queries: string[]): Promise<SgSearchResult | null> {
+  const seen = new Set<string>();
+  for (const q of queries.map((x) => x.trim()).filter(Boolean)) {
+    const key = q.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const data = (await fetchJsonTimeout(
+      `https://seriesgraph.com/api/shows/search?searchTerm=${encodeURIComponent(q)}`,
+      { headers: { 'User-Agent': 'Mozilla/5.0' } },
+      4000,
+    )) as { results?: SgSearchResult[] } | null;
+    const list = Array.isArray(data?.results) ? data.results : [];
+    if (!list.length) continue;
+    // Prefer Japanese animated series, then any animated show, else highest vote_count
+    const jpAnime = list.find((s) => s.original_language === 'ja' && (s.genre_ids || []).includes(16));
+    if (jpAnime) return jpAnime;
+    const anyAnime = list.find((s) => (s.genre_ids || []).includes(16));
+    if (anyAnime) return anyAnime;
+    return list[0];
+  }
+  return null;
+}
+
+async function fetchSeriesGraphShowAndSeasons(tmdbId: number): Promise<{
+  show: { name?: string; vote_average?: number; vote_count?: number; poster_path?: string; backdrop_path?: string; first_air_date?: string; overview?: string } | null;
+  malScore: number | null;
+  malIdFromSg: number | null;
+  seasons: SeasonBlock[];
+}> {
+  const sgHeaders = { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } };
+  const [showRaw, seasonsRaw, pageHtml] = await Promise.all([
+    fetchJsonTimeout(`https://seriesgraph.com/api/shows/${tmdbId}`, sgHeaders, 4000),
+    fetchJsonTimeout(`https://seriesgraph.com/api/shows/${tmdbId}/season-ratings`, sgHeaders, 4500),
+    fetchTextTimeout(`https://seriesgraph.com/show/${tmdbId}`, { headers: { 'User-Agent': 'Mozilla/5.0' } }, 3500),
+  ]);
+
+  let malScore: number | null = null;
+  let malIdFromSg: number | null = null;
+  if (pageHtml) {
+    const cleanHtml = pageHtml.replace(/\\"/g, '"');
+    const mm = cleanHtml.match(/"malInfo":\s*\{([^}]+)\}/);
+    if (mm) {
+      const scM = mm[1].match(/"score":\s*([0-9.]+)/);
+      const idM = mm[1].match(/"malId":\s*(\d+)/);
+      if (scM) malScore = +parseFloat(scM[1]).toFixed(2);
+      if (idM) malIdFromSg = parseInt(idM[1], 10);
+    }
+  }
+
+  const show = (showRaw && typeof showRaw === 'object' ? showRaw : null) as {
+    name?: string;
+    vote_average?: number;
+    vote_count?: number;
+    poster_path?: string;
+    backdrop_path?: string;
+    first_air_date?: string;
+    overview?: string;
+  } | null;
+
+  const seasons: SeasonBlock[] = [];
+  if (Array.isArray(seasonsRaw)) {
+    for (const sb of seasonsRaw as Array<{
+      season_number?: number;
+      episodes?: Array<{
+        episode_number?: number;
+        season_number?: number;
+        name?: string;
+        vote_average?: number | null;
+        num_votes?: number | null;
+      }>;
+    }>) {
+      const sNum = typeof sb.season_number === 'number' ? sb.season_number : 1;
+      if (sNum <= 0) continue; // skip Specials S0 unless needed
+      const eps: EpisodePoint[] = [];
+      for (const ep of sb.episodes || []) {
+        const epNum = typeof ep.episode_number === 'number' ? ep.episode_number : 0;
+        if (!epNum) continue;
+        const rating = typeof ep.vote_average === 'number' && ep.vote_average > 0 ? +ep.vote_average.toFixed(1) : null;
+        eps.push({
+          ep: epNum,
+          title: ep.name || `Épisode ${epNum}`,
+          rating,
+          votes: typeof ep.num_votes === 'number' ? ep.num_votes : null,
+        });
+      }
+      eps.sort((a, b) => a.ep - b.ep);
+      if (eps.some((e) => e.rating !== null)) {
+        seasons.push({ season: sNum, episodes: eps });
+      }
+    }
+    seasons.sort((a, b) => a.season - b.season);
+  }
+  return { show, malScore, malIdFromSg, seasons };
+}
+
+async function resolveImdbIdFallback(titleCandidates: string[], externalLinks: Array<{ url?: string }> = []): Promise<string | null> {
   for (const l of externalLinks) {
     const m = typeof l?.url === 'string' ? l.url.match(/imdb\.com\/title\/(tt\d+)/i) : null;
     if (m) return m[1];
   }
-  for (const q of titleCandidates.filter(Boolean)) {
+  for (const q of titleCandidates.filter(Boolean).slice(0, 2)) {
     const slug = q.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
     if (!slug) continue;
     const first = slug[0] || 'a';
     const url = `https://v3.sg.media-imdb.com/suggestion/${first}/${encodeURIComponent(q)}.json`;
     const data = (await fetchJsonTimeout(url, {
       headers: { 'User-Agent': 'Mozilla/5.0' },
-    }, 6000)) as { d?: Array<{ id?: string; qid?: string; l?: string }> } | null;
+    }, 3500)) as { d?: Array<{ id?: string; qid?: string; l?: string }> } | null;
     const list = Array.isArray(data?.d) ? data.d : [];
     const tvHit = list.find((x) => x.id?.startsWith('tt') && /tvSeries|tvMiniSeries/i.test(x.qid || ''));
     if (tvHit?.id) return tvHit.id;
@@ -335,123 +461,28 @@ async function resolveImdbId(titleCandidates: string[], externalLinks: Array<{ u
   return null;
 }
 
-function extractImdbNextData(html: string): Record<string, unknown> | null {
-  const m = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/i);
-  if (!m) return null;
-  try {
-    return JSON.parse(m[1]) as Record<string, unknown>;
-  } catch {
-    return null;
-  }
-}
+type TvMazeShow = { id?: number; rating?: { average?: number }; externals?: { imdb?: string } } | null;
 
-async function fetchImdbEpisodes(imdbId: string): Promise<{ score: number | null; votes: number | null; seasons: SeasonBlock[] }> {
-  const headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-    'Accept-Language': 'en-US,en;q=0.9',
-  };
-  let overallScore: number | null = null;
-  let overallVotes: number | null = null;
-  const seasons: SeasonBlock[] = [];
-
-  const firstHtml = await fetchTextTimeout(`https://www.imdb.com/title/${imdbId}/episodes/?season=1`, { headers }, 8500);
-  if (!firstHtml) return { score: null, votes: null, seasons: [] };
-
-  const parseSeasonPage = (html: string, fallbackSeasonNum: number): { seasonNums: number[]; block: SeasonBlock | null; showRating?: number; showVotes?: number } => {
-    const nextData = extractImdbNextData(html) as {
-      props?: {
-        pageProps?: {
-          contentData?: {
-            entityMetadata?: {
-              ratingsSummary?: { aggregateRating?: number; voteCount?: number };
-            };
-            section?: {
-              seasons?: Array<{ value?: string }>;
-              episodes?: {
-                items?: Array<{
-                  episode?: string | number;
-                  season?: string | number;
-                  titleText?: string;
-                  aggregateRating?: number;
-                  voteCount?: number;
-                }>;
-              };
-            };
-          };
-        };
-      };
-    } | null;
-
-    const cd = nextData?.props?.pageProps?.contentData;
-    const showRating = cd?.entityMetadata?.ratingsSummary?.aggregateRating;
-    const showVotes = cd?.entityMetadata?.ratingsSummary?.voteCount;
-    const seasonNums = (cd?.section?.seasons || [])
-      .map((s) => parseInt(String(s.value || ''), 10))
-      .filter((n) => !isNaN(n) && n > 0 && n <= 30);
-
-    const items = cd?.section?.episodes?.items || [];
-    const episodes: EpisodePoint[] = [];
-    for (const it of items) {
-      const epNum = parseInt(String(it.episode ?? ''), 10);
-      if (isNaN(epNum)) continue;
-      episodes.push({
-        ep: epNum,
-        title: String(it.titleText || `Épisode ${epNum}`),
-        rating: typeof it.aggregateRating === 'number' && it.aggregateRating > 0 ? +it.aggregateRating.toFixed(1) : null,
-        votes: typeof it.voteCount === 'number' ? it.voteCount : null,
-      });
-    }
-    episodes.sort((a, b) => a.ep - b.ep);
-    const hasRatings = episodes.some((e) => e.rating !== null);
-    return {
-      seasonNums,
-      block: episodes.length && hasRatings ? { season: fallbackSeasonNum, episodes } : null,
-      showRating,
-      showVotes,
-    };
-  };
-
-  const p1 = parseSeasonPage(firstHtml, 1);
-  if (typeof p1.showRating === 'number') overallScore = +p1.showRating.toFixed(1);
-  if (typeof p1.showVotes === 'number') overallVotes = p1.showVotes;
-  if (p1.block) seasons.push(p1.block);
-
-  const extraSeasons = p1.seasonNums.filter((n) => n > 1).slice(0, 7);
-  if (extraSeasons.length) {
-    const rest = await Promise.all(
-      extraSeasons.map(async (sNum) => {
-        const html = await fetchTextTimeout(`https://www.imdb.com/title/${imdbId}/episodes/?season=${sNum}`, { headers }, 8500);
-        if (!html) return null;
-        return parseSeasonPage(html, sNum).block;
-      }),
-    );
-    for (const blk of rest) {
-      if (blk) seasons.push(blk);
-    }
-  }
-  seasons.sort((a, b) => a.season - b.season);
-  return { score: overallScore, votes: overallVotes, seasons };
-}
-
-type TvMazeShow = { id?: number; rating?: { average?: number } } | null;
-
-async function fetchTvMazeFallback(imdbId: string | null, query: string): Promise<{ score: number | null; seasons: SeasonBlock[] }> {
+async function fetchTvMazeFallback(imdbId: string | null, query: string): Promise<{ score: number | null; imdbId: string | null; seasons: SeasonBlock[] }> {
   let show: TvMazeShow = null;
   if (imdbId) {
-    show = (await fetchJsonTimeout(`https://api.tvmaze.com/lookup/shows?imdb=${encodeURIComponent(imdbId)}`)) as TvMazeShow;
+    show = (await fetchJsonTimeout(`https://api.tvmaze.com/lookup/shows?imdb=${encodeURIComponent(imdbId)}`, {}, 3500)) as TvMazeShow;
   }
   if (!show?.id && query) {
-    show = (await fetchJsonTimeout(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(query)}`)) as TvMazeShow;
+    show = (await fetchJsonTimeout(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(query)}`, {}, 3500)) as TvMazeShow;
   }
-  if (!show?.id) return { score: null, seasons: [] };
+  if (!show?.id) return { score: null, imdbId: null, seasons: [] };
 
-  const eps = (await fetchJsonTimeout(`https://api.tvmaze.com/shows/${show.id}/episodes`)) as Array<{
+  const eps = (await fetchJsonTimeout(`https://api.tvmaze.com/shows/${show.id}/episodes`, {}, 4000)) as Array<{
     season?: number;
     number?: number;
     name?: string;
     rating?: { average?: number | null };
   }> | null;
-  if (!Array.isArray(eps) || !eps.length) return { score: show.rating?.average ?? null, seasons: [] };
+  const resolvedImdb = show.externals?.imdb || null;
+  if (!Array.isArray(eps) || !eps.length) {
+    return { score: show.rating?.average ?? null, imdbId: resolvedImdb, seasons: [] };
+  }
 
   const map = new Map<number, EpisodePoint[]>();
   for (const ep of eps) {
@@ -471,99 +502,110 @@ async function fetchTvMazeFallback(imdbId: string | null, query: string): Promis
     .map(([season, episodes]) => ({ season, episodes: episodes.sort((a, b) => a.ep - b.ep) }))
     .filter((s) => s.episodes.some((e) => e.rating !== null));
 
-  return { score: typeof show.rating?.average === 'number' ? +show.rating.average.toFixed(1) : null, seasons };
+  return { score: typeof show.rating?.average === 'number' ? +show.rating.average.toFixed(1) : null, imdbId: resolvedImdb, seasons };
 }
 
 app.get('/api/anime/seriesgraph', async (req, res) => {
   try {
     const rawQ = typeof req.query.q === 'string' ? req.query.q.trim() : '';
     const reqImdb = typeof req.query.imdbId === 'string' && /^tt\d+$/i.test(req.query.imdbId.trim()) ? req.query.imdbId.trim() : null;
-    if (!rawQ && !reqImdb) {
+    const reqMalId = Number(req.query.malId) || null;
+    const reqTmdbId = Number(req.query.tmdbId) || null;
+    const force = req.query.force === '1' || req.query.force === 'true';
+
+    if (!rawQ && !reqImdb && !reqTmdbId) {
       res.status(400).json({ error: 'Nom d’animé requis (?q=...)' });
       return;
     }
 
-    const cacheKey = `${rawQ.toLowerCase()}__${reqImdb || ''}`;
-    const cached = sgCache.get(cacheKey);
+    const cacheKey = `${rawQ.toLowerCase()}__${reqImdb || ''}__${reqTmdbId || ''}`;
+    const cached = !force ? sgCache.get(cacheKey) : undefined;
     if (cached && Date.now() - cached.ts < SG_TTL_MS) {
       res.json(cached.data);
       return;
     }
 
     const searchTitle = cleanQueryTitle(rawQ);
-    const al = searchTitle ? await fetchAniListData(searchTitle) : null;
+
+    // Phase 1: Run AniList + SeriesGraph Search + optional ARM lookup in parallel (~250ms)
+    const [al, sgHitInitial, armFromMal] = await Promise.all([
+      searchTitle ? fetchAniListData(searchTitle) : Promise.resolve(null),
+      !reqTmdbId && searchTitle ? searchSeriesGraphShow([searchTitle, rawQ]) : Promise.resolve(null),
+      reqMalId ? fetchArmIds('myanimelist', reqMalId) : Promise.resolve(null),
+    ]);
+
     const alTitle = (al?.title as { romaji?: string; english?: string } | undefined) || {};
-    const malId = typeof al?.idMal === 'number' ? al.idMal : (Number(req.query.malId) || null);
+    const malId = (typeof al?.idMal === 'number' ? al.idMal : null) || reqMalId || armFromMal?.myanimelist || null;
+    const extLinks = (Array.isArray(al?.externalLinks) ? al.externalLinks : []) as Array<{ site?: string; url?: string }>;
+
+    let tmdbId: number | null = reqTmdbId || armFromMal?.themoviedb || null;
+    for (const l of extLinks) {
+      if (tmdbId) break;
+      const tm = typeof l?.url === 'string' ? l.url.match(/themoviedb\.org\/tv\/(\d+)/i) : null;
+      if (tm) tmdbId = parseInt(tm[1], 10);
+    }
+
+    // ARM by AniList ID maps AniList -> exact TMDB + IMDb + MAL in ~80ms
+    const armFromAl = !tmdbId && typeof al?.id === 'number'
+      ? await fetchArmIds('anilist', al.id)
+      : (!reqImdb && !armFromMal?.imdb && typeof al?.id === 'number' ? await fetchArmIds('anilist', al.id) : null);
+
+    if (!tmdbId && armFromAl?.themoviedb) tmdbId = armFromAl.themoviedb;
+    if (!tmdbId && sgHitInitial?.id) tmdbId = sgHitInitial.id;
+
+    // If SeriesGraph search on raw/alias didn't hit but AniList gave an English/Romaji title, retry SeriesGraph search once
+    let sgHitSecond: SgSearchResult | null = null;
+    if (!tmdbId && (alTitle.english || alTitle.romaji)) {
+      sgHitSecond = await searchSeriesGraphShow([alTitle.english || '', alTitle.romaji || '']);
+      if (sgHitSecond?.id) tmdbId = sgHitSecond.id;
+    }
+
+    let imdbId: string | null = reqImdb || armFromMal?.imdb || armFromAl?.imdb || null;
+
+    // Phase 2: Fetch SeriesGraph show + episode ratings + MAL score (+ IMDb fallback ID if needed) in parallel (~180ms)
+    const [sgBundle, fallbackImdb] = await Promise.all([
+      tmdbId ? fetchSeriesGraphShowAndSeasons(tmdbId) : Promise.resolve({ show: null, malScore: null, malIdFromSg: null, seasons: [] as SeasonBlock[] }),
+      !imdbId ? resolveImdbIdFallback([alTitle.english || '', searchTitle], extLinks) : Promise.resolve(null),
+    ]);
+
+    if (!imdbId && fallbackImdb) imdbId = fallbackImdb;
 
     let jikanData: Record<string, unknown> | null = null;
-    let jikanRecs: Array<{ entry?: { mal_id?: number; title?: string; images?: { jpg?: { image_url?: string } } } }> = [];
-    let jikanEps: EpisodePoint[] = [];
-
-    if (malId) {
-      const [jd, jr, je] = await Promise.all([
-        fetchJsonTimeout(`https://api.jikan.moe/v4/anime/${malId}`),
-        fetchJsonTimeout(`https://api.jikan.moe/v4/anime/${malId}/recommendations`),
-        fetchJsonTimeout(`https://api.jikan.moe/v4/anime/${malId}/episodes?page=1`),
-      ]);
-      jikanData = ((jd as { data?: Record<string, unknown> } | null)?.data) || null;
-      jikanRecs = ((jr as { data?: typeof jikanRecs } | null)?.data) || [];
-      const epList = ((je as { data?: Array<{ mal_id?: number; title?: string; score?: number | null }> } | null)?.data) || [];
-      jikanEps = epList.map((e, i) => ({
-        ep: e.mal_id || i + 1,
-        title: e.title || `Épisode ${i + 1}`,
-        rating: typeof e.score === 'number' ? +(e.score * 2).toFixed(1) : null, // Jikan ep score is /5 -> /10
-        votes: null,
-      }));
-    } else if (searchTitle) {
-      const js = (await fetchJsonTimeout(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(searchTitle)}&limit=1`)) as {
+    const jikanRecs: Array<{ entry?: { mal_id?: number; title?: string; images?: { jpg?: { image_url?: string } } } }> = [];
+    // Only try Jikan with a tight 1.5s timeout if neither AniList nor SeriesGraph had data
+    if (!al && !sgBundle.show && searchTitle) {
+      const js = (await fetchJsonTimeout(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(searchTitle)}&limit=1`, {}, 1500)) as {
         data?: Array<Record<string, unknown>>;
       } | null;
       if (js?.data?.[0]) jikanData = js.data[0];
     }
 
-    const extLinks = (Array.isArray(al?.externalLinks) ? al.externalLinks : []) as Array<{ site?: string; url?: string }>;
-    let tmdbId: number | null = null;
-    for (const l of extLinks) {
-      const tm = typeof l?.url === 'string' ? l.url.match(/themoviedb\.org\/tv\/(\d+)/i) : null;
-      if (tm) {
-        tmdbId = parseInt(tm[1], 10);
-        break;
-      }
-    }
+    const sgShow = sgBundle.show;
+    let imdbScore: number | null = typeof sgShow?.vote_average === 'number' && sgShow.vote_average > 0
+      ? +sgShow.vote_average.toFixed(1)
+      : null;
+    let imdbVotes: number | null = typeof sgShow?.vote_count === 'number' && sgShow.vote_count > 0
+      ? sgShow.vote_count
+      : null;
+    let seasons: SeasonBlock[] = sgBundle.seasons;
+    let sourceLabel = seasons.length ? 'SeriesGraph / IMDb' : 'AniList + MyAnimeList';
 
-    const candidates = [alTitle.english || '', alTitle.romaji || '', searchTitle, rawQ];
-    const imdbId = reqImdb || (await resolveImdbId(candidates, extLinks));
-
-    let imdbScore: number | null = null;
-    let imdbVotes: number | null = null;
-    let seasons: SeasonBlock[] = [];
-    let sourceLabel = 'AniList + MyAnimeList';
-
-    if (imdbId) {
-      const imdbData = await fetchImdbEpisodes(imdbId);
-      imdbScore = imdbData.score;
-      imdbVotes = imdbData.votes;
-      if (imdbData.seasons.length) {
-        seasons = imdbData.seasons;
-        sourceLabel = 'IMDb Épisodes + AniList + MAL';
-      }
-    }
-
+    // Phase 3: Only hit TVMaze if SeriesGraph returned no episode ratings
     if (!seasons.length) {
-      const tvm = await fetchTvMazeFallback(imdbId, alTitle.english || searchTitle || rawQ);
+      const tvm = await fetchTvMazeFallback(imdbId, alTitle.english || sgShow?.name || searchTitle || rawQ);
+      if (!imdbId && tvm.imdbId) imdbId = tvm.imdbId;
+      if (!imdbScore && tvm.score) imdbScore = tvm.score;
       if (tvm.seasons.length) {
         seasons = tvm.seasons;
-        if (!imdbScore && tvm.score) imdbScore = tvm.score;
-        sourceLabel = 'TVMaze Épisodes + AniList + MAL';
-      } else if (jikanEps.some((e) => e.rating !== null)) {
-        seasons = [{ season: 1, episodes: jikanEps }];
-        sourceLabel = 'MyAnimeList (Jikan) Épisodes';
+        sourceLabel = 'TVMaze + AniList';
       }
     }
 
+    const sgPoster = sgShow?.poster_path || sgHitInitial?.poster_path || sgHitSecond?.poster_path;
+    const sgBackdrop = sgShow?.backdrop_path || sgHitInitial?.backdrop_path || sgHitSecond?.backdrop_path;
     const cleanDesc = typeof al?.description === 'string'
       ? al.description.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-      : (typeof jikanData?.synopsis === 'string' ? jikanData.synopsis : null);
+      : (typeof jikanData?.synopsis === 'string' ? jikanData.synopsis : (sgShow?.overview || sgHitInitial?.overview || null));
 
     const similarMap = new Map<string, SimilarAnime>();
     const alRecNodes = ((al?.recommendations as { nodes?: Array<{ mediaRecommendation?: Record<string, unknown> }> } | undefined)?.nodes) || [];
@@ -600,25 +642,30 @@ app.get('/api/anime/seriesgraph', async (req, res) => {
     const jikanImg = ((jikanData?.images as { jpg?: { large_image_url?: string; image_url?: string } } | undefined)?.jpg) || {};
     const studioNodes = ((al?.studios as { nodes?: Array<{ name?: string }> } | undefined)?.nodes) || [];
     const jikanStudios = Array.isArray(jikanData?.studios) ? (jikanData?.studios as Array<{ name?: string }>) : [];
+    const totalEpsFromSeasons = seasons.reduce((sum, s) => sum + s.episodes.length, 0);
 
     const payload: SeriesGraphPayload = {
       query: rawQ,
-      title: alTitle.romaji || alTitle.english || String(jikanData?.title || rawQ),
-      titleEn: alTitle.english || (typeof jikanData?.title_english === 'string' ? jikanData.title_english : null),
-      cover: coverObj.extraLarge || coverObj.large || jikanImg.large_image_url || jikanImg.image_url || null,
-      banner: typeof al?.bannerImage === 'string' ? al.bannerImage : null,
+      title: alTitle.romaji || alTitle.english || sgShow?.name || String(jikanData?.title || rawQ),
+      titleEn: alTitle.english || sgShow?.name || (typeof jikanData?.title_english === 'string' ? jikanData.title_english : null),
+      cover: coverObj.extraLarge || coverObj.large || jikanImg.large_image_url || jikanImg.image_url || (sgPoster ? `https://image.tmdb.org/t/p/w500${sgPoster}` : null),
+      banner: typeof al?.bannerImage === 'string' ? al.bannerImage : (sgBackdrop ? `https://image.tmdb.org/t/p/w780${sgBackdrop}` : null),
       synopsis: cleanDesc,
       genres: Array.isArray(al?.genres)
         ? (al.genres as string[])
         : (Array.isArray(jikanData?.genres) ? (jikanData.genres as Array<{ name?: string }>).map((g) => g.name || '').filter(Boolean) : []),
       studio: studioNodes[0]?.name || jikanStudios[0]?.name || null,
-      year: typeof al?.seasonYear === 'number' ? al.seasonYear : (typeof jikanData?.year === 'number' ? jikanData.year : null),
-      episodesCount: typeof al?.episodes === 'number' ? al.episodes : (typeof jikanData?.episodes === 'number' ? jikanData.episodes : null),
+      year: typeof al?.seasonYear === 'number'
+        ? al.seasonYear
+        : (typeof jikanData?.year === 'number' ? jikanData.year : (sgShow?.first_air_date ? parseInt(sgShow.first_air_date.slice(0, 4), 10) || null : null)),
+      episodesCount: typeof al?.episodes === 'number'
+        ? al.episodes
+        : (typeof jikanData?.episodes === 'number' ? jikanData.episodes : (totalEpsFromSeasons || null)),
       imdbId,
       imdbScore,
       imdbVotes,
-      malId: malId || (typeof jikanData?.mal_id === 'number' ? jikanData.mal_id : null),
-      malScore: typeof jikanData?.score === 'number' ? +jikanData.score.toFixed(2) : null,
+      malId: malId || sgBundle.malIdFromSg || (typeof jikanData?.mal_id === 'number' ? jikanData.mal_id : null),
+      malScore: sgBundle.malScore ?? (typeof jikanData?.score === 'number' ? +jikanData.score.toFixed(2) : null),
       anilistId: typeof al?.id === 'number' ? al.id : null,
       anilistScore: typeof al?.averageScore === 'number' ? al.averageScore : null,
       tmdbId,

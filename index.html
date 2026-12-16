@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#09090b" />
   <title>LifeOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg:#000; --surface:#0b0d12; --surface-2:#141821; --border:#202634;
-      --text:#f3f4f6; --muted:#8b95a7; --accent:#a7f3d0; --accent-text:#042f2e;
-      --pastel-mint:#a7f3d0; --pastel-lav:#ddd6fe; --pastel-peach:#fed7aa;
-      --pastel-sky:#bae6fd; --pastel-rose:#fecdd3; --pastel-amber:#fde68a;
-      --danger:#fca5a5; --radius:16px;
+      --bg:#070708; --surface:#111113; --surface-2:#1a1a1d; --border:#27272b;
+      --text:#f4f4f5; --muted:#8e8e95; --accent:#e5a95c; --accent-text:#181208;
+      --pastel-mint:#7ec896; --pastel-lav:#c4b5dc; --pastel-peach:#e8a87c;
+      --pastel-sky:#7eb6d9; --pastel-rose:#e28a94; --pastel-amber:#e5b95c;
+      --danger:#e06c75; --radius:12px;
+      --font-body:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --font-head:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     }
     .tt-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
     .tt-grid { display:grid; grid-template-columns:42px repeat(7, minmax(88px,1fr)); min-width:660px; font-size:0.72rem; }
@@ -36,10 +41,30 @@
     .chat-u { align-self:flex-end; background:var(--accent); color:var(--accent-text); font-weight:600; }
     .chat-a { align-self:flex-start; background:var(--surface-2); border:1px solid var(--border); }
     .fav-strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; scrollbar-width:none; }
-    body.theme-sakura { --bg:#000; --surface:#120b10; --surface-2:#1d121a; --border:#341f2d; --pastel-mint:#f9a8d4; --pastel-sky:#ddd6fe; }
-    body.theme-matcha { --bg:#000; --surface:#0a100c; --surface-2:#121c15; --border:#1f3024; --pastel-mint:#bef264; --pastel-sky:#a7f3d0; }
-    body.theme-cyber { --bg:#000; --surface:#090b14; --surface-2:#121629; --border:#22294a; --pastel-mint:#67e8f9; --pastel-lav:#e879f9; }
-    body.theme-ocean { --bg:#000; --surface:#080e14; --surface-2:#101b26; --border:#1b2e42; --pastel-mint:#7dd3fc; --pastel-lav:#a5b4fc; }
+    body.theme-carbone { --bg:#000000; --surface:#0e0e10; --surface-2:#17171a; --border:#26262a; --text:#f4f4f5; --muted:#8c8c94; --pastel-mint:#7ec896; --pastel-sky:#7eb6d9; }
+    body.theme-editorial { --bg:#12100e; --surface:#1b1815; --surface-2:#25211c; --border:#38312a; --text:#f5efe6; --muted:#a19484; --pastel-mint:#8cb888; --pastel-peach:#e08a5e; --pastel-amber:#e2b25b; --pastel-sky:#85a8ba; --pastel-lav:#c2a8bd; --pastel-rose:#d97b7b; --danger:#d96b6b; }
+    body.theme-paperlight { --bg:#f5f1e8; --surface:#fffdf9; --surface-2:#ebe5d8; --border:#d8cfc0; --text:#1c1917; --muted:#6b6358; --pastel-mint:#2d6a4f; --pastel-lav:#6d597a; --pastel-peach:#c26d3b; --pastel-sky:#2b5d7c; --pastel-rose:#b5444e; --pastel-amber:#b37d1e; --danger:#c43c3c; }
+    body.theme-nordic { --bg:#141517; --surface:#1c1e20; --surface-2:#25282b; --border:#323539; --text:#eceef0; --muted:#8f949a; --pastel-mint:#8fb996; --pastel-sky:#82a8bd; --pastel-amber:#d9b26f; --pastel-peach:#d9946f; --pastel-lav:#a7a3c4; --pastel-rose:#cc7e85; }
+    body.theme-terminal { --bg:#090909; --surface:#121212; --surface-2:#1b1b1b; --border:#2e2e2e; --text:#f2f2f2; --muted:#8a8a8a; --pastel-mint:#73c991; --pastel-amber:#eab308; --pastel-rose:#ef5350; --pastel-sky:#68a8d8; }
+    body.theme-kyoto { --bg:#0b100c; --surface:#121914; --surface-2:#1a241d; --border:#29382d; --text:#edf2ed; --muted:#889a8c; --pastel-mint:#9bc482; --pastel-sky:#7db5a3; --pastel-amber:#d8ba6c; --pastel-peach:#d99a6c; }
+    body.theme-sakura { --bg:#0d090b; --surface:#171014; --surface-2:#22171d; --border:#38242f; --text:#f6eef2; --muted:#a18996; --pastel-mint:#e68fb2; --pastel-sky:#bda4d9; }
+    body.theme-matcha { --bg:#0b100c; --surface:#121914; --surface-2:#1a241d; --border:#29382d; --pastel-mint:#a3c987; --pastel-sky:#7fc29b; }
+    body.theme-cyber { --bg:#0a0a0d; --surface:#131318; --surface-2:#1c1c23; --border:#2b2b36; --pastel-mint:#66c7d4; --pastel-lav:#c68cd9; }
+    body.theme-ocean { --bg:#0b0f12; --surface:#12191e; --surface-2:#1a242b; --border:#283640; --pastel-mint:#74b3ce; --pastel-lav:#98a8c9; }
+    body.theme-slate { --bg:#121316; --surface:#1a1c20; --surface-2:#23262b; --border:#32363e; }
+    body.theme-light {
+      --bg:#f4f4f2; --surface:#ffffff; --surface-2:#eaeae6; --border:#d8d8d2;
+      --text:#18181b; --muted:#636369; --pastel-mint:#247a52; --pastel-lav:#6e5694;
+      --pastel-peach:#c96328; --pastel-sky:#1f6e96; --pastel-rose:#be3448;
+      --pastel-amber:#b57312; --danger:#c93737;
+    }
+    body.font-jakarta { --font-body:"Plus Jakarta Sans",-apple-system,sans-serif; --font-head:"Plus Jakarta Sans",-apple-system,sans-serif; }
+    body.font-editorial { --font-body:"Work Sans",-apple-system,sans-serif; --font-head:"Fraunces",Georgia,serif; }
+    body.font-paper { --font-body:"Work Sans",-apple-system,sans-serif; --font-head:"Newsreader",Georgia,serif; }
+    body.font-studio { --font-body:"Manrope",-apple-system,sans-serif; --font-head:"Space Grotesk",-apple-system,sans-serif; }
+    body.font-outfit { --font-body:"Outfit",-apple-system,sans-serif; --font-head:"Outfit",-apple-system,sans-serif; }
+    body.font-mono { --font-body:"JetBrains Mono",monospace; --font-head:"Space Grotesk",sans-serif; }
+    body.font-system { --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; --font-head:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     body.no-emojis .nav-item .ico { display:none; }
     body.no-emojis .nav-item { font-size:0.78rem; padding:10px 4px; }
     .ring-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; margin-bottom:10px; }
@@ -47,9 +72,10 @@
     .ring-lbl { font-size:0.7rem; font-weight:800; margin-top:2px; }
     .ring-val { font-size:0.65rem; color:var(--muted); }
     .banner-day {
-      background:linear-gradient(135deg, color-mix(in srgb,var(--accent) 14%, var(--surface)), var(--surface-2));
-      border:1px solid color-mix(in srgb,var(--accent) 35%, var(--border));
-      border-radius:16px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-left:3px solid var(--accent);
+      border-radius:var(--radius); padding:12px 14px; margin-bottom:14px; font-size:0.8rem;
     }
     .st-pill { font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:6px; border:1px solid transparent; display:inline-block; }
     .st-fini { background:rgba(226,232,240,0.12); color:#e2e8f0; }
@@ -58,18 +84,12 @@
     .st-att-a { background:rgba(45,212,191,0.16); color:#2dd4bf; border-color:rgba(45,212,191,0.3); }
     .st-att-f { background:rgba(96,165,250,0.16); color:#60a5fa; border-color:rgba(96,165,250,0.3); }
     .st-att-b { background:rgba(192,132,252,0.16); color:#c084fc; border-color:rgba(192,132,252,0.3); }
-    body.theme-slate { --bg:#0b0f19; --surface:#131a2a; --surface-2:#1c2538; --border:#28344e; }
-    body.theme-light {
-      --bg:#f4f6fa; --surface:#fff; --surface-2:#eef2f7; --border:#dce3ee;
-      --text:#0f172a; --muted:#64748b; --pastel-mint:#10b981; --pastel-lav:#8b5cf6;
-      --pastel-peach:#f97316; --pastel-sky:#0284c7; --pastel-rose:#e11d48;
-      --pastel-amber:#d97706; --danger:#ef4444;
-    }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     body {
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      font-family:var(--font-body);
       background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:84px;
     }
+    h1, h2, h3, .topbar-title, .launch-title, .modal-head h3 { font-family:var(--font-head); }
     .app-wrap { max-width:720px; margin:0 auto; padding:14px; }
     .topbar {
       position:sticky; top:0; z-index:30;
@@ -521,7 +541,7 @@ const DEFAULT_MUSCU = [
 ];
 
 const DEFAULT_STATE = {
-  settings: { theme:'amoled', accent:'#a7f3d0', aiKey:'', aiProvider:'gemini' },
+  settings: { theme:'carbone', accent:'#e5a95c', fontStyle:'studio', cardRadius:12, styleV2:true, aiKey:'', aiProvider:'gemini' },
   meals: {
     activeSlots:['matin','midi','soir'], selectedDay:0,
     goals:{ kcal:2400, prot:160, carb:270, sugar:60, fat:75, fiber:30, salt:5 },
@@ -595,7 +615,15 @@ let animeSearch = '', gameSearch = '';
 let scanStream = null, scanTimer = null;
 
 function ensureDefaults(s) {
-  s.settings = Object.assign({ theme:'amoled', accent:'#a7f3d0', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:16, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
+  s.settings = Object.assign({ theme:'carbone', accent:'#e5a95c', fontStyle:'studio', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:12, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
+  if (!s.settings.styleV2) {
+    s.settings.styleV2 = true;
+    if (s.settings.theme === 'amoled' || s.settings.theme === 'slate') s.settings.theme = 'carbone';
+    if (!s.settings.accent || s.settings.accent === '#a7f3d0') s.settings.accent = '#e5a95c';
+    if (!s.settings.fontStyle) s.settings.fontStyle = 'studio';
+    if (!s.settings.cardRadius || s.settings.cardRadius === 16) s.settings.cardRadius = 12;
+  }
+  if (!s.settings.fontStyle) s.settings.fontStyle = 'studio';
   if (!Array.isArray(s.settings.navTabs) || !s.settings.navTabs.length) s.settings.navTabs = ['meals','budget','muscu','planning'];
   if (!Array.isArray(s.settings.coachHistory)) s.settings.coachHistory = [];
   if (!Array.isArray(s.settings.homeBlocks) || !s.settings.homeBlocks.length) s.settings.homeBlocks = [{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}];
@@ -726,13 +754,20 @@ function renderNav() {
 }
 
 function applyTheme() {
-  document.body.classList.remove('theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','no-emojis');
-  const t = state.settings.theme;
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','no-emojis'];
+  document.body.classList.remove(...allThemeCls);
+  const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
+  const f = state.settings.fontStyle || 'studio';
+  document.body.classList.add('font-' + f);
   if (state.settings.noEmojis) document.body.classList.add('no-emojis');
-  document.documentElement.style.setProperty('--accent', state.settings.accent || '#a7f3d0');
-  document.documentElement.style.setProperty('--accent-text', t==='light' ? '#fff' : '#041f1c');
-  document.documentElement.style.setProperty('--radius', (state.settings.cardRadius ?? 16) + 'px');
+  const acc = state.settings.accent || '#e5a95c';
+  document.documentElement.style.setProperty('--accent', acc);
+  const isLight = (t === 'light' || t === 'paperlight');
+  document.documentElement.style.setProperty('--accent-text', isLight ? '#fffdf9' : '#11100d');
+  document.documentElement.style.setProperty('--radius', (state.settings.cardRadius ?? 12) + 'px');
+  const metaTm = document.querySelector('meta[name="theme-color"]');
+  if (metaTm) metaTm.setAttribute('content', isLight ? '#f5f1e8' : '#09090b');
   const sizes = { compact:'14px', normal:'16px', large:'17.5px' };
   document.documentElement.style.fontSize = sizes[state.settings.textSize || 'normal'] || '16px';
   renderNav(); syncChrome();
@@ -901,9 +936,9 @@ function svgBarChart(labels, val1, val2, col1, col2, unit='') {
     bars += drawR(val1[i], x+off, typeof col1==='function'?col1(i):col1);
     if (val2) bars += drawR(val2[i], x+off+w+2, col2);
     const sLbl = lbl.length>8 ? lbl.slice(0,7)+'…' : lbl;
-    bars += `<text x="${(x+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#8b95a7" font-size="9.5" font-weight="700">${esc(sLbl)}</text>`;
+    bars += `<text x="${(x+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700">${esc(sLbl)}</text>`;
   });
-  return `<svg viewBox="0 0 ${W} ${H}" class="svg-box"><line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W-padR}" y2="${zeroY.toFixed(1)}" stroke="#28344e" stroke-width="1"/><text x="${padL-4}" y="${padT+8}" text-anchor="end" fill="#8b95a7" font-size="9">${Math.round(maxV)}${unit}</text>${minV<0?`<text x="${padL-4}" y="${H-padB}" text-anchor="end" fill="#8b95a7" font-size="9">${Math.round(minV)}${unit}</text>`:''}${bars}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="svg-box"><line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W-padR}" y2="${zeroY.toFixed(1)}" stroke="var(--border)" stroke-width="1"/><text x="${padL-4}" y="${padT+8}" text-anchor="end" fill="var(--muted)" font-size="9">${Math.round(maxV)}${unit}</text>${minV<0?`<text x="${padL-4}" y="${H-padB}" text-anchor="end" fill="var(--muted)" font-size="9">${Math.round(minV)}${unit}</text>`:''}${bars}</svg>`;
 }
 
 function svgDonut(items) {
@@ -2365,7 +2400,18 @@ async function fetchSeriesGraphData(title, force = false) {
   const qs = new URLSearchParams({ q: title });
   if (seenMatch?.malId) qs.set('malId', String(seenMatch.malId));
   if (seenMatch?.imdbId) qs.set('imdbId', String(seenMatch.imdbId));
-  const r = await fetch('/api/anime/seriesgraph?' + qs.toString());
+  if (seenMatch?.tmdbId) qs.set('tmdbId', String(seenMatch.tmdbId));
+  if (force) qs.set('force', '1');
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), 14000);
+  let r;
+  try {
+    r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal });
+  } catch (err) {
+    throw new Error(err.name === 'AbortError' ? 'Temps dépassé (14s) pour SeriesGraph — réessaie.' : 'Erreur réseau SeriesGraph');
+  } finally {
+    clearTimeout(tid);
+  }
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error || 'Impossible de récupérer SeriesGraph / IMDb');
   cacheSeriesGraphData(title, d);
@@ -2373,6 +2419,7 @@ async function fetchSeriesGraphData(title, force = false) {
     if (d.imdbId) seenMatch.imdbId = d.imdbId;
     if (d.malId) seenMatch.malId = d.malId;
     if (d.anilistId) seenMatch.anilistId = d.anilistId;
+    if (d.tmdbId) seenMatch.tmdbId = d.tmdbId;
     saveState();
   }
   return d;
@@ -3094,16 +3141,16 @@ async function loadMainSeriesGraph(title, force = false) {
 
 async function batchLoadTopImdb() {
   const btn = document.getElementById('sgBatchBtn');
-  const targets = state.anime.seen.filter(a => (a.tier==='S+' || a.tier==='S') && !getCachedSeriesGraph(a.name)).slice(0, 8);
+  const targets = state.anime.seen.filter(a => (a.tier==='S+' || a.tier==='S') && !getCachedSeriesGraph(a.name)).slice(0, 9);
   if (!targets.length) {
     toast('Tes S+ / S prioritaires sont déjà en cache !');
     renderAnime(); return;
   }
-  for (let i = 0; i < targets.length; i++) {
-    if (btn) { btn.disabled = true; btn.textContent = `${i+1}/${targets.length}...`; }
-    try { await fetchSeriesGraphData(targets[i].name); } catch {}
+  for (let i = 0; i < targets.length; i += 3) {
+    if (btn) { btn.disabled = true; btn.textContent = `${Math.min(i+3, targets.length)}/${targets.length}...`; }
+    await Promise.all(targets.slice(i, i + 3).map(t => fetchSeriesGraphData(t.name).catch(() => null)));
   }
-  toast('Comparatif IMDb mis à jour !');
+  toast('Comparatif SeriesGraph / IMDb mis à jour !');
   renderAnime();
 }
 
@@ -4499,18 +4546,37 @@ async function viewWalletDoc(id) {
 }
 
 /* === 5. APPARENCE, MENUS, IA & SAUVEGARDE === */
-const THEME_LIST = [
-  { id:'amoled', name:'AMOLED Menthe', acc:'#a7f3d0' },
-  { id:'sakura', name:'AMOLED Sakura', acc:'#fbcfe8' },
-  { id:'matcha', name:'AMOLED Matcha', acc:'#bef264' },
-  { id:'cyber', name:'AMOLED Cyber', acc:'#67e8f9' },
-  { id:'ocean', name:'AMOLED Océan', acc:'#7dd3fc' },
-  { id:'slate', name:'Nuit Douce', acc:'#ddd6fe' },
-  { id:'light', name:'Clair Pastel', acc:'#10b981' }
+const STYLE_PACKS = [
+  { id:'carbone',   name:'Carbone Pur',     desc:'Noir neutre OLED, zéro reflet bleu',   bg:'#000000', surf:'#111113', acc:'#e5a95c', font:'studio',    rad:12 },
+  { id:'editorial', name:'Édition Espresso',desc:'Brun chaud & titres serif magazine',  bg:'#12100e', surf:'#1b1815', acc:'#e07a5f', font:'editorial', rad:10 },
+  { id:'paperlight',name:'Papier Journal',  desc:'Crème mat lumineux, zéro pastel',     bg:'#f5f1e8', surf:'#fffdf9', acc:'#2d6a4f', font:'paper',     rad:8  },
+  { id:'nordic',    name:'Nordique Basalte',desc:'Gris sec minéral & vert sauge',       bg:'#141517', surf:'#1c1e20', acc:'#8fb996', font:'outfit',    rad:14 },
+  { id:'terminal',  name:'Atelier Brutal',  desc:'Noir mat net, angles carrés, mono',   bg:'#090909', surf:'#121212', acc:'#eab308', font:'mono',      rad:6  },
+  { id:'kyoto',     name:'Kyoto Matcha',    desc:'Encre verte & bois sombre naturel',   bg:'#0b100c', surf:'#121914', acc:'#a3c987', font:'jakarta',   rad:12 }
 ];
+const FONT_OPTIONS = [
+  { id:'studio',    name:'Space Grotesk + Manrope (Studio)' },
+  { id:'editorial', name:'Fraunces Serif + Work Sans (Éditorial)' },
+  { id:'paper',     name:'Newsreader Serif + Work Sans (Papier)' },
+  { id:'jakarta',   name:'Plus Jakarta Sans (Épuré)' },
+  { id:'outfit',    name:'Outfit (Géométrique doux)' },
+  { id:'mono',      name:'JetBrains Mono (Technique)' },
+  { id:'system',    name:'Police Système native' }
+];
+function applyStylePack(packId) {
+  const p = STYLE_PACKS.find(x => x.id === packId); if (!p) return;
+  state.settings.theme = p.id;
+  state.settings.accent = p.acc;
+  state.settings.fontStyle = p.font;
+  state.settings.cardRadius = p.rad;
+  saveState(); applyTheme(); renderSettings();
+  toast(`Style "${p.name}" appliqué`);
+}
 function renderSettings() {
   syncChrome();
-  const s = state.settings, presets = ['#a7f3d0','#fbcfe8','#bef264','#67e8f9','#ddd6fe','#fed7aa','#fde68a'];
+  const s = state.settings;
+  const curFont = s.fontStyle || 'studio';
+  const presets = ['#e5a95c','#e07a5f','#8fb996','#2d6a4f','#eab308','#f4f4f5','#7eb6d9','#c26d3b'];
   document.getElementById('settings-body').innerHTML = `
     <div class="card">
       <div class="section-lbl" style="margin-top:0;">Onglets du bas (cocher + ordre)</div>
@@ -4529,12 +4595,36 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="section-lbl" style="margin-top:0;">Thème & Apparence</div>
-      <div class="grid-2" style="margin-bottom:10px;">${THEME_LIST.map(th=>`<button class="btn ${s.theme===th.id?'btn-accent':'btn-ghost'}" onclick="state.settings.theme='${th.id}';state.settings.accent='${th.acc}';saveState();applyTheme();renderSettings()">${esc(th.name)}</button>`).join('')}</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">${presets.map(c=>`<button onclick="state.settings.accent='${c}';saveState();applyTheme();renderSettings()" style="width:30px;height:30px;border-radius:9px;background:${c};border:2px solid ${s.accent===c?'#fff':'transparent'};cursor:pointer;"></button>`).join('')}<input type="color" value="${s.accent}" oninput="state.settings.accent=this.value;saveState();applyTheme();" style="width:42px;height:30px;padding:2px;"></div>
+      <div class="section-lbl" style="margin-top:0;">Packs de Style complets (Couleurs + Police + Angles)</div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        ${STYLE_PACKS.map(p => {
+          const act = s.theme === p.id;
+          return `<button type="button" onclick="applyStylePack('${p.id}')" style="text-align:left;padding:10px;border-radius:10px;background:${p.surf};border:2px solid ${act?p.acc:'var(--border)'};color:${p.id==='paperlight'?'#1c1917':'#f4f4f5'};cursor:pointer;display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.82rem;">${esc(p.name)}</strong>
+              <span style="display:inline-flex;gap:3px;"><span style="width:11px;height:11px;border-radius:3px;background:${p.bg};border:1px solid rgba(128,128,128,0.4);"></span><span style="width:11px;height:11px;border-radius:3px;background:${p.acc};"></span></span>
+            </div>
+            <span style="font-size:0.68rem;opacity:0.72;">${esc(p.desc)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+
+      <div class="fg"><label>Police d'écriture (personnalisable indépendamment)</label>
+        <select onchange="state.settings.fontStyle=this.value;saveState();applyTheme();renderSettings();">
+          ${FONT_OPTIONS.map(fo => `<option value="${fo.id}" ${curFont===fo.id?'selected':''}>${esc(fo.name)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="fg"><label>Couleur d'accent (sans pastel néon)</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          ${presets.map(c=>`<button onclick="state.settings.accent='${c}';saveState();applyTheme();renderSettings()" style="width:28px;height:28px;border-radius:8px;background:${c};border:2px solid ${s.accent===c?'var(--text)':'var(--border)'};cursor:pointer;"></button>`).join('')}
+          <input type="color" value="${s.accent}" oninput="state.settings.accent=this.value;saveState();applyTheme();" style="width:42px;height:28px;padding:2px;">
+        </div>
+      </div>
+
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="fg"><label>Taille texte</label><select onchange="state.settings.textSize=this.value;saveState();applyTheme();"><option value="compact" ${s.textSize==='compact'?'selected':''}>Compact</option><option value="normal" ${s.textSize==='normal'?'selected':''}>Normal</option><option value="large" ${s.textSize==='large'?'selected':''}>Grand</option></select></div>
-        <div class="fg"><label>Arrondi cartes</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="8" ${s.cardRadius==8?'selected':''}>Carré (8px)</option><option value="16" ${s.cardRadius==16?'selected':''}>Doux (16px)</option><option value="24" ${s.cardRadius==24?'selected':''}>Rond (24px)</option></select></div>
+        <div class="fg"><label>Arrondi cartes</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="6" ${s.cardRadius==6?'selected':''}>Net (6px)</option><option value="12" ${s.cardRadius==12?'selected':''}>Studio (12px)</option><option value="18" ${s.cardRadius==18?'selected':''}>Doux (18px)</option></select></div>
       </div>
       <div class="card-row" style="padding-top:8px;border-top:1px solid var(--border);">
         <div><strong>Afficher les icônes</strong></div>
