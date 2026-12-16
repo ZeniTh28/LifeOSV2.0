@@ -8,9 +8,29 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('etag', false);
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '10mb' }));
+app.use((req, res, next) => {
+  const isApi = req.path.startsWith('/api/');
+  const isHtml = (req.method === 'GET' || req.method === 'HEAD') && !isApi && (req.path === '/' || req.path.endsWith('.html') || !path.extname(req.path));
+  if (isApi || isHtml) {
+    const origSetHeader = res.setHeader.bind(res);
+    res.setHeader = ((name: string, value: number | string | readonly string[]) => {
+      const low = String(name).toLowerCase();
+      if (low === 'etag') return res;
+      if (low === 'cache-control') {
+        return origSetHeader(name, 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
+      }
+      return origSetHeader(name, value);
+    }) as typeof res.setHeader;
+    origSetHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
+    origSetHeader('Pragma', 'no-cache');
+    origSetHeader('Expires', '0');
+  }
+  next();
+});
 
 function getGeminiClient(overrideKey?: string): GoogleGenAI {
   const apiKey = (overrideKey && overrideKey.trim()) || process.env.GEMINI_API_KEY?.trim() || '';
@@ -964,15 +984,6 @@ app.get('/api/games/lookup', async (req, res) => {
 });
 
 async function startServer() {
-  app.use((req, res, next) => {
-    if (req.method === 'GET' && (req.path === '/' || req.path.endsWith('.html') || !path.extname(req.path)) && !req.path.startsWith('/api/')) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      res.setHeader('Pragma', 'no-cache');
-      res.setHeader('Expires', '0');
-    }
-    next();
-  });
-
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -983,14 +994,15 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, {
+      etag: false,
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('.html')) {
-          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
         }
       },
     }));
     app.get('*', (_req, res) => {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

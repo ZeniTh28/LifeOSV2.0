@@ -2630,12 +2630,12 @@ async function fetchSeriesGraphData(title, force = false) {
   if (seenMatch?.malId) qs.set('malId', String(seenMatch.malId));
   if (seenMatch?.imdbId) qs.set('imdbId', String(seenMatch.imdbId));
   if (seenMatch?.tmdbId) qs.set('tmdbId', String(seenMatch.tmdbId));
-  if (force) qs.set('force', '1');
+  if (force) { qs.set('force', '1'); qs.set('_t', String(Date.now())); }
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 8000);
   let d = null, apiDiag = '';
   try {
-    const r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal });
+    const r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal, cache: 'no-store' });
     const ct = (r.headers.get('content-type') || '').toLowerCase();
     if (r.ok && ct.includes('application/json')) {
       d = await r.json();
@@ -4995,9 +4995,9 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.3</span></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.4 · SG Rating</span></div>
       <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
-      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
     </div>`;
 }
