@@ -901,6 +901,7 @@ function syncChrome() {
 }
 
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function encArg(s) { return encodeURIComponent(String(s??'')).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29'); }
 function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
 function openModal(title, html, icoName='') { document.getElementById('modalTitle').innerHTML=(!state.settings.noEmojis&&icoName?svgIco(icoName,17)+' ':'')+esc(title); document.getElementById('modalBody').innerHTML=html; document.getElementById('modalBg').classList.add('open'); }
 function closeModal() { stopScanner(); stopVoiceRec(); document.getElementById('modalBg').classList.remove('open'); }
@@ -2695,7 +2696,7 @@ function renderAnime() {
             return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
               <div class="card-row">
                 <div style="min-width:0;flex:1;">
-                  <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</div>
+                  <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;">
                     <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
                     ${stBadge(a.status)}
@@ -2724,7 +2725,7 @@ function renderAnime() {
     const l = seen.filter(a=>a.name.toLowerCase().includes(q));
     el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;">
       <div>
-        <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
+        <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div>
       </div>
       <div style="display:flex;gap:4px;">
@@ -2735,9 +2736,9 @@ function renderAnime() {
   } else if (sub === 'pending') {
     const pend = seen.filter(a=>a.status!=='Terminé'&&a.name.toLowerCase().includes(q));
     el.innerHTML = hdr + `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
-      state.anime.toFinish.map(tf=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div>`).join('') +
+      state.anime.toFinish.map(tf=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div>`).join('') +
       `<div class="section-lbl">En cours / En attente (${pend.length})</div>` +
-      pend.map(a=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
+      pend.map(a=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
   } else if (sub === 'watchlist') {
     renderAnimeWatchlistTab(el, hdr, q);
   } else if (sub === 'settings') {
@@ -2877,7 +2878,7 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
           const exp = mm ? mm.expectedTier : null;
           return `<tr>
             <td class="sticky-col">
-              <div class="anime-tap" style="font-weight:800;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">${esc(a.name)}</div>
+              <div class="anime-tap" style="font-weight:800;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
               <div class="muted" style="font-size:0.68rem;">#${a.order||'?'} · ${esc(a.status)}</div>
               ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil (${mm.dir}) → <span class="anime-tap" onclick="applyAnimeTier('${a.id}','${esc(exp)}')">passer ${esc(exp)}</span></div>` : ''}
             </td>
@@ -2887,7 +2888,7 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
                 ${TIER_META.map(t => `<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}
               </select>
             </td>
-            <td>${sg?.imdbScore ? `<strong>${sg.imdbScore}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encodeURIComponent(a.name)}','${a.id}')">Charger</button>`}</td>
+            <td>${sg?.imdbScore ? `<strong>${sg.imdbScore}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">Charger</button>`}</td>
             ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${a.criteriaScores?.[c.id] ?? ''}" onchange="updateAnimeCriterion('${a.id}','${c.id}',this.value)"></td>`).join('')}
             <td>
               <div style="display:flex;gap:4px;">
@@ -3421,9 +3422,9 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
              const inWl = state.anime.watchlist.some(w => normalizeStr(w.name) === normalizeStr(s.title));
              return `<div class="sim-card">
                ${s.cover ? `<img class="sim-img" src="${esc(s.cover)}" alt="${esc(s.title)}" referrerpolicy="no-referrer" onerror="const d=document.createElement('div');d.className='sim-img';d.textContent='Animé';this.replaceWith(d);">` : `<div class="sim-img">Animé</div>`}
-               <div class="anime-tap" style="font-weight:800;font-size:0.75rem;line-height:1.25;" onclick="openAnimeIdentity('${encodeURIComponent(s.title)}')">${esc(s.title)}</div>
+               <div class="anime-tap" style="font-weight:800;font-size:0.75rem;line-height:1.25;" onclick="openAnimeIdentity('${encArg(s.title)}')">${esc(s.title)}</div>
                <div class="muted tnum" style="font-size:0.68rem;">${s.score ? s.score + '% AniList' : 'Recommandé'}</div>
-               <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" style="width:100%;" onclick="addWatchFromSuggestion('${encodeURIComponent(s.title)}')">${inWl?'Dans À voir':'+ À voir'}</button>
+               <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" style="width:100%;" onclick="addWatchFromSuggestion('${encArg(s.title)}')">${inWl?'Dans À voir':'+ À voir'}</button>
              </div>`;
            }).join('') || '<div class="muted" style="font-size:0.76rem;">Tu as déjà vu la majorité des titres similaires !</div>'}
          </div>` : '';
@@ -3432,9 +3433,9 @@ async function openAnimeIdentity(encodedTitle, seenId = '') {
       ${seenObj
         ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openAnimeQuizModal('${seenObj.id}')">${e('sparkle',13)}Quiz IA</button>
            <button class="btn btn-ghost btn-sm" onclick="closeModal();openEditAnimeModal('${seenObj.id}')">Éditer fiche</button>`
-        : `<button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(title)}')">${watchObj?'Déjà dans À voir':'+ Ajouter à À voir'}</button>
-           <button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal(decodeURIComponent('${encodeURIComponent(title)}'),'${watchObj?.id||''}')">Noter (Quiz IA)</button>`}
-      <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encodeURIComponent(title)}',true)">Actualiser IMDb</button>
+        : `<button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encArg(title)}')">${watchObj?'Déjà dans À voir':'+ Ajouter à À voir'}</button>
+           <button class="btn btn-ghost btn-sm" onclick="closeModal();openAnimeQuizModal(decodeURIComponent('${encArg(title)}'),'${watchObj?.id||''}')">Noter (Quiz IA)</button>`}
+      <button class="btn btn-ghost btn-sm" onclick="loadIdentitySG('${encArg(title)}',true)">Actualiser IMDb</button>
     </div>`;
 
     const metaLine = [sg?.year, sg?.studio, sg?.episodesCount ? sg.episodesCount + ' ép.' : null].filter(Boolean).join(' · ') || 'Chargement métadonnées...';
@@ -3502,21 +3503,23 @@ function normalizeWatchlistPriorities() {
   state.anime.watchlist.forEach((w, i) => { w.priority = i + 1; });
 }
 function setWatchPriority(id, newPrio) {
+  normalizeWatchlistPriorities();
   const n = Math.max(1, parseInt(newPrio, 10) || 1);
   const idx = state.anime.watchlist.findIndex(w => w.id === id);
   if (idx < 0) return;
   const [item] = state.anime.watchlist.splice(idx, 1);
   const targetIdx = Math.min(state.anime.watchlist.length, n - 1);
   state.anime.watchlist.splice(targetIdx, 0, item);
-  normalizeWatchlistPriorities();
+  state.anime.watchlist.forEach((w, i) => { w.priority = i + 1; });
   saveState(); renderAnime();
 }
 function moveWatchPriority(id, dir) {
+  normalizeWatchlistPriorities();
   const idx = state.anime.watchlist.findIndex(w => w.id === id);
   const target = idx + dir;
   if (idx < 0 || target < 0 || target >= state.anime.watchlist.length) return;
   [state.anime.watchlist[idx], state.anime.watchlist[target]] = [state.anime.watchlist[target], state.anime.watchlist[idx]];
-  normalizeWatchlistPriorities();
+  state.anime.watchlist.forEach((w, i) => { w.priority = i + 1; });
   saveState(); renderAnime();
 }
 function addWatchFromSuggestion(encodedTitle, platform = 'Crunchyroll / Streaming') {
@@ -3582,22 +3585,22 @@ function renderAnimeWatchlistTab(el, hdr, q) {
         const inWl = state.anime.watchlist.some(w => normalizeStr(w.name) === normalizeStr(r.title));
         return `<div class="sim-card" style="min-width:190px;max-width:210px;">
           <div>
-            <div class="anime-tap" style="font-weight:800;font-size:0.8rem;" onclick="openAnimeIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</div>
+            <div class="anime-tap" style="font-weight:800;font-size:0.8rem;" onclick="openAnimeIdentity('${encArg(r.title)}')">${esc(r.title)}</div>
             <div class="muted" style="font-size:0.7rem;margin-top:3px;">${esc(r.reason)}</div>
           </div>
           <div class="card-row" style="margin-top:6px;">
             <span class="muted tnum" style="font-size:0.68rem;">${esc(r.match||'Match')} · ${esc(r.platform||'Streaming')}</span>
-            <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(r.title)}','${esc(r.platform||'Streaming')}')">${inWl?'Ajouté':'+ #N'}</button>
+            <button class="btn ${inWl?'btn-ghost':'btn-accent'} btn-sm" onclick="addWatchFromSuggestion('${encArg(r.title)}',decodeURIComponent('${encArg(r.platform||'Streaming')}'))">${inWl?'Ajouté':'+ #N'}</button>
           </div>
         </div>`;
       }).join('')}
     </div>` : cachedSim.length ? `<div class="sim-strip">
       ${cachedSim.slice(0,8).map(r => `<div class="sim-card" style="min-width:175px;">
         <div>
-          <div class="anime-tap" style="font-weight:800;font-size:0.78rem;" onclick="openAnimeIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</div>
+          <div class="anime-tap" style="font-weight:800;font-size:0.78rem;" onclick="openAnimeIdentity('${encArg(r.title)}')">${esc(r.title)}</div>
           <div class="muted" style="font-size:0.69rem;margin-top:2px;">${esc(r.reason)}</div>
         </div>
-        <button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encodeURIComponent(r.title)}')">+ À voir</button>
+        <button class="btn btn-accent btn-sm" onclick="addWatchFromSuggestion('${encArg(r.title)}')">+ À voir</button>
       </div>`).join('')}
     </div>` : `<div class="muted" style="font-size:0.76rem;">Clique sur <strong>Recos IA</strong> pour obtenir une sélection personnalisée d'après tes animés favoris.</div>`}
   </div>`;
@@ -3613,14 +3616,14 @@ function renderAnimeWatchlistTab(el, hdr, q) {
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
           <input class="prio-inp" type="number" min="1" value="${w.priority}" title="Ordre de priorité" onchange="setWatchPriority('${w.id}',this.value)">
           <div style="min-width:0;">
-            <strong class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(w.name)}')">${esc(w.name)}</strong>
+            <strong class="anime-tap" onclick="openAnimeIdentity('${encArg(w.name)}')">${esc(w.name)}</strong>
             <div class="muted tnum" style="font-size:0.73rem;">${esc((w.platforms||[]).join(', '))}${sg?.imdbScore ? ' · IMDb ' + sg.imdbScore + '/10' : ''}</div>
           </div>
         </div>
         <div style="display:flex;gap:4px;align-items:center;">
           <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',-1)">▲</button>
           <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',1)">▼</button>
-          <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal(decodeURIComponent('${encodeURIComponent(w.name)}'),'${w.id}')">✓ Vu</button>
+          <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal(decodeURIComponent('${encArg(w.name)}'),'${w.id}')">✓ Vu</button>
           <button class="btn btn-danger btn-sm" onclick="state.anime.watchlist=state.anime.watchlist.filter(x=>x.id!=='${w.id}');normalizeWatchlistPriorities();saveState();renderAnime();">✕</button>
         </div>
       </div>
@@ -3630,8 +3633,8 @@ function renderAnimeWatchlistTab(el, hdr, q) {
   const ideasHtml = state.anime.ideas?.length ? `<div class="section-lbl">Idées rapides (${state.anime.ideas.length})</div>
     <div class="card" style="display:flex;flex-wrap:wrap;gap:6px;">
       ${state.anime.ideas.map(idItem => `<div style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:0.76rem;">
-        <span class="anime-tap" onclick="openAnimeIdentity('${encodeURIComponent(idItem.name.replace(/\?/g,'').trim())}')">${esc(idItem.name)}</span>
-        <button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:0.68rem;" onclick="addWatchFromSuggestion('${encodeURIComponent(idItem.name.replace(/\?/g,'').trim())}');state.anime.ideas=state.anime.ideas.filter(x=>x.id!=='${idItem.id}');saveState();renderAnime();">+ #N</button>
+        <span class="anime-tap" onclick="openAnimeIdentity('${encArg(idItem.name.replace(/\?/g,'').trim())}')">${esc(idItem.name)}</span>
+        <button class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:0.68rem;" onclick="addWatchFromSuggestion('${encArg(idItem.name.replace(/\?/g,'').trim())}');state.anime.ideas=state.anime.ideas.filter(x=>x.id!=='${idItem.id}');saveState();renderAnime();">+ #N</button>
       </div>`).join('')}
     </div>` : '';
 
@@ -3897,7 +3900,7 @@ function renderGames() {
             return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
               <div class="card-row">
                 <div style="min-width:0;flex:1;">
-                  <div class="anime-tap" style="font-weight:700;" onclick="openGameIdentity('${encodeURIComponent(g.name)}','${g.id}')">${esc(g.name)}</div>
+                  <div class="anime-tap" style="font-weight:700;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
                   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;">
                     ${g.mode?`<span class="pill">${esc(g.mode)}</span>`:''}
                     ${g.input?`<span class="pill">${esc(g.input)}</span>`:''}
@@ -4034,7 +4037,7 @@ function renderGamesRankingTab(el, hdr, seen, q) {
           const mm = checkGameTierMismatch(g);
           return `<tr>
             <td class="sticky-col">
-              <div class="anime-tap" style="font-weight:800;" onclick="openGameIdentity('${encodeURIComponent(g.name)}','${g.id}')">${esc(g.name)}</div>
+              <div class="anime-tap" style="font-weight:800;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
               <div class="muted" style="font-size:0.68rem;">${[g.mode,g.input,g.oled].filter(Boolean).join(' · ') || g.status}</div>
               ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil → <span class="anime-tap" onclick="applyGameTier('${g.id}','${esc(mm.expectedTier)}')">${esc(mm.expectedTier)}</span></div>` : ''}
             </td>
@@ -4243,17 +4246,21 @@ function normalizeGameBacklogPriorities() {
   state.games.backlog.forEach((b, i) => { b.priority = i + 1; });
 }
 function setGameBacklogPriority(id, newPrio) {
+  normalizeGameBacklogPriorities();
   const n = Math.max(1, parseInt(newPrio, 10) || 1);
   const idx = state.games.backlog.findIndex(b => b.id === id); if (idx < 0) return;
   const [it] = state.games.backlog.splice(idx, 1);
   state.games.backlog.splice(Math.min(state.games.backlog.length, n - 1), 0, it);
-  normalizeGameBacklogPriorities(); saveState(); renderGames();
+  state.games.backlog.forEach((b, i) => { b.priority = i + 1; });
+  saveState(); renderGames();
 }
 function moveGameBacklogPriority(id, dir) {
+  normalizeGameBacklogPriorities();
   const idx = state.games.backlog.findIndex(b => b.id === id), target = idx + dir;
   if (idx < 0 || target < 0 || target >= state.games.backlog.length) return;
   [state.games.backlog[idx], state.games.backlog[target]] = [state.games.backlog[target], state.games.backlog[idx]];
-  normalizeGameBacklogPriorities(); saveState(); renderGames();
+  state.games.backlog.forEach((b, i) => { b.priority = i + 1; });
+  saveState(); renderGames();
 }
 function addGameToBacklog(encodedTitle, meta = {}) {
   const title = decodeURIComponent(encodedTitle).trim(); if (!title) return;
@@ -4281,7 +4288,7 @@ function renderGamesBacklogTab(el, hdr, q) {
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
         <input class="prio-inp" type="number" min="1" value="${b.priority}" onchange="setGameBacklogPriority('${b.id}',this.value)">
         <div style="min-width:0;">
-          <strong class="anime-tap" onclick="openGameIdentity('${encodeURIComponent(b.name)}')">${esc(b.name)}</strong>
+          <strong class="anime-tap" onclick="openGameIdentity('${encArg(b.name)}')">${esc(b.name)}</strong>
           <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">
             <span class="pill">${esc(b.mode||'Solo')}</span>
             <span class="pill">${esc(b.input||'Manette')}</span>
@@ -4294,7 +4301,7 @@ function renderGamesBacklogTab(el, hdr, q) {
       <div style="display:flex;gap:4px;align-items:center;">
         <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',-1)">▲</button>
         <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',1)">▼</button>
-        <button class="btn btn-accent btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encodeURIComponent(b.name)}'),'${b.id}')">✓ Noter</button>
+        <button class="btn btn-accent btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encArg(b.name)}'),'${b.id}')">✓ Noter</button>
         <button class="btn btn-danger btn-sm" onclick="state.games.backlog=state.games.backlog.filter(x=>x.id!=='${b.id}');normalizeGameBacklogPriorities();saveState();renderGames();">✕</button>
       </div>
     </div>
@@ -4329,7 +4336,7 @@ function renderGamesDiscoverTab(el, hdr) {
         return `<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
           <div>
             <div class="card-row" style="margin-bottom:4px;">
-              <strong class="anime-tap" style="font-size:0.94rem;" onclick="openGameIdentity('${encodeURIComponent(r.title)}')">${esc(r.title)}</strong>
+              <strong class="anime-tap" style="font-size:0.94rem;" onclick="openGameIdentity('${encArg(r.title)}')">${esc(r.title)}</strong>
               <span class="pill" style="color:var(--pastel-mint);">${esc(r.match||'Match')}</span>
             </div>
             <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
@@ -4344,8 +4351,8 @@ function renderGamesDiscoverTab(el, hdr) {
             </div>
           </div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encodeURIComponent(r.title)}')">Fiche & Specs</button>
-            <button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encodeURIComponent(r.title)}" data-m="${esc(r.mode||p.mode)}" data-i="${esc(r.input||p.input)}" data-o="${esc(r.oledTag||p.oled)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,oled:this.dataset.o})">${inBl?'Dans À faire':'+ #N À faire'}</button>
+            <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encArg(r.title)}')">Fiche & Specs</button>
+            <button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(r.title)}" data-m="${esc(r.mode||p.mode)}" data-i="${esc(r.input||p.input)}" data-o="${esc(r.oledTag||p.oled)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,oled:this.dataset.o})">${inBl?'Dans À faire':'+ #N À faire'}</button>
           </div>
         </div>`;
       }).join('')}
@@ -4548,9 +4555,9 @@ async function openGameIdentity(encodedTitle, seenId = '') {
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         ${seenObj
           ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">${e('sparkle',12)}Quiz IA</button>`
-          : `<button class="btn btn-accent btn-sm" onclick="addGameToBacklog('${encodeURIComponent(title)}')">+ À faire</button>
-             <button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal(decodeURIComponent('${encodeURIComponent(title)}'))">Noter (Quiz IA)</button>`}
-        <button class="btn btn-ghost btn-sm" onclick="pcQueryName=decodeURIComponent('${encodeURIComponent(title)}');closeModal();switchGamesSub('pc');">Tester Can I Run It</button>
+          : `<button class="btn btn-accent btn-sm" onclick="addGameToBacklog('${encArg(title)}')">+ À faire</button>
+             <button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal(decodeURIComponent('${encArg(title)}'))">Noter (Quiz IA)</button>`}
+        <button class="btn btn-ghost btn-sm" onclick="pcQueryName=decodeURIComponent('${encArg(title)}');closeModal();switchGamesSub('pc');">Tester Can I Run It</button>
       </div>
       ${g?.shortDescription ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.45;margin-bottom:10px;">${esc(g.shortDescription)}</div>` : ''}
       ${critBars}
@@ -4672,7 +4679,7 @@ function renderPlanning() {
     if (vm === 'list') {
       el.innerHTML = topBar + DAYS.map((dName, i) => {
         const isToday = i === todayIdx, items = state.planning.items.filter(p=>p.day===i).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><span><strong>${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill">${esc(p.cat)}</span></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal('${esc(p.title)}',${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
+        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><span><strong>${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill">${esc(p.cat)}</span></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal(decodeURIComponent('${encArg(p.title)}'),${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
       }).join('');
     } else {
       const hours = Array.from({length:16},(_,k)=>k+7); // 07h -> 22h
@@ -4680,13 +4687,13 @@ function renderPlanning() {
         <div class="tt-hd">H</div>${DAYS.map((d,i)=>`<div class="tt-hd" style="${i===todayIdx?'color:var(--accent);':''}">${d}</div>`).join('')}
         ${hours.map(hr=>`<div class="tt-hr">${String(hr).padStart(2,'0')}h</div>${DAYS.map((_,di)=>{
           const evs = state.planning.items.filter(p=>p.day===di && parseInt((p.time||'09').split(':')[0])===hr);
-          return `<div class="tt-cell">${evs.map(ev=>`<div class="tt-ev" onclick="exportPlanGCal('${esc(ev.title)}',${di},'${esc(ev.time||'09:00')}')">${esc(ev.time)} ${esc(ev.title)}</div>`).join('')}</div>`;
+          return `<div class="tt-cell">${evs.map(ev=>`<div class="tt-ev" onclick="exportPlanGCal(decodeURIComponent('${encArg(ev.title)}'),${di},'${esc(ev.time||'09:00')}')">${esc(ev.time)} ${esc(ev.title)}</div>`).join('')}</div>`;
         }).join('')}`).join('')}
       </div></div><div class="muted" style="margin-top:6px;font-size:0.72rem;">Appuie sur un bloc pour l'envoyer dans Google Agenda.</div>`;
     }
   } else {
     el.innerHTML = `<button class="btn btn-accent" style="width:100%;margin-bottom:12px;" onclick="openAddReminderModal()">+ Nouveau rappel Accueil</button>` +
-      state.planning.reminders.map(r=>`<div class="card"><div class="card-row"><div><strong>${esc(r.text)}</strong><div class="muted" style="font-size:0.74rem;">Affiché sur l'Accueil de ${r.startH}h à ${r.endH}h</div></div><div style="display:flex;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="exportReminderICS('${esc(r.text)}',${r.startH})">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.reminders=state.planning.reminders.filter(x=>x.id!=='${r.id}');saveState();renderPlanning();">✕</button></div></div></div>`).join('');
+      state.planning.reminders.map(r=>`<div class="card"><div class="card-row"><div><strong>${esc(r.text)}</strong><div class="muted" style="font-size:0.74rem;">Affiché sur l'Accueil de ${r.startH}h à ${r.endH}h</div></div><div style="display:flex;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="exportReminderICS(decodeURIComponent('${encArg(r.text)}'),${r.startH})">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.reminders=state.planning.reminders.filter(x=>x.id!=='${r.id}');saveState();renderPlanning();">✕</button></div></div></div>`).join('');
   }
 }
 function openAddPlanModal(day=0) {
