@@ -787,9 +787,9 @@ function ensureDefaults(s) {
   }
   s.anime.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.anime.aiConfig || {});
   s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.anime.ui || {});
-  if ((s.anime.sgCacheVer || 0) < 3) {
+  if ((s.anime.sgCacheVer || 0) < 4) {
     s.anime.seriesGraphCache = {};
-    s.anime.sgCacheVer = 3;
+    s.anime.sgCacheVer = 4;
   }
   if (!s.anime.seriesGraphCache || typeof s.anime.seriesGraphCache !== 'object') s.anime.seriesGraphCache = {};
   if (!Array.isArray(s.anime.globalRecs)) s.anime.globalRecs = [];
@@ -830,7 +830,21 @@ function loadState() {
   s.meals.selectedDay = (new Date().getDay() + 6) % 7;
   return s;
 }
-function saveState() { localStorage.setItem(APP_KEY, JSON.stringify(state)); }
+function saveState() {
+  try {
+    localStorage.setItem(APP_KEY, JSON.stringify(state));
+  } catch (err) {
+    // Quota exceeded: prune cached SeriesGraph entries first and retry
+    try {
+      const c = state?.anime?.seriesGraphCache;
+      if (c && typeof c === 'object') {
+        const ks = Object.keys(c).sort((a,b)=>(c[a]?.fetchedAt||0)-(c[b]?.fetchedAt||0));
+        while (ks.length > 5) delete c[ks.shift()];
+      }
+      localStorage.setItem(APP_KEY, JSON.stringify(state));
+    } catch {}
+  }
+}
 function e(ico, size=15) { return state.settings.noEmojis ? '' : svgIco(ico, size) + ' '; }
 
 const ALL_APPS = {
@@ -2466,19 +2480,24 @@ function cacheSeriesGraphData(key, data) {
   if (!state.anime.seriesGraphCache) state.anime.seriesGraphCache = {};
   const k = normalizeStr(key || data?.title || '');
   if (!k) return;
-  state.anime.seriesGraphCache[k] = Object.assign({ v: 3 }, data);
+  const slim = Object.assign({ v: 4 }, data);
+  if (slim.sgSeasons?.length) delete slim.seasons;
+  state.anime.seriesGraphCache[k] = slim;
   const keys = Object.keys(state.anime.seriesGraphCache);
-  if (keys.length > 35) {
+  if (keys.length > 24) {
     keys.sort((a,b) => (state.anime.seriesGraphCache[a]?.fetchedAt||0) - (state.anime.seriesGraphCache[b]?.fetchedAt||0));
-    while (keys.length > 35) delete state.anime.seriesGraphCache[keys.shift()];
+    while (keys.length > 24) delete state.anime.seriesGraphCache[keys.shift()];
   }
   saveState();
 }
 function getCachedSeriesGraph(name) {
   const cache = state.anime.seriesGraphCache || {};
   const item = cache[normalizeStr(name || '')];
-  if (!item || item.v !== 3) return null;
-  if (!item.sgScore && !item.imdbScore && !item.malScore && !(item.seasons || []).length) return null;
+  if (!item || item.v !== 4) return null;
+  if (!item.sgScore && !item.imdbScore && !item.malScore && !(item.sgSeasons || item.seasons || []).length) return null;
+  if (!item.seasons && (item.sgSeasons?.length || item.publicSeasons?.length)) {
+    item.seasons = item.sgSeasons?.length ? item.sgSeasons : item.publicSeasons;
+  }
   return item;
 }
 function getPrimarySgScore(sg) {
@@ -2618,6 +2637,55 @@ async function fetchSeriesGraphClientFallback(title, apiDiag = '') {
   };
 }
 
+function sgNormKey(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[^a-z0-9]+/g, ' ').trim();
+}
+async function loadStaticSeriesGraphSnapshot() {
+  if (window._sgSnapData) return window._sgSnapData;
+  if (!window._sgSnapPromise) {
+    window._sgSnapPromise = (async () => {
+      for (const u of ['/sg-ratings.json', './sg-ratings.json']) {
+        try {
+          const r = await fetch(u, { cache: 'default' });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.items && j.aliases) { window._sgSnapData = j; return j; }
+          }
+        } catch {}
+      }
+      return null;
+    })();
+  }
+  return window._sgSnapPromise;
+}
+async function lookupStaticSeriesGraph(title, seenMatch = null) {
+  const snap = await loadStaticSeriesGraphSnapshot();
+  if (!snap) return null;
+  let item = null;
+  if (seenMatch?.tmdbId && snap.items['tmdb_' + seenMatch.tmdbId]) {
+    item = snap.items['tmdb_' + seenMatch.tmdbId];
+  }
+  if (!item) {
+    const rawNorm = sgNormKey(title);
+    const aliasTarget = ANIME_TITLE_ALIASES_CLIENT[title.trim().replace(/[’‘]/g, "'").toLowerCase()] || '';
+    const candidates = [rawNorm, sgNormKey(aliasTarget)].filter(Boolean);
+    for (const c of candidates) {
+      const idKey = snap.aliases[c];
+      if (idKey && snap.items[idKey]) { item = snap.items[idKey]; break; }
+    }
+    if (!item && rawNorm.length >= 4) {
+      const hitAlias = Object.keys(snap.aliases).find(ak => ak === rawNorm || ak.includes(rawNorm) || (ak.length >= 5 && rawNorm.includes(ak)));
+      if (hitAlias) item = snap.items[snap.aliases[hitAlias]] || null;
+    }
+  }
+  if (!item) return null;
+  const copy = Object.assign({}, item, {
+    seasons: item.sgSeasons?.length ? item.sgSeasons : (item.publicSeasons || item.seasons || []),
+    fetchedAt: Date.now()
+  });
+  return copy;
+}
+
 async function fetchSeriesGraphData(title, force = false) {
   const k = normalizeStr(title || '');
   if (!k) throw new Error('Titre manquant');
@@ -2631,22 +2699,32 @@ async function fetchSeriesGraphData(title, force = false) {
   if (seenMatch?.imdbId) qs.set('imdbId', String(seenMatch.imdbId));
   if (seenMatch?.tmdbId) qs.set('tmdbId', String(seenMatch.tmdbId));
   if (force) { qs.set('force', '1'); qs.set('_t', String(Date.now())); }
-  const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), 8000);
   let d = null, apiDiag = '';
-  try {
-    const r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal, cache: 'no-store' });
-    const ct = (r.headers.get('content-type') || '').toLowerCase();
-    if (r.ok && ct.includes('application/json')) {
-      d = await r.json();
-    } else {
-      apiDiag = `API ${r.status || 'non-JSON'}`;
+  if (!window._sgApi404 || force) {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const r = await fetch('/api/anime/seriesgraph?' + qs.toString(), { signal: ctrl.signal, cache: 'no-store' });
+      const ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (r.ok && ct.includes('application/json')) {
+        d = await r.json();
+        window._sgApi404 = false;
+      } else {
+        if (r.status === 404) window._sgApi404 = true;
+        apiDiag = `API ${r.status || 'non-JSON'}`;
+      }
+    } catch (err) {
+      d = null;
+      apiDiag = err?.name === 'AbortError' ? 'API timeout' : 'API inaccessible';
+    } finally {
+      clearTimeout(tid);
     }
-  } catch (err) {
-    d = null;
-    apiDiag = err?.name === 'AbortError' ? 'API timeout' : 'API inaccessible';
-  } finally {
-    clearTimeout(tid);
+  } else {
+    apiDiag = 'mode statique';
+  }
+  if (!d || (!d.sgScore && !(d.sgSeasons || []).length)) {
+    const snapHit = await lookupStaticSeriesGraph(title, seenMatch);
+    if (snapHit) d = snapHit;
   }
   if (!d || (!d.sgScore && !d.imdbScore && !d.malScore && !d.anilistScore && !(d.seasons || []).length)) {
     d = await fetchSeriesGraphClientFallback(title, apiDiag);
@@ -4995,7 +5073,7 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.4 · SG Rating</span></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.5 · SG Rating</span></div>
       <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
       <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
