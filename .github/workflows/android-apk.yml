@@ -23,19 +23,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install web dependencies & build
         run: |
           npm install --legacy-peer-deps --no-audit --no-fund
           npm run build
 
       - name: Install Capacitor Android & Haptics
-        run: npm install --legacy-peer-deps --no-save --no-audit --no-fund @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6 @capacitor/haptics@^6
+        run: npm install --legacy-peer-deps --no-audit --no-fund @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6 @capacitor/haptics@^6
 
       - name: Generate & sync Android project
         run: |
           rm -rf android
           npx cap add android
           npx cap sync android
+          if ! grep -q "android.permission.VIBRATE" android/app/src/main/AndroidManifest.xml; then
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />|' android/app/src/main/AndroidManifest.xml
+          fi
 
       - name: Accept Android SDK licenses & Build Debug APK
         run: |
