@@ -91,7 +91,8 @@
     body.theme-light .st-att-f, body.theme-paperlight .st-att-f { background:#1d4ed8; color:#ffffff; border-color:#1e40af; }
     body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-    html, body { max-width:100%; overflow-x:hidden; }
+    html { max-width:100%; overflow-x:hidden; scrollbar-gutter:stable; }
+    body { max-width:100%; overflow-x:hidden; }
     body {
       font-family:var(--font-body);
       background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:84px;
@@ -137,7 +138,7 @@
     .launch-card:active { transform:scale(0.97); }
     .launch-ico { width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex-shrink:0; }
     .launch-title { font-size:1rem; font-weight:800; }
-    .launch-sub { font-size:0.76rem; color:var(--muted); margin-top:2px; }
+    .launch-sub { font-size:0.76rem; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums; }
     .launch-wide { grid-column:1 / -1; min-height:auto; flex-direction:row; align-items:center; }
     .launch-card.sz-mini { min-height:66px; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; padding:10px 12px; }
     .launch-card.sz-mini .launch-ico { width:34px; height:34px; }
@@ -163,12 +164,12 @@
     .kpi-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
     .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; min-width:0; max-width:100%; }
     .kpi .lbl { font-size:0.68rem; text-transform:uppercase; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .kpi .val { font-size:1.25rem; font-weight:900; margin-top:2px; }
-    .kpi .sub { font-size:0.7rem; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; }
+    .kpi .val { font-size:1.25rem; font-weight:900; margin-top:2px; font-variant-numeric:tabular-nums; }
+    .kpi .sub { font-size:0.7rem; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
     button { font-family:inherit; }
     .btn {
       border:none; border-radius:11px; font-weight:700; font-size:0.82rem; padding:9px 13px; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; font-variant-numeric:tabular-nums;
     }
     .btn-accent { background:var(--accent); color:var(--accent-text); }
     .btn-ghost { background:var(--surface-2); color:var(--text); border:1px solid var(--border); }
@@ -186,17 +187,26 @@
     .pill {
       display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:700;
       padding:3px 8px; border-radius:999px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);
+      font-variant-numeric:tabular-nums; white-space:nowrap;
     }
     .pbar-wrap { margin-bottom:8px; }
-    .pbar-head { display:flex; justify-content:space-between; font-size:0.76rem; margin-bottom:3px; font-weight:700; }
+    .pbar-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.76rem; margin-bottom:3px; font-weight:700; font-variant-numeric:tabular-nums; }
+    .pbar-head > span:last-child { text-align:right; flex-shrink:0; }
     .pbar { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; }
     .pbar-fill { height:100%; border-radius:999px; transition:width 0.25s ease; }
-    .days-strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
+    .days-strip { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px; padding-bottom:2px; margin-bottom:10px; width:100%; max-width:100%; }
     .day-chip {
-      flex:1; min-width:46px; text-align:center; padding:7px 4px; border-radius:12px;
-      background:var(--surface); border:1px solid var(--border); font-size:0.75rem; font-weight:700; cursor:pointer; color:var(--muted);
+      text-align:center; padding:8px 2px; border-radius:12px; min-width:0; min-height:36px; display:flex; align-items:center; justify-content:center;
+      background:var(--surface); border:1px solid var(--border); font-size:0.74rem; font-weight:700; cursor:pointer; color:var(--muted);
+      font-variant-numeric:tabular-nums;
     }
     .day-chip.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+    .meal-actions-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:10px; }
+    .meal-actions-grid .btn { width:100%; min-width:0; padding:7px 6px; overflow:hidden; text-overflow:ellipsis; }
+    @media (max-width:420px) { .meal-actions-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    .shop-days-grid { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:4px; margin-bottom:8px; }
+    @media (max-width:460px) { .shop-days-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+    .shop-days-grid .chip-btn { text-align:center; padding:6px 4px; width:100%; min-width:0; }
     .check-pill {
       display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:10px;
       background:var(--surface-2); border:1px solid var(--border); font-size:0.78rem; font-weight:700; cursor:pointer;
@@ -251,6 +261,8 @@
     .anime-tbl-wrap { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin-bottom:12px; }
     .anime-tbl { width:100%; border-collapse:collapse; font-size:0.77rem; font-variant-numeric:tabular-nums; }
     .anime-tbl th { position:sticky; top:0; background:var(--surface-2); color:var(--muted); font-weight:800; text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); white-space:nowrap; cursor:pointer; }
+    .anime-tbl th.num-col, .anime-tbl td.num-col { text-align:center; }
+    .anime-tbl th.score-col, .anime-tbl td.score-col { text-align:right; min-width:78px; }
     .anime-tbl td { padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:middle; white-space:nowrap; }
     .anime-tbl tr:last-child td { border-bottom:none; }
     .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { position:sticky; left:0; background:var(--surface); z-index:2; min-width:130px; max-width:170px; white-space:normal; border-right:1px solid var(--border); }
@@ -302,10 +314,14 @@
     .layout-picker-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-bottom:12px; }
     @media (min-width:540px) { .layout-picker-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
     @media (max-width:480px) {
-      #screen-anime .card-row, #screen-games .card-row, .media-banner-scrim { flex-wrap:wrap; }
       #screen-anime .card, #screen-games .card { padding:12px; }
       .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { min-width:118px; max-width:146px; }
     }
+    .media-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:nowrap; width:100%; min-width:0; }
+    .media-info { min-width:0; flex:1; }
+    .media-actions { display:flex; align-items:center; justify-content:flex-end; gap:5px; flex-shrink:0; }
+    .score-pill-btn { min-width:74px; justify-content:center; text-align:center; font-variant-numeric:tabular-nums; flex-shrink:0; padding-left:6px; padding-right:6px; }
+    .media-plain-row { padding:9px 12px; border-top:1px solid var(--border); font-size:0.84rem; }
 
     /* === FORMES & DISPOSITIONS CHOISISSABLES (CLASSEMENT VISUEL DISTINCT) === */
     /* 1. Cockpit Bento : mosaïque asymétrique mobile+desktop + barre segmentée */
@@ -475,12 +491,14 @@
     .set-pills { display:flex; gap:6px; flex-wrap:wrap; }
     .set-pill { min-width:44px; min-height:40px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-weight:800; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums; }
     .set-pill.done { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
-    .habit-dots { display:grid; grid-template-columns:repeat(14, 1fr); gap:3px; margin-top:7px; }
-    .habit-dot { height:11px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); }
-    .habit-dot.done { background:var(--accent); border-color:var(--accent); }
+    .habit-dots { display:grid; grid-template-columns:repeat(14, minmax(0,1fr)); gap:3px; margin-top:7px; }
+    .habit-dot { height:12px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; }
+    .habit-dot.done, .habit-dot.on { background:var(--accent); border-color:var(--accent); }
     .habit-dot.today { outline:1px solid var(--text); }
     .week-split-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
     @media (min-width:620px) { .week-split-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    .week-split-row { display:grid; grid-template-columns:64px minmax(0,1fr) 88px; align-items:center; gap:6px; padding:7px 9px; border-radius:var(--radius); border:1px solid var(--border); background:var(--bg); }
+    @media (max-width:390px) { .week-split-row { grid-template-columns:54px minmax(0,1fr) 78px; gap:5px; padding:6px 7px; } }
     .hltb-trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:10px; }
     .hltb-box { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:7px 6px; text-align:center; }
   </style>
@@ -499,8 +517,8 @@
     <section id="screen-launcher" class="screen active">
       <div class="launcher-hero" style="padding:8px 4px 12px;">
         <div style="display:flex;justify-content:space-between;align-items:baseline;">
-          <h1 id="homeClock" style="font-size:1.45rem;">--:--</h1>
-          <span id="homeDate" class="muted" style="font-weight:700;"></span>
+          <h1 id="homeClock" class="tnum" style="font-size:1.45rem;">--:--</h1>
+          <span id="homeDate" class="muted tnum" style="font-weight:700;"></span>
         </div>
       </div>
       <div class="launcher-grid" id="launcherGrid"></div>
@@ -1633,7 +1651,7 @@ function renderMeals() {
     };
     const daysHtml = DAYS.map((n,i)=>`<div class="day-chip ${d===i?'active':''}" onclick="state.meals.selectedDay=${i};saveState();renderMeals()">${n}</div>`).join('');
     const unitMl = state.meals.waterUnitMl || 0;
-    const waterHtml = unitMl > 0 ? `<div class="card" style="padding:10px 13px;"><div class="card-row"><div><strong>${e('droplet')}Eau :</strong> ${(state.meals.waterMl/1000).toFixed(2)} / ${(state.meals.waterGoalMl/1000).toFixed(2)} L</div><div style="display:flex;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="state.meals.waterMl=Math.max(0,state.meals.waterMl-${unitMl});saveState();renderMeals();">-</button><button class="btn btn-accent btn-sm" onclick="state.meals.waterMl+=${unitMl};saveState();renderMeals();">+${unitMl>=1000?(unitMl/1000)+'L':unitMl+'ml'}</button></div></div></div>` : '';
+    const waterHtml = unitMl > 0 ? `<div class="card" style="padding:10px 13px;"><div class="card-row"><div><strong>${e('droplet')}Eau :</strong> <span class="tnum">${(state.meals.waterMl/1000).toFixed(2)} / ${(state.meals.waterGoalMl/1000).toFixed(2)} L</span></div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="btn btn-ghost btn-sm tnum" style="min-width:34px;" onclick="state.meals.waterMl=Math.max(0,state.meals.waterMl-${unitMl});saveState();renderMeals();">-</button><button class="btn btn-accent btn-sm tnum" style="min-width:60px;" onclick="state.meals.waterMl+=${unitMl};saveState();renderMeals();">+${unitMl>=1000?(unitMl/1000)+'L':unitMl+'ml'}</button></div></div></div>` : '';
     const favsHtml = state.meals.favorites.length ? `<div class="fav-strip">${state.meals.favorites.map(fv=>`<button class="btn btn-ghost btn-sm" style="white-space:nowrap;" onclick="addFavToDay('${fv.id}',${d})">+ ${esc(fv.name)}</button>`).join('')}</div>` : '';
 
     const slotsHtml = state.meals.activeSlots.map(sId => {
@@ -1645,15 +1663,15 @@ function renderMeals() {
         const em = calcEntryMacros(en); sKcal += em.kcal;
         const name = en.type==='food'?(getFood(en.refId)?.name||'Aliment'):en.type==='recipe'?(getRecipe(en.refId)?.name||'Recette'):en.name;
         const qtyTxt = en.qtyLabel ? `${esc(en.qtyLabel)} • ${Math.round(en.grams)}g` : (en.grams?Math.round(en.grams)+'g':'portion');
-        return `<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;cursor:pointer;" onclick="openMealEntryDetailModal(${d},'${sId}',${idx})">
-          <div><strong>${esc(name)}</strong> <span class="muted">(${qtyTxt})</span><div class="muted" style="font-size:0.72rem;">${Math.round(em.kcal)} kcal • P:${em.prot.toFixed(0)}g G:${em.carb.toFixed(0)}g L:${em.fat.toFixed(0)}g</div></div>
-          <span class="muted" style="font-size:0.85rem;">›</span>
+        return `<div class="media-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;cursor:pointer;" onclick="openMealEntryDetailModal(${d},'${sId}',${idx})">
+          <div class="media-info"><strong>${esc(name)}</strong> <span class="muted tnum">(${qtyTxt})</span><div class="muted tnum" style="font-size:0.72rem;">${Math.round(em.kcal)} kcal • P:${em.prot.toFixed(0)}g G:${em.carb.toFixed(0)}g L:${em.fat.toFixed(0)}g</div></div>
+          <span class="muted" style="font-size:0.85rem;flex-shrink:0;">›</span>
         </div>`;
       }).join('');
-      return `<div class="card"><div class="card-row" style="margin-bottom:${entries.length?8:0}px;"><div><strong>${lbl}</strong> <span class="muted">(${Math.round(sKcal)} kcal)</span></div><button class="btn btn-accent btn-sm" onclick="openAddMealEntryModal(${d},'${sId}')">+ Ajouter</button></div>${itemsHtml}</div>`;
+      return `<div class="card"><div class="card-row" style="margin-bottom:${entries.length?8:0}px;"><div><strong>${lbl}</strong> <span class="muted tnum">(${Math.round(sKcal)} kcal)</span></div><button class="btn btn-accent btn-sm" style="flex-shrink:0;" onclick="openAddMealEntryModal(${d},'${sId}')">+ Ajouter</button></div>${itemsHtml}</div>`;
     }).join('');
 
-    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button>${hasFeat('mealDuel')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent);" onclick="openMealDuelModal(${d})">${e('scale')}Duel 2 plats</button>`:''}${hasFeat('mealFridgeAI')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openFridgeModal(${d})">${e('box')}Frigo IA</button>`:''}<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
+    el.innerHTML = `<div class="meal-actions-grid"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button>${hasFeat('mealDuel')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent);" onclick="openMealDuelModal(${d})">${e('scale')}Duel 2 plats</button>`:''}${hasFeat('mealFridgeAI')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openFridgeModal(${d})">${e('box')}Frigo IA</button>`:''}<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
       <div class="days-strip">${daysHtml}</div>
       <div class="card"><div class="ring-grid">${svgRing(m.kcal,g.kcal,'#7dd3fc','Kcal','',g.kcalMin||0,g.kcalMax||0)}${svgRing(m.prot,g.prot,'#7dd3fc','Prot','g',g.protMin||0)}${svgRing(m.carb,g.carb,'#7dd3fc','Gluc','g',g.carbMin||0)}${svgRing(m.fat,g.fat,'#7dd3fc','Lip','g',g.fatMin||0)}</div>
       ${state.meals.showMicros?`<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">${pbarMax(e('oil')+'Saturés',m.sat,g.sat||25,'g')}${pbarMax(e('cube')+'Sucre',m.sugar,g.sugar,'g')}${pbarMin(e('leaf')+'Fibres',m.fiber,g.fiberMin||25,g.fiber||35,'g')}${pbarMax(e('grain')+'Sel',m.salt,g.salt,'g')}</div>`:''}</div>
@@ -1671,9 +1689,9 @@ function renderMeals() {
       </div>
       <div class="card"><div class="section-lbl" style="margin-top:0;">Calories semaine (cible ${state.meals.goals.kcal})</div>${svgBarChart(DAYS,dm.map(d=>Math.round(d.kcal)),DAYS.map(()=>state.meals.goals.kcal),'var(--pastel-mint)','rgba(255,255,255,0.16)')}</div>
       <div class="kpi-2"><div class="kpi"><div class="lbl">Moy / jour actif</div><div class="val">${Math.round(tot.kcal/act)} kcal</div><div class="sub">${act} jour(s)</div></div><div class="kpi"><div class="lbl">Total semaine</div><div class="val">${Math.round(tot.kcal)} kcal</div><div class="sub">Prot moy: ${Math.round(tot.prot/act)}g/j</div></div></div>
-      <div class="card">${[['Protéines',tot.prot,'g'],['Glucides',tot.carb,'g'],['dont Sucres',tot.sugar,'g'],['Lipides',tot.fat,'g'],['dont Saturés',tot.sat,'g'],['Fibres',tot.fiber,'g'],['Sel',tot.salt,'g']].map(([l,v,u])=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.84rem;"><span>${l}</span><span><strong>${v.toFixed(1)} ${u}</strong> <span class="muted">(${(v/act).toFixed(1)} ${u}/j)</span></span></div>`).join('')}</div>
+      <div class="card">${[['Protéines',tot.prot,'g'],['Glucides',tot.carb,'g'],['dont Sucres',tot.sugar,'g'],['Lipides',tot.fat,'g'],['dont Saturés',tot.sat,'g'],['Fibres',tot.fiber,'g'],['Sel',tot.salt,'g']].map(([l,v,u])=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.84rem;"><span>${l}</span><span class="tnum"><strong>${v.toFixed(1)} ${u}</strong> <span class="muted">(${(v/act).toFixed(1)} ${u}/j)</span></span></div>`).join('')}</div>
       <div class="card"><div class="section-lbl" style="margin-top:0;">Semaines archivées (${arch.length})</div>
-        ${arch.length ? arch.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.8rem;cursor:pointer;" onclick="viewArchivedWeek('${a.id}')"><div><strong>${esc(a.label)}</strong><div class="muted" style="font-size:0.72rem;">Moy: ${a.avg.kcal} kcal • P:${a.avg.prot}g G:${a.avg.carb}g L:${a.avg.fat}g</div></div><span class="pill">${a.aiReview?'Avis IA':'Ouvrir ›'}</span></div>`).join('') : '<div class="muted">Archive ta semaine pour garder ton historique et comparer tes progrès.</div>'}
+        ${arch.length ? arch.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.8rem;cursor:pointer;" onclick="viewArchivedWeek('${a.id}')"><div><strong>${esc(a.label)}</strong><div class="muted tnum" style="font-size:0.72rem;">Moy: ${a.avg.kcal} kcal • P:${a.avg.prot}g G:${a.avg.carb}g L:${a.avg.fat}g</div></div><span class="pill">${a.aiReview?'Avis IA':'Ouvrir ›'}</span></div>`).join('') : '<div class="muted">Archive ta semaine pour garder ton historique et comparer tes progrès.</div>'}
       </div>`;
   }
   else if (sub === 'bank') {
@@ -1693,7 +1711,7 @@ function renderMeals() {
         });
       }));
       const ks = Object.keys(need);
-      el.innerHTML = `<div class="card-row" style="margin-bottom:10px;"><span class="muted">Depuis ton planning</span><button class="btn btn-ghost btn-sm" onclick="state.meals.groceriesChecked={};saveState();renderMeals()">Tout décocher</button></div><div class="card">${ks.length?ks.map(fid=>{const f=getFood(fid),chk=!!state.meals.groceriesChecked[fid];return `<div class="card-row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="state.meals.groceriesChecked['${fid}']=!state.meals.groceriesChecked['${fid}'];saveState();renderMeals()"><span style="${chk?'text-decoration:line-through;color:var(--muted);':''}">${chk?'[✓] ':'[ ] '}${esc(f?.name||'Aliment')}</span><strong>${Math.round(need[fid])} g</strong></div>`;}).join(''):'<div class="muted">Planifie des repas pour remplir ta liste !</div>'}</div>`;
+      el.innerHTML = `<div class="card-row" style="margin-bottom:10px;"><span class="muted">Depuis ton planning</span><button class="btn btn-ghost btn-sm" onclick="state.meals.groceriesChecked={};saveState();renderMeals()">Tout décocher</button></div><div class="card">${ks.length?ks.map(fid=>{const f=getFood(fid),chk=!!state.meals.groceriesChecked[fid];return `<div class="card-row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="state.meals.groceriesChecked['${fid}']=!state.meals.groceriesChecked['${fid}'];saveState();renderMeals()"><span style="${chk?'text-decoration:line-through;color:var(--muted);':''}">${chk?'[✓] ':'[ ] '}${esc(f?.name||'Aliment')}</span><strong class="tnum">${Math.round(need[fid])} g</strong></div>`;}).join(''):'<div class="muted">Planifie des repas pour remplir ta liste !</div>'}</div>`;
       return;
     }
 
@@ -1730,8 +1748,8 @@ function renderMeals() {
     const doneCnt = allRows.filter(x => x.chk).length;
     const pct = allRows.length ? Math.round((doneCnt / allRows.length) * 100) : 0;
 
-    const dayPills = `<div class="chip-row" style="margin-bottom:8px;">
-      <button class="chip-btn ${selDays.length===7?'active':''}" onclick="state.meals.shoppingState.selectedDays=[0,1,2,3,4,5,6];saveState();renderMeals();">Semaine (7j)</button>
+    const dayPills = `<div class="shop-days-grid">
+      <button class="chip-btn ${selDays.length===7?'active':''}" onclick="state.meals.shoppingState.selectedDays=[0,1,2,3,4,5,6];saveState();renderMeals();">7j</button>
       ${DAYS.map((dn,i)=>{const on=selDays.includes(i)&&selDays.length<7; return `<button class="chip-btn ${on?'active':''}" onclick="toggleShopDay(${i})">${dn}</button>`;}).join('')}
     </div>`;
 
@@ -2044,13 +2062,13 @@ function renderBankCards(q) {
       const k100 = t.grams > 0 ? 100 / t.grams : 1;
       const per100 = { name:r.name, kcal:t.kcal*k100, prot:t.prot*k100, carb:t.carb*k100, sugar:t.sugar*k100, fat:t.fat*k100, sat:t.sat*k100, fiber:t.fiber*k100, salt:t.salt*k100 };
       const yk = yOn ? evaluateFoodYuka(per100) : null;
-      return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div style="min-width:0;flex:1;"><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('recipe','${r.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span><span class="pill">Nutri ${yk.nutri}</span></div>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+      return `<div class="card" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('recipe','${r.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span><span class="pill">Nutri ${yk.nutri}</span></div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
     }).join('');
   }
   if (bankFilter==='ALL' || bankFilter==='FOODS') {
     html += state.meals.foods.filter(f=>f.name.toLowerCase().includes(ql)).map(f => {
       const yk = yOn ? evaluateFoodYuka(f) : null;
-      return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div style="min-width:0;flex:1;"><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted tnum" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('food','${f.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>${yk.highRiskCount?`<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>`:''}</div>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+      return `<div class="card" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted tnum" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('food','${f.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>${yk.highRiskCount?`<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>`:''}</div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`;
     }).join('');
   }
   return html || '<div class="card muted">Aucun élément.</div>';
@@ -3272,9 +3290,9 @@ function renderBudget() {
   if (sub === 'forecast') {
     const byCat = { Besoins:0, Envies:0, Épargne:0, Prêt:0, Abos:st.subsMonthly };
     [...(state.budget.items||[]),...(state.budget.recurring||[])].filter(i=>i.type!=='income').forEach(i=>byCat[i.category]=(byCat[i.category]||0)+i.amount);
-    el.innerHTML = `<div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2));"><div class="card-row"><div><div class="muted" style="font-size:0.74rem;text-transform:uppercase;font-weight:800;">Compte Courant</div><div style="font-size:1.75rem;font-weight:900;">${state.budget.currentBalance.toFixed(2)} ${cur}</div></div><button class="btn btn-ghost btn-sm" onclick="editBalance()">Modifier</button></div>
-      <div class="grid-2" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><div><div class="muted" style="font-size:0.72rem;">Fin de cycle (le ${state.budget.startDay||1})</div><div style="font-size:1.2rem;font-weight:900;color:${st.projectedEnd>=0?'var(--pastel-mint)':'var(--danger)'};">${st.projectedEnd.toFixed(2)} ${cur}</div></div><div><div class="muted" style="font-size:0.72rem;">Dispo / jour (${st.daysLeft}j)</div><div style="font-size:1.2rem;font-weight:900;color:var(--pastel-sky);">${st.perDay.toFixed(1)} ${cur}/j</div></div></div></div>
-      <div class="kpi-3"><div class="kpi"><div class="lbl">À recevoir</div><div class="val" style="color:var(--pastel-mint);font-size:1rem;">+${st.pendingIncome.toFixed(0)}${cur}</div></div><div class="kpi"><div class="lbl">Prévus</div><div class="val" style="color:var(--pastel-rose);font-size:1rem;">-${st.pendingOut.toFixed(0)}${cur}</div></div><div class="kpi"><div class="lbl">Abos/mois</div><div class="val" style="color:var(--pastel-lav);font-size:1rem;">-${st.subsMonthly.toFixed(1)}${cur}</div></div></div>
+    el.innerHTML = `<div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2));"><div class="media-row"><div class="media-info"><div class="muted" style="font-size:0.74rem;text-transform:uppercase;font-weight:800;">Compte Courant</div><div class="tnum" style="font-size:1.75rem;font-weight:900;">${state.budget.currentBalance.toFixed(2)} ${cur}</div></div><button class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="editBalance()">Modifier</button></div>
+      <div class="grid-2" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><div><div class="muted" style="font-size:0.72rem;">Fin de cycle (le ${state.budget.startDay||1})</div><div class="tnum" style="font-size:1.2rem;font-weight:900;color:${st.projectedEnd>=0?'var(--pastel-mint)':'var(--danger)'};">${st.projectedEnd.toFixed(2)} ${cur}</div></div><div><div class="muted" style="font-size:0.72rem;">Dispo / jour (${st.daysLeft}j)</div><div class="tnum" style="font-size:1.2rem;font-weight:900;color:var(--pastel-sky);">${st.perDay.toFixed(1)} ${cur}/j</div></div></div></div>
+      <div class="kpi-3"><div class="kpi"><div class="lbl">À recevoir</div><div class="val tnum" style="color:var(--pastel-mint);font-size:1rem;">+${st.pendingIncome.toFixed(0)}${cur}</div></div><div class="kpi"><div class="lbl">Prévus</div><div class="val tnum" style="color:var(--pastel-rose);font-size:1rem;">-${st.pendingOut.toFixed(0)}${cur}</div></div><div class="kpi"><div class="lbl">Abos/mois</div><div class="val tnum" style="color:var(--pastel-lav);font-size:1rem;">-${st.subsMonthly.toFixed(1)}${cur}</div></div></div>
       <div class="card">${svgDonut([{label:'Besoins',value:byCat.Besoins||0,color:'var(--pastel-sky)',display:(byCat.Besoins||0).toFixed(0)+cur},{label:'Prêt',value:byCat['Prêt']||0,color:'var(--pastel-rose)',display:(byCat['Prêt']||0).toFixed(0)+cur},{label:'Envies',value:byCat.Envies||0,color:'var(--pastel-peach)',display:(byCat.Envies||0).toFixed(0)+cur},{label:'Abos',value:byCat.Abos||0,color:'var(--pastel-lav)',display:(byCat.Abos||0).toFixed(1)+cur},{label:'Épargne',value:byCat['Épargne']||0,color:'var(--pastel-mint)',display:(byCat['Épargne']||0).toFixed(0)+cur}])}</div>
       <div class="card-row" style="margin-bottom:10px;"><strong>Opérations ponctuelles</strong><button class="btn btn-accent btn-sm" onclick="openBudgetItemModal(false)">+ Opération</button></div>` +
       state.budget.items.map(it=>renderOpRow('items',it,cur)).join('');
@@ -3284,18 +3302,18 @@ function renderBudget() {
     el.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:12px;"><button class="btn btn-accent" style="flex:1;" onclick="openBudgetItemModal(true)">+ Prêt / Charge / Épargne</button><button class="btn btn-ghost" onclick="newBudgetMonth()">${e('repeat')}Nouveau mois</button></div>
       <div class="section-lbl" style="margin-top:0;">Débits & Virements mensuels fixes</div>` +
       state.budget.recurring.map(it=>renderOpRow('recurring',it,cur)).join('') +
-      `<div class="card-row" style="margin:14px 0 8px;"><strong>Abonnements (${st.subsMonthly.toFixed(2)}${cur}/mois • ${totY.toFixed(0)}${cur}/an)</strong><button class="btn btn-ghost btn-sm" onclick="openSubModal()">+ Abo</button></div>` +
-      state.budget.subs.map(s=>`<div class="card" style="padding:11px;opacity:${s.active?1:0.55};"><div class="card-row"><div><strong>${esc(s.name)}</strong><div class="muted" style="font-size:0.74rem;">${s.cycle==='yearly'?`${s.price.toFixed(2)}${cur}/an (${(s.price/12).toFixed(2)}${cur}/m)`:`${s.price.toFixed(2)}${cur}/m`} • Le ${s.day}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="const x=state.budget.subs.find(a=>a.id==='${s.id}');x.active=!x.active;saveState();renderBudget();">${s.active?'Actif':'Pause'}</button><button class="btn btn-danger btn-sm" onclick="state.budget.subs=state.budget.subs.filter(a=>a.id!=='${s.id}');saveState();renderBudget();">✕</button></div></div></div>`).join('');
+      `<div class="card-row" style="margin:14px 0 8px;"><strong class="tnum">Abonnements (${st.subsMonthly.toFixed(2)}${cur}/mois • ${totY.toFixed(0)}${cur}/an)</strong><button class="btn btn-ghost btn-sm" onclick="openSubModal()">+ Abo</button></div>` +
+      state.budget.subs.map(s=>`<div class="card" style="padding:11px;opacity:${s.active?1:0.55};"><div class="media-row"><div class="media-info"><strong>${esc(s.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${s.cycle==='yearly'?`${s.price.toFixed(2)}${cur}/an (${(s.price/12).toFixed(2)}${cur}/m)`:`${s.price.toFixed(2)}${cur}/m`} • Le ${s.day}</div></div><div class="media-actions"><button class="btn btn-ghost btn-sm" style="min-width:56px;" onclick="const x=state.budget.subs.find(a=>a.id==='${s.id}');x.active=!x.active;saveState();renderBudget();">${s.active?'Actif':'Pause'}</button><button class="btn btn-danger btn-sm" onclick="state.budget.subs=state.budget.subs.filter(a=>a.id!=='${s.id}');saveState();renderBudget();">✕</button></div></div></div>`).join('');
   }
   else if (sub === 'savings') {
     const arch = state.budget.archives || [];
-    el.innerHTML = `<div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2));"><div class="card-row"><div><div class="muted" style="font-size:0.74rem;text-transform:uppercase;font-weight:800;">Compte Épargne (Total)</div><div style="font-size:1.85rem;font-weight:900;color:var(--pastel-mint);">${(state.budget.savingsBalance||0).toFixed(2)} ${cur}</div><div class="muted" style="font-size:0.72rem;">S'incrémente quand tu valides une opération "Épargne"</div></div><button class="btn btn-ghost btn-sm" onclick="editSavings()">Modifier</button></div></div>
+    el.innerHTML = `<div class="card" style="background:linear-gradient(135deg,var(--surface),var(--surface-2));"><div class="media-row"><div class="media-info"><div class="muted" style="font-size:0.74rem;text-transform:uppercase;font-weight:800;">Compte Épargne (Total)</div><div class="tnum" style="font-size:1.85rem;font-weight:900;color:var(--pastel-mint);">${(state.budget.savingsBalance||0).toFixed(2)} ${cur}</div><div class="muted" style="font-size:0.72rem;">S'incrémente quand tu valides une opération "Épargne"</div></div><button class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="editSavings()">Modifier</button></div></div>
       <div class="card-row" style="margin-bottom:10px;"><strong>Cagnottes & Projets</strong><button class="btn btn-accent btn-sm" onclick="openAddGoalModal()">+ Cagnotte</button></div>` +
       state.budget.goals.map(gl => {
         const pct = Math.min(100, gl.target>0?(gl.current/gl.target)*100:0);
-        return `<div class="card"><div class="card-row" style="margin-bottom:6px;"><strong>${esc(gl.title)}</strong><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="const g=state.budget.goals.find(x=>x.id==='${gl.id}');g.current+=50;saveState();renderBudget();">+50${cur}</button><button class="btn btn-danger btn-sm" onclick="state.budget.goals=state.budget.goals.filter(x=>x.id!=='${gl.id}');saveState();renderBudget();">✕</button></div></div><div class="pbar-head"><span class="muted">${gl.current.toFixed(0)}${cur} / ${gl.target.toFixed(0)}${cur}</span><span style="color:var(--pastel-mint);">${Math.round(pct)}%</span></div><div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:var(--pastel-mint);"></div></div></div>`;
+        return `<div class="card"><div class="media-row" style="margin-bottom:6px;"><strong class="media-info">${esc(gl.title)}</strong><div class="media-actions"><button class="btn btn-ghost btn-sm tnum" onclick="const g=state.budget.goals.find(x=>x.id==='${gl.id}');g.current+=50;saveState();renderBudget();">+50${cur}</button><button class="btn btn-danger btn-sm" onclick="state.budget.goals=state.budget.goals.filter(x=>x.id!=='${gl.id}');saveState();renderBudget();">✕</button></div></div><div class="pbar-head"><span class="muted">${gl.current.toFixed(0)}${cur} / ${gl.target.toFixed(0)}${cur}</span><span style="color:var(--pastel-mint);">${Math.round(pct)}%</span></div><div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:var(--pastel-mint);"></div></div></div>`;
       }).join('') +
-      `<div class="card"><div class="section-lbl" style="margin-top:0;">Historique des mois clôturés</div>${arch.length ? arch.map(a=>`<div class="card-row" style="padding:6px 0;border-top:1px solid var(--border);font-size:0.78rem;"><div><strong>${esc(a.label)}</strong><div class="muted" style="font-size:0.71rem;">Revenus: +${a.inc}${cur} • Dépenses: -${a.spent}${cur}</div></div><div style="text-align:right;"><strong style="color:var(--pastel-mint);">+${a.saved}${cur} épargnés</strong><div class="muted" style="font-size:0.71rem;">Solde: ${a.endBal}${cur}</div></div></div>`).join('') : '<div class="muted">Clique sur "Nouveau mois" dans Mensuels pour archiver le mois en cours.</div>'}</div>`;
+      `<div class="card"><div class="section-lbl" style="margin-top:0;">Historique des mois clôturés</div>${arch.length ? arch.map(a=>`<div class="media-row" style="padding:6px 0;border-top:1px solid var(--border);font-size:0.78rem;"><div class="media-info"><strong>${esc(a.label)}</strong><div class="muted tnum" style="font-size:0.71rem;">Revenus: +${a.inc}${cur} • Dépenses: -${a.spent}${cur}</div></div><div class="tnum" style="text-align:right;flex-shrink:0;"><strong style="color:var(--pastel-mint);">+${a.saved}${cur} épargnés</strong><div class="muted" style="font-size:0.71rem;">Solde: ${a.endBal}${cur}</div></div></div>`).join('') : '<div class="muted">Clique sur "Nouveau mois" dans Mensuels pour archiver le mois en cours.</div>'}</div>`;
   }
   else {
     el.innerHTML = `<div class="card"><div class="section-lbl" style="margin-top:0;">Paramètres Budget</div>
@@ -3306,7 +3324,7 @@ function renderBudget() {
 
 function renderOpRow(listKey, it, cur) {
   const isInc = it.type==='income';
-  return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleBudgetDone('${listKey}','${it.id}')"><span style="font-weight:800;color:${it.done?'var(--pastel-mint)':'var(--muted)'};">${it.done?'[OK]':'[..]'}</span><div><div style="font-weight:700;${it.done?'opacity:0.65;':''}">${esc(it.title)}</div><div class="muted" style="font-size:0.72rem;">${esc(it.category)} • Le ${it.day||1} • ${it.done?'Passé':'Prévu'}</div></div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:${isInc?'var(--pastel-mint)':it.type==='saving'?'var(--pastel-sky)':'var(--text)'};">${isInc?'+':'-'}${it.amount.toFixed(2)}${cur}</strong><button class="btn btn-danger btn-sm" onclick="state.budget['${listKey}']=state.budget['${listKey}'].filter(x=>x.id!=='${it.id}');saveState();renderBudget();">✕</button></div></div></div>`;
+  return `<div class="card" style="padding:11px 13px;"><div class="media-row"><div class="media-info" style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleBudgetDone('${listKey}','${it.id}')"><span class="tnum" style="font-weight:800;flex-shrink:0;color:${it.done?'var(--pastel-mint)':'var(--muted)'};">${it.done?'[OK]':'[..]'}</span><div style="min-width:0;flex:1;"><div style="font-weight:700;${it.done?'opacity:0.65;':''}">${esc(it.title)}</div><div class="muted" style="font-size:0.72rem;">${esc(it.category)} • Le ${it.day||1} • ${it.done?'Passé':'Prévu'}</div></div></div><div class="media-actions"><strong class="tnum" style="min-width:74px;text-align:right;color:${isInc?'var(--pastel-mint)':it.type==='saving'?'var(--pastel-sky)':'var(--text)'};">${isInc?'+':'-'}${it.amount.toFixed(2)}${cur}</strong><button class="btn btn-danger btn-sm" onclick="state.budget['${listKey}']=state.budget['${listKey}'].filter(x=>x.id!=='${it.id}');saveState();renderBudget();">✕</button></div></div></div>`;
 }
 function toggleBudgetDone(listKey, id) {
   const x = state.budget[listKey].find(i=>i.id===id); if(!x) return;
@@ -3529,9 +3547,9 @@ function renderMuscu() {
     </div>` : '';
 
     const liveStrip = (state.muscu.live?.session) ? `<div class="card" style="border-color:var(--accent);padding:10px 12px;">
-      <div class="card-row">
-        <div><strong>Séance Live en cours : ${esc(state.muscu.live.session)}</strong><div class="muted tnum" style="font-size:0.72rem;">${Object.values(state.muscu.live.setsDone||{}).filter(Boolean).length} série(s) cochée(s)</div></div>
-        <div style="display:flex;gap:5px;">
+      <div class="media-row">
+        <div class="media-info"><strong>Séance Live en cours : ${esc(state.muscu.live.session)}</strong><div class="muted tnum" style="font-size:0.72rem;">${Object.values(state.muscu.live.setsDone||{}).filter(Boolean).length} série(s) cochée(s)</div></div>
+        <div class="media-actions">
           <button class="btn btn-accent btn-sm" onclick="switchMuscuSub('week')">Ouvrir Live</button>
           <button class="btn btn-ghost btn-sm" onclick="finishLiveWorkout()">Terminer</button>
         </div>
@@ -3546,14 +3564,14 @@ function renderMuscu() {
         const adv = getProgressionAdvice(ex), ready = ex.sessionsDone[0]&&ex.sessionsDone[1], u = ex.unitSuffix||'kg';
         const repsT = ex.repsTarget || 10;
         const est1rm = hasFeat('muscu1RM') ? calc1RM(ex.weight, repsT, !!ex.assisted) : null;
-        return `<div class="card" style="border-color:${ready?'var(--pastel-amber)':'var(--border)'};"><div class="card-row"><div><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.72rem;">${esc(ex.muscle)} • <span style="color:var(--pastel-lav);">${esc(ex.session)}</span></div></div><div style="display:flex;align-items:center;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',-${ex.step||state.muscu.defaultStep||2.5})">-</button><button class="btn btn-ghost btn-sm tnum" style="min-width:64px;font-weight:900;" onclick="openEditExModal('${ex.id}')">${ex.weight} ${u}</button><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',${ex.step||state.muscu.defaultStep||2.5})">+</button></div></div>
+        return `<div class="card" style="border-color:${ready?'var(--pastel-amber)':'var(--border)'};"><div class="media-row"><div class="media-info"><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.72rem;">${esc(ex.muscle)} • <span style="color:var(--pastel-lav);">${esc(ex.session)}</span></div></div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',-${ex.step||state.muscu.defaultStep||2.5})">-</button><button class="btn btn-ghost btn-sm tnum" style="min-width:68px;justify-content:center;font-weight:900;" onclick="openEditExModal('${ex.id}')">${ex.weight} ${u}</button><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',${ex.step||state.muscu.defaultStep||2.5})">+</button></div></div>
           ${est1rm ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:0.73rem;">
             <span class="tnum" style="font-weight:800;color:var(--pastel-sky);">1RM ~ ${est1rm} ${u} <span class="muted">(${repsT} reps)</span></span>
             <span class="muted tnum">85%: ${(est1rm*0.85).toFixed(1)} · 75%: ${(est1rm*0.75).toFixed(1)} ${u}</span>
           </div>` : ''}
           <div style="margin-top:8px;padding:9px 11px;border-radius:var(--radius);background:var(--surface-2);font-size:0.78rem;"><div>${e('target')}Saut <strong>${ex.nextWeight} ${u}</strong> (<span style="color:var(--pastel-mint);font-weight:800;">${adv.pctLabel}</span>)</div><div style="color:var(--pastel-amber);font-weight:700;margin-top:2px;">➔ ${adv.rule}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;"><div style="display:flex;gap:6px;"><div class="check-pill ${ex.sessionsDone[0]?'done':''}" onclick="toggleExSession('${ex.id}',0)">${ex.sessionsDone[0]?'✓':'○'} S1</div><div class="check-pill ${ex.sessionsDone[1]?'done':''}" onclick="toggleExSession('${ex.id}',1)">${ex.sessionsDone[1]?'✓':'○'} S2</div></div><div style="display:flex;gap:5px;align-items:center;">${hasFeat('muscuTimer')?`<button class="btn btn-ghost btn-sm" title="Lancer chrono repos" onclick="startRestTimer(${state.muscu.restDefaultSec||90},'${esc(ex.name)}')">${e('timer',12)}Repos</button>`:''}${ready?`<button class="btn btn-accent btn-sm" onclick="levelUpEx('${ex.id}')">${e('arrowUp')}Passer à ${ex.nextWeight} ${u}</button>`:''}</div></div></div>${ex.note?`<div class="muted" style="font-size:0.73rem;margin-top:7px;">${e('info')}${esc(ex.note)}</div>`:''}</div>`;
       }).join('') +
-      `<div class="card"><div class="section-lbl" style="margin-top:0;">${e('trophy')}Historique des paliers validés</div>${state.muscu.history.length?[...state.muscu.history].reverse().slice(0,12).map(h=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;"><span><strong>${esc(h.name)}</strong> (${h.from} ➔ <strong style="color:var(--pastel-mint);">${h.to} ${esc(h.unit)}</strong>)</span><span class="muted">${h.date}</span></div>`).join(''):'<div class="muted">Valide S1 + S2 puis clique sur Passer pour enregistrer ton premier palier !</div>'}</div>`;
+      `<div class="card"><div class="section-lbl" style="margin-top:0;">${e('trophy')}Historique des paliers validés</div>${state.muscu.history.length?[...state.muscu.history].reverse().slice(0,12).map(h=>`<div class="media-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;"><span class="media-info tnum"><strong>${esc(h.name)}</strong> (${h.from} ➔ <strong style="color:var(--pastel-mint);">${h.to} ${esc(h.unit)}</strong>)</span><span class="muted tnum" style="flex-shrink:0;">${h.date}</span></div>`).join(''):'<div class="muted">Valide S1 + S2 puis clique sur Passer pour enregistrer ton premier palier !</div>'}</div>`;
   }
   else if (sub === 'week') {
     const liveSess = state.muscu.live?.session || '';
@@ -3561,12 +3579,12 @@ function renderMuscu() {
     const liveDone = state.muscu.live?.setsDone || {};
 
     const liveCard = `<div class="card" style="${liveSess?'border-color:var(--accent);':''}">
-      <div class="card-row" style="margin-bottom:8px;">
-        <div>
+      <div class="media-row" style="margin-bottom:8px;">
+        <div class="media-info">
           <strong style="font-size:0.95rem;">${liveSess ? `Séance Live · ${esc(liveSess)}` : `Aujourd'hui (${DAYS[todayIdx]}) : ${esc(todaySlot.session)}`}</strong>
           <div class="muted" style="font-size:0.72rem;">${liveSess ? 'Coche tes séries S1–S4 : le chrono repos démarre automatiquement.' : (todaySlot.session==='REPOS' ? 'Jour de repos planifié (tu peux quand même lancer une séance).' : `Créneau prévu à ${todaySlot.time||'18:00'}`)}</div>
         </div>
-        ${liveSess ? `<button class="btn btn-accent btn-sm" onclick="finishLiveWorkout()">Terminer séance</button>` : (todaySlot.session!=='REPOS' ? `<button class="btn btn-accent btn-sm" onclick="startLiveWorkout('${esc(todaySlot.session)}')">Démarrer ${esc(todaySlot.session)}</button>` : '')}
+        ${liveSess ? `<button class="btn btn-accent btn-sm" style="flex-shrink:0;" onclick="finishLiveWorkout()">Terminer séance</button>` : (todaySlot.session!=='REPOS' ? `<button class="btn btn-accent btn-sm" style="flex-shrink:0;" onclick="startLiveWorkout('${esc(todaySlot.session)}')">Démarrer ${esc(todaySlot.session)}</button>` : '')}
       </div>
       ${!liveSess ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${state.muscu.sessions.map(s => `<button class="btn btn-ghost btn-sm" onclick="startLiveWorkout('${esc(s)}')">Lancer ${esc(s)}</button>`).join('')}
@@ -3574,9 +3592,9 @@ function renderMuscu() {
         ${liveExos.map(ex => {
           const u = ex.unitSuffix || 'kg', est = hasFeat('muscu1RM') ? calc1RM(ex.weight, ex.repsTarget||10, !!ex.assisted) : null;
           return `<div style="padding:10px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);">
-            <div class="card-row">
-              <div><strong>${esc(ex.name)}</strong><div class="muted tnum" style="font-size:0.72rem;">${ex.weight} ${u} × ${ex.repsTarget||10} reps ${est?`· 1RM ~${est}${u}`:''}</div></div>
-              <button class="btn btn-ghost btn-sm" onclick="openEditExModal('${ex.id}')">✎</button>
+            <div class="media-row">
+              <div class="media-info"><strong>${esc(ex.name)}</strong><div class="muted tnum" style="font-size:0.72rem;">${ex.weight} ${u} × ${ex.repsTarget||10} reps ${est?`· 1RM ~${est}${u}`:''}</div></div>
+              <button class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="openEditExModal('${ex.id}')">✎</button>
             </div>
             <div class="set-pills">
               ${[0,1,2,3].map(si => {
@@ -3591,16 +3609,16 @@ function renderMuscu() {
 
     const splitOpts = ['REPOS', ...(state.muscu.sessions || ['PEC','DB','JAMBES','ABDOS'])];
     const plannerCard = hasFeat('muscuWeekPlan') ? `<div class="card">
-      <div class="card-row" style="margin-bottom:10px;">
-        <div><strong>Planificateur Hebdo Salle</strong><div class="muted" style="font-size:0.72rem;">Organise ta semaine et envoie tes séances dans le Planning</div></div>
-        <button class="btn btn-accent btn-sm" onclick="syncMuscuPlanToPlanning(true)">Sync Planning</button>
+      <div class="media-row" style="margin-bottom:10px;">
+        <div class="media-info"><strong>Planificateur Hebdo Salle</strong><div class="muted" style="font-size:0.72rem;">Organise ta semaine et envoie tes séances dans le Planning</div></div>
+        <button class="btn btn-accent btn-sm" style="flex-shrink:0;" onclick="syncMuscuPlanToPlanning(true)">Sync Planning</button>
       </div>
       <div class="week-split-grid">
         ${DAYS.map((dName, di) => {
           const slot = wp[String(di)] || { session:'REPOS', time:'18:00' };
           const isToday = di === todayIdx;
           return `<div class="week-split-row" style="${isToday?'border-color:var(--accent);':''}">
-            <strong style="font-size:0.84rem;">${dName} ${isToday?'<span class="muted" style="font-size:0.68rem;">(Auj.)</span>':''}</strong>
+            <div style="line-height:1.15;"><strong style="font-size:0.84rem;display:block;">${dName}</strong>${isToday?'<span style="font-size:0.66rem;font-weight:800;color:var(--accent);">Auj.</span>':''}</div>
             <select style="padding:7px 9px;font-size:0.8rem;" onchange="setMuscuWeekDay(${di}, this.value, undefined)">
               ${splitOpts.map(opt => `<option value="${esc(opt)}" ${slot.session===opt?'selected':''}>${opt==='REPOS'?'Repos / Off':esc(opt)}</option>`).join('')}
             </select>
@@ -3618,7 +3636,7 @@ function renderMuscu() {
     const tdee=Math.round(((10*last.weight)+(6.25*b.heightCm)-(5*b.age)+(b.sex==='M'?5:-161))*(b.activity||1.55));
     el.innerHTML = `<div class="kpi-2"><div class="kpi"><div class="lbl">Poids / IMC</div><div class="val tnum">${last.weight} kg</div><div class="sub">IMC : ${bmi.toFixed(1)}</div></div><div class="kpi"><div class="lbl">Masse Maigre / FFMI</div><div class="val tnum" style="color:var(--pastel-mint);">${lean.toFixed(1)} kg</div><div class="sub">FFMI : ${ffmi.toFixed(1)} (${last.bf||0}% MG)</div></div><div class="kpi"><div class="lbl">Ratio Force (DC PR)</div><div class="val tnum" style="color:var(--pastel-sky);">${(dcPR/last.weight).toFixed(2)}×</div><div class="sub">${dcPR}kg / ${last.weight}kg</div></div><div class="kpi"><div class="lbl">Besoin (TDEE)</div><div class="val tnum" style="color:var(--pastel-peach);">${tdee} kcal</div><div class="sub"><a href="#" onclick="state.meals.goals.kcal=${tdee};saveState();toast('Objectif Repas : ${tdee} kcal !');return false;" style="color:var(--accent);">Envoyer vers Repas</a></div></div></div>
       <div class="card"><div class="card-row" style="margin-bottom:8px;"><strong>Évolution poids (kg)</strong><button class="btn btn-accent btn-sm" onclick="openAddBodyLogModal()">+ Pesée</button></div>${svgLineChart(logs.map(l=>({lbl:l.date.slice(5),v:l.weight})),'kg')}</div>` +
-      [...logs].reverse().map(l=>`<div class="card" style="padding:10px 13px;"><div class="card-row"><div><strong>${l.date}</strong> — ${l.weight} kg ${l.bf?`(${l.bf}% MG)`:''}<div class="muted" style="font-size:0.74rem;">Taille: ${l.waist||'—'}cm • Bras: ${l.arm||'—'}cm</div></div><button class="btn btn-danger btn-sm" onclick="if(state.muscu.body.logs.length>1){state.muscu.body.logs=state.muscu.body.logs.filter(x=>x.id!=='${l.id}');saveState();renderMuscu();}">✕</button></div></div>`).join('');
+      [...logs].reverse().map(l=>`<div class="card" style="padding:10px 13px;"><div class="media-row"><div class="media-info tnum"><strong>${l.date}</strong> — ${l.weight} kg ${l.bf?`(${l.bf}% MG)`:''}<div class="muted" style="font-size:0.74rem;">Taille: ${l.waist||'—'}cm • Bras: ${l.arm||'—'}cm</div></div><button class="btn btn-danger btn-sm" style="flex-shrink:0;" onclick="if(state.muscu.body.logs.length>1){state.muscu.body.logs=state.muscu.body.logs.filter(x=>x.id!=='${l.id}');saveState();renderMuscu();}">✕</button></div></div>`).join('');
   }
   else {
     const b = state.muscu.body;
@@ -4184,20 +4202,19 @@ function renderAnime() {
           ${l.map(a => {
             const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
             const ban = (t.key === 'S+' || t.key === 'S') ? getMediaBannerUrl('anime', a.name) : '';
-            const innerRow = `<div class="card-row">
-                <div style="min-width:0;flex:1;">
+            const innerRow = `<div class="media-row">
+                <div class="media-info">
                   <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
-                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;">
+                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;">
                     <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
                     ${stBadge(a.status)}
-                    ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span>`:''}
+                    ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
                     ${getPrimarySgChip(sg)}
                   </div>
                 </div>
-                <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
-                  ${a.status!=='Terminé'?`<button class="btn btn-ghost btn-sm" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
+                <div class="media-actions">
                   <button class="btn btn-ghost btn-sm" title="Quiz critères" onclick="openAnimeQuizModal('${a.id}')">${e('sparkle',12)}</button>
-                  <button class="btn btn-ghost btn-sm tnum" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
+                  <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
                 </div>
               </div>
               ${renderMismatchBanner(a, mm)}`;
@@ -4207,7 +4224,7 @@ function renderAnime() {
                 <div class="media-banner-scrim">${innerRow}</div>
               </div>`;
             }
-            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">${innerRow}</div>`;
+            return `<div class="media-plain-row">${innerRow}</div>`;
           }).join('') || '<div class="muted">Aucun</div>'}
         </div>`;
       }).join('');
@@ -4219,22 +4236,24 @@ function renderAnime() {
     renderAnimeSeriesGraphTab(el, hdr, seen);
   } else if (sub === 'history') {
     const l = seen.filter(a=>a.name.toLowerCase().includes(q));
-    el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);font-size:0.83rem;">
-      <div>
-        <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
-        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div>
-      </div>
-      <div style="display:flex;gap:4px;">
-        <button class="btn btn-ghost btn-sm" onclick="openAnimeQuizModal('${a.id}')">Quiz</button>
-        <button class="btn btn-ghost btn-sm tnum" onclick="openEditAnimeModal('${a.id}')">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</button>
+    el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="media-plain-row">
+      <div class="media-row">
+        <div class="media-info">
+          <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div>
+        </div>
+        <div class="media-actions">
+          <button class="btn btn-ghost btn-sm" style="min-width:46px;" onclick="openAnimeQuizModal('${a.id}')">Quiz</button>
+          <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
+        </div>
       </div>
     </div>`).join('')}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
   } else if (sub === 'pending') {
     const pend = seen.filter(a=>a.status!=='Terminé'&&a.name.toLowerCase().includes(q));
     el.innerHTML = hdr + `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
-      state.anime.toFinish.map(tf=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div>`).join('') +
+      state.anime.toFinish.map(tf=>`<div class="card"><div class="media-row"><div class="media-info"><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><div class="media-actions"><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div></div>`).join('') +
       `<div class="section-lbl">En cours / En attente (${pend.length})</div>` +
-      pend.map(a=>`<div class="card"><div class="card-row"><div><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
+      pend.map(a=>`<div class="card"><div class="media-row"><div class="media-info"><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div class="media-actions"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
   } else if (sub === 'watchlist') {
     renderAnimeWatchlistTab(el, hdr, q);
   } else if (sub === 'settings') {
@@ -4361,10 +4380,10 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
       <thead>
         <tr>
           <th class="sticky-col" onclick="setAnimeSort('name')">Animé${sortArrow('name')}</th>
-          <th onclick="setAnimeSort('score')">Score${sortArrow('score')}</th>
-          <th>Tier</th>
-          <th onclick="setAnimeSort('imdb')">SeriesGraph${sortArrow('imdb')}</th>
-          ${crits.map(c => `<th onclick="setAnimeSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
+          <th class="score-col" onclick="setAnimeSort('score')">Score${sortArrow('score')}</th>
+          <th class="num-col">Tier</th>
+          <th class="num-col" onclick="setAnimeSort('imdb')">SeriesGraph${sortArrow('imdb')}</th>
+          ${crits.map(c => `<th class="num-col" onclick="setAnimeSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
           <th>Actions</th>
         </tr>
       </thead>
@@ -4376,17 +4395,17 @@ function renderAnimeRankingTab(el, hdr, seen, q) {
           return `<tr>
             <td class="sticky-col">
               <div class="anime-tap" style="font-weight:800;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
-              <div class="muted" style="font-size:0.68rem;">#${a.order||'?'} · ${esc(a.status)}</div>
+              <div class="muted tnum" style="font-size:0.68rem;">#${a.order||'?'} · ${esc(a.status)}</div>
               ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil (${mm.dir}) → <span class="anime-tap" onclick="applyAnimeTier('${a.id}','${esc(exp)}')">passer ${esc(exp)}</span></div>` : ''}
             </td>
-            <td><strong style="font-size:0.88rem;">${fmt1(a.score)}</strong><span class="muted">/100</span></td>
-            <td>
-              <select style="width:auto;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyAnimeTier('${a.id}',this.value)">
+            <td class="score-col"><strong style="font-size:0.88rem;">${fmt1(a.score)}</strong><span class="muted">/100</span></td>
+            <td class="num-col">
+              <select style="width:auto;min-width:58px;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyAnimeTier('${a.id}',this.value)">
                 ${TIER_META.map(t => `<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}
               </select>
             </td>
-            <td>${sgVal ? `<strong title="${sg?.sgScore?'SeriesGraph Rating':'Public IMDb'}${sg?.sgScore && sg?.imdbScore ? ' · Public IMDb '+sg.imdbScore : ''}">${sgVal.toFixed(1)}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">Charger</button>`}</td>
-            ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${a.criteriaScores?.[c.id] ?? ''}" onchange="updateAnimeCriterion('${a.id}','${c.id}',this.value)"></td>`).join('')}
+            <td class="num-col">${sgVal ? `<strong title="${sg?.sgScore?'SeriesGraph Rating':'Public IMDb'}${sg?.sgScore && sg?.imdbScore ? ' · Public IMDb '+sg.imdbScore : ''}">${sgVal.toFixed(1)}</strong>` : `<button class="btn btn-ghost btn-sm" style="padding:3px 6px;font-size:0.68rem;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">Charger</button>`}</td>
+            ${crits.map(c => `<td class="num-col"><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${a.criteriaScores?.[c.id] ?? ''}" onchange="updateAnimeCriterion('${a.id}','${c.id}',this.value)"></td>`).join('')}
             <td>
               <div style="display:flex;gap:4px;">
                 <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal('${a.id}')">Quiz IA</button>
@@ -5150,15 +5169,15 @@ function renderAnimeWatchlistTab(el, hdr, q) {
   wl.map(w => {
     const sg = getCachedSeriesGraph(w.name);
     const ban = getMediaBannerUrl('anime', w.name);
-    const rowHtml = `<div class="card-row">
+    const rowHtml = `<div class="media-row">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
           <input class="prio-inp" type="number" min="1" value="${w.priority}" title="Ordre de priorité" onchange="setWatchPriority('${w.id}',this.value)">
-          <div style="min-width:0;">
+          <div class="media-info">
             <strong class="anime-tap" onclick="openAnimeIdentity('${encArg(w.name)}')">${esc(w.name)}</strong>
             <div class="muted tnum" style="font-size:0.73rem;">${esc((w.platforms||[]).join(', '))}${sg?.sgScore ? ' · SG ' + sg.sgScore.toFixed(1) + '/10' : (sg?.imdbScore ? ' · Public ' + sg.imdbScore + '/10' : '')}</div>
           </div>
         </div>
-        <div style="display:flex;gap:4px;align-items:center;">
+        <div class="media-actions">
           <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',-1)">▲</button>
           <button class="btn btn-ghost btn-sm" onclick="moveWatchPriority('${w.id}',1)">▼</button>
           <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal(decodeURIComponent('${encArg(w.name)}'),'${w.id}')">✓ Vu</button>
@@ -5431,11 +5450,18 @@ function consoleBankToLookupPayload(c) {
     consoleFamily: c.family,
     consoles: c.consoles || [],
     hltb: normalizeHltb(c.hltb),
+    oled: c.oled || null,
     oledWhy: c.oledWhy || null,
     isConsoleBank: true,
     wiki: c.wiki || '',
     fetchedAt: Date.now()
   };
+}
+function formatOledHint(v) {
+  if (!v) return '';
+  if (/max|embelli/i.test(v)) return "Embelli par l'OLED";
+  if (/normal|suffit/i.test(v)) return 'Écran normal suffit';
+  return v;
 }
 
 function getActiveGameCriteria() {
@@ -5618,15 +5644,15 @@ function renderGames() {
             const mm = checkGameTierMismatch(g);
             const ban = (t.key === 'S+' || t.key === 'S') ? getMediaBannerUrl('games', g.name) : '';
             const hltb = getGameCardHltb(g.name);
-            const metaLine = [g.platform, g.mode, g.input, g.oled, hltb ? 'Durée ' + hltb.main : null, g.status || 'Terminé'].filter(Boolean).join(' · ');
-            const rowHtml = `<div class="card-row">
-                <div style="min-width:0;flex:1;">
+            const metaLine = [g.platform, g.mode, g.input, hltb ? 'Durée ' + hltb.main : null, g.status || 'Terminé'].filter(Boolean).join(' · ');
+            const rowHtml = `<div class="media-row">
+                <div class="media-info">
                   <div class="anime-tap" style="font-weight:700;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
                   <div class="muted tnum" style="font-size:0.72rem;margin-top:3px;">${esc(metaLine)}</div>
                 </div>
-                <div style="display:flex;gap:4px;align-items:center;">
+                <div class="media-actions">
                   <button class="btn btn-ghost btn-sm" onclick="openGameQuizModal('${g.id}')">${e('sparkle',12)}</button>
-                  <button class="btn btn-ghost btn-sm tnum" onclick="openEditGameModal('${g.id}')"><strong>${fmt1(g.score)}</strong>/100</button>
+                  <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditGameModal('${g.id}')"><strong>${fmt1(g.score)}</strong>/100</button>
                 </div>
               </div>
               ${renderGameMismatchBanner(g, mm)}`;
@@ -5636,7 +5662,7 @@ function renderGames() {
                 <div class="media-banner-scrim">${rowHtml}</div>
               </div>`;
             }
-            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">${rowHtml}</div>`;
+            return `<div class="media-plain-row">${rowHtml}</div>`;
           }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
         </div>`;
       }).join('');
@@ -5750,9 +5776,9 @@ function renderGamesRankingTab(el, hdr, seen, q) {
       <thead>
         <tr>
           <th class="sticky-col" onclick="setGameSort('name')">Jeu${sortArrow('name')}</th>
-          <th onclick="setGameSort('score')">Score${sortArrow('score')}</th>
-          <th>Tier</th>
-          ${crits.map(c => `<th onclick="setGameSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
+          <th class="score-col" onclick="setGameSort('score')">Score${sortArrow('score')}</th>
+          <th class="num-col">Tier</th>
+          ${crits.map(c => `<th class="num-col" onclick="setGameSort('crit_${c.id}')" title="${esc(c.question)}">${esc(c.label)} <span class="muted">(/${c.weight})</span>${sortArrow('crit_'+c.id)}</th>`).join('')}
           <th>Actions</th>
         </tr>
       </thead>
@@ -5762,12 +5788,12 @@ function renderGamesRankingTab(el, hdr, seen, q) {
           return `<tr>
             <td class="sticky-col">
               <div class="anime-tap" style="font-weight:800;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
-              <div class="muted" style="font-size:0.68rem;">${[g.platform,g.mode,g.input,g.oled].filter(Boolean).join(' · ') || g.status}</div>
+              <div class="muted" style="font-size:0.68rem;">${[g.platform,g.mode,g.input].filter(Boolean).join(' · ') || g.status}</div>
               ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil → <span class="anime-tap" onclick="applyGameTier('${g.id}','${esc(mm.expectedTier)}')">${esc(mm.expectedTier)}</span></div>` : ''}
             </td>
-            <td><strong style="font-size:0.88rem;">${fmt1(g.score)}</strong><span class="muted">/100</span></td>
-            <td><select style="width:auto;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyGameTier('${g.id}',this.value)">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></td>
-            ${crits.map(c => `<td><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${g.criteriaScores?.[c.id] ?? ''}" onchange="updateGameCriterion('${g.id}','${c.id}',this.value)"></td>`).join('')}
+            <td class="score-col"><strong style="font-size:0.88rem;">${fmt1(g.score)}</strong><span class="muted">/100</span></td>
+            <td class="num-col"><select style="width:auto;min-width:58px;padding:4px 6px;font-size:0.74rem;font-weight:800;" onchange="applyGameTier('${g.id}',this.value)">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></td>
+            ${crits.map(c => `<td class="num-col"><input class="crit-inp" type="number" min="0" max="${c.weight}" step="0.1" placeholder="—" value="${g.criteriaScores?.[c.id] ?? ''}" onchange="updateGameCriterion('${g.id}','${c.id}',this.value)"></td>`).join('')}
             <td><div style="display:flex;gap:4px;"><button class="btn btn-accent btn-sm" onclick="openGameQuizModal('${g.id}')">Quiz IA</button><button class="btn btn-ghost btn-sm" onclick="openEditGameModal('${g.id}')">✎</button></div></td>
           </tr>`;
         }).join('') || `<tr><td colspan="${crits.length+4}" class="muted" style="padding:16px;text-align:center;">Aucun jeu noté pour l'instant — lance un <strong>Quiz IA</strong> ou clique <strong>+ Jeu</strong> !</td></tr>`}
@@ -5779,7 +5805,7 @@ function renderGamesRankingTab(el, hdr, seen, q) {
 
 const DEFAULT_GAME_INTERVIEW_QS = [
   { id:'gq1', label:'1. Gameplay, feeling & contrôles (Manette / Clavier-Souris)', hint:"Prise en main, sensation des tirs/combats, fluidité." },
-  { id:'gq2', label:'2. Direction artistique, graphismes & rendu OLED', hint:"Beauté des décors, contrastes/HDR sur OLED, ambiance visuelle." },
+  { id:'gq2', label:'2. Direction artistique, graphismes & ambiance', hint:"Beauté des décors, effets de lumière, ambiance visuelle." },
   { id:'gq3', label:'3. Scénario, univers & rythme', hint:"Histoire, dialogues, fin et présence ou non de remplissage/longueurs." },
   { id:'gq4', label:'4. Personnages, tension & frissons', hint:"Héros, antagonistes, immersion et moments marquants." },
   { id:'gq5', label:'5. OST, sound design & niveau / rejouabilité', hint:"Musiques, bruitages, level design (Solo / Duo / PvP)." },
@@ -5807,10 +5833,9 @@ function openGameQuizModal(idOrName = '', fromBacklogId = '') {
       <div class="fg" style="margin:0;"><label>Plateforme</label><select id="gqz_plat">${GAME_PLATFORMS.map(pl=>`<option value="${pl}" ${defPlat===pl?'selected':''}>${pl}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Statut</label><select id="gqz_status">${GAME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
     </div>
-    <div class="grid-3" style="margin-bottom:8px;">
+    <div class="grid-2" style="margin-bottom:8px;">
       <div class="fg" style="margin:0;"><label>Mode</label><select id="gqz_mode">${GAME_MODES.map(m=>`<option value="${m}" ${(byId?.mode||preBank?.mode||'Solo')===m?'selected':''}>${m}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Joué au</label><select id="gqz_input">${GAME_INPUTS.map(i=>`<option value="${i}" ${(byId?.input||'Manette')===i?'selected':''}>${i}</option>`).join('')}</select></div>
-      <div class="fg" style="margin:0;"><label>OLED</label><select id="gqz_oled">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${(byId?.oled||preBank?.oled||'Maxé par OLED')===o?'selected':''}>${o}</option>`).join('')}</select></div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:8px;">
       <button type="button" class="subtab active" id="gqzTabInt" onclick="switchGameQuizMode('interview')">Questions ouvertes (IA)</button>
@@ -5944,7 +5969,6 @@ function saveGameFromQuiz() {
   const status = document.getElementById('gqz_status')?.value || 'Terminé';
   const mode = document.getElementById('gqz_mode')?.value || 'Solo';
   const input = document.getElementById('gqz_input')?.value || 'Manette';
-  const oled = document.getElementById('gqz_oled')?.value || 'Maxé par OLED';
   DEFAULT_GAME_INTERVIEW_QS.forEach((q, idx) => {
     const ta = document.getElementById('gqz_ans_' + idx);
     if (ta) window._gameQuizState.answers[q.id] = ta.value.trim();
@@ -5957,13 +5981,13 @@ function saveGameFromQuiz() {
   if (window._gameQuizState?.editId) {
     const g = state.games.seen.find(x => x.id === window._gameQuizState.editId);
     if (g) {
-      g.name = name; g.platform = platform; g.status = status; g.mode = mode; g.input = input; g.oled = oled;
+      g.name = name; g.platform = platform; g.status = status; g.mode = mode; g.input = input;
       g.criteriaScores = scores; g.justifications = justifications; g.interviewAnswers = interviewAnswers;
       if (calc.hasCriteria) g.score = calc.score;
       if (chosenTier) g.tier = chosenTier;
     }
   } else {
-    state.games.seen.push({ id:'g_'+Date.now(), name, platform, status, mode, input, oled, tier:chosenTier, score:calc.hasCriteria?calc.score:80, criteriaScores:scores, justifications, interviewAnswers });
+    state.games.seen.push({ id:'g_'+Date.now(), name, platform, status, mode, input, tier:chosenTier, score:calc.hasCriteria?calc.score:80, criteriaScores:scores, justifications, interviewAnswers });
     if (window._gameQuizState?.fromBacklogId) state.games.backlog = state.games.backlog.filter(b => b.id !== window._gameQuizState.fromBacklogId);
   }
   saveState(); closeModal(); switchGamesSub('ranking'); toast(`${name} enregistré !`);
@@ -5998,7 +6022,7 @@ function addGameToBacklog(encodedTitle, meta = {}) {
     id:'gb_'+Date.now(), priority:maxP+1, name:title,
     platform: meta.platform || 'PC',
     mode: meta.mode || 'Solo', input: meta.input || 'Manette',
-    oled: meta.oled || 'Maxé par OLED', note: meta.note || '', hype: meta.hype || 8
+    oled: meta.oled || null, note: meta.note || '', hype: meta.hype || 8
   });
   saveState(); renderGames(); toast(`#${maxP+1} ${title} ajouté à À faire !`);
 }
@@ -6016,17 +6040,17 @@ function renderGamesBacklogTab(el, hdr, q) {
   </div>` + (bl.map(b => {
     const ban = getMediaBannerUrl('games', b.name);
     const hltb = getGameCardHltb(b.name);
-    const metaLine = [b.platform, b.mode || 'Solo', b.input || 'Manette', b.oled || 'OLED', hltb ? `HLTB ${hltb.main} (${hltb.extra} +quêtes)` : null, b.hype ? `Envie ${b.hype}/10` : null].filter(Boolean).join(' · ');
-    const rowHtml = `<div class="card-row">
+    const metaLine = [b.platform, b.mode || 'Solo', b.input || 'Manette', hltb ? `HLTB ${hltb.main} (${hltb.extra} +quêtes)` : null, b.hype ? `Envie ${b.hype}/10` : null].filter(Boolean).join(' · ');
+    const rowHtml = `<div class="media-row">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
         <input class="prio-inp" type="number" min="1" value="${b.priority}" onchange="setGameBacklogPriority('${b.id}',this.value)">
-        <div style="min-width:0;">
+        <div class="media-info">
           <strong class="anime-tap" onclick="openGameIdentity('${encArg(b.name)}')">${esc(b.name)}</strong>
           <div class="muted tnum" style="font-size:0.72rem;margin-top:3px;">${esc(metaLine)}</div>
           ${b.note?`<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(b.note)}</div>`:''}
         </div>
       </div>
-      <div style="display:flex;gap:4px;align-items:center;">
+      <div class="media-actions">
         <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',-1)">▲</button>
         <button class="btn btn-ghost btn-sm" onclick="moveGameBacklogPriority('${b.id}',1)">▼</button>
         <button class="btn btn-accent btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encArg(b.name)}'),'${b.id}')">✓ Noter</button>
@@ -6107,7 +6131,7 @@ function renderGamesConsolesTab(el, hdr, q) {
             <span class="pill" style="border-color:${famCol(c.family)};color:var(--text);">${esc((c.consoles||[c.family]).join(' / '))}</span>
             ${c.year?`<span class="pill tnum">${c.year}</span>`:''}
             ${hasFeat('gameHltb') && c.hltb ? `<span class="pill tnum" style="color:var(--accent);">${esc(normalizeHltb(c.hltb)?.main || c.hltb)}${normalizeHltb(c.hltb)?.completionist && normalizeHltb(c.hltb).completionist !== normalizeHltb(c.hltb).main ? ' · 100% '+esc(normalizeHltb(c.hltb).completionist) : ''}</span>` : ''}
-            <span class="pill" style="color:var(--pastel-sky);">${esc(c.oled||'Normal sur OLED')}</span>
+            ${c.oled ? `<span class="pill" style="color:var(--pastel-sky);">${esc(formatOledHint(c.oled))}</span>` : ''}
           </div>
           <div style="font-size:0.75rem;line-height:1.42;margin-bottom:6px;">${esc(c.synopsis||'')}</div>
           ${c.perfNote?`<div class="muted" style="font-size:0.7rem;">${esc(c.perfNote)}</div>`:''}
@@ -6116,7 +6140,7 @@ function renderGamesConsolesTab(el, hdr, q) {
           <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encArg(c.name)}')">Fiche</button>
           ${inSeen
             ? `<button class="btn btn-ghost btn-sm" onclick="openGameIdentity('${encArg(c.name)}','${inSeen.id}')">Tier ${esc(inSeen.tier)} (${fmt1(inSeen.score)})</button>`
-            : `<button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(c.name)}" data-m="${esc(c.mode||'Solo')}" data-o="${esc(c.oled||'Maxé par OLED')}" data-p="${esc(defPlat)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:'Manette',oled:this.dataset.o,platform:this.dataset.p,note:this.dataset.p})">${inBl?'Dans À faire':'+ À faire'}</button>
+            : `<button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(c.name)}" data-m="${esc(c.mode||'Solo')}" data-o="${esc(c.oled||'')}" data-p="${esc(defPlat)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:'Manette',oled:this.dataset.o,platform:this.dataset.p,note:this.dataset.p})">${inBl?'Dans À faire':'+ À faire'}</button>
                <button class="btn btn-ghost btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encArg(c.name)}'))">Noter</button>`}
           ${c.custom ? `<button class="btn btn-danger btn-sm" onclick="state.games.customConsoleBank=state.games.customConsoleBank.filter(x=>x.id!=='${c.id}');saveState();renderGames();">✕</button>` : ''}
         </div>
@@ -6135,10 +6159,9 @@ function openAddConsoleGameModal() {
       <div class="fg"><label>Console(s)</label><input id="cg_c" placeholder="Ex: Switch / Xbox 360"></div>
       <div class="fg"><label>Metacritic</label><input id="cg_mc" type="number" min="1" max="100" value="88"></div>
     </div>
-    <div class="grid-3">
+    <div class="grid-2">
       <div class="fg"><label>Année</label><input id="cg_y" type="number" value="2023"></div>
       <div class="fg"><label>Durée</label><input id="cg_h" placeholder="Ex: 25h"></div>
-      <div class="fg"><label>OLED</label><select id="cg_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div>
     </div>
     <div class="fg"><label>Pitch / Pourquoi il vaut le coup</label><textarea id="cg_syn" rows="2" placeholder="Résumé court..."></textarea></div>
     <button class="btn btn-accent" style="width:100%;" onclick="saveCustomConsoleGame()">Enregistrer dans ma Banque Consoles</button>
@@ -6155,7 +6178,7 @@ function saveCustomConsoleGame() {
     mc: parseInt(document.getElementById('cg_mc')?.value, 10) || null,
     year: parseInt(document.getElementById('cg_y')?.value, 10) || null,
     hltb: document.getElementById('cg_h')?.value.trim() || null,
-    oled: document.getElementById('cg_o')?.value || 'Normal sur OLED',
+    oled: null,
     mode:'Solo', input:'Manette',
     synopsis: document.getElementById('cg_syn')?.value.trim() || 'Ajouté manuellement à la banque consoles.'
   });
@@ -6164,7 +6187,10 @@ function saveCustomConsoleGame() {
 
 function renderGamesDiscoverTab(el, hdr) {
   const p = state.games.recPrefs, pc = state.games.pcSpecs;
-  const chip = (field, opts) => `<div class="chip-row">${opts.map(o => `<button type="button" class="chip-btn ${p[field]===o?'active':''}" onclick="state.games.recPrefs.${field}='${esc(o)}';saveState();renderGames();">${esc(o)}</button>`).join('')}</div>`;
+  const chip = (field, opts) => `<div class="chip-row">${opts.map(o => {
+    const val = typeof o === 'object' ? o.v : o, lbl = typeof o === 'object' ? o.l : o;
+    return `<button type="button" class="chip-btn ${p[field]===val?'active':''}" onclick="state.games.recPrefs.${field}='${esc(val)}';saveState();renderGames();">${esc(lbl)}</button>`;
+  }).join('')}</div>`;
   const recs = state.games.globalRecs || [];
 
   el.innerHTML = hdr + `
@@ -6177,7 +6203,7 @@ function renderGamesDiscoverTab(el, hdr) {
       <div class="fg"><label>Mode</label>${chip('mode', ['Solo','Duo / Coop','PvP / Multi','Peu importe'])}</div>
       <div class="fg"><label>Style / Caméra</label>${chip('genre', ['TPS / FPS','TPS Action-Aventure','FPS Nerveux','Action-RPG','Narratif / Cinématique','Horreur / Survie','Indé / Roguelite'])}</div>
       <div class="fg"><label>Contrôleur</label>${chip('input', ['Manette','Clavier / Souris','Peu importe'])}</div>
-      <div class="fg"><label>Rendu Écran OLED</label>${chip('oled', ['Maxé par OLED','Normal sur OLED','Peu importe'])}</div>
+      <div class="fg"><label>Indication Écran OLED</label>${chip('oled', [{v:'Maxé par OLED',l:"Embelli par l'OLED"},{v:'Normal sur OLED',l:'Écran normal suffit'},{v:'Peu importe',l:'Peu importe'}])}</div>
       <div class="fg"><label>Priorité du moment</label>${chip('focus', ['Claque graphique & nerveux','Histoire & immersion','Fun immédiat duo/PvP','Longue aventure'])}</div>
       <div class="fg" style="margin-bottom:0;">
         <div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Précision ou envie libre (optionnel)</label><button class="btn btn-ghost btn-sm" id="gRecVoiceBtn" onclick="toggleVoiceInput('gRecFreeInp','gRecVoiceBtn',{transcribeOnly:true})">${e('mic',12)}<span>Dicter</span></button></div>
@@ -6188,6 +6214,7 @@ function renderGamesDiscoverTab(el, hdr) {
     ${recs.length ? `<div class="anime-grid-cards">
       ${recs.map(r => {
         const inBl = state.games.backlog.some(b => normalizeStr(b.name) === normalizeStr(r.title));
+        const oHint = formatOledHint(r.oledTag || (p.oled !== 'Peu importe' ? p.oled : ''));
         return `<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
           <div>
             <div class="card-row" style="margin-bottom:4px;">
@@ -6198,7 +6225,7 @@ function renderGamesDiscoverTab(el, hdr) {
               ${r.platform?`<span class="pill" style="color:var(--accent);">${esc(r.platform)}</span>`:''}
               <span class="pill">${esc(r.mode||p.mode)}</span>
               <span class="pill">${esc(r.input||p.input)}</span>
-              <span class="pill" style="color:var(--pastel-sky);">${esc(r.oledTag||p.oled)}</span>
+              ${oHint ? `<span class="pill" style="color:var(--pastel-sky);">${esc(oHint)}</span>` : ''}
             </div>
             <div style="font-size:0.76rem;line-height:1.45;margin-bottom:6px;">${esc(r.reason||'')}</div>
             <div class="card" style="background:var(--bg);padding:7px 9px;margin-bottom:0;font-size:0.72rem;">
@@ -6295,6 +6322,9 @@ function renderGamesPcTab(el, hdr) {
 function buildGamePcVisual(gData) {
   if (!gData) return '';
   const aiBench = gData._aiBench || null;
+  const recHit = (state.games.globalRecs || []).find(r => normalizeStr(r.title) === normalizeStr(gData.name || gData.query || ''));
+  const oledLabel = formatOledHint(gData.oled || recHit?.oledTag || '');
+  const oledReason = gData.oledWhy || recHit?.oledWhy || aiBench?.oled || '';
   return `
     <div class="fiche-hero">
       ${gData.headerImage ? `<img class="game-hero-img" src="${esc(gData.headerImage)}" alt="${esc(gData.name)}">` : `<div class="game-hero-img">${esc(gData.name)}</div>`}
@@ -6305,18 +6335,18 @@ function buildGamePcVisual(gData) {
           ${(gData.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
           <span class="pill">${gData.controllerSupport==='full'?'Manette complète':gData.controllerSupport?'Manette partielle':'Clavier/Souris'}</span>
           ${gData.storageGb?`<span class="pill tnum">${gData.storageGb} Go</span>`:''}
+          ${oledLabel ? `<span class="pill" style="color:var(--pastel-sky);border-color:var(--pastel-sky);">${esc(oledLabel)}</span>` : ''}
         </div>
       </div>
     </div>
     <div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:8px;">
-      <strong style="font-size:0.78rem;color:var(--pastel-mint);">${gData.isConsoleBank ? 'Plateforme & Expérience OLED :' : 'Verdict R7 5600X + RTX 3060 12Go OC + 32Go + SSD SATA :'}</strong>
-      <div style="font-size:0.76rem;margin-top:4px;line-height:1.45;">${esc(aiBench?.verdict || gData.specVerdict)}</div>
-      ${gData.oledWhy ? `<div style="font-size:0.73rem;margin-top:4px;color:var(--pastel-sky);"><strong>Rendu OLED :</strong> ${esc(gData.oledWhy)}</div>` : ''}
+      <strong style="font-size:0.78rem;color:var(--pastel-mint);">${gData.isConsoleBank ? 'Plateforme & Indication Écran OLED :' : 'Verdict R7 5600X + RTX 3060 12Go OC + 32Go + SSD SATA :'}</strong>
+      <div style="font-size:0.76rem;margin-top:4px;line-height:1.45;">${esc(aiBench?.verdict || gData.specVerdict || recHit?.pcPerf || '')}</div>
+      ${(oledLabel || oledReason) ? `<div style="font-size:0.73rem;margin-top:5px;color:var(--pastel-sky);"><strong>Indication OLED${oledLabel?' ('+esc(oledLabel)+')':''} :</strong> ${esc(oledReason||'Adapté selon le rendu de tes scènes sombres / HDR.')}</div>` : ''}
       ${aiBench ? `<div class="pc-spec-grid" style="margin-top:8px;">
         <div><strong>1080p :</strong> <span class="muted">${esc(aiBench.fps1080||'—')}</span></div>
         <div><strong>1440p :</strong> <span class="muted">${esc(aiBench.fps1440||'—')}</span></div>
         <div><strong>Réglages conseillés :</strong> <span class="muted">${esc(aiBench.settings||'—')}</span></div>
-        <div><strong>Rendu OLED :</strong> <span style="color:var(--pastel-sky);">${esc(aiBench.oled||'—')}</span></div>
       </div>` : ''}
     </div>
     ${(gData.pcMin || gData.pcRec) ? `<div class="grid-2" style="margin-bottom:8px;">
@@ -6388,11 +6418,17 @@ async function openGameIdentity(encodedTitle, seenId = '') {
         return `<div class="crit-bar-row"><div style="display:flex;justify-content:space-between;gap:6px;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div><div class="crit-bar-track"><div class="crit-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div></div>`;
       }).join('')}</div>
     </div>` : '';
+    const bankHit = lookupConsoleBank(title);
+    const recHit = (state.games.globalRecs || []).find(r => normalizeStr(r.title) === normalizeStr(title));
+    const oledTag = g?.oled || bankHit?.oled || recHit?.oledTag || '';
+    const oledHint = formatOledHint(oledTag);
+    const oledWhy = g?.oledWhy || bankHit?.oledWhy || recHit?.oledWhy || g?._aiBench?.oled || '';
     const metaTxt = [(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null, (g?.consoles||[]).join(' / ')].filter(Boolean).join(' · ') || 'Chargement fiche jeu...';
     const badgesTxt = `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
       ${seenObj ? `<span class="pill" style="background:var(--accent);color:var(--accent-text);border-color:var(--accent);">Tier ${esc(seenObj.tier)} · ${fmt1(seenObj.score)}/100</span>` : ''}
       ${g?.consoleFamily ? `<span class="pill" style="background:var(--surface-2);">${esc(g.consoleFamily)}</span>` : ''}
       ${(g?.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
+      ${oledHint ? `<span class="pill" style="color:var(--pastel-sky);border-color:var(--pastel-sky);">${esc(oledHint)}</span>` : ''}
     </div>`;
     const heroBlock = (lm !== 'classic' && (artUrl || g?.isConsoleBank))
       ? `<div class="bento-cover-banner" style="${!artUrl?'min-height:112px;':''}">
@@ -6412,7 +6448,7 @@ async function openGameIdentity(encodedTitle, seenId = '') {
           </div>
         </div>`;
     const bankDefPlat = g?.consoleFamily==='Nintendo' ? 'Switch' : g?.consoleFamily==='Xbox' ? 'Xbox' : g?.consoleFamily==='PlayStation' ? 'PS5 / PS4' : 'PC';
-    const hltbObj = hasFeat('gameHltb') ? normalizeHltb(g?.hltb || lookupConsoleBank(title)?.hltb) : null;
+    const hltbObj = hasFeat('gameHltb') ? normalizeHltb(g?.hltb || bankHit?.hltb) : null;
     const hltbBlock = hasFeat('gameHltb') ? (hltbObj ? `<div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:10px;">
       <div class="card-row" style="margin-bottom:6px;"><strong style="font-size:0.78rem;">HowLongToBeat · Temps de jeu</strong><span class="muted" style="font-size:0.68rem;">${esc(hltbObj.source||'HLTB')}</span></div>
       <div class="hltb-trio">
@@ -6421,6 +6457,10 @@ async function openGameIdentity(encodedTitle, seenId = '') {
         <div class="hltb-box"><div class="hb-l">100%</div><div class="hb-v tnum">${esc(hltbObj.completionist)}</div></div>
       </div>
     </div>` : `<div style="margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="fetchGameLookup(decodeURIComponent('${encArg(title)}'),true).then(d=>{const w=document.getElementById('gameFicheWrap');if(w)openGameIdentity('${encArg(title)}','${seenId}');}).catch(err=>toast(err.message))">${e('timer',12)}Estimer temps HLTB</button></div>`) : '';
+    const oledBlock = (oledHint || oledWhy) ? `<div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:10px;border-color:color-mix(in srgb,var(--pastel-sky) 40%,var(--border));">
+      <div class="card-row" style="margin-bottom:${oledWhy?4:0}px;"><strong style="font-size:0.78rem;color:var(--pastel-sky);">Indication Écran OLED</strong>${oledHint?`<span class="pill" style="color:var(--pastel-sky);">${esc(oledHint)}</span>`:''}</div>
+      ${oledWhy?`<div style="font-size:0.74rem;line-height:1.4;">${esc(oledWhy)}</div>`:''}
+    </div>` : '';
     return `
       ${heroBlock}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
@@ -6430,6 +6470,7 @@ async function openGameIdentity(encodedTitle, seenId = '') {
              <button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal(decodeURIComponent('${encArg(title)}'))">Noter (Quiz IA)</button>`}
         <button class="btn btn-ghost btn-sm" onclick="pcQueryName=decodeURIComponent('${encArg(title)}');closeModal();switchGamesSub('pc');">Tester Can I Run It</button>
       </div>
+      ${oledBlock}
       ${hltbBlock}
       ${g?.shortDescription ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.45;margin-bottom:10px;">${esc(g.shortDescription)}</div>` : ''}
       ${critBars}
@@ -6519,23 +6560,23 @@ function renderGamesSettingsTab(el, hdr) {
 function openAddGameModal() {
   openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2, Zelda BotW..."></div>
     <div class="grid-3"><div class="fg"><label>Note /100</label><input id="ag_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="ag_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Plateforme</label><select id="ag_p">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
-    <div class="grid-3"><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="ag_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
-    <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,platform:document.getElementById('ag_p').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value,oled:document.getElementById('ag_o').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
+    <div class="grid-2"><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,platform:document.getElementById('ag_p').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
 }
 function openEditGameModal(id) {
   const g = state.games.seen.find(x=>x.id===id); if (!g) return;
   openModal('Modifier ' + g.name, `<div class="grid-2"><div class="fg"><label>Note /100</label><input id="eg_s" type="number" step="0.1" min="0" max="100" value="${g.score??''}"></div><div class="fg"><label>Plateforme</label><select id="eg_p">${GAME_PLATFORMS.map(p=>`<option value="${p}" ${(g.platform||'PC')===p?'selected':''}>${p}</option>`).join('')}</select></div></div>
     <div class="grid-2"><div class="fg"><label>Tier</label><select id="eg_t">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="eg_st">${GAME_STATUSES.map(s=>`<option value="${s}" ${g.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
-    <div class="grid-3"><div class="fg"><label>Mode</label><select id="eg_m">${GAME_MODES.map(m=>`<option value="${m}" ${g.mode===m?'selected':''}>${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="eg_i">${GAME_INPUTS.map(i=>`<option value="${i}" ${g.input===i?'selected':''}>${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="eg_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${g.oled===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
-    <div class="grid-2"><button class="btn btn-danger" onclick="state.games.seen=state.games.seen.filter(x=>x.id!=='${g.id}');saveState();closeModal();renderGames();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.games.seen.find(i=>i.id==='${g.id}');const v=parseFloat(String(document.getElementById('eg_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.platform=document.getElementById('eg_p').value;x.tier=document.getElementById('eg_t').value;x.status=document.getElementById('eg_st').value;x.mode=document.getElementById('eg_m').value;x.input=document.getElementById('eg_i').value;x.oled=document.getElementById('eg_o').value;saveState();closeModal();renderGames();">OK</button></div>`);
+    <div class="grid-2"><div class="fg"><label>Mode</label><select id="eg_m">${GAME_MODES.map(m=>`<option value="${m}" ${g.mode===m?'selected':''}>${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="eg_i">${GAME_INPUTS.map(i=>`<option value="${i}" ${g.input===i?'selected':''}>${i}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><button class="btn btn-danger" onclick="state.games.seen=state.games.seen.filter(x=>x.id!=='${g.id}');saveState();closeModal();renderGames();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.games.seen.find(i=>i.id==='${g.id}');const v=parseFloat(String(document.getElementById('eg_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.platform=document.getElementById('eg_p').value;x.tier=document.getElementById('eg_t').value;x.status=document.getElementById('eg_st').value;x.mode=document.getElementById('eg_m').value;x.input=document.getElementById('eg_i').value;saveState();closeModal();renderGames();">OK</button></div>`);
 }
 function openAddGameBacklogModal() {
   const nextP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0),0) + 1;
   openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2, Zelda TotK, Halo 3..."></div>
     <div class="grid-3"><div class="fg"><label>Priorité (#)</label><input id="agb_p" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Envie (/10)</label><input id="agb_h" type="number" min="1" max="10" value="9"></div><div class="fg"><label>Plateforme</label><select id="agb_plat">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
-    <div class="grid-3"><div class="fg"><label>Mode</label><select id="agb_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="agb_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="agb_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
-    <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS sur OLED ou Switch OLED"></div>
-    <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('agb_n').value.trim();if(!n)return;const id='gb_'+Date.now();const pr=parseInt(document.getElementById('agb_p').value)||${nextP};state.games.backlog.push({id,priority:pr,name:n,platform:document.getElementById('agb_plat').value,hype:parseInt(document.getElementById('agb_h').value)||8,mode:document.getElementById('agb_m').value,input:document.getElementById('agb_i').value,oled:document.getElementById('agb_o').value,note:document.getElementById('agb_note').value.trim()});setGameBacklogPriority(id,pr);closeModal();">Ajouter</button>`);
+    <div class="grid-2"><div class="fg"><label>Mode</label><select id="agb_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="agb_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div></div>
+    <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS ou sur Switch"></div>
+    <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('agb_n').value.trim();if(!n)return;const id='gb_'+Date.now();const pr=parseInt(document.getElementById('agb_p').value)||${nextP};state.games.backlog.push({id,priority:pr,name:n,platform:document.getElementById('agb_plat').value,hype:parseInt(document.getElementById('agb_h').value)||8,mode:document.getElementById('agb_m').value,input:document.getElementById('agb_i').value,note:document.getElementById('agb_note').value.trim()});setGameBacklogPriority(id,pr);closeModal();">Ajouter</button>`);
 }
 
 /* === 4B. PLANNING, STREAKS & RAPPELS === */
@@ -6626,7 +6667,7 @@ function renderPlanning() {
             ${Array.from({length:14},(_,k)=>13-k).map(ago => {
               const ds = dateStrOffset(ago);
               const on = isHabitDoneOnDate(h, ds);
-              return `<span class="habit-dot ${on?'on':''}" title="${ds}" onclick="toggleHabitDate('${h.id}','${ds}')"></span>`;
+              return `<span class="habit-dot ${on?'on':''} ${ago===0?'today':''}" title="${ds}" onclick="toggleHabitDate('${h.id}','${ds}')"></span>`;
             }).join('')}
           </div>
         </div>`;
@@ -6641,7 +6682,7 @@ function renderPlanning() {
     if (vm === 'list') {
       el.innerHTML = streakCard + topBar + DAYS.map((dName, i) => {
         const isToday = i === todayIdx, items = state.planning.items.filter(p=>p.day===i).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><span><strong class="tnum">${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill" style="${p.fromMuscu?'color:var(--pastel-mint);border-color:var(--pastel-mint);':''}">${p.fromMuscu?'Salle Auto':esc(p.cat)}</span></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal(decodeURIComponent('${encArg(p.title)}'),${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
+        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="media-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><div class="media-info"><strong class="tnum">${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill" style="${p.fromMuscu?'color:var(--pastel-mint);border-color:var(--pastel-mint);':''}">${p.fromMuscu?'Salle Auto':esc(p.cat)}</span></div><div class="media-actions"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal(decodeURIComponent('${encArg(p.title)}'),${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
       }).join('');
     } else {
       const hours = Array.from({length:16},(_,k)=>k+7); // 07h -> 22h
