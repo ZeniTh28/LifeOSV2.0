@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
   <title>LifeOS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,14 +93,14 @@
     body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
     body.theme-light .st-abandon, body.theme-paperlight .st-abandon { background:#9f1239; color:#ffffff; border-color:#881337; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-    html { max-width:100%; overflow-x:hidden; scrollbar-gutter:stable; touch-action:manipulation; overscroll-behavior-y:contain; -webkit-text-size-adjust:100%; }
-    body { max-width:100%; overflow-x:hidden; touch-action:manipulation; overscroll-behavior-y:contain; }
+    html { max-width:100%; touch-action:manipulation; -webkit-text-size-adjust:100%; }
+    body { max-width:100%; overflow-x:clip; touch-action:manipulation; }
     body {
       font-family:var(--font-body);
       background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:84px;
     }
     h1, h2, h3, .topbar-title, .launch-title, .modal-head h3 { font-family:var(--font-head); }
-    .app-wrap { width:100%; max-width:720px; margin:0 auto; padding:14px; overflow-x:hidden; }
+    .app-wrap { width:100%; max-width:720px; margin:0 auto; padding:14px; overflow-x:clip; }
     .topbar {
       position:sticky; top:0; z-index:30;
       background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(12px);
@@ -4085,15 +4085,30 @@ async function runFridgeAI(dayIdx) {
     fat: Math.max(0, Math.round((g.fat||75) - m.fat))
   };
   try {
-    const resp = await fetch('/api/meals/fridge', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ ingredients, photoB64, remaining, customApiKey:(state.settings.aiKey||'').trim() || undefined })
-    });
-    const d = await resp.json();
-    if (!resp.ok) throw new Error(d.error || 'Erreur serveur');
-    const match = (d.text || '').match(/\{[\s\S]*\}/);
-    const parsed = JSON.parse(match ? match[0] : d.text);
+    let rawText = '';
+    try {
+      const resp = await fetch('/api/meals/fridge', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ ingredients, photoB64, remaining, customApiKey:(state.settings.aiKey||'').trim() || undefined })
+      });
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      const d = ct.includes('application/json') ? await resp.json().catch(() => ({})) : {};
+      if (resp.ok && d.text) rawText = d.text;
+      else if (!(state.settings.aiKey || '').trim()) throw new Error(d.error || 'Erreur serveur');
+    } catch (apiErr) {
+      if (!(state.settings.aiKey || '').trim()) throw apiErr;
+    }
+    if (!rawText) {
+      const fridgePrompt = `Tu es un chef nutritionniste français pratique et anti-gaspi.
+Ingrédients disponibles : ${ingredients || '(voir photo du frigo)'}.
+Macros restantes aujourd'hui : ${remaining.kcal} kcal, ${remaining.prot} g protéines, ${remaining.carb} g glucides, ${remaining.fat} g lipides.
+Propose exactement 3 recettes réalistes, rapides et savoureuses utilisant prioritairement ces ingrédients (tu peux tolérer sel/poivre/épices/huile basique) et calibrées au mieux sur les macros restantes.
+Réponds UNIQUEMENT en JSON valide : {"recipes":[{"title":"...","timeMin":15,"kcal":520,"prot":42,"carb":48,"fat":14,"ingredients":[{"name":"Poulet","grams":160}],"steps":["Étape 1","Étape 2","Étape 3"]}]}`;
+      rawText = await callOnlineAI(fridgePrompt, photoB64, true);
+    }
+    const match = (rawText || '').match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(match ? match[0] : rawText);
     const recs = Array.isArray(parsed.recipes) ? parsed.recipes : [];
     window._fridgeState.recipes = recs;
     if (!recs.length) throw new Error('Aucune recette trouvée.');
@@ -4265,15 +4280,25 @@ Réponds UNIQUEMENT en JSON strict (sans markdown):
 {"winner":"A ou B","winnerName":"Nom clair du gagnant","headline":"Verdict choc en 1 phrase","fitScoreA":82,"fitScoreB":64,"bullets":["Point gras/sel/sucre","Point protéines/macros restantes","Conseil portion ou accompagnement"],"winnerMacros":{"grams":250,"kcal":450,"prot":35,"carb":40,"sugar":4,"fat":12,"sat":3,"fiber":5,"salt":1.1}}`;
 
   try {
-    const res = await fetch('/api/meals/duel', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ prompt, systemInstruction:NUTRITION_SYS, photoA:ds.A.photoB64, photoB:ds.B.photoB64, customApiKey:state.settings.aiKey||'' })
-    });
-    const payload = await res.json();
-    if (!res.ok) throw new Error(payload.error || 'Erreur comparateur IA');
-    const m = (payload.text || '').match(/\{[\s\S]*\}/);
-    const d = JSON.parse(m ? m[0] : payload.text);
+    let rawText = '';
+    try {
+      const res = await fetch('/api/meals/duel', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ prompt, systemInstruction:NUTRITION_SYS, photoA:ds.A.photoB64, photoB:ds.B.photoB64, customApiKey:state.settings.aiKey||'' })
+      });
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const payload = ct.includes('application/json') ? await res.json().catch(() => ({})) : {};
+      if (res.ok && payload.text) rawText = payload.text;
+      else if (!(state.settings.aiKey || '').trim()) throw new Error(payload.error || 'Erreur comparateur IA');
+    } catch (apiErr) {
+      if (!(state.settings.aiKey || '').trim()) throw apiErr;
+    }
+    if (!rawText) {
+      rawText = await callOnlineAI(prompt, ds.A.photoB64 || ds.B.photoB64 || null, true, { system: NUTRITION_SYS });
+    }
+    const m = (rawText || '').match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : rawText);
     const winSide = d.winner === 'B' ? 'B' : 'A';
     const winObj = ds[winSide];
     const finalMacros = winObj.macros || d.winnerMacros || { grams:winObj.grams||250, kcal:400, prot:25, carb:40, sugar:4, fat:12, sat:3, fiber:4, salt:1 };
@@ -6785,6 +6810,32 @@ async function fetchGameLookup(title, force = false) {
     qs.set('consoleOnly', '1');
     if (bankHit.wiki) qs.set('wiki', bankHit.wiki);
   }
+  const tryWikiFallback = async () => {
+    for (const lang of ['fr', 'en']) {
+      const sr = await fetchJsonSafe(`https://${lang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(title + (lang === 'en' ? ' video game' : ''))}&limit=3&namespace=0&format=json&origin=*`, {}, 4500);
+      const hits = Array.isArray(sr?.[1]) ? sr[1] : [];
+      for (const t of hits) {
+        const sum = await fetchJsonSafe(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(String(t).replace(/\s+/g, '_'))}`, {}, 4500);
+        if (sum && sum.type !== 'disambiguation' && sum.extract) {
+          return {
+            query: title, appId: 0, name: title,
+            headerImage: sum.originalimage?.source || sum.thumbnail?.source || null,
+            background: sum.originalimage?.source || sum.thumbnail?.source || null,
+            shortDescription: sum.extract || null,
+            developers: [], publishers: [], releaseDate: null, genres: [],
+            categories: ['Jeu'], modes: ['Solo'], controllerSupport: null,
+            metacritic: null, priceText: null, isFree: false,
+            pcMin: null, pcRec: null, storageGb: null, ramRecGb: null,
+            specVerdict: 'Mode APK autonome (fiche Wikipedia).',
+            screenshots: sum.originalimage?.source ? [sum.originalimage.source] : [],
+            steamUrl: '', wikiUrl: sum.content_urls?.desktop?.page || null,
+            hltb: null, fetchedAt: Date.now()
+          };
+        }
+      }
+    }
+    return null;
+  };
   try {
     const r = await fetch('/api/games/lookup?' + qs.toString());
     const ct = (r.headers.get('content-type') || '').toLowerCase();
@@ -6811,12 +6862,22 @@ async function fetchGameLookup(title, force = false) {
       cacheGameLookup(title, payload);
       return payload;
     }
+    const wikiPayload = await tryWikiFallback();
+    if (wikiPayload) {
+      cacheGameLookup(title, wikiPayload);
+      return wikiPayload;
+    }
     throw new Error(d.error || 'Jeu introuvable (Steam & Console)');
   } catch (err) {
     if (bankHit) {
       const payload = consoleBankToLookupPayload(bankHit);
       cacheGameLookup(title, payload);
       return payload;
+    }
+    const wikiPayload = await tryWikiFallback();
+    if (wikiPayload) {
+      cacheGameLookup(title, wikiPayload);
+      return wikiPayload;
     }
     throw err;
   }

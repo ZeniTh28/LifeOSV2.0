@@ -3,13 +3,7 @@
   "appName": "LifeOS",
   "webDir": "dist",
   "server": {
-    "url": "https://ais-pre-zpwijxog6o7mjyqqy34hvi-353942754397.europe-west3.run.app",
-    "androidScheme": "https",
-    "allowNavigation": [
-      "ais-pre-zpwijxog6o7mjyqqy34hvi-353942754397.europe-west3.run.app",
-      "*.europe-west3.run.app",
-      "accounts.google.com"
-    ]
+    "androidScheme": "https"
   },
   "android": {
     "allowMixedContent": false
