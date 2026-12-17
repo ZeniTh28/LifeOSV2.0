@@ -135,6 +135,67 @@ app.post('/api/ai/generate', async (req, res) => {
   }
 });
 
+interface MealDuelBody {
+  prompt?: string;
+  systemInstruction?: string;
+  photoA?: string | null;
+  photoB?: string | null;
+  customApiKey?: string;
+}
+
+app.post('/api/meals/duel', async (req, res) => {
+  try {
+    const body = (req.body || {}) as MealDuelBody;
+    const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+    if (!prompt && !body.photoA && !body.photoB) {
+      res.status(400).json({ error: 'Deux plats (texte, fiche ou photo) requis.' });
+      return;
+    }
+    const ai = getGeminiClient(typeof body.customApiKey === 'string' ? body.customApiKey : undefined);
+    const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [];
+    if (prompt) parts.push({ text: prompt });
+    if (typeof body.photoA === 'string' && body.photoA.length > 20) {
+      parts.push({ text: 'Image du PLAT A :' });
+      parts.push({ inlineData: { mimeType: 'image/jpeg', data: body.photoA } });
+    }
+    if (typeof body.photoB === 'string' && body.photoB.length > 20) {
+      parts.push({ text: 'Image du PLAT B :' });
+      parts.push({ inlineData: { mimeType: 'image/jpeg', data: body.photoB } });
+    }
+
+    let text = '';
+    let lastErr: unknown = null;
+    for (const mdl of ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen']) {
+      try {
+        const cfg: Record<string, unknown> = {
+          responseMimeType: 'application/json',
+          ...(body.systemInstruction ? { systemInstruction: body.systemInstruction } : {}),
+        };
+        if (mdl === 'gemini-4-hydrogen') cfg.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+        const response = await ai.models.generateContent({
+          model: mdl,
+          contents: [{ role: 'user', parts }],
+          config: cfg,
+        });
+        text = (response.text ?? '').trim();
+        if (text) break;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (!text) {
+      if (lastErr) throw lastErr;
+      res.status(502).json({ error: 'Réponse vide du comparateur IA.' });
+      return;
+    }
+    res.json({ text });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Erreur comparateur IA';
+    const status = message.includes('GEMINI_API_KEY') ? 503 : 500;
+    res.status(status).json({ error: message });
+  }
+});
+
 interface AnimeAiBody {
   prompt?: string;
   systemInstruction?: string;
@@ -839,11 +900,113 @@ interface GameLookupPayload {
   specVerdict: string;
   screenshots: string[];
   steamUrl: string;
+  isConsoleExclusive?: boolean;
+  wikiUrl?: string | null;
+  hltb?: { main: string; extra: string; completionist: string; source: string } | null;
   fetchedAt: number;
 }
 
 const gameCache = new Map<string, { ts: number; data: GameLookupPayload }>();
+const hltbCache = new Map<string, { main: string; extra: string; completionist: string; source: string }>();
 const GAME_TTL_MS = 1000 * 60 * 30;
+
+async function resolveHltbTimes(title: string): Promise<{ main: string; extra: string; completionist: string; source: string } | null> {
+  const key = title.trim().toLowerCase();
+  if (!key) return null;
+  if (hltbCache.has(key)) return hltbCache.get(key) || null;
+  try {
+    const ai = getGeminiClient();
+    const call = ai.interactions.create({
+      model: 'gemini-3.5-flash-lite',
+      input: `Donne les durées moyennes HowLongToBeat (Histoire principale, Histoire + Quêtes, 100%) pour le jeu vidéo "${title}". Format court en heures type "12h", "25h", "60h" (ou "Multi / Infini" si jeu service pur). JSON strict uniquement: {"main":"...","extra":"...","completionist":"..."}`,
+      response_format: { type: 'text', mime_type: 'application/json' },
+      store: false,
+    });
+    const res = await Promise.race([
+      call,
+      new Promise<never>((_, rej) => setTimeout(() => rej(new Error('hltb_timeout')), 5500)),
+    ]);
+    const m = (res.output_text || '').match(/\{[\s\S]*\}/);
+    if (m) {
+      const p = JSON.parse(m[0]) as { main?: string; extra?: string; completionist?: string };
+      if (p.main) {
+        const val = {
+          main: String(p.main).trim(),
+          extra: String(p.extra || p.main).trim(),
+          completionist: String(p.completionist || p.extra || p.main).trim(),
+          source: 'ai',
+        };
+        hltbCache.set(key, val);
+        return val;
+      }
+    }
+  } catch {
+    // Graceful fallback when key/network unavailable
+  }
+  return null;
+}
+
+async function fetchWikiGameSummary(query: string, wikiSlug = ''): Promise<{
+  title: string;
+  image: string | null;
+  extract: string | null;
+  wikiUrl: string | null;
+} | null> {
+  const trySummary = async (lang: 'fr' | 'en', title: string) => {
+    const clean = title.trim().replace(/\s+/g, '_');
+    if (!clean) return null;
+    const j = (await fetchJsonTimeout(
+      `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(clean)}`,
+      {},
+      4500,
+    )) as {
+      type?: string;
+      title?: string;
+      extract?: string;
+      originalimage?: { source?: string };
+      thumbnail?: { source?: string };
+      content_urls?: { desktop?: { page?: string } };
+    } | null;
+    if (!j || j.type === 'disambiguation' || !j.extract) return null;
+    return {
+      title: j.title || title,
+      image: j.originalimage?.source || j.thumbnail?.source || null,
+      extract: j.extract || null,
+      wikiUrl: j.content_urls?.desktop?.page || null,
+    };
+  };
+
+  if (wikiSlug) {
+    const directEn = await trySummary('en', wikiSlug);
+    const directFr = await trySummary('fr', wikiSlug);
+    if (directFr || directEn) {
+      return {
+        title: directFr?.title || directEn?.title || wikiSlug,
+        image: directEn?.image || directFr?.image || null,
+        extract: directFr?.extract || directEn?.extract || null,
+        wikiUrl: directFr?.wikiUrl || directEn?.wikiUrl || null,
+      };
+    }
+  }
+
+  for (const lang of ['fr', 'en'] as const) {
+    const search = (await fetchJsonTimeout(
+      `https://${lang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query + (lang === 'en' ? ' video game' : ''))}&limit=5&namespace=0&format=json`,
+      {},
+      4000,
+    )) as [string, string[]] | null;
+    const titles = Array.isArray(search?.[1]) ? search[1] : [];
+    for (const t of titles.slice(0, 3)) {
+      const hit = await trySummary(lang, t);
+      if (hit && hit.image) return hit;
+    }
+    if (titles[0]) {
+      const hit = await trySummary(lang, titles[0]);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
 
 function stripSteamHtml(html?: string | null): string | null {
   if (!html) return null;
@@ -881,21 +1044,23 @@ function estimatePcVerdict(minTxt: string | null, recTxt: string | null): { stor
 app.get('/api/games/lookup', async (req, res) => {
   try {
     const rawQ = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+    const rawWiki = typeof req.query.wiki === 'string' ? req.query.wiki.trim() : '';
     const rawAppId = typeof req.query.appId === 'string' ? parseInt(req.query.appId, 10) : 0;
-    if (!rawQ && !rawAppId) {
+    const isConsoleOnly = req.query.consoleOnly === '1';
+    if (!rawQ && !rawAppId && !rawWiki) {
       res.status(400).json({ error: 'Nom ou appId Steam requis (?q=...)' });
       return;
     }
 
-    const cacheKey = rawAppId ? `id_${rawAppId}` : rawQ.toLowerCase();
+    const cacheKey = rawAppId ? `id_${rawAppId}` : (rawWiki ? `wiki_${rawWiki.toLowerCase()}` : rawQ.toLowerCase());
     const cached = gameCache.get(cacheKey);
     if (cached && Date.now() - cached.ts < GAME_TTL_MS) {
       res.json(cached.data);
       return;
     }
 
-    let appId = rawAppId || 0;
-    if (!appId) {
+    let appId = isConsoleOnly ? 0 : rawAppId || 0;
+    if (!appId && !isConsoleOnly && rawQ) {
       const sr = (await fetchJsonTimeout(
         `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(rawQ)}&l=french&cc=FR`,
         {},
@@ -903,8 +1068,45 @@ app.get('/api/games/lookup', async (req, res) => {
       )) as { items?: Array<{ id?: number; name?: string }> } | null;
       appId = sr?.items?.[0]?.id || 0;
     }
+
     if (!appId) {
-      res.status(404).json({ error: `Aucun jeu Steam trouvé pour « ${rawQ} ».` });
+      const wikiHit = await fetchWikiGameSummary(rawQ || rawWiki, rawWiki);
+      if (!wikiHit) {
+        res.status(404).json({ error: `Aucun jeu Steam/Console trouvé pour « ${rawQ || rawWiki} ».` });
+        return;
+      }
+      const hltb = await resolveHltbTimes(rawQ || wikiHit.title);
+      const consolePayload: GameLookupPayload = {
+        query: rawQ || wikiHit.title,
+        appId: 0,
+        name: rawQ || wikiHit.title,
+        headerImage: wikiHit.image,
+        background: wikiHit.image,
+        shortDescription: wikiHit.extract,
+        developers: [],
+        publishers: [],
+        releaseDate: null,
+        genres: [],
+        categories: ['Console'],
+        modes: ['Solo'],
+        controllerSupport: 'full',
+        metacritic: null,
+        priceText: 'Exclusivité Console',
+        isFree: false,
+        pcMin: null,
+        pcRec: null,
+        storageGb: null,
+        ramRecGb: null,
+        specVerdict: 'Jeu console (ou émulation PC) — manette complète.',
+        screenshots: wikiHit.image ? [wikiHit.image] : [],
+        steamUrl: '',
+        isConsoleExclusive: true,
+        wikiUrl: wikiHit.wikiUrl,
+        hltb,
+        fetchedAt: Date.now(),
+      };
+      gameCache.set(cacheKey, { ts: Date.now(), data: consolePayload });
+      res.json(consolePayload);
       return;
     }
 
@@ -947,6 +1149,7 @@ app.get('/api/games/lookup', async (req, res) => {
           .slice(0, 4)
       : [];
 
+    const hltb = await resolveHltbTimes(String(g.name || rawQ));
     const payload: GameLookupPayload = {
       query: rawQ || String(g.name || ''),
       appId,
@@ -971,6 +1174,7 @@ app.get('/api/games/lookup', async (req, res) => {
       specVerdict,
       screenshots: shots,
       steamUrl: `https://store.steampowered.com/app/${appId}/`,
+      hltb,
       fetchedAt: Date.now(),
     };
 

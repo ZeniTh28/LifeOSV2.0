@@ -361,6 +361,93 @@
       body.layout-editorial .app-wrap { max-width:960px; }
       body.layout-editorial .bottom-nav { max-width:936px; }
     }
+
+    /* 4. Mosaïque Libre : cartes asymétriques moins rangées, colonnes fluides */
+    body.layout-mosaic .launcher-grid { grid-template-columns:repeat(6, 1fr); gap:10px; }
+    body.layout-mosaic .banner-day { grid-column:1 / -1; }
+    body.layout-mosaic .coach-bento { grid-column:1 / -1; }
+    body.layout-mosaic .launch-card { grid-column:span 3; min-height:94px; border-left:2px solid color-mix(in srgb,var(--accent) 45%,var(--border)); }
+    body.layout-mosaic .launch-card:nth-of-type(3n+1) { grid-column:span 4; min-height:112px; }
+    body.layout-mosaic .launch-card:nth-of-type(3n+2) { grid-column:span 2; }
+    body.layout-mosaic .launch-card.launch-wide { grid-column:1 / -1 !important; min-height:auto; }
+    body.layout-mosaic .bento-tier-grid { columns:1; column-gap:12px; display:block; }
+    body.layout-mosaic .bento-tier-grid > .card { break-inside:avoid; margin-bottom:10px; }
+    @media (min-width:760px) {
+      body.layout-mosaic .app-wrap { max-width:1120px; }
+      body.layout-mosaic .bento-tier-grid { columns:2; column-gap:14px; }
+    }
+
+    /* Options esthétiques activables : Lueur OLED & Densité compacte */
+    body.feat-oled-glow .card, body.feat-oled-glow .banner-day, body.feat-oled-glow .launch-card, body.feat-oled-glow .kpi {
+      box-shadow: 0 0 24px -12px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+    }
+    body.feat-oled-glow .subtab.active, body.feat-oled-glow .btn-accent {
+      box-shadow: 0 2px 14px -4px color-mix(in srgb, var(--accent) 48%, transparent);
+    }
+    body.feat-compact .card { padding:10px 12px; margin-bottom:8px; }
+    body.feat-compact .kpi { padding:9px 8px; }
+    body.feat-compact .subtab { padding:6px 10px; font-size:0.74rem; }
+    body.feat-compact .section-lbl { margin:10px 0 6px; }
+
+    /* Bannières panoramiques sur cartes (Animés & Jeux S+/S & À voir/À faire) */
+    .media-banner-card {
+      position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border);
+      margin-bottom:8px; min-height:84px; background:var(--surface-2); display:flex; align-items:stretch;
+    }
+    .media-banner-card img.mb-bg {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.52; pointer-events:none;
+    }
+    .media-banner-scrim {
+      position:relative; z-index:2; width:100%; padding:10px 12px;
+      background:linear-gradient(90deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.78) 62%, rgba(8,8,10,0.52) 100%);
+      color:#f4f4f5; display:flex; justify-content:space-between; align-items:center; gap:8px;
+    }
+    .media-banner-scrim .muted { color:rgba(244,244,245,0.74); }
+    .media-banner-scrim .btn-ghost { background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.22); color:#f4f4f5; }
+    body.theme-paperlight .media-banner-card .media-banner-scrim .btn-ghost { color:#ffffff; }
+
+    /* Yuka interne, NOVA, Additifs & Duel Repas */
+    .yuka-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:5px; font-size:0.69rem; font-weight:900; font-variant-numeric:tabular-nums; }
+    .yuka-ex { background:#14532d; color:#bbf7d0; border:1px solid #22c55e; }
+    .yuka-good { background:#1e4620; color:#d9f99d; border:1px solid #84cc16; }
+    .yuka-mid { background:#422006; color:#fde047; border:1px solid #eab308; }
+    .yuka-poor { background:#450a0a; color:#fecaca; border:1px solid #ef4444; }
+    .nova-pill { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:5px; font-size:0.67rem; font-weight:800; border:1px solid var(--border); background:var(--surface-2); }
+    .nova-1 { border-color:#22c55e; color:#4ade80; }
+    .nova-2 { border-color:#38bdf8; color:#7dd3fc; }
+    .nova-3 { border-color:#eab308; color:#fde047; }
+    .nova-4 { border-color:#ef4444; color:#f87171; }
+    .nutri-strip { display:inline-flex; border-radius:5px; overflow:hidden; border:1px solid var(--border); font-size:0.67rem; font-weight:900; }
+    .nutri-strip span { padding:2px 5px; opacity:0.32; color:#fff; }
+    .nutri-strip span.on { opacity:1; transform:scale(1.06); }
+    .add-tag { display:inline-flex; align-items:center; gap:4px; padding:3px 7px; border-radius:5px; font-size:0.69rem; font-weight:700; margin:2px; border:1px solid var(--border); }
+    .add-high { background:rgba(239,68,68,0.16); border-color:#ef4444; color:#fca5a5; }
+    .add-mod { background:rgba(234,179,8,0.14); border-color:#eab308; color:#fde047; }
+    .add-low { background:rgba(34,197,94,0.12); border-color:#22c55e; color:#86efac; }
+    .duel-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    @media (max-width:520px) { .duel-grid { grid-template-columns:1fr; } }
+
+    /* Chrono flottant Muscu Pro, Séance Live & Planning Hebdo + Streaks */
+    .rest-dock {
+      position:fixed; left:12px; right:12px; bottom:74px; z-index:45; max-width:680px; margin:0 auto;
+      background:var(--surface); border:1px solid var(--accent); border-radius:12px; padding:8px 12px;
+      display:none; align-items:center; justify-content:space-between; gap:8px;
+      box-shadow:0 10px 28px rgba(0,0,0,0.48);
+    }
+    .rest-dock.open { display:flex; }
+    body.layout-editorial .rest-dock { bottom:82px; }
+    .rest-dock .btn { min-height:40px; padding:6px 10px; }
+    .set-pills { display:flex; gap:6px; flex-wrap:wrap; }
+    .set-pill { min-width:44px; min-height:40px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-weight:800; font-size:0.78rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums; }
+    .set-pill.done { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+    .habit-dots { display:grid; grid-template-columns:repeat(14, 1fr); gap:3px; margin-top:7px; }
+    .habit-dot { height:11px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); }
+    .habit-dot.done { background:var(--accent); border-color:var(--accent); }
+    .habit-dot.today { outline:1px solid var(--text); }
+    .week-split-grid { display:grid; grid-template-columns:1fr; gap:6px; }
+    @media (min-width:620px) { .week-split-grid { grid-template-columns:repeat(2, 1fr); } }
+    .hltb-trio { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+    .hltb-box { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:7px 6px; text-align:center; }
   </style>
 </head>
 <body>
@@ -406,10 +493,11 @@
     </section>
 
     <section id="screen-muscu" class="screen">
-      <div class="subtabs">
-        <button class="subtab active" onclick="setSub('muscu','workouts',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="7" x2="6" y2="17"/><line x1="18" y1="7" x2="18" y2="17"/><line x1="3" y1="9" x2="3" y2="15"/><line x1="21" y1="9" x2="21" y2="15"/><line x1="6" y1="12" x2="18" y2="12"/></svg><span>Séances</span></button>
-        <button class="subtab" onclick="setSub('muscu','body',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg><span>Corps</span></button>
-        <button class="subtab" data-icon-only="1" onclick="setSub('muscu','settings',this)"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span></span></button>
+      <div class="subtabs" id="muscuSubtabs">
+        <button class="subtab active" data-sub="workouts" onclick="setSub('muscu','workouts',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="7" x2="6" y2="17"/><line x1="18" y1="7" x2="18" y2="17"/><line x1="3" y1="9" x2="3" y2="15"/><line x1="21" y1="9" x2="21" y2="15"/><line x1="6" y1="12" x2="18" y2="12"/></svg><span>Séances</span></button>
+        <button class="subtab" data-sub="week" onclick="setSub('muscu','week',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg><span>Live & Semaine</span></button>
+        <button class="subtab" data-sub="body" onclick="setSub('muscu','body',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg><span>Corps</span></button>
+        <button class="subtab" data-sub="settings" data-icon-only="1" onclick="setSub('muscu','settings',this)"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span></span></button>
       </div>
       <div id="muscu-body"></div>
     </section>
@@ -440,6 +528,7 @@
         <button class="subtab active" data-sub="tiers" onclick="setSub('games','tiers',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3"/><path d="M18 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg><span>Tiers</span></button>
         <button class="subtab" data-sub="ranking" onclick="setSub('games','ranking',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tableau & Quiz</span></button>
         <button class="subtab" data-sub="backlog" onclick="setSub('games','backlog',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/></svg><span>À faire</span></button>
+        <button class="subtab" data-sub="consoles" onclick="setSub('games','consoles',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg><span>Consoles</span></button>
         <button class="subtab" data-sub="discover" onclick="setSub('games','discover',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg><span>Découvrir & OLED</span></button>
         <button class="subtab" data-sub="pc" onclick="setSub('games','pc',this)"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Can I Run It</span></button>
         <button class="subtab" data-sub="settings" data-icon-only="1" onclick="setSub('games','settings',this)"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span></span></button>
@@ -450,6 +539,7 @@
     <section id="screen-settings" class="screen"><div id="settings-body"></div></section>
   </main>
 
+  <div id="restDock" class="rest-dock" aria-live="polite"></div>
   <nav class="bottom-nav" id="bottomNav"></nav>
 
   <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
@@ -506,7 +596,11 @@ const ICONS = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   gamepad: '<rect x="2" y="7" width="20" height="10" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/>',
-  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/>',
+  flame: '<path d="M12 2c.5 3.5-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-2-5.5-3.5-7-.5 2-1.5 3-3 3 0-2 0-3.5 0-5z"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><polyline points="9 12 11 14 15 10"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>'
 };
 function svgIco(name, size=15) { const p = ICONS[name]; return p ? `<svg class="ico-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; }
 const ALL_SLOTS = [
@@ -694,6 +788,20 @@ const GAME_CRITERIA_DEFAULT = [
   { id:'impact',   label:'Addiction & Impact', weight:7,  enabled:true, question:"Envie d'y rejouer, plaisir pur et trace laissée après le générique." }
 ];
 
+const DEFAULT_FEATURES = {
+  mealYuka: true,
+  mealDuel: true,
+  cardBanners: true,
+  oledGlow: true,
+  compactDensity: true,
+  muscuTimer: true,
+  muscu1RM: true,
+  muscuWeekPlan: true,
+  planningStreaks: true,
+  gameHltb: true
+};
+function hasFeat(k) { return state?.settings?.features?.[k] !== false; }
+
 let state = loadState();
 let currentScreen = 'launcher';
 let subTabs = { meals:'planner', budget:'forecast', muscu:'workouts', anime:'tiers', games:'tiers' };
@@ -702,6 +810,7 @@ let scanStream = null, scanTimer = null;
 
 function ensureDefaults(s) {
   s.settings = Object.assign({ theme:'carbone', accent:'#e5a95c', fontStyle:'studio', layoutMode:'bento', colorHarmony:'unified', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:8, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
+  s.settings.features = Object.assign({}, DEFAULT_FEATURES, s.settings.features || {});
   if (!s.settings.styleV2) {
     s.settings.styleV2 = true;
     if (s.settings.theme === 'amoled' || s.settings.theme === 'slate') s.settings.theme = 'carbone';
@@ -754,9 +863,32 @@ function ensureDefaults(s) {
   ];
   if (!s.budget.goals) s.budget.goals = s.budget.goal ? [{ id:'cg_1', ...s.budget.goal }] : [{ id:'cg_1', title:'Projet / Cagnotte', current:350, target:1000 }];
   if (!Array.isArray(s.budget.archives)) s.budget.archives = [];
-  s.muscu = Object.assign({ filter:'ALL', pctLow:8, pctHigh:15, defaultStep:2.5, sessions:['PEC','DB','JAMBES','ABDOS'], history:[], exercises:[], body:{ heightCm:175, age:25, sex:'M', activity:1.55, logs:[] } }, s.muscu || {});
+  s.muscu = Object.assign({ filter:'ALL', pctLow:8, pctHigh:15, defaultStep:2.5, restDefaultSec:90, sessions:['PEC','DB','JAMBES','ABDOS'], history:[], exercises:[], body:{ heightCm:175, age:25, sex:'M', activity:1.55, logs:[] } }, s.muscu || {});
   if (!Array.isArray(s.muscu.exercises)) s.muscu.exercises = [];
+  s.muscu.exercises.forEach(ex => { if (!ex.repsTarget) ex.repsTarget = 10; });
+  if (!s.muscu.weeklyPlan || typeof s.muscu.weeklyPlan !== 'object') {
+    s.muscu.weeklyPlan = {
+      '0':{ session:'PEC', time:'18:00' },
+      '1':{ session:'DB', time:'18:00' },
+      '2':{ session:'REPOS', time:'' },
+      '3':{ session:'PEC', time:'18:00' },
+      '4':{ session:'DB', time:'18:00' },
+      '5':{ session:'JAMBES', time:'11:00' },
+      '6':{ session:'REPOS', time:'' }
+    };
+  }
+  if (!s.muscu.live || typeof s.muscu.live !== 'object') s.muscu.live = { session:'', setsDone:{} };
   if (!s.muscu.body || typeof s.muscu.body !== 'object') s.muscu.body = { heightCm:175, age:25, sex:'M', activity:1.55, logs:[] };
+  s.planning = Object.assign({ viewMode:'list', items:[], reminders:[], habits:[] }, s.planning || {});
+  if (!Array.isArray(s.planning.items)) s.planning.items = [];
+  if (!Array.isArray(s.planning.reminders)) s.planning.reminders = [];
+  if (!Array.isArray(s.planning.habits) || !s.planning.habits.length) {
+    s.planning.habits = [
+      { id:'hb_muscu', title:'Séance Salle / Muscu', autoLink:'muscu', datesDone:[], bestStreak:0 },
+      { id:'hb_meals', title:'Objectif Protéines & Kcal', autoLink:'meals', datesDone:[], bestStreak:0 },
+      { id:'hb_water', title:'Hydratation 2L', autoLink:'none', datesDone:[], bestStreak:0 }
+    ];
+  }
   if (!Array.isArray(s.muscu.sessions)) s.muscu.sessions = ['PEC','DB','JAMBES','ABDOS'];
   if (!Array.isArray(s.muscu.history)) s.muscu.history = [];
   if (!s.planning) s.planning = {
@@ -809,8 +941,9 @@ function ensureDefaults(s) {
     display: 'Écran OLED (HDR / Noirs profonds)'
   }, s.games.pcSpecs || {});
   s.games.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.games.aiConfig || {});
-  s.games.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.games.ui || {});
+  s.games.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false, consoleFamily:'ALL', consoleHideOwned:false }, s.games.ui || {});
   s.games.recPrefs = Object.assign({
+    platform: 'PC (Steam)',
     mode: 'Solo',
     genre: 'TPS / FPS',
     input: 'Manette',
@@ -818,6 +951,7 @@ function ensureDefaults(s) {
     focus: 'Claque graphique & nerveux',
     freeText: ''
   }, s.games.recPrefs || {});
+  if (!Array.isArray(s.games.customConsoleBank)) s.games.customConsoleBank = [];
   if (!s.games.lookupCache || typeof s.games.lookupCache !== 'object') s.games.lookupCache = {};
   if (!Array.isArray(s.games.globalRecs)) s.games.globalRecs = [];
   (s.games.backlog || []).forEach((b, idx) => { if (b.priority === undefined) b.priority = idx + 1; });
@@ -865,7 +999,7 @@ function renderNav() {
 }
 
 function applyTheme() {
-  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','no-emojis'];
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','layout-mosaic','feat-oled-glow','feat-compact','feat-card-banners','no-emojis'];
   document.body.classList.remove(...allThemeCls);
   const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
@@ -873,6 +1007,9 @@ function applyTheme() {
   document.body.classList.add('font-' + f);
   const lm = state.settings.layoutMode || 'bento';
   document.body.classList.add('layout-' + lm);
+  if (hasFeat('oledGlow')) document.body.classList.add('feat-oled-glow');
+  if (hasFeat('compactDensity')) document.body.classList.add('feat-compact');
+  if (hasFeat('cardBanners')) document.body.classList.add('feat-card-banners');
   if (state.settings.noEmojis) document.body.classList.add('no-emojis');
   const acc = state.settings.accent || '#e5a95c';
   const rootSt = document.documentElement.style;
@@ -1184,7 +1321,7 @@ function renderLauncher() {
     <button class="launch-card launch-wide" onclick="showScreen('settings')">
       <div style="display:flex;align-items:center;gap:12px;">
         ${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);border:1px solid var(--border);color:${setCol}">${svgIco('sliders', 19)}</div>`}
-        <div><div class="launch-title">Style, Couleurs, Menus & Clé IA</div><div class="launch-sub">Forme (Bento / Grille / Classique) • Couleurs • Polices • Sauvegarde</div></div>
+        <div><div class="launch-title">Style, Couleurs, Menus & Nouveautés</div><div class="launch-sub">Mosaïque • Lueur OLED • Modules Yuka / 1RM / Streaks • Sauvegarde</div></div>
       </div><span style="color:var(--muted);font-weight:800;">›</span>
     </button>`;
   const cb = document.getElementById('coachBox'); if (cb) cb.scrollTop = cb.scrollHeight;
@@ -1278,7 +1415,7 @@ function renderMeals() {
       return `<div class="card"><div class="card-row" style="margin-bottom:${entries.length?8:0}px;"><div><strong>${lbl}</strong> <span class="muted">(${Math.round(sKcal)} kcal)</span></div><button class="btn btn-accent btn-sm" onclick="openAddMealEntryModal(${d},'${sId}')">+ Ajouter</button></div>${itemsHtml}</div>`;
     }).join('');
 
-    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
+    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button>${hasFeat('mealDuel')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent);" onclick="openMealDuelModal(${d})">${e('scale')}Duel 2 plats</button>`:''}<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
       <div class="days-strip">${daysHtml}</div>
       <div class="card"><div class="ring-grid">${svgRing(m.kcal,g.kcal,'#7dd3fc','Kcal','',g.kcalMin||0,g.kcalMax||0)}${svgRing(m.prot,g.prot,'#7dd3fc','Prot','g',g.protMin||0)}${svgRing(m.carb,g.carb,'#7dd3fc','Gluc','g',g.carbMin||0)}${svgRing(m.fat,g.fat,'#7dd3fc','Lip','g',g.fatMin||0)}</div>
       ${state.meals.showMicros?`<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">${pbarMax(e('oil')+'Saturés',m.sat,g.sat||25,'g')}${pbarMax(e('cube')+'Sucre',m.sugar,g.sugar,'g')}${pbarMin(e('leaf')+'Fibres',m.fiber,g.fiberMin||25,g.fiber||35,'g')}${pbarMax(e('grain')+'Sel',m.salt,g.salt,'g')}</div>`:''}</div>
@@ -1587,15 +1724,22 @@ function setDetUnit(m) {
 
 function renderBankCards(q) {
   const ql = q.toLowerCase();
+  const yOn = hasFeat('mealYuka');
   let html = '';
   if (bankFilter==='ALL' || bankFilter==='RECIPES' || bankFilter==='SAUCES') {
     html += state.meals.recipes.filter(r => r.name.toLowerCase().includes(ql) && (bankFilter==='ALL' || (bankFilter==='SAUCES'?r.isSauce:!r.isSauce))).map(r => {
       const t = calcRecipeTotals(r);
-      return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div></div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+      const k100 = t.grams > 0 ? 100 / t.grams : 1;
+      const per100 = { name:r.name, kcal:t.kcal*k100, prot:t.prot*k100, carb:t.carb*k100, sugar:t.sugar*k100, fat:t.fat*k100, sat:t.sat*k100, fiber:t.fiber*k100, salt:t.salt*k100 };
+      const yk = yOn ? evaluateFoodYuka(per100) : null;
+      return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div style="min-width:0;flex:1;"><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('recipe','${r.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span><span class="pill">Nutri ${yk.nutri}</span></div>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
     }).join('');
   }
   if (bankFilter==='ALL' || bankFilter==='FOODS') {
-    html += state.meals.foods.filter(f=>f.name.toLowerCase().includes(ql)).map(f => `<div class="card" style="padding:11px 13px;"><div class="card-row"><div><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div></div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`).join('');
+    html += state.meals.foods.filter(f=>f.name.toLowerCase().includes(ql)).map(f => {
+      const yk = yOn ? evaluateFoodYuka(f) : null;
+      return `<div class="card" style="padding:11px 13px;"><div class="card-row"><div style="min-width:0;flex:1;"><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted tnum" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('food','${f.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>${yk.highRiskCount?`<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>`:''}</div>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+    }).join('');
   }
   return html || '<div class="card muted">Aucun élément.</div>';
 }
@@ -2158,17 +2302,416 @@ function stopScanner() { if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
 function mapOFFProduct(p) {
   const n = p.nutriments || {};
   const saltVal = n.salt_100g !== undefined ? n.salt_100g : (n.sodium_100g ? n.sodium_100g * 2.5 : 0);
-  return { name:(p.product_name_fr||p.product_name||'Produit').trim()+(p.brands?` (${p.brands.split(',')[0]})`:''), kcal:Math.round(n['energy-kcal_100g']||(n['energy_100g']?n['energy_100g']/4.184:0)), prot:+(n.proteins_100g||0).toFixed(1), carb:+(n.carbohydrates_100g||0).toFixed(1), sugar:+(n.sugars_100g||0).toFixed(1), fat:+(n.fat_100g||0).toFixed(1), sat:+(n['saturated-fat_100g']||0).toFixed(1), fiber:+(n.fiber_100g||0).toFixed(1), salt:+Number(saltVal||0).toFixed(2) };
+  const ng = typeof p.nutriscore_grade === 'string' && /^[a-e]$/i.test(p.nutriscore_grade) ? p.nutriscore_grade.toUpperCase() : null;
+  const nova = Number(p.nova_group) >= 1 && Number(p.nova_group) <= 4 ? Number(p.nova_group) : null;
+  const adds = Array.isArray(p.additives_tags) ? p.additives_tags.map(t => String(t).replace(/^en:/i, '').toLowerCase()) : [];
+  return {
+    name:(p.product_name_fr||p.product_name||'Produit').trim()+(p.brands?` (${p.brands.split(',')[0]})`:''),
+    kcal:Math.round(n['energy-kcal_100g']||(n['energy_100g']?n['energy_100g']/4.184:0)),
+    prot:+(n.proteins_100g||0).toFixed(1),
+    carb:+(n.carbohydrates_100g||0).toFixed(1),
+    sugar:+(n.sugars_100g||0).toFixed(1),
+    fat:+(n.fat_100g||0).toFixed(1),
+    sat:+(n['saturated-fat_100g']||0).toFixed(1),
+    fiber:+(n.fiber_100g||0).toFixed(1),
+    salt:+Number(saltVal||0).toFixed(2),
+    nutriscore: ng,
+    novaGroup: nova,
+    additivesTags: adds
+  };
+}
+function renderOFFResultCard(it, idx, forMeal) {
+  const yk = hasFeat('mealYuka') ? evaluateFoodYuka(it) : null;
+  return `<div class="card" style="padding:10px;margin-bottom:6px;">
+    <div class="card-row">
+      <div style="min-width:0;flex:1;padding-right:6px;">
+        <strong>${esc(it.name)}</strong>
+        <div class="muted tnum" style="font-size:0.72rem;">${it.kcal} kcal • P:${it.prot}g L:${it.fat}g (Sat:${it.sat}g) • Sel:${it.salt}g</div>
+        ${yk ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('off',${idx})">
+          <span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span>
+          <span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>
+          <span class="pill">Nutri ${yk.nutri}</span>
+          ${yk.highRiskCount ? `<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>` : ''}
+        </div>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <button class="btn btn-accent btn-sm" onclick="importOFFItem(window._offTemp[${idx}],${forMeal})">+ Ajouter</button>
+        ${yk ? `<button class="btn btn-ghost btn-sm" onclick="openYukaDetailModal('off',${idx})">Analyse</button>` : ''}
+      </div>
+    </div>
+  </div>`;
 }
 function importOFFItem(item, forMeal) { if(!forMeal) return openFoodModal(item); const food={id:'f_'+Date.now(),...item}; state.meals.foods.unshift(food); pushMealEntry(mealCtx.dayIdx,mealCtx.slotId,{type:'food',refId:food.id,grams:parseFloat(document.getElementById('offMealGrams')?.value)||100}); }
 async function fetchOFFByBarcode(code, forMeal) {
   const out=document.getElementById('offResults'); out.innerHTML='<div class="muted">Recherche...</div>';
-  try { const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`), j=await r.json(); if(j.status!==1||!j.product){out.innerHTML='<div class="muted">Introuvable.</div>';return;} window._offTemp=[mapOFFProduct(j.product)]; const it=window._offTemp[0]; out.innerHTML=`<div class="card" style="padding:10px;"><div class="card-row"><div><strong>${esc(it.name)}</strong><div class="muted" style="font-size:0.72rem;">${it.kcal} kcal • P:${it.prot}g L:${it.fat}g (Sat:${it.sat}g)</div></div><button class="btn btn-accent btn-sm" onclick="importOFFItem(window._offTemp[0],${forMeal})">+ Ajouter</button></div></div>`; } catch(err){ out.innerHTML='<div class="muted">Erreur réseau.</div>'; }
+  try { const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`), j=await r.json(); if(j.status!==1||!j.product){out.innerHTML='<div class="muted">Introuvable.</div>';return;} window._offTemp=[mapOFFProduct(j.product)]; out.innerHTML = renderOFFResultCard(window._offTemp[0], 0, forMeal); } catch(err){ out.innerHTML='<div class="muted">Erreur réseau.</div>'; }
 }
 async function searchOpenFoodFacts(forMeal) {
   const q=document.getElementById('offQuery').value.trim(); if(!q)return; if(/^\d{8,14}$/.test(q))return fetchOFFByBarcode(q,forMeal);
   const out=document.getElementById('offResults'); out.innerHTML='<div class="muted">Recherche...</div>';
-  try { const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=6`), j=await r.json(), prods=(j.products||[]).filter(p=>p.product_name||p.product_name_fr); if(!prods.length){out.innerHTML='<div class="muted">Aucun résultat.</div>';return;} window._offTemp=prods.map(mapOFFProduct); out.innerHTML=window._offTemp.map((it,i)=>`<div class="card" style="padding:10px;margin-bottom:6px;"><div class="card-row"><div><strong>${esc(it.name)}</strong><div class="muted" style="font-size:0.72rem;">${it.kcal} kcal • P:${it.prot}g L:${it.fat}g (Sat:${it.sat}g)</div></div><button class="btn btn-accent btn-sm" onclick="importOFFItem(window._offTemp[${i}],${forMeal})">+ Ajouter</button></div></div>`).join(''); } catch(err){ out.innerHTML='<div class="muted">Erreur réseau.</div>'; }
+  try { const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=6`), j=await r.json(), prods=(j.products||[]).filter(p=>p.product_name||p.product_name_fr); if(!prods.length){out.innerHTML='<div class="muted">Aucun résultat.</div>';return;} window._offTemp=prods.map(mapOFFProduct); out.innerHTML=window._offTemp.map((it,i)=>renderOFFResultCard(it,i,forMeal)).join(''); } catch(err){ out.innerHTML='<div class="muted">Erreur réseau.</div>'; }
+}
+
+/* === 1.6 MOTEUR YUKA INTERNE, NOVA, ADDITIFS & DUEL COMPARATIF IA === */
+const ADDITIVES_RISK_DB = {
+  e102:{ name:'E102 Tartrazine', risk:'high', msg:'Colorant azoïque suspecté d\'hyperactivité' },
+  e104:{ name:'E104 Jaune de quinoléine', risk:'high', msg:'Colorant synthétique à éviter' },
+  e110:{ name:'E110 Jaune orangé S', risk:'high', msg:'Colorant azoïque allergène' },
+  e120:{ name:'E120 Cochenille', risk:'mod', msg:'Colorant naturel potentiellement allergisant' },
+  e124:{ name:'E124 Ponceau 4R', risk:'high', msg:'Colorant azoïque à éviter' },
+  e129:{ name:'E129 Rouge allura', risk:'high', msg:'Colorant synthétique controversé' },
+  e133:{ name:'E133 Bleu brillant', risk:'mod', msg:'Colorant synthétique à limiter' },
+  e150c:{ name:'E150c Caramel ammoniacal', risk:'high', msg:'Sous-produits controversés' },
+  e150d:{ name:'E150d Caramel sulfite', risk:'high', msg:'Soda/sauces · 4-MEI controversé' },
+  e171:{ name:'E171 Dioxyde de titane', risk:'high', msg:'Interdit UE (nanoparticules)' },
+  e211:{ name:'E211 Benzoate de sodium', risk:'high', msg:'Conservateur irritant / benzène potentiel' },
+  e220:{ name:'E220 Dioxyde de soufre', risk:'mod', msg:'Sulfites (intolérances fréquentes)' },
+  e249:{ name:'E249 Nitrite de potassium', risk:'high', msg:'Charcuterie · cancérigène probable' },
+  e250:{ name:'E250 Nitrite de sodium', risk:'high', msg:'Charcuterie · nitrosamines à éviter' },
+  e251:{ name:'E251 Nitrate de sodium', risk:'high', msg:'Se transforme en nitrites' },
+  e252:{ name:'E252 Nitrate de potassium', risk:'high', msg:'Salpêtre · nitrites à éviter' },
+  e300:{ name:'E300 Acide ascorbique', risk:'low', msg:'Vitamine C antioxydante sûre' },
+  e320:{ name:'E320 BHA', risk:'high', msg:'Perturbateur endocrinien suspecté' },
+  e321:{ name:'E321 BHT', risk:'high', msg:'Perturbateur endocrinien suspecté' },
+  e322:{ name:'E322 Lécithines', risk:'low', msg:'Émulsifiant courant toléré' },
+  e330:{ name:'E330 Acide citrique', risk:'low', msg:'Correcteur d\'acidité naturel' },
+  e407:{ name:'E407 Carraghénanes', risk:'mod', msg:'Épaississant · inflammation intestinale possible' },
+  e412:{ name:'E412 Gomme de guar', risk:'low', msg:'Fibre épaississante tolérée' },
+  e415:{ name:'E415 Gomme xanthane', risk:'low', msg:'Épaississant bien toléré' },
+  e450:{ name:'E450 Diphosphates', risk:'mod', msg:'Excès de phosphates nocif à long terme' },
+  e451:{ name:'E451 Triphosphates', risk:'mod', msg:'Rétention d\'eau / phosphates' },
+  e452:{ name:'E452 Polyphosphates', risk:'mod', msg:'Phosphates ajoutés (charcuterie/fromages fondus)' },
+  e471:{ name:'E471 Mono/diglycérides', risk:'mod', msg:'Marqueur d\'ultra-transformation (huile de palme possible)' },
+  e472e:{ name:'E472e Esters glycérol', risk:'mod', msg:'Émulsifiant industriel' },
+  e621:{ name:'E621 Glutamate monosodique', risk:'mod', msg:'Exhausteur de goût à modérer' },
+  e950:{ name:'E950 Acésulfame-K', risk:'mod', msg:'Édulcorant intense controversé' },
+  e951:{ name:'E951 Aspartame', risk:'high', msg:'Édulcorant classé 2B OMS · à éviter' },
+  e955:{ name:'E955 Sucralose', risk:'mod', msg:'Édulcorant affectant potentiellement le microbiote' }
+};
+const NOVA_LABELS = { 1:'Aliment brut / peu transformé', 2:'Ingrédient culinaire', 3:'Aliment transformé', 4:'Ultra-transformé' };
+
+function evaluateFoodYuka(it) {
+  const kcal = Number(it.kcal)||0, prot = Number(it.prot)||0, sugar = Number(it.sugar)||0, sat = Number(it.sat)||0, fiber = Number(it.fiber)||0, salt = Number(it.salt)||0;
+  const rawAdds = Array.isArray(it.additivesTags) ? it.additivesTags : [];
+  const adds = rawAdds.map(code => {
+    const k = String(code).toLowerCase().replace(/[^a-z0-9]/g,'');
+    const hit = ADDITIVES_RISK_DB[k];
+    return hit ? { code:k.toUpperCase(), ...hit } : { code:k.toUpperCase(), name:k.toUpperCase(), risk:'low', msg:'Additif standard' };
+  });
+  const highRiskCount = adds.filter(a=>a.risk==='high').length;
+  const modRiskCount = adds.filter(a=>a.risk==='mod').length;
+
+  let nova = Number(it.novaGroup);
+  if (!(nova >= 1 && nova <= 4)) {
+    const nm = normalizeStr(it.name||'');
+    if (highRiskCount > 0 || adds.length >= 2 || /whey|soda|biscuit|chip|nugget|cordon|saucisse|barre|mcd|kfc|burger|glace|bonbon/.test(nm)) nova = 4;
+    else if (/beurre|huile|miel|vinaigre/.test(nm)) nova = 2;
+    else if (/pain|emmental|fromage|moutarde|soja|sauce|recette|thon|yaourt/.test(nm)) nova = 3;
+    else nova = 1;
+  }
+
+  // Score nutritionnel (0 à 60 puis normalisé sur 100 avec additifs/NOVA)
+  let nutriPts = 65;
+  nutriPts += Math.min(20, prot * 1.1);
+  nutriPts += Math.min(12, fiber * 2.2);
+  nutriPts -= Math.min(28, sugar * 0.9);
+  nutriPts -= Math.min(24, sat * 1.9);
+  nutriPts -= Math.min(22, salt * 7.5);
+  if (kcal > 480) nutriPts -= Math.min(12, (kcal - 480) / 35);
+  const nutriScoreBase = Math.max(0, Math.min(100, nutriPts));
+
+  const addPenalty = Math.min(45, highRiskCount * 22 + modRiskCount * 8 + Math.max(0, adds.length - highRiskCount - modRiskCount) * 2);
+  const novaAdj = nova === 1 ? 8 : nova === 2 ? 2 : nova === 3 ? -3 : -12;
+  let score = Math.round(Math.max(0, Math.min(100, nutriScoreBase * 0.78 + (100 - addPenalty * 2) * 0.22 + novaAdj)));
+  if (highRiskCount > 0 && score > 49) score = 49; // Règle Yuka: un additif à risque plafondne sous 50
+
+  let nutri = it.nutriscore;
+  if (!nutri) {
+    nutri = score >= 82 ? 'A' : score >= 66 ? 'B' : score >= 50 ? 'C' : score >= 32 ? 'D' : 'E';
+  }
+  const gradeLabel = score >= 75 ? 'Excellent' : score >= 50 ? 'Bon' : score >= 25 ? 'Médiocre' : 'Mauvais';
+  const cls = score >= 75 ? 'yuka-ex' : score >= 50 ? 'yuka-good' : score >= 25 ? 'yuka-mid' : 'yuka-poor';
+  const positives = [], negatives = [];
+  if (prot >= 10) positives.push(`Riche en protéines (${prot.toFixed(1)}g/100g)`);
+  if (fiber >= 3) positives.push(`Bon apport en fibres (${fiber.toFixed(1)}g)`);
+  if (sugar <= 3 && kcal > 10) positives.push('Très peu sucré');
+  if (sat <= 1.5 && kcal > 10) positives.push('Pauvre en graisses saturées');
+  if (salt <= 0.3 && kcal > 10) positives.push('Faible teneur en sel');
+  if (sugar > 15) negatives.push(`Trop sucré (${sugar.toFixed(1)}g/100g)`);
+  if (sat > 5) negatives.push(`Trop de graisses saturées (${sat.toFixed(1)}g)`);
+  if (salt > 1.2) negatives.push(`Teneur élevée en sel (${salt.toFixed(2)}g)`);
+  if (highRiskCount) negatives.push(`${highRiskCount} additif(s) à éviter`);
+  if (nova === 4) negatives.push('Produit ultra-transformé (NOVA 4)');
+
+  return { score, gradeLabel, cls, nutri, nova, novaLabel: NOVA_LABELS[nova] || 'Inconnu', adds, highRiskCount, modRiskCount, positives, negatives };
+}
+
+function openYukaDetailModal(srcType, idOrIdx) {
+  let item = null, subtitle = 'Pour 100 g';
+  if (srcType === 'food') item = getFood(idOrIdx);
+  else if (srcType === 'recipe') {
+    const r = getRecipe(idOrIdx); if (!r) return;
+    const t = calcRecipeTotals(r), k100 = t.grams > 0 ? 100/t.grams : 1;
+    item = { name:r.name, kcal:Math.round(t.kcal*k100), prot:+(t.prot*k100).toFixed(1), carb:+(t.carb*k100).toFixed(1), sugar:+(t.sugar*k100).toFixed(1), fat:+(t.fat*k100).toFixed(1), sat:+(t.sat*k100).toFixed(1), fiber:+(t.fiber*k100).toFixed(1), salt:+(t.salt*k100).toFixed(2) };
+    subtitle = `Recette ramenée à 100g (total ${Math.round(t.grams)}g)`;
+  } else if (srcType === 'off') {
+    item = (window._offTemp || [])[Number(idOrIdx)];
+  }
+  if (!item) return;
+  const yk = evaluateFoodYuka(item);
+  const nutriColors = { A:'#038141', B:'#85bb2f', C:'#fecb02', D:'#ee8100', E:'#e63e11' };
+  const alts = state.meals.foods
+    .filter(f => normalizeStr(f.name) !== normalizeStr(item.name))
+    .map(f => ({ f, yk: evaluateFoodYuka(f) }))
+    .filter(x => x.yk.score > yk.score + 8 && x.yk.score >= 65)
+    .sort((a,b) => b.yk.score - a.yk.score)
+    .slice(0, 3);
+
+  openModal('Analyse Yuka · ' + item.name, `
+    <div class="card" style="background:var(--bg);margin-bottom:10px;">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div>
+          <span class="yuka-badge ${yk.cls}" style="font-size:0.95rem;padding:4px 10px;">${yk.score}/100 · ${yk.gradeLabel}</span>
+          <div class="muted" style="font-size:0.71rem;margin-top:4px;">${esc(subtitle)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="nutri-strip">${['A','B','C','D','E'].map(l=>`<span class="${yk.nutri===l?'on':''}" style="background:${nutriColors[l]};">${l}</span>`).join('')}</div>
+          <span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova} · ${esc(yk.novaLabel)}</span>
+        </div>
+      </div>
+      <div class="muted tnum" style="font-size:0.74rem;border-top:1px solid var(--border);padding-top:7px;">
+        ${Math.round(item.kcal)} kcal · Prot ${item.prot}g · Gluc ${item.carb}g (Sucres ${item.sugar||0}g) · Lip ${item.fat}g (Sat ${item.sat||0}g) · Fib ${item.fiber||0}g · Sel ${item.salt||0}g
+      </div>
+    </div>
+    ${(yk.positives.length || yk.negatives.length) ? `<div class="grid-2" style="margin-bottom:10px;">
+      <div class="card" style="background:var(--bg);padding:9px;margin:0;">
+        <strong style="font-size:0.76rem;color:#4ade80;">Points forts</strong>
+        ${yk.positives.length ? yk.positives.map(p=>`<div style="font-size:0.72rem;margin-top:4px;">✓ ${esc(p)}</div>`).join('') : '<div class="muted" style="font-size:0.71rem;margin-top:4px;">Aucun atout majeur</div>'}
+      </div>
+      <div class="card" style="background:var(--bg);padding:9px;margin:0;">
+        <strong style="font-size:0.76rem;color:#f87171;">Vigilance</strong>
+        ${yk.negatives.length ? yk.negatives.map(n=>`<div style="font-size:0.72rem;margin-top:4px;">! ${esc(n)}</div>`).join('') : '<div class="muted" style="font-size:0.71rem;margin-top:4px;">Rien à signaler</div>'}
+      </div>
+    </div>` : ''}
+    <div class="card" style="background:var(--bg);margin-bottom:10px;">
+      <div class="section-lbl" style="margin-top:0;">${e('shield',13)}Additifs détectés (${yk.adds.length})</div>
+      ${yk.adds.length ? yk.adds.map(a=>`<div class="add-tag add-${a.risk}" title="${esc(a.msg)}"><strong>${esc(a.name)}</strong> · ${esc(a.msg)}</div>`).join('') : '<div class="muted" style="font-size:0.74rem;">Aucun additif renseigné (OpenFoodFacts / aliment simple).</div>'}
+    </div>
+    ${alts.length ? `<div class="card" style="background:var(--bg);">
+      <div class="section-lbl" style="margin-top:0;">Alternatives mieux notées dans ta banque</div>
+      ${alts.map(al=>`<div class="card-row" style="padding:6px 0;border-top:1px solid var(--border);font-size:0.78rem;">
+        <div><strong>${esc(al.f.name)}</strong> <span class="muted tnum">(${Math.round(al.f.kcal)} kcal · P:${al.f.prot}g)</span></div>
+        <span class="yuka-badge ${al.yk.cls}">${al.yk.score}/100</span>
+      </div>`).join('')}
+    </div>` : ''}
+  `, 'shield');
+}
+
+function openMealDuelModal(dayIdx) {
+  window._duelState = {
+    dayIdx,
+    A: { name:'', grams:250, macros:null, photoB64:null, yk:null },
+    B: { name:'', grams:250, macros:null, photoB64:null, yk:null },
+    winner: null
+  };
+  const m = calcDayMacros(dayIdx), g = state.meals.goals;
+  const rem = {
+    kcal: Math.round((g.kcal||2400) - m.kcal),
+    prot: +(g.prot - m.prot).toFixed(1),
+    fat: +(g.fat - m.fat).toFixed(1),
+    sat: +((g.sat||25) - m.sat).toFixed(1),
+    sugar: +(g.sugar - m.sugar).toFixed(1),
+    salt: +(g.salt - m.salt).toFixed(2)
+  };
+  const bankOpts = [
+    `<option value="">— Choisir depuis ta banque —</option>`,
+    ...state.meals.recipes.map(r => `<option value="rec_${r.id}">[Recette] ${esc(r.name)}</option>`),
+    ...state.meals.foods.map(f => `<option value="food_${f.id}">${esc(f.name)} (100g)</option>`)
+  ].join('');
+  const sideCard = (side) => `
+    <div class="card" style="background:var(--bg);padding:10px;margin:0;">
+      <strong style="color:var(--accent);font-size:0.84rem;">Plat ${side}</strong>
+      <div class="fg" style="margin-top:6px;">
+        <select onchange="pickDuelBank('${side}',this.value)">${bankOpts}</select>
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:6px;">
+        <input id="duel_${side}_name" placeholder="Ex: Big Mac / Bowl riz poulet..." oninput="window._duelState['${side}'].name=this.value">
+        <input id="duel_${side}_g" type="number" value="250" title="Grammes" style="max-width:72px;text-align:center;" oninput="updateDuelSideGrams('${side}',this.value)">
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:6px;">
+        <input type="file" id="duel_${side}_file" accept="image/*" style="display:none;" onchange="handleDuelPhoto('${side}',this)">
+        <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="document.getElementById('duel_${side}_file').click()">${e('camera',12)}Photo ${side}</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="searchDuelOFF('${side}')">Chercher OFF</button>
+      </div>
+      <img id="duel_${side}_img" style="display:none;width:100%;max-height:92px;object-fit:cover;border-radius:6px;margin-bottom:6px;">
+      <div id="duel_${side}_info" class="muted tnum" style="font-size:0.71rem;">Saisis un nom, choisis un aliment ou ajoute une photo.</div>
+    </div>`;
+  openModal(`Duel Comparatif IA (${DAYS[dayIdx]})`, `
+    <div class="card" style="background:var(--surface-2);padding:8px 11px;margin-bottom:10px;font-size:0.74rem;">
+      <strong>Reste pour ta journée (${DAYS[dayIdx]}) :</strong>
+      <div class="tnum" style="margin-top:3px;color:var(--accent);font-weight:800;">${rem.kcal} kcal · Prot ${rem.prot}g · Lip ${rem.fat}g (Sat ${rem.sat}g) · Sucre ${rem.sugar}g · Sel ${rem.salt}g</div>
+    </div>
+    <div class="duel-grid" style="margin-bottom:10px;">
+      ${sideCard('A')}
+      ${sideCard('B')}
+    </div>
+    <div id="duelQuickDiff" style="margin-bottom:8px;"></div>
+    <button class="btn btn-accent" id="duelRunBtn" style="width:100%;min-height:44px;margin-bottom:10px;" onclick="runMealDuelAI()">${e('sparkle',14)}Comparer avec l'IA (selon mes macros)</button>
+    <div id="duelOut"></div>
+  `, 'scale');
+}
+
+function pickDuelBank(side, val) {
+  const s = window._duelState?.[side]; if (!s || !val) return;
+  if (val.startsWith('food_')) {
+    const f = getFood(val.slice(5)); if (!f) return;
+    s.name = f.name; s.grams = 150; s.basePer100 = f;
+  } else if (val.startsWith('rec_')) {
+    const r = getRecipe(val.slice(4)); if (!r) return;
+    const t = calcRecipeTotals(r), k100 = t.grams > 0 ? 100/t.grams : 1;
+    s.name = r.name; s.grams = Math.round(t.grams || 250);
+    s.basePer100 = { name:r.name, kcal:t.kcal*k100, prot:t.prot*k100, carb:t.carb*k100, sugar:t.sugar*k100, fat:t.fat*k100, sat:t.sat*k100, fiber:t.fiber*k100, salt:t.salt*k100 };
+  }
+  const ni = document.getElementById(`duel_${side}_name`), gi = document.getElementById(`duel_${side}_g`);
+  if (ni) ni.value = s.name;
+  if (gi) gi.value = s.grams;
+  recalcDuelSide(side);
+}
+function updateDuelSideGrams(side, val) {
+  const s = window._duelState?.[side]; if (!s) return;
+  s.grams = Math.max(1, parseFloat(val) || 100);
+  recalcDuelSide(side);
+}
+function recalcDuelSide(side) {
+  const s = window._duelState?.[side]; if (!s || !s.basePer100) return;
+  const k = (s.grams || 100) / 100, b = s.basePer100;
+  s.macros = {
+    kcal: Math.round((b.kcal||0)*k),
+    prot: +((b.prot||0)*k).toFixed(1),
+    carb: +((b.carb||0)*k).toFixed(1),
+    sugar: +((b.sugar||0)*k).toFixed(1),
+    fat: +((b.fat||0)*k).toFixed(1),
+    sat: +((b.sat||0)*k).toFixed(1),
+    fiber: +((b.fiber||0)*k).toFixed(1),
+    salt: +((b.salt||0)*k).toFixed(2)
+  };
+  s.yk = hasFeat('mealYuka') ? evaluateFoodYuka(b) : null;
+  const info = document.getElementById(`duel_${side}_info`);
+  if (info) {
+    info.innerHTML = `${s.macros.kcal} kcal · P:${s.macros.prot}g G:${s.macros.carb}g L:${s.macros.fat}g (Sat:${s.macros.sat}g) · Sel:${s.macros.salt}g ${s.yk?`· <span class="yuka-badge ${s.yk.cls}">Yuka ${s.yk.score}/100</span>`:''}`;
+  }
+  const A = window._duelState.A, B = window._duelState.B, qd = document.getElementById('duelQuickDiff');
+  if (qd && A.macros && B.macros) {
+    const pick = (a, b, lowBetter = true) => a === b ? 'Égalité' : (lowBetter ? (a < b ? 'A meilleur' : 'B meilleur') : (a > b ? 'A meilleur' : 'B meilleur'));
+    qd.innerHTML = `<div class="card" style="background:var(--surface-2);padding:8px 10px;font-size:0.72rem;">
+      <strong>Comparatif instantané (${Math.round(A.grams)}g vs ${Math.round(B.grams)}g) :</strong>
+      <div class="tnum" style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;">
+        <span>Calories : <strong>${pick(A.macros.kcal,B.macros.kcal)}</strong> (${A.macros.kcal} vs ${B.macros.kcal})</span>
+        <span>Protéines : <strong>${pick(A.macros.prot,B.macros.prot,false)}</strong> (${A.macros.prot}g vs ${B.macros.prot}g)</span>
+        <span>Saturés : <strong>${pick(A.macros.sat,B.macros.sat)}</strong> (${A.macros.sat}g vs ${B.macros.sat}g)</span>
+        <span>Sel : <strong>${pick(A.macros.salt,B.macros.salt)}</strong> (${A.macros.salt}g vs ${B.macros.salt}g)</span>
+      </div>
+    </div>`;
+  }
+}
+function handleDuelPhoto(side, inp) {
+  const file = inp.files?.[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 800, ratio = Math.min(1, max/Math.max(img.width,img.height)), cv = document.createElement('canvas');
+      cv.width = img.width*ratio; cv.height = img.height*ratio; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      const dUrl = cv.toDataURL('image/jpeg', 0.75);
+      window._duelState[side].photoB64 = dUrl.split(',')[1];
+      const prev = document.getElementById(`duel_${side}_img`);
+      if (prev) { prev.src = dUrl; prev.style.display = 'block'; }
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+async function searchDuelOFF(side) {
+  const q = document.getElementById(`duel_${side}_name`)?.value.trim();
+  if (!q) return toast('Écris un nom de produit dans Plat ' + side);
+  const info = document.getElementById(`duel_${side}_info`);
+  if (info) info.textContent = 'Recherche OpenFoodFacts...';
+  try {
+    const url = /^\d{8,14}$/.test(q)
+      ? `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(q)}.json`
+      : `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=1`;
+    const r = await fetch(url), j = await r.json();
+    const p = j.product || (j.products && j.products[0]);
+    if (!p) { if (info) info.textContent = 'Produit introuvable sur OpenFoodFacts.'; return; }
+    const mapped = mapOFFProduct(p);
+    window._duelState[side].name = mapped.name;
+    window._duelState[side].basePer100 = mapped;
+    const ni = document.getElementById(`duel_${side}_name`);
+    if (ni) ni.value = mapped.name;
+    recalcDuelSide(side);
+  } catch {
+    if (info) info.textContent = 'Erreur réseau OpenFoodFacts.';
+  }
+}
+async function runMealDuelAI() {
+  const ds = window._duelState; if (!ds) return;
+  ds.A.name = document.getElementById('duel_A_name')?.value.trim() || ds.A.name;
+  ds.B.name = document.getElementById('duel_B_name')?.value.trim() || ds.B.name;
+  if ((!ds.A.name && !ds.A.photoB64) || (!ds.B.name && !ds.B.photoB64)) return toast('Renseigne le Plat A et le Plat B.');
+  const dayM = calcDayMacros(ds.dayIdx), g = state.meals.goals;
+  const rem = {
+    kcal: Math.round((g.kcal||2400) - dayM.kcal),
+    prot: +(g.prot - dayM.prot).toFixed(1),
+    carb: +(g.carb - dayM.carb).toFixed(1),
+    fat: +(g.fat - dayM.fat).toFixed(1),
+    sat: +((g.sat||25) - dayM.sat).toFixed(1),
+    sugar: +(g.sugar - dayM.sugar).toFixed(1),
+    salt: +(g.salt - dayM.salt).toFixed(2)
+  };
+  const btn = document.getElementById('duelRunBtn'), out = document.getElementById('duelOut');
+  if (btn) { btn.disabled = true; btn.textContent = 'Arbitrage IA...'; }
+  if (out) out.innerHTML = '<div class="muted">Comparaison nutritionnelle, additifs, sel/saturés et adéquation à tes macros...</div>';
+  const prompt = `Compare PLAT A et PLAT B pour aider l'utilisateur à choisir LE MEILLEUR selon :
+1) Ce qu'il lui reste à manger AUJOURD'HUI : reste ${rem.kcal} kcal, ${rem.prot}g protéines, ${rem.carb}g glucides, ${rem.fat}g lipides (max saturés restant ${rem.sat}g), max sucres restant ${rem.sugar}g, max sel restant ${rem.salt}g.
+2) Qualité santé (moins gras saturés, moins salé, moins sucré, plus protéiné/rassasiant, moins ultra-transformé).
+PLAT A (${ds.A.grams}g): "${ds.A.name || 'voir photo A'}" ${ds.A.macros ? '| Macros exactes portion: '+JSON.stringify(ds.A.macros) : ''} ${ds.A.yk ? '| Score Yuka '+ds.A.yk.score+'/100 NOVA '+ds.A.yk.nova : ''}.
+PLAT B (${ds.B.grams}g): "${ds.B.name || 'voir photo B'}" ${ds.B.macros ? '| Macros exactes portion: '+JSON.stringify(ds.B.macros) : ''} ${ds.B.yk ? '| Score Yuka '+ds.B.yk.score+'/100 NOVA '+ds.B.yk.nova : ''}.
+Réponds UNIQUEMENT en JSON strict (sans markdown):
+{"winner":"A ou B","winnerName":"Nom clair du gagnant","headline":"Verdict choc en 1 phrase","fitScoreA":82,"fitScoreB":64,"bullets":["Point gras/sel/sucre","Point protéines/macros restantes","Conseil portion ou accompagnement"],"winnerMacros":{"grams":250,"kcal":450,"prot":35,"carb":40,"sugar":4,"fat":12,"sat":3,"fiber":5,"salt":1.1}}`;
+
+  try {
+    const res = await fetch('/api/meals/duel', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ prompt, systemInstruction:NUTRITION_SYS, photoA:ds.A.photoB64, photoB:ds.B.photoB64, customApiKey:state.settings.aiKey||'' })
+    });
+    const payload = await res.json();
+    if (!res.ok) throw new Error(payload.error || 'Erreur comparateur IA');
+    const m = (payload.text || '').match(/\{[\s\S]*\}/);
+    const d = JSON.parse(m ? m[0] : payload.text);
+    const winSide = d.winner === 'B' ? 'B' : 'A';
+    const winObj = ds[winSide];
+    const finalMacros = winObj.macros || d.winnerMacros || { grams:winObj.grams||250, kcal:400, prot:25, carb:40, sugar:4, fat:12, sat:3, fiber:4, salt:1 };
+    window._duelWinnerEntry = { name: d.winnerName || winObj.name || `Plat ${winSide}`, grams: Math.round(winObj.grams || d.winnerMacros?.grams || 250), macros: finalMacros };
+    if (out) {
+      out.innerHTML = `<div class="card" style="border-color:var(--accent);background:var(--surface-2);">
+        <div class="card-row" style="margin-bottom:6px;">
+          <strong style="color:var(--accent);font-size:0.95rem;">Vainqueur : Plat ${winSide} · ${esc(window._duelWinnerEntry.name)}</strong>
+          <span class="pill tnum">A: ${d.fitScoreA||'—'}/100 · B: ${d.fitScoreB||'—'}/100</span>
+        </div>
+        <div style="font-weight:700;font-size:0.82rem;margin-bottom:6px;">${esc(d.headline || '')}</div>
+        ${(d.bullets||[]).map(b=>`<div style="font-size:0.76rem;margin-bottom:4px;">• ${esc(b)}</div>`).join('')}
+        <div class="card-row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);gap:6px;">
+          <select id="duelSlotPick" style="max-width:130px;">${state.meals.activeSlots.map(sId=>`<option value="${sId}">${esc(ALL_SLOTS.find(x=>x.id===sId)?.label||sId)}</option>`).join('')}</select>
+          <button class="btn btn-accent btn-sm" style="flex:1;" onclick="pushMealEntry(${ds.dayIdx},document.getElementById('duelSlotPick').value,{type:'custom',...window._duelWinnerEntry})">+ Ajouter le gagnant</button>
+        </div>
+      </div>`;
+    }
+  } catch (err) {
+    if (out) out.innerHTML = `<div style="color:var(--danger);font-size:0.78rem;">${esc(err.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = `${e('sparkle',14)}Relancer le Duel IA`; }
+  }
 }
 let tempRecipeItems = [];
 function openRecipeModal(editId=null) {
@@ -2310,34 +2853,281 @@ function getProgressionAdvice(ex) {
   else if (pct >= lo) rule = '4×12-13 reps propres (2 séances)';
   return { pctLabel:`+${pct.toFixed(1)}%`, rule };
 }
+window._restTimer = { endAt: 0, totalSec: 90, label: '', iv: null };
+function playRestChime() {
+  try { navigator.vibrate?.([180, 90, 180]); } catch {}
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx(), now = ctx.currentTime;
+    [660, 880].forEach((freq, idx) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.16 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.24);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.26);
+    });
+  } catch {}
+}
+function fmtTimerClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function renderRestDock() {
+  const dock = document.getElementById('restDock');
+  if (!dock) return;
+  const rt = window._restTimer;
+  if (!hasFeat('muscuTimer') || !rt.endAt) { dock.classList.remove('show'); dock.innerHTML = ''; return; }
+  const rem = Math.max(0, Math.ceil((rt.endAt - Date.now()) / 1000));
+  const pct = rt.totalSec ? Math.max(0, Math.min(100, (rem / rt.totalSec) * 100)) : 0;
+  dock.classList.add('show');
+  dock.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+      <span style="color:var(--accent);display:flex;">${e('timer', 16)}</span>
+      <div style="min-width:0;">
+        <div class="tnum" style="font-weight:900;font-size:1.05rem;line-height:1.1;">${fmtTimerClock(rem)}</div>
+        <div class="muted" style="font-size:0.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;">${esc(rt.label || 'Repos')}</div>
+      </div>
+    </div>
+    <div style="flex:1;max-width:110px;height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden;">
+      <div style="height:100%;width:${pct.toFixed(1)}%;background:var(--accent);transition:width 0.25s linear;"></div>
+    </div>
+    <div style="display:flex;gap:4px;align-items:center;">
+      <button class="btn btn-ghost btn-sm" onclick="adjustRestTimer(-15)">-15s</button>
+      <button class="btn btn-ghost btn-sm" onclick="adjustRestTimer(15)">+15s</button>
+      <button class="btn btn-danger btn-sm" onclick="stopRestTimer()">✕</button>
+    </div>`;
+}
+function startRestTimer(sec = 90, label = 'Repos') {
+  if (!hasFeat('muscuTimer')) return;
+  const rt = window._restTimer;
+  if (rt.iv) clearInterval(rt.iv);
+  const s = Math.max(5, Math.round(Number(sec) || 90));
+  rt.totalSec = s;
+  rt.label = label || 'Repos';
+  rt.endAt = Date.now() + s * 1000;
+  rt.iv = setInterval(() => {
+    const rem = Math.ceil((rt.endAt - Date.now()) / 1000);
+    if (rem <= 0) {
+      stopRestTimer(false);
+      playRestChime();
+      toast(`Repos terminé (${label || 'Série prête'}) !`);
+      return;
+    }
+    renderRestDock();
+  }, 250);
+  renderRestDock();
+}
+function adjustRestTimer(delta) {
+  const rt = window._restTimer;
+  if (!rt.endAt) return;
+  const rem = Math.max(5, Math.ceil((rt.endAt - Date.now()) / 1000) + delta);
+  rt.endAt = Date.now() + rem * 1000;
+  if (rem > rt.totalSec) rt.totalSec = rem;
+  renderRestDock();
+}
+function stopRestTimer() {
+  const rt = window._restTimer;
+  if (rt.iv) { clearInterval(rt.iv); rt.iv = null; }
+  rt.endAt = 0;
+  renderRestDock();
+}
+function calc1RM(weight, reps, assisted = false) {
+  const w = Number(weight), r = Number(reps) || 10;
+  if (assisted || isNaN(w) || w <= 0) return null;
+  if (r <= 1) return +w.toFixed(1);
+  return +(w * (1 + r / 30)).toFixed(1);
+}
+function trackMuscuWorkoutToday() {
+  state.muscu.lastWorkoutDate = new Date().toISOString().slice(0, 10);
+}
+function switchMuscuSub(sub) {
+  subTabs.muscu = sub;
+  document.querySelectorAll('#muscuSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  renderMuscu();
+}
+function syncMuscuPlanToPlanning(showToast = true) {
+  if (!Array.isArray(state.planning.items)) state.planning.items = [];
+  state.planning.items = state.planning.items.filter(p => !p.fromMuscu);
+  const wp = state.muscu.weeklyPlan || {};
+  let added = 0;
+  for (let di = 0; di < 7; di++) {
+    const slot = wp[String(di)];
+    if (slot && slot.session && slot.session !== 'REPOS') {
+      state.planning.items.push({
+        id: 'pl_muscu_' + di,
+        day: di,
+        time: slot.time || '18:00',
+        title: 'Salle · ' + slot.session,
+        cat: 'Sport',
+        fromMuscu: true,
+        muscuSession: slot.session
+      });
+      added++;
+    }
+  }
+  saveState();
+  if (showToast) toast(`${added} séance(s) synchronisée(s) vers Planning !`);
+}
+function setMuscuWeekDay(di, session, time) {
+  if (!state.muscu.weeklyPlan) state.muscu.weeklyPlan = {};
+  const prev = state.muscu.weeklyPlan[String(di)] || { session:'REPOS', time:'18:00' };
+  state.muscu.weeklyPlan[String(di)] = {
+    session: session !== undefined ? session : prev.session,
+    time: time !== undefined ? time : (prev.time || '18:00')
+  };
+  syncMuscuPlanToPlanning(false);
+  renderMuscu();
+}
+function startLiveWorkout(sessionName) {
+  if (!sessionName || sessionName === 'REPOS') return toast('Choisis une séance active (PEC, DB, JAMBES...)');
+  state.muscu.live = { session: sessionName, startedAt: Date.now(), setsDone: {} };
+  saveState();
+  switchMuscuSub('week');
+  toast(`Séance Live ${sessionName} démarrée !`);
+}
+function toggleLiveSet(exId, setIdx) {
+  if (!state.muscu.live) state.muscu.live = { session:'', setsDone:{} };
+  if (!state.muscu.live.setsDone) state.muscu.live.setsDone = {};
+  const key = `${exId}_${setIdx}`;
+  const next = !state.muscu.live.setsDone[key];
+  state.muscu.live.setsDone[key] = next;
+  if (next) {
+    trackMuscuWorkoutToday();
+    const ex = state.muscu.exercises.find(x => x.id === exId);
+    if (hasFeat('muscuTimer')) startRestTimer(state.muscu.restDefaultSec || 90, ex?.name || 'Repos');
+  }
+  saveState();
+  renderMuscu();
+}
+function finishLiveWorkout() {
+  const sess = state.muscu.live?.session || '';
+  const doneCount = Object.values(state.muscu.live?.setsDone || {}).filter(Boolean).length;
+  trackMuscuWorkoutToday();
+  state.muscu.live = { session: '', setsDone: {} };
+  stopRestTimer();
+  saveState();
+  renderMuscu();
+  toast(sess ? `Séance ${sess} terminée (${doneCount} séries validées) !` : 'Séance terminée !');
+}
+
 function renderMuscu() {
   syncChrome();
-  const sub = subTabs.muscu, el = document.getElementById('muscu-body');
+  const sub = subTabs.muscu || 'workouts', el = document.getElementById('muscu-body');
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  const wp = state.muscu.weeklyPlan || {};
+  const todaySlot = wp[String(todayIdx)] || { session:'REPOS', time:'18:00' };
+
   if (sub === 'workouts') {
     const f = state.muscu.filter, list = f==='ALL'?state.muscu.exercises:state.muscu.exercises.filter(x=>x.session===f), std = list.filter(x=>!x.assisted);
-    el.innerHTML = `<div class="kpi-3"><div class="kpi"><div class="lbl">Exos</div><div class="val">${list.length}</div></div><div class="kpi"><div class="lbl">Prêts +kg</div><div class="val" style="color:var(--pastel-amber);">${list.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length}</div></div><div class="kpi"><div class="lbl">Paliers</div><div class="val" style="color:var(--pastel-mint);">${state.muscu.history.length}</div></div></div>
+    const timerBar = hasFeat('muscuTimer') ? `<div class="card" style="padding:10px 12px;">
+      <div class="card-row" style="flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:6px;">${e('timer', 15)}<strong style="font-size:0.84rem;">Chrono repos rapide</strong></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${[60, 90, 120, 180].map(sec => `<button class="btn ${sec===(state.muscu.restDefaultSec||90)?'btn-accent':'btn-ghost'} btn-sm tnum" onclick="startRestTimer(${sec},'Repos ${sec>=120?(sec/60)+'m':sec+'s'}')">${sec>=120?(sec/60)+' min':sec+'s'}</button>`).join('')}
+        </div>
+      </div>
+    </div>` : '';
+
+    const liveStrip = (state.muscu.live?.session) ? `<div class="card" style="border-color:var(--accent);padding:10px 12px;">
+      <div class="card-row">
+        <div><strong>Séance Live en cours : ${esc(state.muscu.live.session)}</strong><div class="muted tnum" style="font-size:0.72rem;">${Object.values(state.muscu.live.setsDone||{}).filter(Boolean).length} série(s) cochée(s)</div></div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-accent btn-sm" onclick="switchMuscuSub('week')">Ouvrir Live</button>
+          <button class="btn btn-ghost btn-sm" onclick="finishLiveWorkout()">Terminer</button>
+        </div>
+      </div>
+    </div>` : '';
+
+    el.innerHTML = `<div class="kpi-3"><div class="kpi"><div class="lbl">Exos</div><div class="val tnum">${list.length}</div></div><div class="kpi"><div class="lbl">Prêts +kg</div><div class="val tnum" style="color:var(--pastel-amber);">${list.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length}</div></div><div class="kpi"><div class="lbl">Paliers</div><div class="val tnum" style="color:var(--pastel-mint);">${state.muscu.history.length}</div></div></div>
+      ${timerBar}${liveStrip}
       <div class="subtabs">${['ALL',...state.muscu.sessions].map(k=>`<button class="subtab ${f===k?'active':''}" onclick="state.muscu.filter='${k}';saveState();renderMuscu()">${k==='ALL'?'Tout':esc(k)}</button>`).join('')}</div>
       <div class="card"><div class="card-row" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Charges vs Cible (kg)</strong><button class="btn btn-accent btn-sm" onclick="openAddExModal()">+ Exo</button></div>${svgBarChart(std.map(x=>x.name.split('(')[0].trim()),std.map(x=>x.weight),std.map(x=>x.nextWeight),'var(--pastel-sky)','color-mix(in srgb,var(--accent) 45%,var(--surface-2))','kg')}</div>` +
       list.map(ex => {
         const adv = getProgressionAdvice(ex), ready = ex.sessionsDone[0]&&ex.sessionsDone[1], u = ex.unitSuffix||'kg';
-        return `<div class="card" style="border-color:${ready?'var(--pastel-amber)':'var(--border)'};"><div class="card-row"><div><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.72rem;">${esc(ex.muscle)} • <span style="color:var(--pastel-lav);">${esc(ex.session)}</span></div></div><div style="display:flex;align-items:center;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',-${ex.step||state.muscu.defaultStep||2.5})">-</button><button class="btn btn-ghost btn-sm" style="min-width:64px;font-weight:900;" onclick="openEditExModal('${ex.id}')">${ex.weight} ${u}</button><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',${ex.step||state.muscu.defaultStep||2.5})">+</button></div></div>
-          <div style="margin-top:10px;padding:9px 11px;border-radius:var(--radius);background:var(--surface-2);font-size:0.78rem;"><div>${e('target')}Saut <strong>${ex.nextWeight} ${u}</strong> (<span style="color:var(--pastel-mint);font-weight:800;">${adv.pctLabel}</span>)</div><div style="color:var(--pastel-amber);font-weight:700;margin-top:2px;">➔ ${adv.rule}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;"><div style="display:flex;gap:6px;"><div class="check-pill ${ex.sessionsDone[0]?'done':''}" onclick="toggleExSession('${ex.id}',0)">${ex.sessionsDone[0]?'✓':'○'} S1</div><div class="check-pill ${ex.sessionsDone[1]?'done':''}" onclick="toggleExSession('${ex.id}',1)">${ex.sessionsDone[1]?'✓':'○'} S2</div></div>${ready?`<button class="btn btn-accent btn-sm" onclick="levelUpEx('${ex.id}')">${e('arrowUp')}Passer à ${ex.nextWeight} ${u}</button>`:''}</div></div>${ex.note?`<div class="muted" style="font-size:0.73rem;margin-top:7px;">${e('info')}${esc(ex.note)}</div>`:''}</div>`;
+        const repsT = ex.repsTarget || 10;
+        const est1rm = hasFeat('muscu1RM') ? calc1RM(ex.weight, repsT, !!ex.assisted) : null;
+        return `<div class="card" style="border-color:${ready?'var(--pastel-amber)':'var(--border)'};"><div class="card-row"><div><strong>${esc(ex.name)}</strong><div class="muted" style="font-size:0.72rem;">${esc(ex.muscle)} • <span style="color:var(--pastel-lav);">${esc(ex.session)}</span></div></div><div style="display:flex;align-items:center;gap:5px;"><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',-${ex.step||state.muscu.defaultStep||2.5})">-</button><button class="btn btn-ghost btn-sm tnum" style="min-width:64px;font-weight:900;" onclick="openEditExModal('${ex.id}')">${ex.weight} ${u}</button><button class="btn btn-ghost btn-sm" onclick="adjustExWeight('${ex.id}',${ex.step||state.muscu.defaultStep||2.5})">+</button></div></div>
+          ${est1rm ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:0.73rem;">
+            <span class="tnum" style="font-weight:800;color:var(--pastel-sky);">1RM ~ ${est1rm} ${u} <span class="muted">(${repsT} reps)</span></span>
+            <span class="muted tnum">85%: ${(est1rm*0.85).toFixed(1)} · 75%: ${(est1rm*0.75).toFixed(1)} ${u}</span>
+          </div>` : ''}
+          <div style="margin-top:8px;padding:9px 11px;border-radius:var(--radius);background:var(--surface-2);font-size:0.78rem;"><div>${e('target')}Saut <strong>${ex.nextWeight} ${u}</strong> (<span style="color:var(--pastel-mint);font-weight:800;">${adv.pctLabel}</span>)</div><div style="color:var(--pastel-amber);font-weight:700;margin-top:2px;">➔ ${adv.rule}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;"><div style="display:flex;gap:6px;"><div class="check-pill ${ex.sessionsDone[0]?'done':''}" onclick="toggleExSession('${ex.id}',0)">${ex.sessionsDone[0]?'✓':'○'} S1</div><div class="check-pill ${ex.sessionsDone[1]?'done':''}" onclick="toggleExSession('${ex.id}',1)">${ex.sessionsDone[1]?'✓':'○'} S2</div></div><div style="display:flex;gap:5px;align-items:center;">${hasFeat('muscuTimer')?`<button class="btn btn-ghost btn-sm" title="Lancer chrono repos" onclick="startRestTimer(${state.muscu.restDefaultSec||90},'${esc(ex.name)}')">${e('timer',12)}Repos</button>`:''}${ready?`<button class="btn btn-accent btn-sm" onclick="levelUpEx('${ex.id}')">${e('arrowUp')}Passer à ${ex.nextWeight} ${u}</button>`:''}</div></div></div>${ex.note?`<div class="muted" style="font-size:0.73rem;margin-top:7px;">${e('info')}${esc(ex.note)}</div>`:''}</div>`;
       }).join('') +
       `<div class="card"><div class="section-lbl" style="margin-top:0;">${e('trophy')}Historique des paliers validés</div>${state.muscu.history.length?[...state.muscu.history].reverse().slice(0,12).map(h=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;"><span><strong>${esc(h.name)}</strong> (${h.from} ➔ <strong style="color:var(--pastel-mint);">${h.to} ${esc(h.unit)}</strong>)</span><span class="muted">${h.date}</span></div>`).join(''):'<div class="muted">Valide S1 + S2 puis clique sur Passer pour enregistrer ton premier palier !</div>'}</div>`;
+  }
+  else if (sub === 'week') {
+    const liveSess = state.muscu.live?.session || '';
+    const liveExos = liveSess ? state.muscu.exercises.filter(x => x.session === liveSess) : [];
+    const liveDone = state.muscu.live?.setsDone || {};
+
+    const liveCard = `<div class="card" style="${liveSess?'border-color:var(--accent);':''}">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div>
+          <strong style="font-size:0.95rem;">${liveSess ? `Séance Live · ${esc(liveSess)}` : `Aujourd'hui (${DAYS[todayIdx]}) : ${esc(todaySlot.session)}`}</strong>
+          <div class="muted" style="font-size:0.72rem;">${liveSess ? 'Coche tes séries S1–S4 : le chrono repos démarre automatiquement.' : (todaySlot.session==='REPOS' ? 'Jour de repos planifié (tu peux quand même lancer une séance).' : `Créneau prévu à ${todaySlot.time||'18:00'}`)}</div>
+        </div>
+        ${liveSess ? `<button class="btn btn-accent btn-sm" onclick="finishLiveWorkout()">Terminer séance</button>` : (todaySlot.session!=='REPOS' ? `<button class="btn btn-accent btn-sm" onclick="startLiveWorkout('${esc(todaySlot.session)}')">Démarrer ${esc(todaySlot.session)}</button>` : '')}
+      </div>
+      ${!liveSess ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${state.muscu.sessions.map(s => `<button class="btn btn-ghost btn-sm" onclick="startLiveWorkout('${esc(s)}')">Lancer ${esc(s)}</button>`).join('')}
+      </div>` : `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        ${liveExos.map(ex => {
+          const u = ex.unitSuffix || 'kg', est = hasFeat('muscu1RM') ? calc1RM(ex.weight, ex.repsTarget||10, !!ex.assisted) : null;
+          return `<div style="padding:10px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);">
+            <div class="card-row">
+              <div><strong>${esc(ex.name)}</strong><div class="muted tnum" style="font-size:0.72rem;">${ex.weight} ${u} × ${ex.repsTarget||10} reps ${est?`· 1RM ~${est}${u}`:''}</div></div>
+              <button class="btn btn-ghost btn-sm" onclick="openEditExModal('${ex.id}')">✎</button>
+            </div>
+            <div class="set-pills">
+              ${[0,1,2,3].map(si => {
+                const done = !!liveDone[`${ex.id}_${si}`];
+                return `<button type="button" class="set-pill tnum ${done?'done':''}" onclick="toggleLiveSet('${ex.id}',${si})">${done?'✓':'○'} S${si+1}</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }).join('') || '<div class="muted">Aucun exercice enregistré dans cette séance.</div>'}
+      </div>`}
+    </div>`;
+
+    const splitOpts = ['REPOS', ...(state.muscu.sessions || ['PEC','DB','JAMBES','ABDOS'])];
+    const plannerCard = hasFeat('muscuWeekPlan') ? `<div class="card">
+      <div class="card-row" style="margin-bottom:10px;">
+        <div><strong>Planificateur Hebdo Salle</strong><div class="muted" style="font-size:0.72rem;">Organise ta semaine et envoie tes séances dans le Planning</div></div>
+        <button class="btn btn-accent btn-sm" onclick="syncMuscuPlanToPlanning(true)">Sync Planning</button>
+      </div>
+      <div class="week-split-grid">
+        ${DAYS.map((dName, di) => {
+          const slot = wp[String(di)] || { session:'REPOS', time:'18:00' };
+          const isToday = di === todayIdx;
+          return `<div class="week-split-row" style="${isToday?'border-color:var(--accent);':''}">
+            <strong style="font-size:0.84rem;">${dName} ${isToday?'<span class="muted" style="font-size:0.68rem;">(Auj.)</span>':''}</strong>
+            <select style="padding:7px 9px;font-size:0.8rem;" onchange="setMuscuWeekDay(${di}, this.value, undefined)">
+              ${splitOpts.map(opt => `<option value="${esc(opt)}" ${slot.session===opt?'selected':''}>${opt==='REPOS'?'Repos / Off':esc(opt)}</option>`).join('')}
+            </select>
+            <input type="time" value="${esc(slot.time||'18:00')}" style="padding:7px 8px;font-size:0.78rem;width:auto;" ${slot.session==='REPOS'?'disabled':''} onchange="setMuscuWeekDay(${di}, undefined, this.value)">
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : `<div class="card muted">Planificateur hebdo désactivé dans Réglages → Nouveautés & Modules.</div>`;
+
+    el.innerHTML = liveCard + plannerCard;
   }
   else if (sub === 'body') {
     const b=state.muscu.body, logs=b.logs||[], last=logs[logs.length-1]||{weight:70,bf:15,waist:80,arm:35}, hM=(b.heightCm||175)/100;
     const bmi=last.weight/(hM*hM), lean=last.weight*(1-(last.bf||0)/100), ffmi=lean/(hM*hM), dcPR=state.muscu.exercises.find(x=>x.id==='dc')?.pr||55;
     const tdee=Math.round(((10*last.weight)+(6.25*b.heightCm)-(5*b.age)+(b.sex==='M'?5:-161))*(b.activity||1.55));
-    el.innerHTML = `<div class="kpi-2"><div class="kpi"><div class="lbl">Poids / IMC</div><div class="val">${last.weight} kg</div><div class="sub">IMC : ${bmi.toFixed(1)}</div></div><div class="kpi"><div class="lbl">Masse Maigre / FFMI</div><div class="val" style="color:var(--pastel-mint);">${lean.toFixed(1)} kg</div><div class="sub">FFMI : ${ffmi.toFixed(1)} (${last.bf||0}% MG)</div></div><div class="kpi"><div class="lbl">Ratio Force (DC PR)</div><div class="val" style="color:var(--pastel-sky);">${(dcPR/last.weight).toFixed(2)}×</div><div class="sub">${dcPR}kg / ${last.weight}kg</div></div><div class="kpi"><div class="lbl">Besoin (TDEE)</div><div class="val" style="color:var(--pastel-peach);">${tdee} kcal</div><div class="sub"><a href="#" onclick="state.meals.goals.kcal=${tdee};saveState();toast('Objectif Repas : ${tdee} kcal !');return false;" style="color:var(--accent);">Envoyer vers Repas</a></div></div></div>
+    el.innerHTML = `<div class="kpi-2"><div class="kpi"><div class="lbl">Poids / IMC</div><div class="val tnum">${last.weight} kg</div><div class="sub">IMC : ${bmi.toFixed(1)}</div></div><div class="kpi"><div class="lbl">Masse Maigre / FFMI</div><div class="val tnum" style="color:var(--pastel-mint);">${lean.toFixed(1)} kg</div><div class="sub">FFMI : ${ffmi.toFixed(1)} (${last.bf||0}% MG)</div></div><div class="kpi"><div class="lbl">Ratio Force (DC PR)</div><div class="val tnum" style="color:var(--pastel-sky);">${(dcPR/last.weight).toFixed(2)}×</div><div class="sub">${dcPR}kg / ${last.weight}kg</div></div><div class="kpi"><div class="lbl">Besoin (TDEE)</div><div class="val tnum" style="color:var(--pastel-peach);">${tdee} kcal</div><div class="sub"><a href="#" onclick="state.meals.goals.kcal=${tdee};saveState();toast('Objectif Repas : ${tdee} kcal !');return false;" style="color:var(--accent);">Envoyer vers Repas</a></div></div></div>
       <div class="card"><div class="card-row" style="margin-bottom:8px;"><strong>Évolution poids (kg)</strong><button class="btn btn-accent btn-sm" onclick="openAddBodyLogModal()">+ Pesée</button></div>${svgLineChart(logs.map(l=>({lbl:l.date.slice(5),v:l.weight})),'kg')}</div>` +
       [...logs].reverse().map(l=>`<div class="card" style="padding:10px 13px;"><div class="card-row"><div><strong>${l.date}</strong> — ${l.weight} kg ${l.bf?`(${l.bf}% MG)`:''}<div class="muted" style="font-size:0.74rem;">Taille: ${l.waist||'—'}cm • Bras: ${l.arm||'—'}cm</div></div><button class="btn btn-danger btn-sm" onclick="if(state.muscu.body.logs.length>1){state.muscu.body.logs=state.muscu.body.logs.filter(x=>x.id!=='${l.id}');saveState();renderMuscu();}">✕</button></div></div>`).join('');
   }
   else {
     const b = state.muscu.body;
-    el.innerHTML = `<div class="card"><div class="section-lbl" style="margin-top:0;">Règles de surcharge (%)</div>
+    el.innerHTML = `<div class="card"><div class="section-lbl" style="margin-top:0;">Règles de surcharge & Chrono</div>
       <div class="grid-3"><div class="fg"><label>Seuil moyen (%)</label><input type="number" value="${state.muscu.pctLow}" onchange="state.muscu.pctLow=+this.value||8;saveState();"></div><div class="fg"><label>Seuil élevé (%)</label><input type="number" value="${state.muscu.pctHigh}" onchange="state.muscu.pctHigh=+this.value||15;saveState();"></div><div class="fg"><label>Pas défaut (kg)</label><input type="number" step="0.5" value="${state.muscu.defaultStep}" onchange="state.muscu.defaultStep=+this.value||2.5;saveState();"></div></div>
-      <div class="fg"><label>Noms des séances (séparés par virgule)</label><input value="${esc(state.muscu.sessions.join(', '))}" onchange="state.muscu.sessions=this.value.split(',').map(s=>s.trim()).filter(Boolean);saveState();toast('Séances mises à jour !');"></div>
+      <div class="grid-2"><div class="fg"><label>Repos auto chrono (sec)</label><input type="number" min="15" max="300" step="15" value="${state.muscu.restDefaultSec||90}" onchange="state.muscu.restDefaultSec=+this.value||90;saveState();toast('Repos chrono réglé à '+state.muscu.restDefaultSec+'s');"></div><div class="fg"><label>Séances (virgules)</label><input value="${esc(state.muscu.sessions.join(', '))}" onchange="state.muscu.sessions=this.value.split(',').map(s=>s.trim()).filter(Boolean);saveState();toast('Séances mises à jour !');"></div></div>
     </div>
     <div class="card"><div class="section-lbl" style="margin-top:0;">Profil corporel</div>
       <div class="grid-2"><div class="fg"><label>Taille (cm)</label><input type="number" value="${b.heightCm}" onchange="state.muscu.body.heightCm=+this.value;saveState();"></div><div class="fg"><label>Âge</label><input type="number" value="${b.age}" onchange="state.muscu.body.age=+this.value;saveState();"></div><div class="fg"><label>Sexe</label><select onchange="state.muscu.body.sex=this.value;saveState();"><option value="M" ${b.sex==='M'?'selected':''}>Homme</option><option value="F" ${b.sex==='F'?'selected':''}>Femme</option></select></div><div class="fg"><label>Activité</label><select onchange="state.muscu.body.activity=+this.value;saveState();"><option value="1.35" ${b.activity==1.35?'selected':''}>Sédentaire</option><option value="1.55" ${b.activity==1.55?'selected':''}>Muscu 3-4×/sem</option><option value="1.72" ${b.activity==1.72?'selected':''}>Intense 5-6×</option></select></div></div>
@@ -2350,23 +3140,28 @@ function adjustExWeight(id, delta) {
   ex.sessionsDone = [false,false]; ex.nextWeight = Math.round((ex.weight+(ex.step||state.muscu.defaultStep||2.5))*10)/10; if (ex.assisted && ex.nextWeight>0) ex.nextWeight=0;
   saveState(); renderMuscu(); toast(`${ex.name} → ${ex.weight}kg (S1/S2 reset)`);
 }
-function toggleExSession(id,i) { const ex=state.muscu.exercises.find(x=>x.id===id); if(ex){ex.sessionsDone[i]=!ex.sessionsDone[i];saveState();renderMuscu();} }
+function toggleExSession(id,i) {
+  const ex=state.muscu.exercises.find(x=>x.id===id);
+  if(ex){ ex.sessionsDone[i]=!ex.sessionsDone[i]; if(ex.sessionsDone[i]) trackMuscuWorkoutToday(); saveState(); renderMuscu(); }
+}
 function levelUpEx(id) {
   const ex=state.muscu.exercises.find(x=>x.id===id); if(!ex) return;
   const old=ex.weight; ex.weight=ex.nextWeight; ex.nextWeight=Math.round((ex.weight+(ex.step||2.5))*10)/10;
   if(ex.assisted&&ex.nextWeight>0)ex.nextWeight=0; ex.sessionsDone=[false,false];
+  trackMuscuWorkoutToday();
   state.muscu.history.push({ id:'mh_'+Date.now(), date:new Date().toISOString().slice(0,10), name:ex.name, from:old, to:ex.weight, unit:ex.unitSuffix||'kg' });
   saveState(); renderMuscu(); toast(`Bravo ! ${ex.name} : ${old} ➔ ${ex.weight}kg`);
 }
 function openAddExModal() {
-  openModal('Nouvel exercice', `<div class="fg"><label>Nom</label><input id="ex_n"></div><div class="grid-2"><div class="fg"><label>Séance</label><select id="ex_s">${state.muscu.sessions.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="fg"><label>Muscle</label><input id="ex_m"></div><div class="fg"><label>Poids (kg)</label><input id="ex_w" type="number" step="0.5"></div><div class="fg"><label>Cible (kg)</label><input id="ex_nw" type="number" step="0.5"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('ex_n').value.trim(),w=parseFloat(document.getElementById('ex_w').value),nw=parseFloat(document.getElementById('ex_nw').value);if(!n||isNaN(w)||isNaN(nw))return;state.muscu.exercises.push({id:'ex_'+Date.now(),name:n,session:document.getElementById('ex_s').value,muscle:document.getElementById('ex_m').value||'Autre',weight:w,nextWeight:nw,step:Math.abs(nw-w)||2.5,assisted:w<0,sessionsDone:[false,false],note:''});saveState();closeModal();renderMuscu();">Ajouter</button>`);
+  openModal('Nouvel exercice', `<div class="fg"><label>Nom</label><input id="ex_n"></div><div class="grid-3"><div class="fg"><label>Séance</label><select id="ex_s">${state.muscu.sessions.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="fg"><label>Muscle</label><input id="ex_m"></div><div class="fg"><label>Reps cible</label><input id="ex_rp" type="number" min="1" max="30" value="10"></div></div><div class="grid-2"><div class="fg"><label>Poids (kg)</label><input id="ex_w" type="number" step="0.5"></div><div class="fg"><label>Cible (kg)</label><input id="ex_nw" type="number" step="0.5"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('ex_n').value.trim(),w=parseFloat(document.getElementById('ex_w').value),nw=parseFloat(document.getElementById('ex_nw').value);if(!n||isNaN(w)||isNaN(nw))return;state.muscu.exercises.push({id:'ex_'+Date.now(),name:n,session:document.getElementById('ex_s').value,muscle:document.getElementById('ex_m').value||'Autre',weight:w,nextWeight:nw,repsTarget:parseInt(document.getElementById('ex_rp').value)||10,step:Math.abs(nw-w)||2.5,assisted:w<0,sessionsDone:[false,false],note:''});saveState();closeModal();renderMuscu();">Ajouter</button>`);
 }
 function openEditExModal(id) {
   const ex = state.muscu.exercises.find(x=>x.id===id); if (!ex) return;
   openModal('Modifier ' + ex.name, `
-    <div class="grid-2">
-      <div class="fg"><label>Poids actuel exact (kg)</label><input id="ee_w" type="number" step="0.01" value="${ex.weight}"></div>
-      <div class="fg"><label>Prochain palier (kg)</label><input id="ee_nw" type="number" step="0.01" value="${ex.nextWeight}"></div>
+    <div class="grid-3">
+      <div class="fg"><label>Poids actuel (kg)</label><input id="ee_w" type="number" step="0.01" value="${ex.weight}"></div>
+      <div class="fg"><label>Palier (kg)</label><input id="ee_nw" type="number" step="0.01" value="${ex.nextWeight}"></div>
+      <div class="fg"><label>Reps (1RM)</label><input id="ee_rp" type="number" min="1" max="30" value="${ex.repsTarget||10}"></div>
     </div>
     <div class="fg"><label>Pas des boutons - / +</label>
       <select id="ee_st">
@@ -2379,12 +3174,13 @@ function openEditExModal(id) {
       </select>
     </div>
     <div class="fg"><label>Note technique</label><input id="ee_note" value="${esc(ex.note||'')}"></div>
-    <button class="btn btn-accent" style="width:100%;" onclick="const nw=parseFloat(document.getElementById('ee_w').value), nt=parseFloat(document.getElementById('ee_nw').value);if(isNaN(nw)||isNaN(nt))return;if(nw!==${ex.weight})exReset('${ex.id}',nw);else{const x=state.muscu.exercises.find(i=>i.id==='${ex.id}');x.nextWeight=nt;x.step=+document.getElementById('ee_st').value;x.note=document.getElementById('ee_note').value;saveState();}closeModal();renderMuscu();">Enregistrer</button>
+    <button class="btn btn-accent" style="width:100%;" onclick="const nw=parseFloat(document.getElementById('ee_w').value), nt=parseFloat(document.getElementById('ee_nw').value), rp=parseInt(document.getElementById('ee_rp').value)||10;if(isNaN(nw)||isNaN(nt))return;if(nw!==${ex.weight})exReset('${ex.id}',nw);else{const x=state.muscu.exercises.find(i=>i.id==='${ex.id}');x.nextWeight=nt;x.repsTarget=rp;x.step=+document.getElementById('ee_st').value;x.note=document.getElementById('ee_note').value;saveState();}closeModal();renderMuscu();">Enregistrer</button>
   `);
 }
 function exReset(id, nw) {
   const x = state.muscu.exercises.find(i=>i.id===id); if (!x) return;
   x.weight = nw; x.nextWeight = parseFloat(document.getElementById('ee_nw').value)||nw;
+  x.repsTarget = parseInt(document.getElementById('ee_rp')?.value)||x.repsTarget||10;
   x.step = +document.getElementById('ee_st').value || 2.5;
   x.note = document.getElementById('ee_note').value;
   x.sessionsDone = [false, false]; saveState(); toast('Poids mis à jour (S1/S2 reset)');
@@ -2510,6 +3306,37 @@ function getPrimarySgChip(sg) {
   if (!sg) return '';
   if (typeof sg.sgScore === 'number' && sg.sgScore > 0) return `<span class="sg-chip tnum" title="SeriesGraph Rating${sg.imdbScore?' · Public IMDb '+sg.imdbScore:''}">SG ${sg.sgScore.toFixed(1)}</span>`;
   if (typeof sg.imdbScore === 'number' && sg.imdbScore > 0) return `<span class="imdb-chip tnum" title="Public IMDb">${sg.imdbScore.toFixed(1)}</span>`;
+  return '';
+}
+function getEmbeddedSgArt(name) {
+  const emb = window.SG_EMBEDDED_DB;
+  if (!emb || !emb.i || !emb.a) return '';
+  const rawNorm = sgNormKey(name || '');
+  const aliasTarget = ANIME_TITLE_ALIASES_CLIENT[String(name || '').trim().replace(/[’‘]/g, "'").toLowerCase()] || '';
+  for (const cand of [rawNorm, sgNormKey(aliasTarget)].filter(Boolean)) {
+    const idKey = emb.a[cand];
+    if (idKey && emb.i[idKey]) return emb.i[idKey].b || emb.i[idKey].c || '';
+  }
+  if (rawNorm.length >= 4) {
+    const hit = Object.keys(emb.a).find(ak => ak === rawNorm || ak.includes(rawNorm) || (ak.length >= 5 && rawNorm.includes(ak)));
+    if (hit && emb.i[emb.a[hit]]) return emb.i[emb.a[hit]].b || emb.i[emb.a[hit]].c || '';
+  }
+  return '';
+}
+function getMediaBannerUrl(kind, name) {
+  if (!hasFeat('cardBanners')) return '';
+  if (kind === 'anime') {
+    const sg = getCachedSeriesGraph(name);
+    if (sg?.banner || sg?.cover) return sg.banner || sg.cover;
+    return getEmbeddedSgArt(name);
+  }
+  if (kind === 'games') {
+    const gl = getCachedGameLookup(name);
+    if (gl?.background || gl?.headerImage) return gl.background || gl.headerImage;
+    const bk = lookupConsoleBank(name);
+    if (bk?.banner) return bk.banner;
+    if (bk?.steamId) return `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${bk.steamId}/library_hero.jpg`;
+  }
   return '';
 }
 
@@ -2857,8 +3684,8 @@ function renderAnime() {
           </div>
           ${l.map(a => {
             const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
-            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
-              <div class="card-row">
+            const ban = (t.key === 'S+' || t.key === 'S') ? getMediaBannerUrl('anime', a.name) : '';
+            const innerRow = `<div class="card-row">
                 <div style="min-width:0;flex:1;">
                   <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;">
@@ -2874,8 +3701,14 @@ function renderAnime() {
                   <button class="btn btn-ghost btn-sm tnum" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
                 </div>
               </div>
-              ${renderMismatchBanner(a, mm)}
-            </div>`;
+              ${renderMismatchBanner(a, mm)}`;
+            if (ban) {
+              return `<div class="media-banner-card" style="margin-top:8px;">
+                <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(a.name)}" onerror="this.remove()">
+                <div class="media-banner-scrim">${innerRow}</div>
+              </div>`;
+            }
+            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">${innerRow}</div>`;
           }).join('') || '<div class="muted">Aucun</div>'}
         </div>`;
       }).join('');
@@ -3817,8 +4650,8 @@ function renderAnimeWatchlistTab(el, hdr, q) {
   </div>` +
   wl.map(w => {
     const sg = getCachedSeriesGraph(w.name);
-    return `<div class="card" style="padding:10px 12px;">
-      <div class="card-row">
+    const ban = getMediaBannerUrl('anime', w.name);
+    const rowHtml = `<div class="card-row">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
           <input class="prio-inp" type="number" min="1" value="${w.priority}" title="Ordre de priorité" onchange="setWatchPriority('${w.id}',this.value)">
           <div style="min-width:0;">
@@ -3832,8 +4665,14 @@ function renderAnimeWatchlistTab(el, hdr, q) {
           <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal(decodeURIComponent('${encArg(w.name)}'),'${w.id}')">✓ Vu</button>
           <button class="btn btn-danger btn-sm" onclick="state.anime.watchlist=state.anime.watchlist.filter(x=>x.id!=='${w.id}');normalizeWatchlistPriorities();saveState();renderAnime();">✕</button>
         </div>
-      </div>
-    </div>`;
+      </div>`;
+    if (ban) {
+      return `<div class="media-banner-card" style="margin-bottom:10px;">
+        <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(w.name)}" onerror="this.remove()">
+        <div class="media-banner-scrim">${rowHtml}</div>
+      </div>`;
+    }
+    return `<div class="card" style="padding:10px 12px;">${rowHtml}</div>`;
   }).join('');
 
   const ideasHtml = state.anime.ideas?.length ? `<div class="section-lbl">Idées rapides (${state.anime.ideas.length})</div>
@@ -3958,11 +4797,147 @@ function copyAnimeList() {
   navigator.clipboard?.writeText(lines.join('\n')).then(()=>toast('Liste copiée !'));
 }
 
-/* === 4C. JEUX VIDÉO (TIERS, QUIZ IA, OLED FINDER, CAN I RUN IT) === */
+/* === 4C. JEUX VIDÉO (TIERS, QUIZ IA, CONSOLES, OLED FINDER, CAN I RUN IT) === */
 const GAME_STATUSES = ['Terminé', 'En cours', 'Multi / Régulier', 'En pause', 'Abandonné'];
 const GAME_MODES = ['Solo', 'Duo / Coop', 'PvP / Multi'];
 const GAME_INPUTS = ['Manette', 'Clavier / Souris', 'Les deux'];
 const GAME_OLED_TAGS = ['Maxé par OLED', 'Normal sur OLED'];
+const GAME_PLATFORMS = ['PC', 'Switch', 'Xbox', 'PS5 / PS4', 'Rétro / Ému', 'Multi'];
+
+const CONSOLE_GAMES_BANK = [
+  /* NINTENDO */
+  { id:'cg_botw', name:'The Legend of Zelda: Breath of the Wild', aliases:['zelda botw','botw','breath of the wild'], family:'Nintendo', consoles:['Switch','Wii U'], year:2017, genres:['Action-Aventure','Monde ouvert'], dev:'Nintendo EPD', mc:97, hltb:'50h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'The_Legend_of_Zelda:_Breath_of_the_Wild', synopsis:'Exploration libre totale dans Hyrule dévasté : physique émergente, sanctuaires et escalade sans limites.', oledWhy:'Ciels crépusculaires, néons des sanctuaires Sheikah et prairies vibrantes en mode HDR/Switch OLED.', perfNote:'Switch / Wii U (Cemu 4K 60+ FPS ultra fluide sur RTX 3060).' },
+  { id:'cg_totk', name:'The Legend of Zelda: Tears of the Kingdom', aliases:['zelda totk','totk','tears of the kingdom'], family:'Nintendo', consoles:['Switch'], year:2023, genres:['Action-Aventure','Sandbox'], dev:'Nintendo EPD', mc:96, hltb:'60h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'The_Legend_of_Zelda:_Tears_of_the_Kingdom', synopsis:'Trois couches d’Hyrule (Cieux, Surface, Profondeurs) avec construction libre d’engins et pouvoirs d’Emprise.', oledWhy:'Les Profondeurs nocturnes noires absolues contrastées par les racines lumineuses = sublime sur OLED.', perfNote:'Switch OLED / Ému 60 FPS moddé sur R7 5600X + RTX 3060.' },
+  { id:'cg_odyssey', name:'Super Mario Odyssey', aliases:['mario odyssey'], family:'Nintendo', consoles:['Switch'], year:2017, genres:['Plateforme 3D'], dev:'Nintendo EPD', mc:97, hltb:'15h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Super_Mario_Odyssey', synopsis:'Tour du monde inventif avec Cappy : chaque royaume réinvente le gameplay avec une fluidité de 60 FPS.', oledWhy:'New Donk City de nuit et Royaume des Sables éclatants de couleurs.', perfNote:'60 FPS natif sur Switch (ou 4K 60 FPS en ému RTX 3060).' },
+  { id:'cg_mk8', name:'Mario Kart 8 Deluxe', aliases:['mario kart 8','mk8'], family:'Nintendo', consoles:['Switch','Wii U'], year:2017, genres:['Course Arcade'], dev:'Nintendo EPD', mc:92, hltb:'Multi ∞', mode:'PvP / Multi', input:'Manette', oled:'Maxé par OLED', wiki:'Mario_Kart_8', synopsis:'Le roi du karting multijoueur : 96 circuits avec le Pass circuits additionnels et gameplay anti-gravité.', oledWhy:'Pistes néons (Route Arc-en-Ciel, Mute City) très vives sur dalle OLED.', perfNote:'1080p 60 FPS constant sur Switch / Duo & soirées imbattables.' },
+  { id:'cg_metroidprime', name:'Metroid Prime Remastered', aliases:['metroid prime'], family:'Nintendo', consoles:['Switch','GameCube'], year:2023, genres:['FPS Aventure','Metroidvania'], dev:'Retro Studios', mc:94, hltb:'14h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Metroid_Prime_Remastered', synopsis:'Chef-d’œuvre FPS d’exploration isolée sur Tallon IV avec refonte graphique moderne et contrôles double stick.', oledWhy:'Visière sombre, cavernes Magmoor et bioluminescence taillées pour les noirs OLED.', perfNote:'60 FPS verrouillés sur Switch.' },
+  { id:'cg_metroiddread', name:'Metroid Dread', aliases:['dread'], family:'Nintendo', consoles:['Switch'], year:2021, genres:['Metroidvania','Action 2.5D'], dev:'MercurySteam / Nintendo', mc:88, hltb:'10h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Metroid_Dread', synopsis:'Samus traquée par les robots E.M.M.I. dans un Metroidvania nerveux ultra rapide et précis.', oledWhy:'Conçu pour accompagner le lancement de la Switch OLED : contrastes laser et noirs purs.', perfNote:'60 FPS ultra réactif sur Switch OLED.' },
+  { id:'cg_xc3', name:'Xenoblade Chronicles 3', aliases:['xenoblade 3','xc3'], family:'Nintendo', consoles:['Switch'], year:2022, genres:['JRPG','Monde ouvert'], dev:'Monolith Soft', mc:89, hltb:'65h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Xenoblade_Chronicles_3', synopsis:'Fresque RPG épique d’Aionios entre deux nations en guerre, bande-son orchestrale magistrale.', oledWhy:'Grands panoramas et effets d’Ouroboros lumineux.', perfNote:'Exclusivité Switch (720p dynamique) / Ému 1440p sur RTX 3060.' },
+  { id:'cg_fe3h', name:'Fire Emblem: Three Houses', aliases:['three houses','fire emblem'], family:'Nintendo', consoles:['Switch'], year:2019, genres:['Tactical RPG'], dev:'Intelligent Systems', mc:89, hltb:'50h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Fire_Emblem:_Three_Houses', synopsis:'Stratégie au tour par tour exigeante + gestion d’académie militaire avec 3 campagnes distinctes.', oledWhy:'Interface contrastée et cinématiques animées nettes.', perfNote:'Switch exclusive.' },
+  { id:'cg_luigi3', name:"Luigi's Mansion 3", aliases:['luigis mansion 3'], family:'Nintendo', consoles:['Switch'], year:2019, genres:['Aventure','Puzzle'], dev:'Next Level Games', mc:86, hltb:'14h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', wiki:"Luigi's_Mansion_3", synopsis:'Hôtel hanté bourré d’humour et d’animations Pixar, jouable entièrement en coop avec Gluigi.', oledWhy:'Lampes torches dans couloirs sombres : contraste OLED exceptionnel.', perfNote:'Switch / Très fun en duo local.' },
+  { id:'cg_smash', name:'Super Smash Bros. Ultimate', aliases:['smash ultimate','ssbu'], family:'Nintendo', consoles:['Switch'], year:2018, genres:['Combat'], dev:'Bandai Namco / Sora', mc:93, hltb:'Multi ∞', mode:'PvP / Multi', input:'Manette', oled:'Normal sur OLED', wiki:'Super_Smash_Bros._Ultimate', synopsis:'Plus de 80 combattants iconiques du jeu vidéo dans le jeu de combat le plus complet jamais créé.', oledWhy:'Explosions de couleurs et effets finaux très pêchus.', perfNote:'60 FPS solide sur Switch.' },
+  { id:'cg_galaxy', name:'Super Mario Galaxy', aliases:['mario galaxy'], family:'Nintendo', consoles:['Wii','Switch'], year:2007, genres:['Plateforme 3D'], dev:'Nintendo EAD', mc:97, hltb:'14h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Super_Mario_Galaxy', synopsis:'Gravité sphérique dans l’espace accompagnée de l’une des plus belles bandes-son symphoniques du JV.', oledWhy:'Planètes colorées flottant sur le vide noir spatial = parfait pour OLED.', perfNote:'Dispo via 3D All-Stars (Switch) ou Dolphin 4K 60 FPS.' },
+  { id:'cg_dkctf', name:'Donkey Kong Country: Tropical Freeze', aliases:['tropical freeze'], family:'Nintendo', consoles:['Switch','Wii U'], year:2014, genres:['Plateforme 2D'], dev:'Retro Studios', mc:86, hltb:'12h', mode:'Duo / Coop', input:'Manette', oled:'Normal sur OLED', wiki:'Donkey_Kong_Country:_Tropical_Freeze', synopsis:'Plateforme 2D millimétrée au rythme fou avec une BO légendaire de David Wise.', oledWhy:'Niveaux silhouettes crépusculaires très contrastés.', perfNote:'1080p 60 FPS sur Switch.' },
+  { id:'cg_bayo2', name:'Bayonetta 2', aliases:['bayonetta 2'], family:'Nintendo', consoles:['Switch','Wii U'], year:2014, genres:['Beat them all','Action'], dev:'PlatinumGames', mc:92, hltb:'10h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Bayonetta_2', synopsis:'Action stylisée ultra nerveuse avec combos infinis et combats contre des boss titanesques.', oledWhy:'Effets de magie bleue/or sur fond nocturne.', perfNote:'60 FPS sur Switch / Cemu 4K 60 FPS.' },
+  { id:'cg_oot', name:'The Legend of Zelda: Ocarina of Time', aliases:['ocarina of time','zelda oot'], family:'Nintendo', consoles:['N64','3DS'], year:1998, genres:['Action-Aventure'], dev:'Nintendo EAD', mc:99, hltb:'26h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'The_Legend_of_Zelda:_Ocarina_of_Time', synopsis:'Le classique absolu du jeu 3D (donjons, Ocarina, voyage temporel). Version 3DS ou portage PC Ship of Harkinian.', oledWhy:'Portage PC natif Ship of Harkinian compatible 144 FPS + HDR OLED.', perfNote:'PC natif (Ship of Harkinian 144+ FPS) ou Nintendo 3DS / Switch Online.' },
+  { id:'cg_majora', name:"The Legend of Zelda: Majora's Mask", aliases:['majoras mask'], family:'Nintendo', consoles:['N64','3DS'], year:2000, genres:['Action-Aventure'], dev:'Nintendo EAD', mc:95, hltb:'22h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:"The_Legend_of_Zelda:_Majora's_Mask", synopsis:'Boucle temporelle sombre de 3 jours sous la lune menaçante : mélancolique et génial.', oledWhy:'Atmosphère crépusculaire et masques brillants sur fond noir.', perfNote:'Portage PC 2Ship2Harkinian 120+ FPS ou 3DS/N64.' },
+  { id:'cg_windwaker', name:'The Legend of Zelda: The Wind Waker HD', aliases:['wind waker'], family:'Nintendo', consoles:['GameCube','Wii U'], year:2013, genres:['Action-Aventure'], dev:'Nintendo EAD', mc:90, hltb:'28h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'The_Legend_of_Zelda:_The_Wind_Waker', synopsis:'Océan cel-shading intemporel à parcourir à la voile entre îles secrètes et donjons.', oledWhy:'Couleurs cel-shading éclatantes et mer bleu profond.', perfNote:'Wii U / Cemu 4K 60 FPS ou Dolphin.' },
+  { id:'cg_ttyd', name:'Paper Mario : La Porte Millénaire', aliases:['paper mario','thousand year door'], family:'Nintendo', consoles:['Switch','GameCube'], year:2024, genres:['RPG Tour par tour'], dev:'Intelligent Systems', mc:88, hltb:'30h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Paper_Mario:_The_Thousand-Year_Door', synopsis:'RPG papier hilarant et créatif aux dialogues cultes, entièrement remasterisé sur Switch.', oledWhy:'Rendu diorama cartonné lumineux et propre.', perfNote:'Switch Remake (30 FPS) ou GameCube (60 FPS).' },
+  { id:'cg_arceus', name:'Pokémon Légendes : Arceus', aliases:['pokemon arceus','arceus'], family:'Nintendo', consoles:['Switch'], year:2022, genres:['Action-RPG'], dev:'Game Freak', mc:83, hltb:'26h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Pokémon_Legends:_Arceus', synopsis:'Capture en temps réel et zones ouvertes dans l’Hisui féodal : le Pokémon le plus rafraîchissant.', oledWhy:'Effets de failles spatio-temporelles la nuit.', perfNote:'Switch exclusive.' },
+  { id:'cg_supermetroid', name:'Super Metroid', aliases:['super metroid'], family:'Nintendo', consoles:['SNES','Switch Online'], year:1994, genres:['Metroidvania'], dev:'Nintendo R&D1', mc:96, hltb:'8h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Super_Metroid', synopsis:'L’œuvre fondatrice du Metroidvania moderne sur Zebes, ambiance sonore et progression parfaites.', oledWhy:'Pixel art sombre sur fond noir absolu : splendide en OLED.', perfNote:'Switch Online / BSNES 60 FPS.' },
+
+  /* XBOX */
+  { id:'cg_halomcc', name:'Halo: The Master Chief Collection', aliases:['halo mcc','halo master chief collection','halo 1','halo 2'], family:'Xbox', consoles:['Xbox One','Xbox Series','PC'], year:2019, genres:['FPS Sci-Fi','Coop'], dev:'343 Industries / Bungie', mc:85, hltb:'45h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', steamId:976730, wiki:'Halo:_The_Master_Chief_Collection', synopsis:'Les 6 campagnes cultes (Halo CE, 2, 3, ODST, Reach, 4) remasterisées jusqu’en 4K 120 FPS avec coop en ligne.', oledWhy:'Néons Covenants violets/bleus, épées à énergie et nuits d’ODST superbes en OLED.', perfNote:'Xbox Series X 120 FPS · PC RTX 3060 : 1440p Ultra 144+ FPS.' },
+  { id:'cg_halo3', name:'Halo 3', aliases:['halo 3'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2007, genres:['FPS Sci-Fi','Coop'], dev:'Bungie', mc:94, hltb:'9h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', steamId:976730, wiki:'Halo_3', synopsis:'Apothéose de la trilogie Bungie : niveaux sandbox grandioses (L’Arche, Le Covenant), Scarabs géants et coop légendaire.', oledWhy:'Ciel de l’Arche et faisceaux d’énergie très contrastés.', perfNote:'Inclus dans Halo MCC (Xbox / PC RTX 3060 144+ FPS).' },
+  { id:'cg_haloreach', name:'Halo: Reach', aliases:['halo reach'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2010, genres:['FPS Sci-Fi','Coop'], dev:'Bungie', mc:91, hltb:'9h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', steamId:976730, wiki:'Halo:_Reach', synopsis:'La chute tragique de l’escouade Noble sur la planète Reach : campagne militaire sombre et mémorable.', oledWhy:'Mission spatiale nocturne et cendres de New Alexandria.', perfNote:'Inclus dans Halo MCC (Xbox / PC RTX 3060 144+ FPS).' },
+  { id:'cg_haloinf', name:'Halo Infinite', aliases:['halo infinite'], family:'Xbox', consoles:['Xbox Series','Xbox One','PC'], year:2021, genres:['FPS','Monde ouvert'], dev:'343 Industries', mc:87, hltb:'12h', mode:'PvP / Multi', input:'Manette', oled:'Maxé par OLED', steamId:1240440, wiki:'Halo_Infinite', synopsis:'Grappin génial dans la campagne sur le Zeta Halo et multijoueur arène nerveux gratuit.', oledWhy:'Souterrains Forerunner sombres vs plasma lumineux en HDR.', perfNote:'Xbox Series · PC RTX 3060 : 1440p Élevé 75–95 FPS.' },
+  { id:'cg_gears2', name:'Gears of War 2', aliases:['gears 2','gears of war 2'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2008, genres:['TPS Action','Coop'], dev:'Epic Games', mc:93, hltb:'10h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', wiki:'Gears_of_War_2', synopsis:'Sommet TPS de la 360 : campagne viscérale sous terre face aux Locustes, jouable à deux en coop.', oledWhy:'FPS Boost + Auto HDR sur Xbox Series X ; ambiance souterraine sombre.', perfNote:'Exclusivité console Xbox 360 / rétrocompatible 60 FPS Xbox Series.' },
+  { id:'cg_gears3', name:'Gears of War 3', aliases:['gears 3','gears of war 3'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2011, genres:['TPS Action','Coop'], dev:'Epic Games', mc:91, hltb:'10h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', wiki:'Gears_of_War_3', synopsis:'Conclusion musclée de la trilogie Marcus Fenix avec mode Horde culte et gunplay TPS parfait.', oledWhy:'Nuit et néons Lambent sur Xbox Series Auto-HDR.', perfNote:'Exclusivité console Xbox 360 / 60 FPS rétro Xbox Series.' },
+  { id:'cg_gears5', name:'Gears 5', aliases:['gears 5'], family:'Xbox', consoles:['Xbox Series','Xbox One','PC'], year:2019, genres:['TPS Action','Coop'], dev:'The Coalition', mc:84, hltb:'12h', mode:'Duo / Coop', input:'Manette', oled:'Maxé par OLED', steamId:1097840, wiki:'Gears_5', synopsis:'TPS ultra propre techniquement avec séquences semi-ouvertes et excellent mode coop campagne.', oledWhy:'Référence HDR/OLED : déserts rouges, cavernes noires et étincelles.', perfNote:'Xbox Series X · PC RTX 3060 : 1440p Ultra 75–95 FPS.' },
+  { id:'cg_fh5', name:'Forza Horizon 5', aliases:['forza horizon 5','fh5'], family:'Xbox', consoles:['Xbox Series','Xbox One','PC'], year:2021, genres:['Course Monde Ouvert'], dev:'Playground Games', mc:92, hltb:'25h+', mode:'PvP / Multi', input:'Manette', oled:'Maxé par OLED', steamId:1551360, wiki:'Forza_Horizon_5', synopsis:'Festival automobile au Mexique : 700+ voitures, météo extrême et conduite arcade/simu parfaite à la manette.', oledWhy:'Orages tropicaux, néons nocturnes de Guanajuato et HDR bluffant.', perfNote:'Xbox Series · PC RTX 3060 (12 Go VRAM) : 1440p Ultra-Extrême 75–90 FPS.' },
+  { id:'cg_fable2', name:'Fable II', aliases:['fable 2','fable ii'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2008, genres:['Action-RPG'], dev:'Lionhead Studios', mc:89, hltb:'14h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Fable_II', synopsis:'Conte britannique plein d’humour noir où chaque choix moral transforme ton héros, ton chien et Albion.', oledWhy:'Soirées brumeuses et feux de camp chaleureux sur Xbox Series.', perfNote:'Exclusivité console Xbox 360 / rétrocompatible Xbox One & Series (Game Pass).' },
+  { id:'cg_lostodyssey', name:'Lost Odyssey', aliases:['lost odyssey'], family:'Xbox', consoles:['Xbox 360','Xbox Series'], year:2007, genres:['JRPG'], dev:'Mistwalker / Sakaguchi', mc:78, hltb:'50h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Lost_Odyssey', synopsis:'Le grand JRPG de Hironobu Sakaguchi (Final Fantasy) avec musiques de Nobuo Uematsu et nouvelles poignantes.', oledWhy:'Sorts et décors crépusculaires très contrastés.', perfNote:'Exclusivité console Xbox 360 / rétrocompatible Xbox Series.' },
+  { id:'cg_sunset', name:'Sunset Overdrive', aliases:['sunset overdrive'], family:'Xbox', consoles:['Xbox One','PC'], year:2014, genres:['TPS Action','Parkour'], dev:'Insomniac Games', mc:81, hltb:'11h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:847370, wiki:'Sunset_Overdrive', synopsis:'TPS punk survolté où tu grindes sur les câbles électriques sans toucher le sol face aux mutants.', oledWhy:'Explosions néon orange/cyan super vives sur dalle OLED.', perfNote:'Xbox One · PC RTX 3060 : 1440p Ultra 120+ FPS.' },
+  { id:'cg_hifirush', name:'Hi-Fi Rush', aliases:['hi fi rush','hifi rush'], family:'Xbox', consoles:['Xbox Series','PC','PS5'], year:2023, genres:['Action Rythme'], dev:'Tango Gameworks', mc:87, hltb:'11h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:1817230, wiki:'Hi-Fi_Rush', synopsis:'Beat them all animé comme un anime/comics où chaque coup, esquive et décor pulse sur le tempo rock.', oledWhy:'Cel-shading noir d’encre + néons saturés : une merveille sur OLED.', perfNote:'Xbox Series · PC RTX 3060 : 1440p Max 144+ FPS.' },
+  { id:'cg_ori2', name:'Ori and the Will of the Wisps', aliases:['ori 2','ori will of the wisps'], family:'Xbox', consoles:['Xbox One','Xbox Series','Switch','PC'], year:2020, genres:['Metroidvania'], dev:'Moon Studios', mc:93, hltb:'12h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:1057090, wiki:'Ori_and_the_Will_of_the_Wisps', synopsis:'Sommet artistique du Metroidvania 2D : déplacements aériens gracieux, boss mémorables et larmes garanties.', oledWhy:'Souvent cité comme LE plus beau jeu HDR/OLED existant (noirs d’encre + lueurs fluo).', perfNote:'Switch / Xbox / PC RTX 3060 : 1440p 120+ FPS.' },
+  { id:'cg_hellblade2', name:"Senua's Saga: Hellblade II", aliases:['hellblade 2'], family:'Xbox', consoles:['Xbox Series','PC'], year:2024, genres:['Aventure Cinématique'], dev:'Ninja Theory', mc:81, hltb:'7h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2461850, wiki:"Senua's_Saga:_Hellblade_II", synopsis:'Claque photoréaliste Unreal Engine 5 en Islande avec audio binaural au casque hallucinant.', oledWhy:'Grottes noires éclairées à la torche : démo technique OLED absolue.', perfNote:'Xbox Series X · PC RTX 3060 : 1080p/1440p Élevé + DLSS Qualité ~60 FPS.' },
+
+  /* PLAYSTATION & CLASSIQUES CONSOLES */
+  { id:'cg_bloodborne', name:'Bloodborne', aliases:['bloodborne'], family:'PlayStation', consoles:['PS4','PS5'], year:2015, genres:['Action-RPG','Souls-like'], dev:'FromSoftware', mc:92, hltb:'34h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Bloodborne', synopsis:'Gothique victorien lovecraftien à Yharnam, combat agressif sans bouclier et direction artistique inégalée.', oledWhy:'Nuit éternelle de Yharnam, lune rouge sang et torches : né pour l’OLED.', perfNote:'Exclusivité console PS4/PS5 (ou émulation ShadPS4 60 FPS en plein boom sur PC).' },
+  { id:'cg_demonssouls', name:"Demon's Souls (Remake)", aliases:['demons souls'], family:'PlayStation', consoles:['PS5','PS3'], year:2020, genres:['Action-RPG','Souls-like'], dev:'Bluepoint Games', mc:92, hltb:'26h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:"Demon's_Souls_(2020_video_game)", synopsis:'Refonte totale vitrine PS5 du fondateur des Souls : donjons oppressants, audio 3D et zéro chargement.', oledWhy:'Tour de Latria & étincelles de forge sur noir absolu : référence HDR/OLED.', perfNote:'Exclusivité PS5 (mode 60 FPS fluide).' },
+  { id:'cg_sotc', name:'Shadow of the Colossus', aliases:['shadow of the colossus','sotc'], family:'PlayStation', consoles:['PS4','PS3','PS2'], year:2018, genres:['Aventure Poétique'], dev:'Team Ico / Bluepoint', mc:91, hltb:'7h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Shadow_of_the_Colossus_(2018_video_game)', synopsis:'16 colosses titanesques à escalader dans des terres interdites silencieuses : émotion pure.', oledWhy:'Ciels dramatiques et grottes sombres.', perfNote:'PS4 Pro / PS5 60 FPS (ou PCSX2 sur PC).' },
+  { id:'cg_astrobot', name:'Astro Bot', aliases:['astro bot'], family:'PlayStation', consoles:['PS5'], year:2024, genres:['Plateforme 3D'], dev:'Team Asobi', mc:94, hltb:'11h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', wiki:'Astro_Bot_(2024_video_game)', synopsis:'GOTY 2024 : concentré de joie et d’ingéniosité tactile exploitant chaque vibration de la DualSense.', oledWhy:'Couleurs vives, niveaux spatiaux et effets lumineux propres.', perfNote:'Exclusivité PS5 4K 60 FPS.' },
+  { id:'cg_gowr', name:'God of War Ragnarök', aliases:['god of war ragnarok','gow ragnarok'], family:'PlayStation', consoles:['PS5','PS4','PC'], year:2022, genres:['Action-Aventure'], dev:'Santa Monica Studio', mc:94, hltb:'26h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2322010, wiki:'God_of_War_Ragnarök', synopsis:'Suite monumentale de Kratos & Atreus à travers les Neuf Royaumes : combats lourds et narration plan-séquence.', oledWhy:'Svartalfheim, Muspelheim et aurores nordiques éblouissants en HDR OLED.', perfNote:'PS5 · PC RTX 3060 : 1440p Élevé + DLSS Qualité 75–90 FPS.' },
+  { id:'cg_tlou2', name:'The Last of Us Part II', aliases:['tlou 2','the last of us 2'], family:'PlayStation', consoles:['PS5','PS4','PC'], year:2020, genres:['TPS Action-Survie','Narratif'], dev:'Naughty Dog', mc:93, hltb:'24h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2531310, wiki:'The_Last_of_Us_Part_II', synopsis:'Infiltration TPS la plus fluide et viscérale qui soit, portée par une réalisation cinématographique choc.', oledWhy:'Seattle sous pluie nocturne et fusées éclairantes rouges : incroyable en OLED.', perfNote:'PS5 Remastered · PC (Remastered RTX 3060 1440p DLSS).' },
+  { id:'cg_tsushima', name:'Ghost of Tsushima', aliases:['ghost of tsushima'], family:'PlayStation', consoles:['PS5','PS4','PC'], year:2020, genres:['Action-Aventure','Sabre'], dev:'Sucker Punch', mc:83, hltb:'25h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2215430, wiki:'Ghost_of_Tsushima', synopsis:'Kurosawa jouable au Japon féodal : duels de sabre secs, vent comme boussole et zéro HUD polluant.', oledWhy:'Feuilles rouges, lune pleine et braises dans la nuit = carte postale OLED.', perfNote:'PS5 · PC RTX 3060 : 1440p Élevé + DLSS Qualité 75+ FPS.' },
+  { id:'cg_uncharted4', name:"Uncharted 4: A Thief's End", aliases:['uncharted 4'], family:'PlayStation', consoles:['PS5','PS4','PC'], year:2016, genres:['TPS Action-Aventure'], dev:'Naughty Dog', mc:93, hltb:'15h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', steamId:1659420, wiki:"Uncharted_4:_A_Thief's_End", synopsis:'Blockbuster d’aventure Indiana Jones avec courses-poursuites, grappin et final émouvant.', oledWhy:'Grottes pirates de Libertalia bien contrastées.', perfNote:'PS5 · PC RTX 3060 : 1440p Ultra 85+ FPS.' },
+  { id:'cg_spiderman2', name:"Marvel's Spider-Man 2", aliases:['spider man 2','spiderman 2'], family:'PlayStation', consoles:['PS5','PC'], year:2023, genres:['Action Monde Ouvert'], dev:'Insomniac Games', mc:90, hltb:'18h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2651280, wiki:"Marvel's_Spider-Man_2_(video_game)", synopsis:'Balancement à Mach 2 dans New York en Wingsuit, symbiote noir brutal et transitions instantanées.', oledWhy:'Times Square la nuit + éclairs de Miles Morales en HDR.', perfNote:'PS5 · PC RTX 3060 : 1080p/1440p Moyen-Élevé + DLSS.' },
+  { id:'cg_ratchet', name:'Ratchet & Clank: Rift Apart', aliases:['rift apart','ratchet and clank'], family:'PlayStation', consoles:['PS5','PC'], year:2021, genres:['TPS Plateforme'], dev:'Insomniac Games', mc:88, hltb:'11h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:1895880, wiki:'Ratchet_%26_Clank:_Rift_Apart', synopsis:'Film d’animation Pixar jouable bourré d’armes délirantes et de portails dimensionnels instantanés.', oledWhy:'Explosions laser fluo sur cités nocturnes.', perfNote:'PS5 · PC RTX 3060 : 1440p Élevé + DLSS Qualité 70+ FPS.' },
+  { id:'cg_mgs3', name:'Metal Gear Solid 3: Snake Eater', aliases:['mgs3','snake eater'], family:'PlayStation', consoles:['PS2','PS3','PS5','Xbox','PC'], year:2004, genres:['Infiltration','Cinématique'], dev:'Kojima Productions', mc:91, hltb:'16h', mode:'Solo', input:'Manette', oled:'Maxé par OLED', steamId:2131650, wiki:'Metal_Gear_Solid_3:_Snake_Eater', synopsis:'Espionnage guerre froide en jungle soviétique, survie, boss inoubliables (The End, The Boss).', oledWhy:'Combats de nuit et champ de fleurs blanches final.', perfNote:'Master Collection / Remake Delta à venir · PC/Consoles.' },
+  { id:'cg_ffx', name:'Final Fantasy X', aliases:['ffx','ff10','final fantasy 10'], family:'PlayStation', consoles:['PS2','PS4','Switch','Xbox','PC'], year:2001, genres:['JRPG'], dev:'Square', mc:92, hltb:'46h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', steamId:359870, wiki:'Final_Fantasy_X', synopsis:'Pèlerinage mythique de Yuna & Tidus à Spira avec système CTB tactique et histoire bouleversante.', oledWhy:'Lac de Macalania et lucioles de l’Au-Delà.', perfNote:'Tourne sur tout (PC/Switch/PS/Xbox).' },
+  { id:'cg_gravity2', name:'Gravity Rush 2', aliases:['gravity rush 2'], family:'PlayStation', consoles:['PS4','PS5'], year:2017, genres:['Action-Aventure'], dev:'Japan Studio', mc:80, hltb:'20h', mode:'Solo', input:'Manette', oled:'Normal sur OLED', wiki:'Gravity_Rush_2', synopsis:'Manipule la gravité en toute liberté au-dessus d’immenses cités célestes inspirées de Moebius.', oledWhy:'Palette cel-shading dorée/violette unique.', perfNote:'Exclusivité PS4/PS5.' }
+];
+
+function getFullConsoleBank() {
+  return [...CONSOLE_GAMES_BANK, ...(state.games.customConsoleBank || [])];
+}
+function lookupConsoleBank(title) {
+  const n = normalizeStr(title || '');
+  if (!n) return null;
+  const bank = getFullConsoleBank();
+  let hit = bank.find(c => normalizeStr(c.name) === n || (c.aliases || []).some(a => normalizeStr(a) === n));
+  if (!hit && n.length >= 4) {
+    hit = bank.find(c => normalizeStr(c.name).includes(n) || n.includes(normalizeStr(c.name)) || (c.aliases || []).some(a => normalizeStr(a).includes(n)));
+  }
+  return hit || null;
+}
+function normalizeHltb(h) {
+  if (!h) return null;
+  if (typeof h === 'object' && h.main) {
+    return {
+      main: String(h.main),
+      extra: String(h.extra || h.main),
+      completionist: String(h.completionist || h.extra || h.main),
+      source: h.source || 'HLTB'
+    };
+  }
+  const s = String(h).trim();
+  if (!s) return null;
+  if (/multi|∞/i.test(s)) return { main:s, extra:'∞', completionist:'∞', source:'Multi' };
+  const m = s.match(/(\d+(?:[.,]\d+)?)/);
+  if (!m) return { main:s, extra:s, completionist:s, source:'Estimé' };
+  const num = parseFloat(m[1].replace(',', '.'));
+  return {
+    main: `${Math.round(num)}h`,
+    extra: `${Math.max(Math.round(num) + 2, Math.round(num * 1.45))}h`,
+    completionist: `${Math.max(Math.round(num) + 5, Math.round(num * 2.15))}h`,
+    source: 'HLTB'
+  };
+}
+function getGameCardHltb(name) {
+  if (!hasFeat('gameHltb')) return null;
+  const gl = getCachedGameLookup(name);
+  if (gl?.hltb) return normalizeHltb(gl.hltb);
+  const bk = lookupConsoleBank(name);
+  return bk?.hltb ? normalizeHltb(bk.hltb) : null;
+}
+function consoleBankToLookupPayload(c) {
+  const sid = c.steamId || 0;
+  const fallbackArt = sid ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${sid}/header.jpg` : null;
+  const fallbackBg = sid ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${sid}/library_hero.jpg` : null;
+  return {
+    query: c.name,
+    appId: sid,
+    name: c.name,
+    headerImage: c.banner || fallbackArt,
+    background: c.banner || fallbackBg || fallbackArt,
+    shortDescription: c.synopsis || null,
+    developers: c.dev ? [c.dev] : [],
+    publishers: [c.family],
+    releaseDate: c.year ? String(c.year) : null,
+    genres: c.genres || [],
+    categories: c.consoles || [c.family],
+    modes: [c.mode || 'Solo'],
+    controllerSupport: 'full',
+    metacritic: c.mc || null,
+    priceText: (c.consoles || [c.family]).join(' / '),
+    isFree: false,
+    pcMin: null,
+    pcRec: null,
+    storageGb: null,
+    ramRecGb: null,
+    specVerdict: c.perfNote || `${c.family} (${(c.consoles||[]).join(', ')})`,
+    screenshots: [],
+    steamUrl: sid ? `https://store.steampowered.com/app/${sid}/` : '',
+    consoleFamily: c.family,
+    consoles: c.consoles || [],
+    hltb: normalizeHltb(c.hltb),
+    oledWhy: c.oledWhy || null,
+    isConsoleBank: true,
+    wiki: c.wiki || '',
+    fetchedAt: Date.now()
+  };
+}
 
 function getActiveGameCriteria() {
   return (state.games.criteria || []).filter(c => c.enabled !== false && Number(c.weight) > 0);
@@ -4025,11 +5000,48 @@ async function fetchGameLookup(title, force = false) {
   if (!k) throw new Error('Nom de jeu requis');
   const ex = getCachedGameLookup(title);
   if (!force && ex && (Date.now() - (ex.fetchedAt || 0) < 1000 * 60 * 60 * 12)) return ex;
-  const r = await fetch('/api/games/lookup?q=' + encodeURIComponent(title));
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || 'Jeu introuvable sur Steam');
-  cacheGameLookup(title, d);
-  return d;
+  const bankHit = lookupConsoleBank(title);
+  const qs = new URLSearchParams({ q: bankHit ? bankHit.name : title });
+  if (bankHit?.steamId) qs.set('appId', String(bankHit.steamId));
+  else if (bankHit) {
+    qs.set('consoleOnly', '1');
+    if (bankHit.wiki) qs.set('wiki', bankHit.wiki);
+  }
+  try {
+    const r = await fetch('/api/games/lookup?' + qs.toString());
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    const d = ct.includes('application/json') ? await r.json().catch(() => ({})) : {};
+    if (r.ok && d?.name) {
+      const merged = bankHit ? {
+        ...consoleBankToLookupPayload(bankHit),
+        headerImage: d.headerImage || consoleBankToLookupPayload(bankHit).headerImage,
+        background: d.background || d.headerImage || consoleBankToLookupPayload(bankHit).background,
+        shortDescription: bankHit.synopsis || d.shortDescription,
+        pcMin: d.pcMin || null,
+        pcRec: d.pcRec || null,
+        storageGb: d.storageGb || null,
+        ramRecGb: d.ramRecGb || null,
+        hltb: normalizeHltb(d.hltb || bankHit.hltb),
+        screenshots: d.screenshots || [],
+        wikiUrl: d.wikiUrl || null
+      } : { ...d, hltb: normalizeHltb(d.hltb) };
+      cacheGameLookup(title, merged);
+      return merged;
+    }
+    if (bankHit) {
+      const payload = consoleBankToLookupPayload(bankHit);
+      cacheGameLookup(title, payload);
+      return payload;
+    }
+    throw new Error(d.error || 'Jeu introuvable (Steam & Console)');
+  } catch (err) {
+    if (bankHit) {
+      const payload = consoleBankToLookupPayload(bankHit);
+      cacheGameLookup(title, payload);
+      return payload;
+    }
+    throw err;
+  }
 }
 
 async function callGameAI(promptText, opts = {}) {
@@ -4103,24 +5115,27 @@ function renderGames() {
           </div>
           ${l.map(g => {
             const mm = checkGameTierMismatch(g);
-            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">
-              <div class="card-row">
+            const ban = (t.key === 'S+' || t.key === 'S') ? getMediaBannerUrl('games', g.name) : '';
+            const hltb = getGameCardHltb(g.name);
+            const metaLine = [g.platform, g.mode, g.input, g.oled, hltb ? 'Durée ' + hltb.main : null, g.status || 'Terminé'].filter(Boolean).join(' · ');
+            const rowHtml = `<div class="card-row">
                 <div style="min-width:0;flex:1;">
                   <div class="anime-tap" style="font-weight:700;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
-                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;">
-                    ${g.mode?`<span class="pill">${esc(g.mode)}</span>`:''}
-                    ${g.input?`<span class="pill">${esc(g.input)}</span>`:''}
-                    ${g.oled?`<span class="pill" style="color:var(--pastel-mint);">${esc(g.oled)}</span>`:''}
-                    <span class="muted" style="font-size:0.71rem;">${esc(g.status||'Terminé')}</span>
-                  </div>
+                  <div class="muted tnum" style="font-size:0.72rem;margin-top:3px;">${esc(metaLine)}</div>
                 </div>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <button class="btn btn-ghost btn-sm" onclick="openGameQuizModal('${g.id}')">${e('sparkle',12)}</button>
                   <button class="btn btn-ghost btn-sm tnum" onclick="openEditGameModal('${g.id}')"><strong>${fmt1(g.score)}</strong>/100</button>
                 </div>
               </div>
-              ${renderGameMismatchBanner(g, mm)}
-            </div>`;
+              ${renderGameMismatchBanner(g, mm)}`;
+            if (ban) {
+              return `<div class="media-banner-card" style="margin-top:8px;">
+                <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(g.name)}" onerror="this.remove()">
+                <div class="media-banner-scrim">${rowHtml}</div>
+              </div>`;
+            }
+            return `<div style="padding:8px 0;border-top:1px solid var(--border);font-size:0.84rem;">${rowHtml}</div>`;
           }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
         </div>`;
       }).join('');
@@ -4130,6 +5145,8 @@ function renderGames() {
     renderGamesRankingTab(el, hdr, seen, q);
   } else if (sub === 'backlog') {
     renderGamesBacklogTab(el, hdr, q);
+  } else if (sub === 'consoles') {
+    renderGamesConsolesTab(el, hdr, q);
   } else if (sub === 'discover') {
     renderGamesDiscoverTab(el, hdr);
   } else if (sub === 'pc') {
@@ -4244,7 +5261,7 @@ function renderGamesRankingTab(el, hdr, seen, q) {
           return `<tr>
             <td class="sticky-col">
               <div class="anime-tap" style="font-weight:800;" onclick="openGameIdentity('${encArg(g.name)}','${g.id}')">${esc(g.name)}</div>
-              <div class="muted" style="font-size:0.68rem;">${[g.mode,g.input,g.oled].filter(Boolean).join(' · ') || g.status}</div>
+              <div class="muted" style="font-size:0.68rem;">${[g.platform,g.mode,g.input,g.oled].filter(Boolean).join(' · ') || g.status}</div>
               ${mm ? `<div style="margin-top:3px;font-size:0.67rem;color:var(--pastel-amber);font-weight:700;">Hors seuil → <span class="anime-tap" onclick="applyGameTier('${g.id}','${esc(mm.expectedTier)}')">${esc(mm.expectedTier)}</span></div>` : ''}
             </td>
             <td><strong style="font-size:0.88rem;">${fmt1(g.score)}</strong><span class="muted">/100</span></td>
@@ -4281,15 +5298,18 @@ function openGameQuizModal(idOrName = '', fromBacklogId = '') {
     mode: 'interview'
   };
   const preName = byId ? byId.name : (typeof idOrName === 'string' && !idOrName.startsWith('g_') ? idOrName : '');
+  const preBank = preName ? lookupConsoleBank(preName) : null;
+  const defPlat = byId?.platform || (preBank ? (preBank.family === 'Nintendo' ? 'Switch' : preBank.family === 'Xbox' ? 'Xbox' : 'PS5 / PS4') : 'PC');
   const body = `
-    <div class="grid-2" style="margin-bottom:8px;">
+    <div class="grid-3" style="margin-bottom:8px;">
       <div class="fg" style="margin:0;"><label>Nom du jeu</label><input id="gqz_name" value="${esc(preName)}" placeholder="Ex: Cyberpunk 2077"></div>
+      <div class="fg" style="margin:0;"><label>Plateforme</label><select id="gqz_plat">${GAME_PLATFORMS.map(pl=>`<option value="${pl}" ${defPlat===pl?'selected':''}>${pl}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Statut</label><select id="gqz_status">${GAME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
     </div>
     <div class="grid-3" style="margin-bottom:8px;">
-      <div class="fg" style="margin:0;"><label>Mode</label><select id="gqz_mode">${GAME_MODES.map(m=>`<option value="${m}" ${(byId?.mode||'Solo')===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="fg" style="margin:0;"><label>Mode</label><select id="gqz_mode">${GAME_MODES.map(m=>`<option value="${m}" ${(byId?.mode||preBank?.mode||'Solo')===m?'selected':''}>${m}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Joué au</label><select id="gqz_input">${GAME_INPUTS.map(i=>`<option value="${i}" ${(byId?.input||'Manette')===i?'selected':''}>${i}</option>`).join('')}</select></div>
-      <div class="fg" style="margin:0;"><label>OLED</label><select id="gqz_oled">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${(byId?.oled||'Maxé par OLED')===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="fg" style="margin:0;"><label>OLED</label><select id="gqz_oled">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${(byId?.oled||preBank?.oled||'Maxé par OLED')===o?'selected':''}>${o}</option>`).join('')}</select></div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:8px;">
       <button type="button" class="subtab active" id="gqzTabInt" onclick="switchGameQuizMode('interview')">Questions ouvertes (IA)</button>
@@ -4419,6 +5439,7 @@ JSON strict: {"scores":{${crits.map(c=>`"${c.id}":${+(c.weight*0.85).toFixed(1)}
 function saveGameFromQuiz() {
   const name = document.getElementById('gqz_name')?.value.trim();
   if (!name) return toast('Nom du jeu requis');
+  const platform = document.getElementById('gqz_plat')?.value || 'PC';
   const status = document.getElementById('gqz_status')?.value || 'Terminé';
   const mode = document.getElementById('gqz_mode')?.value || 'Solo';
   const input = document.getElementById('gqz_input')?.value || 'Manette';
@@ -4435,13 +5456,13 @@ function saveGameFromQuiz() {
   if (window._gameQuizState?.editId) {
     const g = state.games.seen.find(x => x.id === window._gameQuizState.editId);
     if (g) {
-      g.name = name; g.status = status; g.mode = mode; g.input = input; g.oled = oled;
+      g.name = name; g.platform = platform; g.status = status; g.mode = mode; g.input = input; g.oled = oled;
       g.criteriaScores = scores; g.justifications = justifications; g.interviewAnswers = interviewAnswers;
       if (calc.hasCriteria) g.score = calc.score;
       if (chosenTier) g.tier = chosenTier;
     }
   } else {
-    state.games.seen.push({ id:'g_'+Date.now(), name, status, mode, input, oled, tier:chosenTier, score:calc.hasCriteria?calc.score:80, criteriaScores:scores, justifications, interviewAnswers });
+    state.games.seen.push({ id:'g_'+Date.now(), name, platform, status, mode, input, oled, tier:chosenTier, score:calc.hasCriteria?calc.score:80, criteriaScores:scores, justifications, interviewAnswers });
     if (window._gameQuizState?.fromBacklogId) state.games.backlog = state.games.backlog.filter(b => b.id !== window._gameQuizState.fromBacklogId);
   }
   saveState(); closeModal(); switchGamesSub('ranking'); toast(`${name} enregistré !`);
@@ -4474,6 +5495,7 @@ function addGameToBacklog(encodedTitle, meta = {}) {
   const maxP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0), 0);
   state.games.backlog.push({
     id:'gb_'+Date.now(), priority:maxP+1, name:title,
+    platform: meta.platform || 'PC',
     mode: meta.mode || 'Solo', input: meta.input || 'Manette',
     oled: meta.oled || 'Maxé par OLED', note: meta.note || '', hype: meta.hype || 8
   });
@@ -4486,21 +5508,20 @@ function renderGamesBacklogTab(el, hdr, q) {
   el.innerHTML = hdr + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
     <div class="section-lbl" style="margin:0;">Jeux à faire (${bl.length})</div>
     <div style="display:flex;gap:5px;">
-      <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('discover')">${e('sparkle',12)}Trouver un jeu</button>
+      <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('consoles')">Consoles</button>
+      <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('discover')">${e('sparkle',12)}IA</button>
       <button class="btn btn-accent btn-sm" onclick="openAddGameBacklogModal()">+ À faire</button>
     </div>
-  </div>` + (bl.map(b => `<div class="card" style="padding:10px 12px;">
-    <div class="card-row">
+  </div>` + (bl.map(b => {
+    const ban = getMediaBannerUrl('games', b.name);
+    const hltb = getGameCardHltb(b.name);
+    const metaLine = [b.platform, b.mode || 'Solo', b.input || 'Manette', b.oled || 'OLED', hltb ? `HLTB ${hltb.main} (${hltb.extra} +quêtes)` : null, b.hype ? `Envie ${b.hype}/10` : null].filter(Boolean).join(' · ');
+    const rowHtml = `<div class="card-row">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
         <input class="prio-inp" type="number" min="1" value="${b.priority}" onchange="setGameBacklogPriority('${b.id}',this.value)">
         <div style="min-width:0;">
           <strong class="anime-tap" onclick="openGameIdentity('${encArg(b.name)}')">${esc(b.name)}</strong>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;">
-            <span class="pill">${esc(b.mode||'Solo')}</span>
-            <span class="pill">${esc(b.input||'Manette')}</span>
-            <span class="pill" style="color:var(--pastel-mint);">${esc(b.oled||'OLED')}</span>
-            ${b.hype?`<span class="muted tnum" style="font-size:0.71rem;">Envie ${b.hype}/10</span>`:''}
-          </div>
+          <div class="muted tnum" style="font-size:0.72rem;margin-top:3px;">${esc(metaLine)}</div>
           ${b.note?`<div class="muted" style="font-size:0.72rem;margin-top:3px;">${esc(b.note)}</div>`:''}
         </div>
       </div>
@@ -4510,8 +5531,134 @@ function renderGamesBacklogTab(el, hdr, q) {
         <button class="btn btn-accent btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encArg(b.name)}'),'${b.id}')">✓ Noter</button>
         <button class="btn btn-danger btn-sm" onclick="state.games.backlog=state.games.backlog.filter(x=>x.id!=='${b.id}');normalizeGameBacklogPriorities();saveState();renderGames();">✕</button>
       </div>
+    </div>`;
+    if (ban) {
+      return `<div class="media-banner-card" style="margin-bottom:10px;">
+        <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(b.name)}" onerror="this.remove()">
+        <div class="media-banner-scrim">${rowHtml}</div>
+      </div>`;
+    }
+    return `<div class="card" style="padding:10px 12px;">${rowHtml}</div>`;
+  }).join('') || `<div class="card muted">Aucun jeu dans ta liste À faire. Va dans <strong>Découvrir & OLED</strong> ou clique <strong>+ À faire</strong> !</div>`);
+}
+
+function renderGamesConsolesTab(el, hdr, q) {
+  const ui = state.games.ui;
+  const fam = ui.consoleFamily || 'ALL';
+  const hideOwned = !!ui.consoleHideOwned;
+  const all = getFullConsoleBank();
+  const countN = all.filter(x => x.family === 'Nintendo').length;
+  const countX = all.filter(x => x.family === 'Xbox').length;
+  const countP = all.filter(x => x.family === 'PlayStation').length;
+  const fams = [
+    { id:'ALL', lbl:`Toutes (${all.length})` },
+    { id:'Nintendo', lbl:`Nintendo (${countN})` },
+    { id:'Xbox', lbl:`Xbox (${countX})` },
+    { id:'PlayStation', lbl:`PlayStation (${countP})` },
+    { id:'CUSTOM', lbl:`Mes ajouts (${(state.games.customConsoleBank||[]).length})` }
+  ];
+  const filtered = all.filter(c => {
+    if (fam === 'CUSTOM' && !c.custom) return false;
+    else if (fam !== 'ALL' && fam !== 'CUSTOM' && c.family !== fam) return false;
+    if (q) {
+      const hay = `${c.name} ${c.family} ${(c.consoles||[]).join(' ')} ${(c.genres||[]).join(' ')} ${c.dev||''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    const inSeen = state.games.seen.some(g => normalizeStr(g.name) === normalizeStr(c.name));
+    const inBl = state.games.backlog.some(b => normalizeStr(b.name) === normalizeStr(c.name));
+    if (hideOwned && (inSeen || inBl)) return false;
+    return true;
+  }).sort((a,b) => (b.mc||0) - (a.mc||0));
+
+  const famCol = (f) => f === 'Nintendo' ? '#e60012' : f === 'Xbox' ? '#107c10' : '#0070d1';
+  const topCard = `<div class="card">
+    <div class="card-row" style="margin-bottom:8px;">
+      <div><strong>Banque Jeux Consoles</strong><div class="muted" style="font-size:0.71rem;">Exclus & classiques Nintendo · Xbox · PlayStation (dispo hors-ligne + bannières fiches)</div></div>
+      <button class="btn btn-accent btn-sm" onclick="openAddConsoleGameModal()">+ Console</button>
     </div>
-  </div>`).join('') || `<div class="card muted">Aucun jeu dans ta liste À faire. Va dans <strong>Découvrir & OLED</strong> ou clique <strong>+ À faire</strong> !</div>`);
+    <div class="chip-row" style="margin-bottom:8px;">
+      ${fams.map(f => `<button type="button" class="chip-btn ${fam===f.id?'active':''}" onclick="state.games.ui.consoleFamily='${f.id}';saveState();renderGames();">${esc(f.lbl)}</button>`).join('')}
+    </div>
+    <div class="card-row" style="font-size:0.74rem;">
+      <span class="muted">${filtered.length} jeu(x) affiché(s)</span>
+      <button type="button" class="btn ${hideOwned?'btn-accent':'btn-ghost'} btn-sm" onclick="state.games.ui.consoleHideOwned=!state.games.ui.consoleHideOwned;saveState();renderGames();">${hideOwned?'Masque déjà notés/à faire':'Tout afficher'}</button>
+    </div>
+  </div>`;
+
+  const grid = filtered.length ? `<div class="anime-grid-cards">
+    ${filtered.map(c => {
+      const inSeen = state.games.seen.find(g => normalizeStr(g.name) === normalizeStr(c.name));
+      const inBl = state.games.backlog.some(b => normalizeStr(b.name) === normalizeStr(c.name));
+      const defPlat = c.family === 'Nintendo' ? 'Switch' : c.family === 'Xbox' ? 'Xbox' : 'PS5 / PS4';
+      const thumb = c.banner || (c.steamId ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${c.steamId}/header.jpg` : '');
+      return `<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden;">
+        <div>
+          ${thumb ? `<div style="margin:-14px -14px 10px -14px;height:78px;position:relative;overflow:hidden;background:var(--surface-2);">
+            <img src="${esc(thumb)}" alt="${esc(c.name)}" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0.78;" onerror="this.parentElement.style.display='none'">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.75));"></div>
+            <span class="pill tnum" style="position:absolute;right:8px;bottom:6px;background:rgba(0,0,0,0.78);color:#fff;border-color:${famCol(c.family)};">${esc(c.family)}${c.mc?' · '+c.mc:''}</span>
+          </div>` : ''}
+          <div class="card-row" style="margin-bottom:4px;">
+            <strong class="anime-tap" style="font-size:0.92rem;" onclick="openGameIdentity('${encArg(c.name)}')">${esc(c.name)}</strong>
+            ${c.mc?`<span class="pill tnum" style="color:var(--pastel-mint);">${c.mc}</span>`:''}
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="pill" style="border-color:${famCol(c.family)};color:var(--text);">${esc((c.consoles||[c.family]).join(' / '))}</span>
+            ${c.year?`<span class="pill tnum">${c.year}</span>`:''}
+            ${hasFeat('gameHltb') && c.hltb ? `<span class="pill tnum" style="color:var(--accent);">${esc(normalizeHltb(c.hltb)?.main || c.hltb)}${normalizeHltb(c.hltb)?.completionist && normalizeHltb(c.hltb).completionist !== normalizeHltb(c.hltb).main ? ' · 100% '+esc(normalizeHltb(c.hltb).completionist) : ''}</span>` : ''}
+            <span class="pill" style="color:var(--pastel-sky);">${esc(c.oled||'Normal sur OLED')}</span>
+          </div>
+          <div style="font-size:0.75rem;line-height:1.42;margin-bottom:6px;">${esc(c.synopsis||'')}</div>
+          ${c.perfNote?`<div class="muted" style="font-size:0.7rem;">${esc(c.perfNote)}</div>`:''}
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encArg(c.name)}')">Fiche</button>
+          ${inSeen
+            ? `<button class="btn btn-ghost btn-sm" onclick="openGameIdentity('${encArg(c.name)}','${inSeen.id}')">Tier ${esc(inSeen.tier)} (${fmt1(inSeen.score)})</button>`
+            : `<button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(c.name)}" data-m="${esc(c.mode||'Solo')}" data-o="${esc(c.oled||'Maxé par OLED')}" data-p="${esc(defPlat)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:'Manette',oled:this.dataset.o,platform:this.dataset.p,note:this.dataset.p})">${inBl?'Dans À faire':'+ À faire'}</button>
+               <button class="btn btn-ghost btn-sm" onclick="openGameQuizModal(decodeURIComponent('${encArg(c.name)}'))">Noter</button>`}
+          ${c.custom ? `<button class="btn btn-danger btn-sm" onclick="state.games.customConsoleBank=state.games.customConsoleBank.filter(x=>x.id!=='${c.id}');saveState();renderGames();">✕</button>` : ''}
+        </div>
+      </div>`;
+    }).join('')}
+  </div>` : `<div class="card muted">Aucun jeu console trouvé pour ce filtre. Clique sur <strong>+ Console</strong> pour ajouter n'importe quel titre !</div>`;
+
+  el.innerHTML = hdr + topCard + grid;
+}
+
+function openAddConsoleGameModal() {
+  openModal('Ajouter à la Banque Consoles', `
+    <div class="fg"><label>Nom exact du jeu</label><input id="cg_n" placeholder="Ex: Xenoblade Chronicles X, Forza Motorsport, Halo 2..."></div>
+    <div class="grid-3">
+      <div class="fg"><label>Famille</label><select id="cg_f"><option value="Nintendo">Nintendo</option><option value="Xbox">Xbox</option><option value="PlayStation">PlayStation</option></select></div>
+      <div class="fg"><label>Console(s)</label><input id="cg_c" placeholder="Ex: Switch / Xbox 360"></div>
+      <div class="fg"><label>Metacritic</label><input id="cg_mc" type="number" min="1" max="100" value="88"></div>
+    </div>
+    <div class="grid-3">
+      <div class="fg"><label>Année</label><input id="cg_y" type="number" value="2023"></div>
+      <div class="fg"><label>Durée</label><input id="cg_h" placeholder="Ex: 25h"></div>
+      <div class="fg"><label>OLED</label><select id="cg_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="fg"><label>Pitch / Pourquoi il vaut le coup</label><textarea id="cg_syn" rows="2" placeholder="Résumé court..."></textarea></div>
+    <button class="btn btn-accent" style="width:100%;" onclick="saveCustomConsoleGame()">Enregistrer dans ma Banque Consoles</button>
+  `, 'gamepad');
+}
+function saveCustomConsoleGame() {
+  const name = document.getElementById('cg_n')?.value.trim();
+  if (!name) return toast('Nom requis');
+  const family = document.getElementById('cg_f')?.value || 'Nintendo';
+  const consolesRaw = (document.getElementById('cg_c')?.value || family).split(/[,/]/).map(s=>s.trim()).filter(Boolean);
+  state.games.customConsoleBank.unshift({
+    id:'cgc_'+Date.now(), custom:true, name, family,
+    consoles: consolesRaw.length ? consolesRaw : [family],
+    mc: parseInt(document.getElementById('cg_mc')?.value, 10) || null,
+    year: parseInt(document.getElementById('cg_y')?.value, 10) || null,
+    hltb: document.getElementById('cg_h')?.value.trim() || null,
+    oled: document.getElementById('cg_o')?.value || 'Normal sur OLED',
+    mode:'Solo', input:'Manette',
+    synopsis: document.getElementById('cg_syn')?.value.trim() || 'Ajouté manuellement à la banque consoles.'
+  });
+  saveState(); closeModal(); renderGames(); toast(name + ' ajouté à Consoles !');
 }
 
 function renderGamesDiscoverTab(el, hdr) {
@@ -4522,9 +5669,10 @@ function renderGamesDiscoverTab(el, hdr) {
   el.innerHTML = hdr + `
     <div class="card">
       <div class="card-row" style="margin-bottom:8px;">
-        <div><strong>Trouver un jeu selon mes kiffs</strong><div class="muted" style="font-size:0.71rem;">Calibré sur ${esc(pc.cpu)} · ${esc(pc.gpu)} · ${esc(pc.display)}</div></div>
+        <div><strong>Trouver un jeu selon mes kiffs</strong><div class="muted" style="font-size:0.71rem;">Calibré sur ${esc(pc.cpu)} · ${esc(pc.gpu)} · Consoles incluses</div></div>
         <button class="btn btn-accent btn-sm" id="gameRecBtn" onclick="generateGameRecs()">${e('sparkle',13)}Proposer (IA)</button>
       </div>
+      <div class="fg"><label>Support / Plateforme</label>${chip('platform', ['PC (Steam)','Tout (PC + Consoles)','Nintendo','Xbox','PlayStation'])}</div>
       <div class="fg"><label>Mode</label>${chip('mode', ['Solo','Duo / Coop','PvP / Multi','Peu importe'])}</div>
       <div class="fg"><label>Style / Caméra</label>${chip('genre', ['TPS / FPS','TPS Action-Aventure','FPS Nerveux','Action-RPG','Narratif / Cinématique','Horreur / Survie','Indé / Roguelite'])}</div>
       <div class="fg"><label>Contrôleur</label>${chip('input', ['Manette','Clavier / Souris','Peu importe'])}</div>
@@ -4532,7 +5680,7 @@ function renderGamesDiscoverTab(el, hdr) {
       <div class="fg"><label>Priorité du moment</label>${chip('focus', ['Claque graphique & nerveux','Histoire & immersion','Fun immédiat duo/PvP','Longue aventure'])}</div>
       <div class="fg" style="margin-bottom:0;">
         <div class="card-row" style="margin-bottom:4px;"><label style="margin:0;">Précision ou envie libre (optionnel)</label><button class="btn btn-ghost btn-sm" id="gRecVoiceBtn" onclick="toggleVoiceInput('gRecFreeInp','gRecVoiceBtn',{transcribeOnly:true})">${e('mic',12)}<span>Dicter</span></button></div>
-        <input id="gRecFreeInp" value="${esc(p.freeText||'')}" placeholder="Ex: Un jeu sombre ambiance cyberpunk ou TPS comme Gears / Max Payne..." oninput="state.games.recPrefs.freeText=this.value;saveState();">
+        <input id="gRecFreeInp" value="${esc(p.freeText||'')}" placeholder="Ex: Un jeu sombre ambiance cyberpunk, un Zelda-like ou TPS Xbox..." oninput="state.games.recPrefs.freeText=this.value;saveState();">
       </div>
     </div>
 
@@ -4546,6 +5694,7 @@ function renderGamesDiscoverTab(el, hdr) {
               <span class="pill" style="color:var(--pastel-mint);">${esc(r.match||'Match')}</span>
             </div>
             <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+              ${r.platform?`<span class="pill" style="color:var(--accent);">${esc(r.platform)}</span>`:''}
               <span class="pill">${esc(r.mode||p.mode)}</span>
               <span class="pill">${esc(r.input||p.input)}</span>
               <span class="pill" style="color:var(--pastel-sky);">${esc(r.oledTag||p.oled)}</span>
@@ -4553,16 +5702,16 @@ function renderGamesDiscoverTab(el, hdr) {
             <div style="font-size:0.76rem;line-height:1.45;margin-bottom:6px;">${esc(r.reason||'')}</div>
             <div class="card" style="background:var(--bg);padding:7px 9px;margin-bottom:0;font-size:0.72rem;">
               <div><strong>OLED :</strong> <span class="muted">${esc(r.oledWhy||'—')}</span></div>
-              <div style="margin-top:3px;"><strong>RTX 3060 12Go :</strong> <span style="color:var(--pastel-mint);">${esc(r.pcPerf||'—')}</span></div>
+              <div style="margin-top:3px;"><strong>Perfs / Console :</strong> <span style="color:var(--pastel-mint);">${esc(r.pcPerf||'—')}</span></div>
             </div>
           </div>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openGameIdentity('${encArg(r.title)}')">Fiche & Specs</button>
-            <button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(r.title)}" data-m="${esc(r.mode||p.mode)}" data-i="${esc(r.input||p.input)}" data-o="${esc(r.oledTag||p.oled)}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,oled:this.dataset.o})">${inBl?'Dans À faire':'+ #N À faire'}</button>
+            <button class="btn ${inBl?'btn-ghost':'btn-accent'} btn-sm" style="flex:1;" data-t="${encArg(r.title)}" data-m="${esc(r.mode||p.mode)}" data-i="${esc(r.input||p.input)}" data-o="${esc(r.oledTag||p.oled)}" data-p="${esc(r.platform||'PC')}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,oled:this.dataset.o,platform:this.dataset.p})">${inBl?'Dans À faire':'+ #N À faire'}</button>
           </div>
         </div>`;
       }).join('')}
-    </div>` : `<div class="card muted" style="font-size:0.78rem;">Sélectionne tes envies ci-dessus et clique sur <strong>Proposer (IA)</strong> : l'IA te sort 6 jeux adaptés à ton style, ton écran OLED et ta RTX 3060 12Go.</div>`}`;
+    </div>` : `<div class="card muted" style="font-size:0.78rem;">Sélectionne tes envies ci-dessus et clique sur <strong>Proposer (IA)</strong> : l'IA te sort 6 jeux adaptés à ton support (PC ou Consoles), ton écran OLED et ta RTX 3060 12Go.</div>`}`;
 }
 
 async function generateGameRecs() {
@@ -4574,23 +5723,25 @@ async function generateGameRecs() {
   const favs = state.games.seen.filter(g=>g.tier==='S+'||g.tier==='S').map(g=>`${g.name} (${g.score})`).join(', ');
   const excl = [...state.games.seen.map(g=>g.name), ...state.games.backlog.map(b=>b.name)].join(', ');
   const custom = (state.games.aiConfig?.customPrompt || '').trim();
-  const prompt = `Recommande 6 jeux vidéo PC précis correspondant exactement aux goûts suivants :
+  const prompt = `Recommande 6 jeux vidéo précis correspondant exactement aux goûts suivants :
+- Support / Plateforme demandé : ${p.platform || 'PC (Steam)'}
 - Mode : ${p.mode}
 - Genre / Caméra : ${p.genre}
 - Contrôleur souhaité : ${p.input}
 - Rendu OLED : ${p.oled}
 - Priorité : ${p.focus}
 - Envie libre : ${p.freeText || 'Aucune précision supplémentaire'}
-- Config PC exacte : ${pc.cpu}, ${pc.gpu}, ${pc.ram}, ${pc.storage}, ${pc.display}
+- Config PC exacte (si PC/Ému) : ${pc.cpu}, ${pc.gpu}, ${pc.ram}, ${pc.storage}, ${pc.display}
 - Jeux déjà aimés (S+/S) : ${favs || 'aucun encore'}
 - Exclure ces jeux déjà notés/dans backlog : ${excl || 'aucun'}
 ${custom ? '- Consignes permanentes : ' + custom : ''}
 
 Pour chaque jeu indique :
-1) Pourquoi il colle au kiff (graphismes/gameplay)
-2) Pourquoi il est "Maxé par OLED" (HDR, noirs purs, néons, contrastes) ou "Normal sur OLED"
-3) Estimation réaliste Can I Run It sur Ryzen 7 5600X + RTX 3060 12Go OC + 32Go RAM (résolution, preset, DLSS, FPS estimés).
-JSON strict: {"recs":[{"title":"Nom exact Steam","mode":"Solo","input":"Manette","oledTag":"Maxé par OLED","match":"96%","reason":"15 mots max","oledWhy":"15 mots max","pcPerf":"1440p Élevé + DLSS Qualité ~75 FPS"}]}`;
+1) La plateforme principale ("PC", "Switch", "Xbox" ou "PS5 / PS4")
+2) Pourquoi il colle au kiff (graphismes/gameplay)
+3) Pourquoi il est "Maxé par OLED" ou "Normal sur OLED"
+4) Estimation réaliste Can I Run It sur RTX 3060 12Go (si PC) ou rendu console (Switch/Xbox/PS).
+JSON strict: {"recs":[{"title":"Nom exact du jeu","platform":"PC","mode":"Solo","input":"Manette","oledTag":"Maxé par OLED","match":"96%","reason":"15 mots max","oledWhy":"15 mots max","pcPerf":"1440p Élevé + DLSS ~75 FPS"}]}`;
   try {
     const raw = await callGameAI(prompt, { jsonMode:true });
     const m = raw.match(/\{[\s\S]*\}/);
@@ -4657,8 +5808,9 @@ function buildGamePcVisual(gData) {
       </div>
     </div>
     <div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:8px;">
-      <strong style="font-size:0.78rem;color:var(--pastel-mint);">Verdict R7 5600X + RTX 3060 12Go OC + 32Go + SSD SATA :</strong>
+      <strong style="font-size:0.78rem;color:var(--pastel-mint);">${gData.isConsoleBank ? 'Plateforme & Expérience OLED :' : 'Verdict R7 5600X + RTX 3060 12Go OC + 32Go + SSD SATA :'}</strong>
       <div style="font-size:0.76rem;margin-top:4px;line-height:1.45;">${esc(aiBench?.verdict || gData.specVerdict)}</div>
+      ${gData.oledWhy ? `<div style="font-size:0.73rem;margin-top:4px;color:var(--pastel-sky);"><strong>Rendu OLED :</strong> ${esc(gData.oledWhy)}</div>` : ''}
       ${aiBench ? `<div class="pc-spec-grid" style="margin-top:8px;">
         <div><strong>1080p :</strong> <span class="muted">${esc(aiBench.fps1080||'—')}</span></div>
         <div><strong>1440p :</strong> <span class="muted">${esc(aiBench.fps1440||'—')}</span></div>
@@ -4666,13 +5818,14 @@ function buildGamePcVisual(gData) {
         <div><strong>Rendu OLED :</strong> <span style="color:var(--pastel-sky);">${esc(aiBench.oled||'—')}</span></div>
       </div>` : ''}
     </div>
-    <div class="grid-2" style="margin-bottom:8px;">
+    ${(gData.pcMin || gData.pcRec) ? `<div class="grid-2" style="margin-bottom:8px;">
       <div class="card" style="background:var(--bg);padding:8px;margin:0;font-size:0.71rem;white-space:pre-line;"><strong style="display:block;margin-bottom:4px;">Config Min Steam</strong><span class="muted">${esc(gData.pcMin || 'Non fournie sur Steam')}</span></div>
       <div class="card" style="background:var(--bg);padding:8px;margin:0;font-size:0.71rem;white-space:pre-line;"><strong style="display:block;margin-bottom:4px;">Config Reco Steam</strong><span class="muted">${esc(gData.pcRec || 'Non fournie sur Steam')}</span></div>
-    </div>
+    </div>` : ''}
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a href="${esc(gData.steamUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page Steam</a>
-      <button class="btn btn-accent btn-sm" data-t="${encodeURIComponent(gData.name)}" data-m="${esc(gData.modes?.[0]||'Solo')}" data-i="${gData.controllerSupport==='full'?'Manette':'Clavier / Souris'}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i})">+ À faire</button>
+      ${gData.steamUrl ? `<a href="${esc(gData.steamUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">${e('link',12)}Page Steam</a>` : ''}
+      ${hasFeat('gameHltb') && gData.hltb ? `<span class="pill tnum">Histoire ${esc(normalizeHltb(gData.hltb)?.main||'—')} · 100% ${esc(normalizeHltb(gData.hltb)?.completionist||'—')}</span>` : ''}
+      <button class="btn btn-accent btn-sm" data-t="${encodeURIComponent(gData.name)}" data-m="${esc(gData.modes?.[0]||'Solo')}" data-i="${gData.controllerSupport==='full'?'Manette':'Clavier / Souris'}" data-p="${esc(gData.consoleFamily==='Nintendo'?'Switch':gData.consoleFamily==='Xbox'?'Xbox':gData.consoleFamily==='PlayStation'?'PS5 / PS4':'PC')}" onclick="addGameToBacklog(this.dataset.t,{mode:this.dataset.m,input:this.dataset.i,platform:this.dataset.p})">+ À faire</button>
     </div>`;
 }
 
@@ -4734,14 +5887,15 @@ async function openGameIdentity(encodedTitle, seenId = '') {
         return `<div class="crit-bar-row"><div style="display:flex;justify-content:space-between;gap:6px;"><span>${esc(c.label)}</span><strong class="tnum">${fmt1(v)}/${c.weight}</strong></div><div class="crit-bar-track"><div class="crit-bar-fill" style="width:${pct.toFixed(1)}%;"></div></div></div>`;
       }).join('')}</div>
     </div>` : '';
-    const metaTxt = [(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null].filter(Boolean).join(' · ') || 'Chargement Steam...';
+    const metaTxt = [(g?.developers||[])[0], g?.releaseDate, g?.metacritic?'Metacritic '+g.metacritic:null, (g?.consoles||[]).join(' / ')].filter(Boolean).join(' · ') || 'Chargement fiche jeu...';
     const badgesTxt = `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
       ${seenObj ? `<span class="pill" style="background:var(--accent);color:var(--accent-text);border-color:var(--accent);">Tier ${esc(seenObj.tier)} · ${fmt1(seenObj.score)}/100</span>` : ''}
+      ${g?.consoleFamily ? `<span class="pill" style="background:var(--surface-2);">${esc(g.consoleFamily)}</span>` : ''}
       ${(g?.modes||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join('')}
     </div>`;
-    const heroBlock = (lm !== 'classic' && artUrl)
-      ? `<div class="bento-cover-banner">
-          <img class="bg-art" src="${esc(artUrl)}" alt="${esc(title)}" onerror="this.style.display='none'">
+    const heroBlock = (lm !== 'classic' && (artUrl || g?.isConsoleBank))
+      ? `<div class="bento-cover-banner" style="${!artUrl?'min-height:112px;':''}">
+          ${artUrl ? `<img class="bg-art" src="${esc(artUrl)}" alt="${esc(title)}" onerror="this.style.display='none'">` : ''}
           <div class="bento-cover-scrim">
             <div style="font-size:1.12rem;font-weight:900;">${esc(g?.name || title)}</div>
             <div class="tnum" style="font-size:0.72rem;opacity:0.86;margin-top:4px;">${esc(metaTxt)}</div>
@@ -4756,18 +5910,29 @@ async function openGameIdentity(encodedTitle, seenId = '') {
             ${badgesTxt}
           </div>
         </div>`;
+    const bankDefPlat = g?.consoleFamily==='Nintendo' ? 'Switch' : g?.consoleFamily==='Xbox' ? 'Xbox' : g?.consoleFamily==='PlayStation' ? 'PS5 / PS4' : 'PC';
+    const hltbObj = hasFeat('gameHltb') ? normalizeHltb(g?.hltb || lookupConsoleBank(title)?.hltb) : null;
+    const hltbBlock = hasFeat('gameHltb') ? (hltbObj ? `<div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:10px;">
+      <div class="card-row" style="margin-bottom:6px;"><strong style="font-size:0.78rem;">HowLongToBeat · Temps de jeu</strong><span class="muted" style="font-size:0.68rem;">${esc(hltbObj.source||'HLTB')}</span></div>
+      <div class="hltb-trio">
+        <div class="hltb-box"><div class="hb-l">Histoire</div><div class="hb-v tnum">${esc(hltbObj.main)}</div></div>
+        <div class="hltb-box"><div class="hb-l">+ Quêtes</div><div class="hb-v tnum">${esc(hltbObj.extra)}</div></div>
+        <div class="hltb-box"><div class="hb-l">100%</div><div class="hb-v tnum">${esc(hltbObj.completionist)}</div></div>
+      </div>
+    </div>` : `<div style="margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="fetchGameLookup(decodeURIComponent('${encArg(title)}'),true).then(d=>{const w=document.getElementById('gameFicheWrap');if(w)openGameIdentity('${encArg(title)}','${seenId}');}).catch(err=>toast(err.message))">${e('timer',12)}Estimer temps HLTB</button></div>`) : '';
     return `
       ${heroBlock}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         ${seenObj
           ? `<button class="btn btn-accent btn-sm" onclick="closeModal();openGameQuizModal('${seenObj.id}')">${e('sparkle',12)}Quiz IA</button>`
-          : `<button class="btn btn-accent btn-sm" onclick="addGameToBacklog('${encArg(title)}')">+ À faire</button>
+          : `<button class="btn btn-accent btn-sm" data-t="${encArg(g?.name||title)}" data-p="${esc(bankDefPlat)}" onclick="addGameToBacklog(this.dataset.t,{platform:this.dataset.p})">+ À faire</button>
              <button class="btn btn-ghost btn-sm" onclick="closeModal();openGameQuizModal(decodeURIComponent('${encArg(title)}'))">Noter (Quiz IA)</button>`}
         <button class="btn btn-ghost btn-sm" onclick="pcQueryName=decodeURIComponent('${encArg(title)}');closeModal();switchGamesSub('pc');">Tester Can I Run It</button>
       </div>
+      ${hltbBlock}
       ${g?.shortDescription ? `<div class="card" style="background:var(--bg);padding:10px;font-size:0.76rem;line-height:1.45;margin-bottom:10px;">${esc(g.shortDescription)}</div>` : ''}
       ${critBars}
-      ${g ? buildGamePcVisual(g) : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;">${esc(errMsg)}</div>` : '<div class="muted">Chargement fiche Steam...</div>')}`;
+      ${g ? buildGamePcVisual(g) : (errMsg ? `<div style="color:var(--danger);font-size:0.78rem;">${esc(errMsg)}</div>` : '<div class="muted">Chargement fiche Steam / Console...</div>')}`;
   };
   openModal('Fiche · ' + title, `<div id="gameFicheWrap">${renderSheet(cached)}</div>`, 'gamepad');
   if (!cached) {
@@ -4804,6 +5969,7 @@ function renderGamesSettingsTab(el, hdr) {
           <option value="tiers" ${ui.defaultSub==='tiers'?'selected':''}>Tiers</option>
           <option value="ranking" ${ui.defaultSub==='ranking'?'selected':''}>Tableau & Quiz IA</option>
           <option value="backlog" ${ui.defaultSub==='backlog'?'selected':''}>À faire</option>
+          <option value="consoles" ${ui.defaultSub==='consoles'?'selected':''}>Banque Consoles</option>
           <option value="discover" ${ui.defaultSub==='discover'?'selected':''}>Découvrir & OLED</option>
           <option value="pc" ${ui.defaultSub==='pc'?'selected':''}>Can I Run It</option>
         </select>
@@ -4850,50 +6016,139 @@ function renderGamesSettingsTab(el, hdr) {
 }
 
 function openAddGameModal() {
-  openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2"></div>
-    <div class="grid-3"><div class="fg"><label>Note /100</label><input id="ag_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="ag_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div></div>
-    <div class="grid-2"><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="ag_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
-    <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value,oled:document.getElementById('ag_o').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
+  openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2, Zelda BotW..."></div>
+    <div class="grid-3"><div class="fg"><label>Note /100</label><input id="ag_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="ag_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Plateforme</label><select id="ag_p">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
+    <div class="grid-3"><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="ag_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
+    <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,platform:document.getElementById('ag_p').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value,oled:document.getElementById('ag_o').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
 }
 function openEditGameModal(id) {
   const g = state.games.seen.find(x=>x.id===id); if (!g) return;
-  openModal('Modifier ' + g.name, `<div class="fg"><label>Note /100</label><input id="eg_s" type="number" step="0.1" min="0" max="100" value="${g.score??''}"></div>
+  openModal('Modifier ' + g.name, `<div class="grid-2"><div class="fg"><label>Note /100</label><input id="eg_s" type="number" step="0.1" min="0" max="100" value="${g.score??''}"></div><div class="fg"><label>Plateforme</label><select id="eg_p">${GAME_PLATFORMS.map(p=>`<option value="${p}" ${(g.platform||'PC')===p?'selected':''}>${p}</option>`).join('')}</select></div></div>
     <div class="grid-2"><div class="fg"><label>Tier</label><select id="eg_t">${TIER_META.map(t=>`<option value="${t.key}" ${g.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="eg_st">${GAME_STATUSES.map(s=>`<option value="${s}" ${g.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
     <div class="grid-3"><div class="fg"><label>Mode</label><select id="eg_m">${GAME_MODES.map(m=>`<option value="${m}" ${g.mode===m?'selected':''}>${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="eg_i">${GAME_INPUTS.map(i=>`<option value="${i}" ${g.input===i?'selected':''}>${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="eg_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}" ${g.oled===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
-    <div class="grid-2"><button class="btn btn-danger" onclick="state.games.seen=state.games.seen.filter(x=>x.id!=='${g.id}');saveState();closeModal();renderGames();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.games.seen.find(i=>i.id==='${g.id}');const v=parseFloat(String(document.getElementById('eg_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('eg_t').value;x.status=document.getElementById('eg_st').value;x.mode=document.getElementById('eg_m').value;x.input=document.getElementById('eg_i').value;x.oled=document.getElementById('eg_o').value;saveState();closeModal();renderGames();">OK</button></div>`);
+    <div class="grid-2"><button class="btn btn-danger" onclick="state.games.seen=state.games.seen.filter(x=>x.id!=='${g.id}');saveState();closeModal();renderGames();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.games.seen.find(i=>i.id==='${g.id}');const v=parseFloat(String(document.getElementById('eg_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.platform=document.getElementById('eg_p').value;x.tier=document.getElementById('eg_t').value;x.status=document.getElementById('eg_st').value;x.mode=document.getElementById('eg_m').value;x.input=document.getElementById('eg_i').value;x.oled=document.getElementById('eg_o').value;saveState();closeModal();renderGames();">OK</button></div>`);
 }
 function openAddGameBacklogModal() {
   const nextP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0),0) + 1;
-  openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2"></div>
-    <div class="grid-2"><div class="fg"><label>Priorité (#)</label><input id="agb_p" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Envie (/10)</label><input id="agb_h" type="number" min="1" max="10" value="9"></div></div>
+  openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2, Zelda TotK, Halo 3..."></div>
+    <div class="grid-3"><div class="fg"><label>Priorité (#)</label><input id="agb_p" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Envie (/10)</label><input id="agb_h" type="number" min="1" max="10" value="9"></div><div class="fg"><label>Plateforme</label><select id="agb_plat">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
     <div class="grid-3"><div class="fg"><label>Mode</label><select id="agb_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="agb_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div><div class="fg"><label>OLED</label><select id="agb_o">${GAME_OLED_TAGS.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div></div>
-    <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS sur OLED"></div>
-    <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('agb_n').value.trim();if(!n)return;const id='gb_'+Date.now();const pr=parseInt(document.getElementById('agb_p').value)||${nextP};state.games.backlog.push({id,priority:pr,name:n,hype:parseInt(document.getElementById('agb_h').value)||8,mode:document.getElementById('agb_m').value,input:document.getElementById('agb_i').value,oled:document.getElementById('agb_o').value,note:document.getElementById('agb_note').value.trim()});setGameBacklogPriority(id,pr);closeModal();">Ajouter</button>`);
+    <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS sur OLED ou Switch OLED"></div>
+    <button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('agb_n').value.trim();if(!n)return;const id='gb_'+Date.now();const pr=parseInt(document.getElementById('agb_p').value)||${nextP};state.games.backlog.push({id,priority:pr,name:n,platform:document.getElementById('agb_plat').value,hype:parseInt(document.getElementById('agb_h').value)||8,mode:document.getElementById('agb_m').value,input:document.getElementById('agb_i').value,oled:document.getElementById('agb_o').value,note:document.getElementById('agb_note').value.trim()});setGameBacklogPriority(id,pr);closeModal();">Ajouter</button>`);
 }
 
-/* === 4B. PLANNING & RAPPELS === */
+/* === 4B. PLANNING, STREAKS & RAPPELS === */
+function dateStrOffset(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toISOString().slice(0, 10);
+}
+function isAutoHabitTriggeredToday(h) {
+  const todayStr = dateStrOffset(0);
+  if (h.autoLink === 'muscu') return state.muscu?.lastWorkoutDate === todayStr;
+  if (h.autoLink === 'meals') {
+    const todayIdx = (new Date().getDay() + 6) % 7;
+    const m = calcDayMacros(todayIdx), g = state.meals?.goals || {};
+    return m.kcal >= (g.kcalMin || 1800) && m.prot >= (g.protMin || 120);
+  }
+  return false;
+}
+function isHabitDoneOnDate(h, dStr) {
+  const arr = Array.isArray(h.datesDone) ? h.datesDone : [];
+  if (arr.includes(dStr)) return true;
+  if (dStr === dateStrOffset(0) && isAutoHabitTriggeredToday(h)) {
+    arr.push(dStr);
+    h.datesDone = arr;
+    return true;
+  }
+  return false;
+}
+function calcHabitStreak(h) {
+  let streak = 0;
+  const startOff = isHabitDoneOnDate(h, dateStrOffset(0)) ? 0 : 1;
+  for (let i = startOff; i < 365; i++) {
+    if (isHabitDoneOnDate(h, dateStrOffset(i))) streak++;
+    else break;
+  }
+  if (streak > (h.bestStreak || 0)) h.bestStreak = streak;
+  return { current: streak, best: h.bestStreak || streak };
+}
+function toggleHabitDate(habitId, dStr = dateStrOffset(0)) {
+  const h = (state.planning.habits || []).find(x => x.id === habitId); if (!h) return;
+  if (!Array.isArray(h.datesDone)) h.datesDone = [];
+  const idx = h.datesDone.indexOf(dStr);
+  if (idx >= 0) h.datesDone.splice(idx, 1);
+  else h.datesDone.push(dStr);
+  calcHabitStreak(h);
+  saveState(); renderPlanning();
+}
+function openAddHabitModal() {
+  openModal('Nouvelle habitude / streak', `
+    <div class="fg"><label>Nom de l'habitude</label><input id="hb_t" placeholder="Ex: Lire 20 min, Marche 8k pas, Étirements..."></div>
+    <div class="fg"><label>Validation automatique (optionnel)</label>
+      <select id="hb_a">
+        <option value="none">Manuel (check quotidien)</option>
+        <option value="muscu">Synchro Muscu (séance validée aujourd'hui)</option>
+        <option value="meals">Synchro Repas (kcal & protéines min atteints)</option>
+      </select>
+    </div>
+    <button class="btn btn-accent" style="width:100%;" onclick="const t=document.getElementById('hb_t').value.trim();if(!t)return;state.planning.habits.push({id:'hb_'+Date.now(),title:t,autoLink:document.getElementById('hb_a').value||'none',datesDone:[],bestStreak:0});saveState();closeModal();renderPlanning();">Ajouter</button>
+  `);
+}
 function renderPlanning() {
   syncChrome();
   const sub = subTabs.planning || 'week', el = document.getElementById('planning-body');
   const todayIdx = (new Date().getDay() + 6) % 7, vm = state.planning.viewMode || 'list';
+  const todayStr = dateStrOffset(0);
   if (sub === 'week') {
+    const streakCard = hasFeat('planningStreaks') ? `<div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:6px;">${e('flame', 15)}<strong>Habitudes & Streaks (14 jours)</strong></div>
+        <button class="btn btn-accent btn-sm" onclick="openAddHabitModal()">+ Habitude</button>
+      </div>
+      ${(state.planning.habits || []).map(h => {
+        const doneToday = isHabitDoneOnDate(h, todayStr);
+        const st = calcHabitStreak(h);
+        const autoTag = h.autoLink === 'muscu' ? ' · Auto Muscu' : h.autoLink === 'meals' ? ' · Auto Macros' : '';
+        return `<div style="padding:8px 0;border-top:1px solid var(--border);">
+          <div class="card-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+              <button type="button" class="btn ${doneToday?'btn-accent':'btn-ghost'} btn-sm" style="min-width:44px;min-height:44px;" onclick="toggleHabitDate('${h.id}','${todayStr}')">${doneToday?'✓':'○'}</button>
+              <div style="min-width:0;">
+                <strong style="font-size:0.86rem;">${esc(h.title)}</strong>
+                <div class="muted tnum" style="font-size:0.71rem;">Série <strong style="color:${st.current>0?'var(--pastel-amber)':'var(--muted)'};">${st.current} j</strong> · Record ${st.best} j${autoTag}</div>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="state.planning.habits=state.planning.habits.filter(x=>x.id!=='${h.id}');saveState();renderPlanning();">✕</button>
+          </div>
+          <div class="habit-dots">
+            ${Array.from({length:14},(_,k)=>13-k).map(ago => {
+              const ds = dateStrOffset(ago);
+              const on = isHabitDoneOnDate(h, ds);
+              return `<span class="habit-dot ${on?'on':''}" title="${ds}" onclick="toggleHabitDate('${h.id}','${ds}')"></span>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('') || '<div class="muted">Ajoute une habitude pour suivre ta régularité.</div>'}
+    </div>` : '';
+
     const topBar = `<div style="display:flex;gap:6px;margin-bottom:10px;">
       <button class="btn btn-accent" style="flex:1;" onclick="openAddPlanModal(${todayIdx})">+ Créneau</button>
       <button class="btn ${vm==='list'?'btn-accent':'btn-ghost'} btn-sm" onclick="state.planning.viewMode='list';saveState();renderPlanning()">Liste</button>
       <button class="btn ${vm==='grid'?'btn-accent':'btn-ghost'} btn-sm" onclick="state.planning.viewMode='grid';saveState();renderPlanning()">Emploi du temps</button>
     </div>`;
     if (vm === 'list') {
-      el.innerHTML = topBar + DAYS.map((dName, i) => {
+      el.innerHTML = streakCard + topBar + DAYS.map((dName, i) => {
         const isToday = i === todayIdx, items = state.planning.items.filter(p=>p.day===i).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><span><strong>${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill">${esc(p.cat)}</span></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal(decodeURIComponent('${encArg(p.title)}'),${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
+        return `<div class="card" style="padding:11px 13px;${isToday?'border-color:var(--accent);':''}"><div class="card-row" style="margin-bottom:${items.length?6:0}px;"><strong>${dName} ${isToday?'<span class="pill" style="background:var(--accent);color:var(--accent-text);margin-left:4px;">Aujourd\'hui</span>':''}</strong><button class="btn btn-ghost btn-sm" onclick="openAddPlanModal(${i})">+</button></div>${items.map(p=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.82rem;"><span><strong class="tnum">${esc(p.time||'')}</strong> ${esc(p.title)} <span class="pill" style="${p.fromMuscu?'color:var(--pastel-mint);border-color:var(--pastel-mint);':''}">${p.fromMuscu?'Salle Auto':esc(p.cat)}</span></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" title="Envoyer vers Google Agenda" onclick="exportPlanGCal(decodeURIComponent('${encArg(p.title)}'),${i},'${esc(p.time||'09:00')}')">${e('calendar')}Agenda</button><button class="btn btn-danger btn-sm" onclick="state.planning.items=state.planning.items.filter(x=>x.id!=='${p.id}');saveState();renderPlanning();">✕</button></div></div>`).join('')||'<div class="muted" style="font-size:0.75rem;">Libre</div>'}</div>`;
       }).join('');
     } else {
       const hours = Array.from({length:16},(_,k)=>k+7); // 07h -> 22h
-      el.innerHTML = topBar + `<div class="tt-wrap"><div class="tt-grid">
+      el.innerHTML = streakCard + topBar + `<div class="tt-wrap"><div class="tt-grid">
         <div class="tt-hd">H</div>${DAYS.map((d,i)=>`<div class="tt-hd" style="${i===todayIdx?'color:var(--accent);':''}">${d}</div>`).join('')}
         ${hours.map(hr=>`<div class="tt-hr">${String(hr).padStart(2,'0')}h</div>${DAYS.map((_,di)=>{
           const evs = state.planning.items.filter(p=>p.day===di && parseInt((p.time||'09').split(':')[0])===hr);
-          return `<div class="tt-cell">${evs.map(ev=>`<div class="tt-ev" onclick="exportPlanGCal(decodeURIComponent('${encArg(ev.title)}'),${di},'${esc(ev.time||'09:00')}')">${esc(ev.time)} ${esc(ev.title)}</div>`).join('')}</div>`;
+          return `<div class="tt-cell">${evs.map(ev=>`<div class="tt-ev" style="${ev.fromMuscu?'border-left:2px solid var(--pastel-mint);':''}" onclick="exportPlanGCal(decodeURIComponent('${encArg(ev.title)}'),${di},'${esc(ev.time||'09:00')}')">${esc(ev.time)} ${esc(ev.title)}</div>`).join('')}</div>`;
         }).join('')}`).join('')}
       </div></div><div class="muted" style="margin-top:6px;font-size:0.72rem;">Appuie sur un bloc pour l'envoyer dans Google Agenda.</div>`;
     }
@@ -5037,6 +6292,7 @@ const STYLE_PACKS = [
 ];
 const LAYOUT_OPTIONS = [
   { id:'bento',     name:'Cockpit Bento',     desc:'Mosaïque asymétrique + onglets segmentés + bannières fiches' },
+  { id:'mosaic',    name:'Mosaïque Libre',    desc:'Cartes décalées organiques, moins rangées, colonnes fluides' },
   { id:'editorial', name:'Journal Éditorial', desc:'Carrousel d\'applis horizontal + dock flottant + style magazine' },
   { id:'architect', name:'Atelier Grille',    desc:'Liste d\'index 1-colonne pleine largeur + onglets soulignés' },
   { id:'classic',   name:'Classique',         desc:'Cartes 2 colonnes classiques avec arrondi personnalisable' }
@@ -5145,6 +6401,31 @@ function renderSettings() {
     </div>
 
     <div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div><div class="section-lbl" style="margin:0;">Nouveautés & Modules (activables à la carte)</div><div class="muted" style="font-size:0.71rem;">Tout est actif par défaut. Désactive librement sans perdre tes données.</div></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="Object.keys(DEFAULT_FEATURES).forEach(k=>state.settings.features[k]=true);saveState();applyTheme();renderSettings();toast('Toutes les options activées !');">Tout ON</button>
+      </div>
+      ${[
+        ['cardBanners','Bannières sur cartes (Animés & Jeux)','Affiche l\'artwork panoramique sur les cartes S+/S et À voir/À faire'],
+        ['oledGlow','Lueur OLED & Profondeur','Reflets d\'accent discrets et profondeur sur les fonds sombres'],
+        ['compactDensity','Densité compacte haute lisibilité','Plus d\'infos à l\'écran sans scroller (paddings affinés)'],
+        ['mealYuka','Repas · Mode Yuka interne + NOVA + Additifs','Score /100, Nutri-Score, NOVA 1–4, alertes additifs et swaps sains'],
+        ['mealDuel','Repas · Duel Comparatif IA (2 plats)','Compare 2 repas ou 2 photos selon tes macros restantes'],
+        ['muscuTimer','Muscu · Chrono de repos flottant','Minuteur tactile avec bips + vibration entre tes séries'],
+        ['muscu1RM','Muscu · 1RM théorique & Mode Séance Live','Calcul Epley + validation des séries S1..S4 en direct'],
+        ['muscuWeekPlan','Muscu · Planificateur salle semaine','Prévois tes séances Lun–Dim et synchronise avec Planning'],
+        ['planningStreaks','Planning · Habitudes & Streaks','Séries quotidiennes, records et grille 14 jours'],
+        ['gameHltb','Jeux · Durées HLTB & détails complets','Affiche Histoire / +Quêtes / 100% sur toutes les fiches et cartes']
+      ].map(([k,lbl,desc]) => {
+        const on = hasFeat(k);
+        return `<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);">
+          <div style="min-width:0;padding-right:8px;"><strong style="font-size:0.8rem;">${esc(lbl)}</strong><div class="muted" style="font-size:0.69rem;">${esc(desc)}</div></div>
+          <button type="button" class="btn ${on?'btn-accent':'btn-ghost'} btn-sm" style="min-width:60px;" onclick="state.settings.features['${k}']=!hasFeat('${k}');saveState();applyTheme();renderSettings();">${on?'ON':'OFF'}</button>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
       <div class="section-lbl" style="margin-top:0;">Clé API IA</div>
       <div class="fg"><label>Fournisseur</label><select onchange="state.settings.aiProvider=this.value;saveState();"><option value="gemini" ${s.aiProvider==='gemini'?'selected':''}>Google AI Studio (Gemini)</option><option value="groq" ${s.aiProvider==='groq'?'selected':''}>Groq</option><option value="openai" ${s.aiProvider==='openai'?'selected':''}>OpenAI</option></select></div>
       <div class="fg"><label>Clé API</label><input type="text" value="${esc(s.aiKey)}" placeholder="Colle ta clé AIza..." oninput="state.settings.aiKey=this.value.trim();saveState();"></div>
@@ -5153,9 +6434,9 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v4.7 · SG Offline</span></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v5.0 · LifeOS Pro</span></div>
       <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
-      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
+      <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};state.games.lookupCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
     </div>`;
 }
