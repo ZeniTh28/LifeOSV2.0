@@ -147,9 +147,11 @@
     .nav-item {
       background:none; border:none; color:var(--muted); display:flex; flex-direction:column;
       align-items:center; gap:2px; font-size:0.67rem; font-weight:700; padding:6px 8px; border-radius:12px; cursor:pointer; flex:1; min-width:0;
+      transition:color 0.18s ease, background-color 0.18s ease, transform 0.16s cubic-bezier(.22,1,.36,1);
     }
+    .nav-item:active { transform:scale(0.93); }
     .nav-item .ico { font-size:1.2rem; line-height:1.1; }
-    .nav-item.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+    .nav-item.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); transform:translateY(-1px); }
     .launcher-hero { padding:14px 4px 18px; }
     .launcher-hero h1 { font-size:1.55rem; font-weight:900; letter-spacing:-0.03em; }
     .launcher-hero p { color:var(--muted); font-size:0.85rem; margin-top:4px; }
@@ -173,7 +175,13 @@
     .screen { display:none; min-width:0; max-width:100%; }
     .screen.active { display:block; animation:paneEnter 0.2s cubic-bezier(.22,1,.36,1); }
     @keyframes paneEnter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
-    .subtabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
+    @keyframes subSlideL { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes subSlideR { from { opacity:0; transform:translateX(-14px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes cardStagger { from { opacity:0; transform:translateY(8px) scale(0.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .sub-anim-l { animation:subSlideL 0.22s cubic-bezier(.22,1,.36,1); }
+    .sub-anim-r { animation:subSlideR 0.22s cubic-bezier(.22,1,.36,1); }
+    .stagger-in { animation:cardStagger 0.24s cubic-bezier(.22,1,.36,1) both; }
+    .subtabs { position:relative; display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
     .subtabs::-webkit-scrollbar { display:none; }
     .subtab {
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
@@ -182,6 +190,13 @@
     }
     .subtab:active { transform:scale(0.95); }
     .subtab.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+    .subtab-glide {
+      position:absolute; top:0; left:0; height:calc(100% - 8px); border-radius:999px; background:var(--accent);
+      pointer-events:none; z-index:0; opacity:0;
+      transition:transform 0.26s cubic-bezier(.22,1,.36,1), width 0.26s cubic-bezier(.22,1,.36,1), opacity 0.16s ease;
+    }
+    .subtabs.glide-on .subtab { position:relative; z-index:1; }
+    .subtabs.glide-on .subtab.active { background:transparent; border-color:transparent; color:var(--accent-text); }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; min-width:0; max-width:100%; transition:border-color 0.18s ease, transform 0.2s cubic-bezier(.22,1,.36,1); }
     .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-width:0; }
     .card-row > :first-child { min-width:0; }
@@ -253,13 +268,58 @@
     @keyframes fadeBg { from { opacity:0; } to { opacity:1; } }
     .modal-sheet {
       background:var(--surface); border:1px solid var(--border); border-radius:22px 22px 0 0;
-      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; overflow-x:hidden; padding:18px 16px 26px; animation:slideUp 0.22s cubic-bezier(.22,1,.36,1);
+      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; overflow-x:hidden; padding:12px 16px 26px; animation:slideUp 0.22s cubic-bezier(.22,1,.36,1);
+      transition:transform 0.22s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
     }
-    @media (min-width:640px) { .modal-bg { align-items:center; padding:16px; } .modal-sheet { border-radius:20px; } }
+    .modal-handle { width:40px; height:4px; border-radius:999px; background:color-mix(in srgb,var(--muted) 45%,transparent); margin:0 auto 12px; cursor:grab; touch-action:none; }
+    .modal-sheet.dragging { transition:none !important; }
+    @media (min-width:640px) { .modal-bg { align-items:center; padding:16px; } .modal-sheet { border-radius:20px; } .modal-handle { display:none; } }
     @keyframes slideUp { from { transform:translateY(22px) scale(0.985); opacity:0; } to { transform:translateY(0) scale(1); opacity:1; } }
     .dup-warn { margin-top:6px; padding:8px 10px; border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--pastel-amber) 55%,var(--border)); background:color-mix(in srgb,var(--pastel-amber) 12%,var(--surface-2)); font-size:0.74rem; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; animation:paneEnter 0.16s ease; }
     .quick-filter-bar { display:flex; flex-direction:column; gap:6px; padding:9px 11px; margin-bottom:10px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--border); }
     .quick-filter-row { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+    .scroll-top-btn {
+      position:fixed; right:14px; bottom:calc(74px + env(safe-area-inset-bottom, 0px)); z-index:34;
+      width:42px; height:42px; border-radius:999px; border:1px solid var(--border);
+      background:color-mix(in srgb,var(--surface-2) 92%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer;
+      box-shadow:0 8px 22px rgba(0,0,0,0.34);
+      opacity:0; pointer-events:none; transform:translateY(10px) scale(0.9);
+      transition:opacity 0.22s ease, transform 0.24s cubic-bezier(.22,1,.36,1), border-color 0.18s ease;
+    }
+    .scroll-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+    .scroll-top-btn:active { transform:scale(0.9); }
+    body.has-rest-dock .scroll-top-btn { bottom:calc(126px + env(safe-area-inset-bottom, 0px)); }
+    #celebLayer { position:fixed; inset:0; pointer-events:none; z-index:95; overflow:hidden; }
+    .celeb-spark { position:fixed; width:7px; height:7px; border-radius:999px; pointer-events:none; animation:celebFly 0.68s cubic-bezier(.22,1,.36,1) forwards; }
+    @keyframes celebFly { 0% { opacity:1; transform:translate(0,0) scale(1); } 100% { opacity:0; transform:translate(var(--dx,0px), var(--dy,-32px)) scale(0.2); } }
+    .celeb-badge {
+      position:fixed; left:50%; top:66px; transform:translate(-50%, 6px) scale(0.92);
+      background:var(--surface-2); border:1px solid var(--accent); color:var(--text);
+      padding:7px 14px; border-radius:999px; font-size:0.78rem; font-weight:800;
+      box-shadow:0 10px 26px rgba(0,0,0,0.42); pointer-events:none; white-space:nowrap;
+      animation:celebBanner 1.35s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes celebBanner {
+      0% { opacity:0; transform:translate(-50%, 10px) scale(0.9); }
+      18% { opacity:1; transform:translate(-50%, 0) scale(1.02); }
+      80% { opacity:1; transform:translate(-50%, -2px) scale(1); }
+      100% { opacity:0; transform:translate(-50%, -10px) scale(0.95); }
+    }
+    .celeb-pulse { animation:celebPulse 0.55s cubic-bezier(.22,1,.36,1); }
+    @keyframes celebPulse {
+      0% { transform:scale(1); }
+      45% { transform:scale(1.025); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent); }
+      100% { transform:scale(1); box-shadow:none; }
+    }
+    [data-lp-kind] { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+    [data-lp-kind].long-pressing { transform:scale(0.978); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent); }
+    .lp-bg { display:none; position:fixed; inset:0; z-index:75; background:rgba(0,0,0,0.58); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); align-items:flex-end; justify-content:center; padding:14px; }
+    .lp-bg.open { display:flex; animation:fadeBg 0.14s ease; }
+    .lp-sheet { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:12px; box-shadow:0 16px 40px rgba(0,0,0,0.55); animation:slideUp 0.18s cubic-bezier(.22,1,.36,1); }
+    .lp-head { padding:4px 6px 10px; border-bottom:1px solid var(--border); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .lp-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+    .lp-act-btn { width:100%; justify-content:flex-start; text-align:left; padding:10px 12px; font-size:0.84rem; min-height:44px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
     }
@@ -659,15 +719,25 @@
   </main>
 
   <div id="restDock" class="rest-dock" aria-live="polite"></div>
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Remonter en haut" title="Remonter en haut" onclick="scrollPageToTop()"><svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
   <nav class="bottom-nav" id="bottomNav"></nav>
 
   <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
-    <div class="modal-sheet">
+    <div class="modal-sheet" id="modalSheet">
+      <div class="modal-handle" id="modalHandle" aria-hidden="true"></div>
       <div class="modal-head"><h3 id="modalTitle">Modal</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
       <div id="modalBody"></div>
     </div>
   </div>
 
+  <div class="lp-bg" id="lpBg" onclick="if(event.target===this) closeLongPressMenu()">
+    <div class="lp-sheet" id="lpSheet">
+      <div class="lp-head"><strong id="lpTitle" style="font-size:0.9rem;">Actions rapides</strong><button type="button" class="btn btn-ghost btn-sm" onclick="closeLongPressMenu()">✕</button></div>
+      <div class="lp-actions" id="lpActions"></div>
+    </div>
+  </div>
+
+  <div id="celebLayer" aria-hidden="true"></div>
   <div class="toast" id="toast"></div>
 
 <script>
@@ -930,7 +1000,12 @@ const DEFAULT_FEATURES = {
   uxStickyCtx: true,
   uxQuickFilters: true,
   uxDupGuard: true,
-  uxExportReminder: true
+  uxExportReminder: true,
+  uxGestures: true,
+  uxCelebrations: true,
+  uxSubtabFluid: true,
+  uxLongPress: true,
+  uxScrollTopBtn: true
 };
 function hasFeat(k) { return state?.settings?.features?.[k] !== false; }
 
@@ -1214,10 +1289,336 @@ function syncScrollState() {
   const scrolled = y > 36;
   document.getElementById('topBar')?.classList?.toggle('scrolled', scrolled);
   document.body?.classList?.toggle('is-scrolled', scrolled);
+  const topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) topBtn.classList.toggle('show', hasFeat('uxScrollTopBtn') && y > 380);
+}
+function scrollPageToTop() {
+  haptic('tick');
+  try { window.scrollTo({ top:0, behavior:'smooth' }); } catch { window.scrollTo(0, 0); }
+}
+function syncSubtabGlides() {
+  try {
+    const activeScr = document.querySelector('.screen.active');
+    if (!activeScr) return;
+    const bar = activeScr.querySelector('.subtabs');
+    if (!bar) return;
+    if (!hasFeat('uxSubtabFluid')) {
+      bar.classList.remove('glide-on');
+      const g = bar.querySelector('.subtab-glide');
+      if (g) g.remove();
+      return;
+    }
+    let glide = bar.querySelector('.subtab-glide');
+    if (!glide) {
+      glide = document.createElement('span');
+      glide.className = 'subtab-glide';
+      bar.insertBefore(glide, bar.firstChild);
+    }
+    bar.classList.add('glide-on');
+    const act = bar.querySelector('.subtab.active');
+    if (!act || typeof act.offsetWidth !== 'number') {
+      glide.style.opacity = '0';
+      return;
+    }
+    const w = act.offsetWidth, x = act.offsetLeft;
+    glide.style.width = w + 'px';
+    glide.style.transform = `translateX(${x}px)`;
+    glide.style.opacity = w > 0 ? '1' : '0';
+    if (typeof bar.scrollTo === 'function' && bar.scrollWidth > bar.clientWidth + 4) {
+      const targetLeft = Math.max(0, x - (bar.clientWidth - w) / 2);
+      if (Math.abs(bar.scrollLeft - targetLeft) > 24) {
+        try { bar.scrollTo({ left:targetLeft, behavior:'smooth' }); } catch {}
+      }
+    }
+  } catch {}
+}
+function triggerPaneFluidAnim(app, dir = 0) {
+  window._pendingStagger = true;
+  window._pendingSubSlideDir = dir;
+}
+function applyFluidPostRender() {
+  syncSubtabGlides();
+  const scr = document.getElementById('screen-' + currentScreen);
+  if (!scr) return;
+  if (hasFeat('uxSubtabFluid') && window._pendingSubSlideDir) {
+    const dir = window._pendingSubSlideDir;
+    window._pendingSubSlideDir = 0;
+    const bodyEl = scr.querySelector('[id$="-body"]') || scr;
+    bodyEl.classList.remove('sub-anim-l', 'sub-anim-r');
+    void bodyEl.offsetWidth;
+    bodyEl.classList.add(dir > 0 ? 'sub-anim-l' : 'sub-anim-r');
+  } else {
+    window._pendingSubSlideDir = 0;
+  }
+  if (window._pendingStagger) {
+    window._pendingStagger = false;
+    if (hasFeat('uxSubtabFluid')) {
+      const cards = scr.querySelectorAll('.card, .media-item-card, .media-banner-card, .launch-card');
+      cards.forEach((c, i) => {
+        if (i < 8) {
+          c.classList.add('stagger-in');
+          c.style.animationDelay = (i * 22) + 'ms';
+        }
+      });
+    }
+  }
+  animateKpiCounters(scr);
+}
+function celebrateGoal(label = '', anchorEl = null) {
+  if (!hasFeat('uxCelebrations')) return;
+  try {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+    const now = Date.now();
+    if (window._lastCelebAt && now - window._lastCelebAt < 350) return;
+    window._lastCelebAt = now;
+    haptic('success');
+    const layer = document.getElementById('celebLayer');
+    if (anchorEl && anchorEl.classList) {
+      anchorEl.classList.remove('celeb-pulse');
+      void anchorEl.offsetWidth;
+      anchorEl.classList.add('celeb-pulse');
+    }
+    if (!layer || typeof document.createElement !== 'function') return;
+    if (label) {
+      const badge = document.createElement('div');
+      badge.className = 'celeb-badge';
+      badge.textContent = label;
+      layer.appendChild(badge);
+      setTimeout(() => { try { badge.remove(); } catch {} }, 1400);
+    }
+    const rect = anchorEl?.getBoundingClientRect?.();
+    const cx = rect ? rect.left + rect.width / 2 : (window.innerWidth || 360) / 2;
+    const cy = rect ? rect.top + rect.height / 2 : 110;
+    const cols = ['var(--accent)', 'var(--pastel-mint)', 'var(--pastel-sky)', 'var(--pastel-amber)'];
+    for (let i = 0; i < 10; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'celeb-spark';
+      const ang = (Math.PI * 2 * i) / 10 + (Math.random() * 0.35 - 0.17);
+      const dist = 28 + Math.random() * 34;
+      sp.style.left = cx + 'px';
+      sp.style.top = cy + 'px';
+      sp.style.background = cols[i % cols.length];
+      sp.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      sp.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 10) + 'px');
+      layer.appendChild(sp);
+      setTimeout(() => { try { sp.remove(); } catch {} }, 720);
+    }
+  } catch {}
+}
+function animateKpiCounters(root) {
+  if (!hasFeat('uxCelebrations') || !root || typeof requestAnimationFrame !== 'function') return;
+  try {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+    if (!window._kpiPrev) window._kpiPrev = {};
+    const vals = root.querySelectorAll('.kpi .val');
+    vals.forEach((el, idx) => {
+      const lbl = el.parentElement?.querySelector('.lbl')?.textContent?.trim() || ('k' + idx);
+      const key = `${currentScreen}:${subTabs[currentScreen]||''}:${lbl}`;
+      const tn = Array.from(el.childNodes || []).find(n => n.nodeType === 3 && n.textContent.trim() !== '');
+      if (!tn) return;
+      const raw = tn.textContent;
+      const m = raw.match(/^(-?\d+(?:[.,]\d+)?)(.*)$/);
+      if (!m) return;
+      const target = parseFloat(m[1].replace(',', '.')), suffix = m[2] || '';
+      if (isNaN(target)) return;
+      const prev = window._kpiPrev[key];
+      window._kpiPrev[key] = target;
+      if (prev === undefined || Math.abs(target - prev) < 0.9) return;
+      const isComma = m[1].includes(',');
+      const dec = (m[1].split(/[.,]/)[1] || '').length;
+      const start = performance.now(), dur = 260;
+      const step = (ts) => {
+        const p = Math.min(1, (ts - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = prev + (target - prev) * eased;
+        const formatted = dec ? cur.toFixed(dec) : String(Math.round(cur));
+        tn.textContent = (isComma ? formatted.replace('.', ',') : formatted) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  } catch {}
+}
+function closeLongPressMenu() {
+  document.getElementById('lpBg')?.classList?.remove('open');
+}
+function openLongPressMenu(kind, id) {
+  if (!hasFeat('uxLongPress')) return;
+  const bg = document.getElementById('lpBg'), titleEl = document.getElementById('lpTitle'), actEl = document.getElementById('lpActions');
+  if (!bg || !titleEl || !actEl) return;
+  let title = 'Actions rapides', btns = [];
+  if (kind === 'anime') {
+    const a = state.anime?.seen?.find(x => x.id === id); if (!a) return;
+    title = a.name;
+    if (a.status !== 'Terminé' && a.status !== 'Abandonné') {
+      btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();incAnimeEp('${a.id}')">+1 épisode (Ép. ${(a.ep||0)+1})</button>`);
+    }
+    if (isAnimeUnfinished(a)) {
+      const lat = a.resumeChoice === 'later';
+      btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();setAnimeContinueChoice('${a.id}','later')">${lat ? 'Retirer « Finir plus tard »' : 'Finir plus tard'}</button>`);
+      btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();const x=state.anime.seen.find(i=>i.id==='${a.id}');if(x){x.status='Terminé';x.resumeChoice=null;saveState();renderAnime();celebrateGoal('Animé terminé !');}">Marquer comme Terminé</button>`);
+      btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" style="color:var(--pastel-rose);" onclick="closeLongPressMenu();setAnimeContinueChoice('${a.id}','never')">Ne jamais continuer</button>`);
+    } else if (a.status === 'Abandonné' || a.resumeChoice === 'never') {
+      btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();setAnimeContinueChoice('${a.id}','resume')">Reprendre cet animé</button>`);
+    }
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openAnimeQuizModal('${a.id}')">Quiz critères IA</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openEditAnimeModal('${a.id}')">Modifier note / statut</button>`);
+  } else if (kind === 'game') {
+    const g = state.games?.seen?.find(x => x.id === id); if (!g) return;
+    title = g.name;
+    btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();openGameIdentity('${encArg(g.name)}','${g.id}')">Ouvrir la fiche complète</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openGameQuizModal('${g.id}')">Quiz critères IA</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openEditGameModal('${g.id}')">Modifier note / tier</button>`);
+  } else if (kind === 'backlog') {
+    const b = state.games?.backlog?.find(x => x.id === id); if (!b) return;
+    title = b.name;
+    btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();openGameQuizModal(decodeURIComponent('${encArg(b.name)}'),'${b.id}')">Noter & passer en Joué</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openGameIdentity('${encArg(b.name)}')">Ouvrir la fiche HLTB / OLED</button>`);
+    btns.push(`<button type="button" class="btn btn-danger lp-act-btn" onclick="closeLongPressMenu();state.games.backlog=state.games.backlog.filter(x=>x.id!=='${b.id}');normalizeGameBacklogPriorities();saveState();renderGames();toast('Retiré du backlog');">Retirer de la liste</button>`);
+  } else if (kind === 'food') {
+    const f = getFood(id); if (!f) return;
+    title = f.name;
+    const slot = state.meals.activeSlots?.[0] || 'midi';
+    const d = state.meals.selectedDay ?? 0;
+    btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();pushMealEntry(${d},'${slot}',{type:'food',refId:'${f.id}',grams:100});">+ 100g aujourd'hui (${esc(slot)})</button>`);
+    if (hasFeat('mealYuka')) btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openYukaDetailModal('food','${f.id}')">Analyse Yuka, NOVA & Additifs</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();pinFavorite('food','${f.id}',100,'${esc(f.name)}')">Épingler en favori 1-tap</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openFoodModal({},'${f.id}')">Modifier l'aliment</button>`);
+  } else if (kind === 'recipe') {
+    const r = getRecipe(id); if (!r) return;
+    title = r.name;
+    const t = calcRecipeTotals(r);
+    const slot = state.meals.activeSlots?.[0] || 'midi';
+    const d = state.meals.selectedDay ?? 0;
+    btns.push(`<button type="button" class="btn btn-accent lp-act-btn" onclick="closeLongPressMenu();pushMealEntry(${d},'${slot}',{type:'recipe',refId:'${r.id}',grams:${Math.round(t.grams||100)}});">+ Ajouter aujourd'hui (${esc(slot)})</button>`);
+    if (hasFeat('mealYuka')) btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openYukaDetailModal('recipe','${r.id}')">Analyse Yuka & NOVA</button>`);
+    btns.push(`<button type="button" class="btn btn-ghost lp-act-btn" onclick="closeLongPressMenu();openRecipeModal('${r.id}')">Modifier la recette</button>`);
+  }
+  if (!btns.length) return;
+  titleEl.textContent = title;
+  actEl.innerHTML = btns.join('');
+  bg.classList.add('open');
+  haptic('tick');
 }
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && !window._uxScrollBound) {
   window._uxScrollBound = true;
   window.addEventListener('scroll', syncScrollState, { passive:true });
+  window.addEventListener('resize', syncSubtabGlides, { passive:true });
+}
+if (typeof document !== 'undefined' && !window._uxGesturesBound) {
+  window._uxGesturesBound = true;
+  // 1. Drag down modal sheet to dismiss
+  let mDrag = null;
+  document.addEventListener('touchstart', ev => {
+    if (!hasFeat('uxGestures')) return;
+    const bg = document.getElementById('modalBg'), sheet = document.getElementById('modalSheet');
+    if (!bg?.classList?.contains('open') || !sheet || ev.touches.length !== 1) return;
+    const fromHandle = !!ev.target?.closest?.('#modalHandle, .modal-head');
+    if (!fromHandle && sheet.scrollTop > 2) return;
+    mDrag = { y0:ev.touches[0].clientY, x0:ev.touches[0].clientX, t0:Date.now(), dy:0, active:false, fromHandle };
+  }, { passive:true });
+  document.addEventListener('touchmove', ev => {
+    if (!mDrag || ev.touches.length !== 1) return;
+    const sheet = document.getElementById('modalSheet');
+    if (!sheet) return;
+    const dy = ev.touches[0].clientY - mDrag.y0;
+    const dx = ev.touches[0].clientX - mDrag.x0;
+    if (!mDrag.active) {
+      if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.25 && (mDrag.fromHandle || sheet.scrollTop <= 0)) {
+        mDrag.active = true;
+        sheet.classList.add('dragging');
+      } else if (Math.abs(dx) > 12 || dy < -8) {
+        mDrag = null;
+        return;
+      }
+    }
+    if (mDrag.active) {
+      mDrag.dy = Math.max(0, dy);
+      sheet.style.transform = `translateY(${mDrag.dy}px)`;
+      sheet.style.opacity = String(Math.max(0.45, 1 - mDrag.dy / 420));
+    }
+  }, { passive:true });
+  document.addEventListener('touchend', () => {
+    if (!mDrag) return;
+    const sheet = document.getElementById('modalSheet');
+    if (sheet) sheet.classList.remove('dragging');
+    if (mDrag.active) {
+      const vel = mDrag.dy / Math.max(1, Date.now() - mDrag.t0);
+      if (mDrag.dy > 90 || (mDrag.dy > 42 && vel > 0.45)) {
+        if (sheet) { sheet.style.transform = ''; sheet.style.opacity = ''; }
+        haptic('tick');
+        closeModal();
+      } else if (sheet) {
+        sheet.style.transform = '';
+        sheet.style.opacity = '';
+      }
+    }
+    mDrag = null;
+  }, { passive:true });
+
+  // 2. Horizontal swipe between subtabs
+  let sSwipe = null;
+  document.addEventListener('touchstart', ev => {
+    if (!hasFeat('uxGestures') || ev.touches.length !== 1) return;
+    if (document.getElementById('modalBg')?.classList?.contains('open') || document.getElementById('lpBg')?.classList?.contains('open')) return;
+    if (ev.target?.closest?.('.subtabs, .chip-row, .sg-wrap, .days-strip, .fav-strip, input, textarea, select')) return;
+    sSwipe = { x0:ev.touches[0].clientX, y0:ev.touches[0].clientY, t0:Date.now() };
+  }, { passive:true });
+  document.addEventListener('touchend', ev => {
+    if (!sSwipe || !ev.changedTouches?.length) return;
+    const dx = ev.changedTouches[0].clientX - sSwipe.x0;
+    const dy = ev.changedTouches[0].clientY - sSwipe.y0;
+    const dt = Date.now() - sSwipe.t0;
+    sSwipe = null;
+    if (dt > 520 || Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.75) return;
+    const scr = document.querySelector('.screen.active');
+    const bar = scr?.querySelector('.subtabs');
+    if (!bar) return;
+    const tabs = Array.from(bar.querySelectorAll('.subtab'));
+    if (tabs.length < 2) return;
+    const idx = tabs.findIndex(b => b.classList.contains('active'));
+    const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+    if (nextIdx >= 0 && nextIdx < tabs.length) {
+      haptic('tick');
+      tabs[nextIdx].click();
+    }
+  }, { passive:true });
+
+  // 3. Long press quick action menu
+  let lpTimer = null, lpHost = null, lpStart = null;
+  const clearLp = () => {
+    if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+    if (lpHost) { lpHost.classList?.remove('long-pressing'); lpHost = null; }
+    lpStart = null;
+  };
+  document.addEventListener('pointerdown', ev => {
+    if (!hasFeat('uxLongPress') || ev.button > 0) return;
+    if (ev.target?.closest?.('button, a, input, select, textarea')) return;
+    const host = ev.target?.closest?.('[data-lp-kind]');
+    if (!host) return;
+    lpHost = host;
+    lpStart = { x:ev.clientX, y:ev.clientY };
+    host.classList.add('long-pressing');
+    lpTimer = setTimeout(() => {
+      const kind = host.dataset.lpKind, id = host.dataset.lpId;
+      clearLp();
+      window._suppressLpClickUntil = Date.now() + 420;
+      openLongPressMenu(kind, id);
+    }, 420);
+  }, { passive:true });
+  document.addEventListener('pointermove', ev => {
+    if (!lpStart || !lpTimer) return;
+    if (Math.hypot(ev.clientX - lpStart.x, ev.clientY - lpStart.y) > 10) clearLp();
+  }, { passive:true });
+  document.addEventListener('pointerup', clearLp, { passive:true });
+  document.addEventListener('pointercancel', clearLp, { passive:true });
+  document.addEventListener('scroll', clearLp, { passive:true });
+  document.addEventListener('click', ev => {
+    if (window._suppressLpClickUntil && Date.now() < window._suppressLpClickUntil) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
 }
 function updateTopbarContext() {
   const ctxEl = document.getElementById('topCtx');
@@ -1567,8 +1968,19 @@ function syncChrome() {
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function encArg(s) { return encodeURIComponent(String(s??'')).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29'); }
 function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
-function openModal(title, html, icoName='') { document.getElementById('modalTitle').innerHTML=(!state.settings.noEmojis&&icoName?svgIco(icoName,17)+' ':'')+esc(title); document.getElementById('modalBody').innerHTML=html; document.getElementById('modalBg').classList.add('open'); }
-function closeModal() { stopScanner(); stopVoiceRec(); document.getElementById('modalBg').classList.remove('open'); }
+function openModal(title, html, icoName='') {
+  const sheet = document.getElementById('modalSheet');
+  if (sheet) { sheet.style.transform = ''; sheet.style.opacity = ''; sheet.classList.remove('dragging'); }
+  document.getElementById('modalTitle').innerHTML=(!state.settings.noEmojis&&icoName?svgIco(icoName,17)+' ':'')+esc(title);
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal() {
+  stopScanner(); stopVoiceRec();
+  const sheet = document.getElementById('modalSheet');
+  if (sheet) { sheet.style.transform = ''; sheet.style.opacity = ''; sheet.classList.remove('dragging'); }
+  document.getElementById('modalBg').classList.remove('open');
+}
 
 let walletUnlocked = false, pinEntry = '';
 function showScreen(name) {
@@ -1592,12 +2004,20 @@ function showScreen(name) {
   const titles = { launcher:['','LifeOS'], meals:['utensils','Repas & Macros'], budget:['card','Budget & Épargne'], muscu:['dumbbell','Muscu & Corps'], planning:['calendar','Planning'], wallet:['idcard','Portefeuille'], anime:['film','Animés'], games:['gamepad','Jeux Vidéo'], settings:['sliders','Apparence & Paramètres'] };
   const [ic, tx] = titles[name] || ['','LifeOS'];
   const tt = document.getElementById('topTitle'); tt.dataset.ico = ic; tt.dataset.raw = tx; syncChrome();
+  triggerPaneFluidAnim(name, 0);
   renderNav(); renderCurrent(); window.scrollTo(0,0); syncScrollState();
 }
 function setSub(app, tab, btn) {
+  const bar = btn?.parentElement;
+  const tabs = bar ? Array.from(bar.querySelectorAll('.subtab')) : [];
+  const prevIdx = tabs.findIndex(b => b.classList.contains('active'));
+  const nextIdx = tabs.indexOf(btn);
+  const dir = (prevIdx >= 0 && nextIdx >= 0 && prevIdx !== nextIdx) ? (nextIdx > prevIdx ? 1 : -1) : 0;
   subTabs[app] = tab;
-  btn.parentElement.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); renderCurrent();
+  if (bar) bar.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+  btn?.classList?.add('active');
+  triggerPaneFluidAnim(app, dir);
+  renderCurrent();
 }
 function renderCurrent() {
   if (currentScreen==='launcher') renderLauncher();
@@ -1610,6 +2030,7 @@ function renderCurrent() {
   else if (currentScreen==='games') renderGames();
   else if (currentScreen==='settings') renderSettings();
   updateTopbarContext();
+  applyFluidPostRender();
 }
 
 const NUTRITION_SYS = `Tu es un extracteur strict de valeurs nutritionnelles basé uniquement sur les références françaises (ANSES Ciqual, OpenFoodFacts France, fiches nutritionnelles officielles des enseignes en France).
@@ -2032,7 +2453,7 @@ function renderMeals() {
     };
     const daysHtml = DAYS.map((n,i)=>`<div class="day-chip ${d===i?'active':''}" onclick="state.meals.selectedDay=${i};saveState();renderMeals()">${n}</div>`).join('');
     const unitMl = state.meals.waterUnitMl || 0;
-    const waterHtml = unitMl > 0 ? `<div class="card" style="padding:10px 13px;"><div class="card-row"><div><strong>${e('droplet')}Eau :</strong> <span class="tnum">${(state.meals.waterMl/1000).toFixed(2)} / ${(state.meals.waterGoalMl/1000).toFixed(2)} L</span></div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="btn btn-ghost btn-sm tnum" style="min-width:34px;" onclick="state.meals.waterMl=Math.max(0,state.meals.waterMl-${unitMl});saveState();renderMeals();">-</button><button class="btn btn-accent btn-sm tnum" style="min-width:60px;" onclick="state.meals.waterMl+=${unitMl};saveState();renderMeals();">+${unitMl>=1000?(unitMl/1000)+'L':unitMl+'ml'}</button></div></div></div>` : '';
+    const waterHtml = unitMl > 0 ? `<div class="card" id="waterCard" style="padding:10px 13px;"><div class="card-row"><div><strong>${e('droplet')}Eau :</strong> <span class="tnum">${(state.meals.waterMl/1000).toFixed(2)} / ${(state.meals.waterGoalMl/1000).toFixed(2)} L</span></div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="btn btn-ghost btn-sm tnum" style="min-width:34px;" onclick="addWaterMl(-${unitMl})">-</button><button class="btn btn-accent btn-sm tnum" style="min-width:60px;" onclick="addWaterMl(${unitMl})">+${unitMl>=1000?(unitMl/1000)+'L':unitMl+'ml'}</button></div></div></div>` : '';
     const favsHtml = state.meals.favorites.length ? `<div class="fav-strip">${state.meals.favorites.map(fv=>`<button class="btn btn-ghost btn-sm" style="white-space:nowrap;" onclick="addFavToDay('${fv.id}',${d})">+ ${esc(fv.name)}</button>`).join('')}</div>` : '';
 
     const slotsHtml = state.meals.activeSlots.map(sId => {
@@ -2443,16 +2864,26 @@ function renderBankCards(q) {
       const k100 = t.grams > 0 ? 100 / t.grams : 1;
       const per100 = { name:r.name, kcal:t.kcal*k100, prot:t.prot*k100, carb:t.carb*k100, sugar:t.sugar*k100, fat:t.fat*k100, sat:t.sat*k100, fiber:t.fiber*k100, salt:t.salt*k100 };
       const yk = yOn ? evaluateFoodYuka(per100) : null;
-      return `<div class="card" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('recipe','${r.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span><span class="pill">Nutri ${yk.nutri}</span></div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+      return `<div class="card" data-lp-kind="recipe" data-lp-id="${r.id}" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${r.isSauce?'[Sauce] ':'[Recette] '}${esc(r.name)}</strong><div class="muted tnum" style="font-size:0.74rem;">${Math.round(t.grams)}g • ${Math.round(t.kcal)} kcal • P:${t.prot.toFixed(0)}g G:${t.carb.toFixed(0)}g L:${t.fat.toFixed(0)}g</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('recipe','${r.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span><span class="pill">Nutri ${yk.nutri}</span></div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openRecipeModal('${r.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('recipe','${r.id}',${Math.round(t.grams)},'${esc(r.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.recipes=state.meals.recipes.filter(x=>x.id!=='${r.id}');saveState();renderMeals();">✕</button></div></div></div>`;
     }).join('');
   }
   if (bankFilter==='ALL' || bankFilter==='FOODS') {
     html += state.meals.foods.filter(f=>f.name.toLowerCase().includes(ql)).map(f => {
       const yk = yOn ? evaluateFoodYuka(f) : null;
-      return `<div class="card" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted tnum" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('food','${f.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>${yk.highRiskCount?`<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>`:''}</div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`;
+      return `<div class="card" data-lp-kind="food" data-lp-id="${f.id}" style="padding:11px 13px;"><div class="media-row"><div class="media-info"><strong>${esc(f.name)}</strong> <span class="muted">(100g)</span><div class="muted tnum" style="font-size:0.74rem;">${Math.round(f.kcal)} kcal • P:${f.prot}g G:${f.carb}g L:${f.fat}g (Sat:${f.sat||0}g)</div>${yk?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;cursor:pointer;" onclick="openYukaDetailModal('food','${f.id}')"><span class="yuka-badge ${yk.cls}">${yk.score}/100 · ${yk.gradeLabel}</span><span class="nova-pill nova-${yk.nova}">NOVA ${yk.nova}</span>${yk.highRiskCount?`<span class="add-tag add-high">${yk.highRiskCount} additif(s) !</span>`:''}</div>`:''}</div><div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openFoodModal({},'${f.id}')" title="Modifier">${svgIco('edit', 13)}</button><button class="btn btn-ghost btn-sm" onclick="pinFavorite('food','${f.id}',100,'${esc(f.name)}')" title="Favori">${svgIco('star', 13)}</button><button class="btn btn-danger btn-sm" onclick="state.meals.foods=state.meals.foods.filter(x=>x.id!=='${f.id}');saveState();renderMeals();">✕</button></div></div></div>`;
     }).join('');
   }
   return html || '<div class="card muted">Aucun élément.</div>';
+}
+
+function addWaterMl(delta) {
+  const goal = state.meals.waterGoalMl || 2000;
+  const before = state.meals.waterMl || 0;
+  state.meals.waterMl = Math.max(0, before + delta);
+  saveState(); renderMeals();
+  if (before < goal && state.meals.waterMl >= goal) {
+    celebrateGoal('Objectif eau atteint !', document.getElementById('waterCard'));
+  }
 }
 
 function pinFavorite(type, refId, grams, name) {
@@ -2929,10 +3360,16 @@ function saveCurrentAsFav() {
   saveState(); toast('Ajouté aux favoris 1-tap !');
 }
 function pushMealEntry(dayIdx, slotId, entry) {
+  const beforeKcal = calcDayMacros(dayIdx).kcal || 0;
   const dKey = String(dayIdx);
   if (!state.meals.plan[dKey]) state.meals.plan[dKey] = {};
   if (!state.meals.plan[dKey][slotId]) state.meals.plan[dKey][slotId] = [];
   state.meals.plan[dKey][slotId].push(entry); saveState(); closeModal(); renderMeals(); toast('Ajouté !');
+  const gKcal = state.meals.goals?.kcal || 2400;
+  const afterKcal = calcDayMacros(dayIdx).kcal || 0;
+  if (beforeKcal < gKcal * 0.92 && afterKcal >= gKcal * 0.92 && afterKcal <= gKcal * 1.12) {
+    celebrateGoal('Objectif kcal du jour !');
+  }
 }
 function openFoodModal(prefill={}, editId=null) {
   const f = editId ? getFood(editId) : prefill;
@@ -3775,10 +4212,11 @@ function renderRestDock() {
   const dock = document.getElementById('restDock');
   if (!dock) return;
   const rt = window._restTimer;
-  if (!hasFeat('muscuTimer') || !rt.endAt) { dock.classList.remove('show'); dock.innerHTML = ''; return; }
+  if (!hasFeat('muscuTimer') || !rt.endAt) { dock.classList.remove('show'); dock.innerHTML = ''; document.body?.classList?.remove('has-rest-dock'); return; }
   const rem = Math.max(0, Math.ceil((rt.endAt - Date.now()) / 1000));
   const pct = rt.totalSec ? Math.max(0, Math.min(100, (rem / rt.totalSec) * 100)) : 0;
   dock.classList.add('show');
+  document.body?.classList?.add('has-rest-dock');
   dock.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;min-width:0;">
       <span style="color:var(--accent);display:flex;">${e('timer', 16)}</span>
@@ -3842,7 +4280,8 @@ function trackMuscuWorkoutToday() {
 function switchMuscuSub(sub) {
   subTabs.muscu = sub;
   document.querySelectorAll('#muscuSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-  renderMuscu();
+  triggerPaneFluidAnim('muscu', 0);
+  renderMuscu(); applyFluidPostRender();
 }
 function syncMuscuPlanToPlanning(showToast = true) {
   if (!Array.isArray(state.planning.items)) state.planning.items = [];
@@ -3907,6 +4346,7 @@ function finishLiveWorkout() {
   haptic('success');
   saveState();
   renderMuscu();
+  celebrateGoal(sess ? `Séance ${sess} validée !` : 'Séance validée !');
   toast(sess ? `Séance ${sess} terminée (${doneCount} séries validées) !` : 'Séance terminée !');
 }
 
@@ -4048,7 +4488,7 @@ function levelUpEx(id) {
   trackMuscuWorkoutToday();
   state.muscu.history.push({ id:'mh_'+Date.now(), date:new Date().toISOString().slice(0,10), name:ex.name, from:old, to:ex.weight, unit:ex.unitSuffix||'kg' });
   haptic('success');
-  saveState(); renderMuscu(); toast(`Bravo ! ${ex.name} : ${old} ➔ ${ex.weight}kg`);
+  saveState(); renderMuscu(); celebrateGoal(`Palier ${ex.weight}kg !`); toast(`Bravo ! ${ex.name} : ${old} ➔ ${ex.weight}kg`);
 }
 function openAddExModal() {
   openModal('Nouvel exercice', `<div class="fg"><label>Nom</label><input id="ex_n" oninput="updateDupHint('dupWarn_ex','muscu',this.value)"><div id="dupWarn_ex"></div></div><div class="grid-3"><div class="fg"><label>Séance</label><select id="ex_s">${state.muscu.sessions.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="fg"><label>Muscle</label><input id="ex_m"></div><div class="fg"><label>Reps cible</label><input id="ex_rp" type="number" min="1" max="30" value="10"></div></div><div class="grid-2"><div class="fg"><label>Poids (kg)</label><input id="ex_w" type="number" step="0.5"></div><div class="fg"><label>Cible (kg)</label><input id="ex_nw" type="number" step="0.5"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('ex_n').value.trim(),w=parseFloat(document.getElementById('ex_w').value),nw=parseFloat(document.getElementById('ex_nw').value);if(!n||isNaN(w)||isNaN(nw))return;state.muscu.exercises.push({id:'ex_'+Date.now(),name:n,session:document.getElementById('ex_s').value,muscle:document.getElementById('ex_m').value||'Autre',weight:w,nextWeight:nw,repsTarget:parseInt(document.getElementById('ex_rp').value)||10,step:Math.abs(nw-w)||2.5,assisted:w<0,sessionsDone:[false,false],note:''});saveState();closeModal();renderMuscu();">Ajouter</button>`);
@@ -4156,6 +4596,7 @@ function incAnimeEp(id) {
   const a = state.anime.seen.find(x=>x.id===id); if(!a) return;
   a.ep = (a.ep||0) + 1;
   saveState(); renderAnime(); toast(`${a.name} : Ép. ${a.ep}${a.epTotal?'/'+a.epTotal:''}`);
+  if (a.epTotal && a.ep === a.epTotal) celebrateGoal(`${a.name} complété !`);
 }
 function fmt1(v) {
   if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
@@ -4610,7 +5051,8 @@ function renderAnimeHeader(seen, q) {
 function switchAnimeSub(sub) {
   subTabs.anime = sub;
   document.querySelectorAll('#animeSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-  renderAnime();
+  triggerPaneFluidAnim('anime', 0);
+  renderAnime(); applyFluidPostRender();
 }
 
 function filterSortAnimes(list, q = '') {
@@ -4696,12 +5138,12 @@ function renderAnimeCardHtml(a, showTierBadge = false) {
     ${renderMismatchBanner(a, mm)}
     ${renderAnimeUnfinishedActions(a)}`;
   if (ban) {
-    return `<div class="media-banner-card">
+    return `<div class="media-banner-card" data-lp-kind="anime" data-lp-id="${a.id}">
       <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(a.name)}" onerror="this.remove()">
       <div class="media-banner-scrim">${innerRow}</div>
     </div>`;
   }
-  return `<div class="media-item-card">${innerRow}</div>`;
+  return `<div class="media-item-card" data-lp-kind="anime" data-lp-id="${a.id}">${innerRow}</div>`;
 }
 
 function renderAnime() {
@@ -5845,7 +6287,7 @@ async function testAnimeAIKey() {
 
 function openEditAnimeModal(id) {
   const a=state.anime.seen.find(x=>x.id===id); if(!a) return;
-  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (au dixième)</label><input id="ea_s" type="number" step="0.1" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const v=parseFloat(String(document.getElementById('ea_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;if(x.status==='Terminé')x.resumeChoice=null;else if(x.status==='Abandonné')x.resumeChoice='never';else if(x.resumeChoice==='never')x.resumeChoice=null;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();">OK</button></div>`);
+  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (au dixième)</label><input id="ea_s" type="number" step="0.1" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const wasT=x.status==='Terminé';const v=parseFloat(String(document.getElementById('ea_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;if(x.status==='Terminé')x.resumeChoice=null;else if(x.status==='Abandonné')x.resumeChoice='never';else if(x.resumeChoice==='never')x.resumeChoice=null;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();if(!wasT&&x.status==='Terminé')celebrateGoal('Animé terminé !');">OK</button></div>`);
 }
 function openAddAnimeModal(prefill='', wId='') {
   const now=new Date(), defD=`${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getFullYear()).slice(-2)}`;
@@ -6146,7 +6588,8 @@ async function callGameAI(promptText, opts = {}) {
 function switchGamesSub(sub) {
   subTabs.games = sub;
   document.querySelectorAll('#gamesSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-  renderGames();
+  triggerPaneFluidAnim('games', 0);
+  renderGames(); applyFluidPostRender();
 }
 
 function renderGamesHeader(seen) {
@@ -6243,12 +6686,12 @@ function renderGames() {
               </div>
               ${renderGameMismatchBanner(g, mm)}`;
             if (ban) {
-              return `<div class="media-banner-card" style="margin-top:8px;">
+              return `<div class="media-banner-card" data-lp-kind="game" data-lp-id="${g.id}" style="margin-top:8px;">
                 <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(g.name)}" onerror="this.remove()">
                 <div class="media-banner-scrim">${rowHtml}</div>
               </div>`;
             }
-            return `<div class="media-plain-row">${rowHtml}</div>`;
+            return `<div class="media-plain-row" data-lp-kind="game" data-lp-id="${g.id}">${rowHtml}</div>`;
           }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
         </div>`;
       }).join('');
@@ -6645,12 +7088,12 @@ function renderGamesBacklogTab(el, hdr, q) {
       </div>
     </div>`;
     if (ban) {
-      return `<div class="media-banner-card" style="margin-bottom:10px;">
+      return `<div class="media-banner-card" data-lp-kind="backlog" data-lp-id="${b.id}" style="margin-bottom:10px;">
         <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(b.name)}" onerror="this.remove()">
         <div class="media-banner-scrim">${rowHtml}</div>
       </div>`;
     }
-    return `<div class="card" style="padding:10px 12px;">${rowHtml}</div>`;
+    return `<div class="card" data-lp-kind="backlog" data-lp-id="${b.id}" style="padding:10px 12px;">${rowHtml}</div>`;
   }).join('') || `<div class="card muted">Aucun jeu dans ta liste À faire. Va dans <strong>Découvrir & OLED</strong> ou clique <strong>+ À faire</strong> !</div>`);
 }
 
@@ -7210,6 +7653,7 @@ function toggleHabitDate(habitId, dStr = dateStrOffset(0)) {
   else { h.datesDone.push(dStr); haptic('success'); }
   calcHabitStreak(h);
   saveState(); renderPlanning();
+  if (idx < 0 && dStr === dateStrOffset(0)) celebrateGoal(`${h.name} (${calcHabitStreak(h).current}j)`);
 }
 function openAddHabitModal() {
   openModal('Nouvelle habitude / streak', `
@@ -7890,7 +8334,12 @@ function renderSettings() {
         ['uxStickyCtx','Ergonomie · En-tête contextuel au scroll','Barre compacte au défilement + résumé du module en cours'],
         ['uxQuickFilters','Animés & Jeux · Tri et filtres express','Filtres statut / plateforme / mode et tri direct sur les Tiers'],
         ['uxDupGuard','Données · Anti-doublons intelligent','Alerte en direct à la saisie + scanner & fusion dans Réglages'],
-        ['uxExportReminder','Données · Rappel intelligent de sauvegarde','Rappel discret après plusieurs modifs + export .json en 1 clic']
+        ['uxExportReminder','Données · Rappel intelligent de sauvegarde','Rappel discret après plusieurs modifs + export .json en 1 clic'],
+        ['uxGestures','Ergonomie · Gestes tactiles (swipe & glisser)','Glisser les modales vers le bas + balayer entre sous-onglets'],
+        ['uxCelebrations','Ergonomie · Micro-célébrations & compteurs','Effet de validation sur objectifs + animation douce des compteurs'],
+        ['uxSubtabFluid','Ergonomie · Sous-onglets glissants & cascade','Indicateur actif glissant et arrivée fluide des cartes'],
+        ['uxLongPress','Ergonomie · Menu rapide par appui long','Maintenir le doigt sur Animé, Jeu ou Aliment pour agir en 1 tap'],
+        ['uxScrollTopBtn','Ergonomie · Bouton Remonter en haut','Bouton discret flottant après défilement sur les longues listes']
       ].map(([k,lbl,desc]) => {
         const on = hasFeat(k);
         return `<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);">
