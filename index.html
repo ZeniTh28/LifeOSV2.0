@@ -1298,8 +1298,33 @@ function saveState() {
     } catch {}
   }
 }
+function getMedianBridge() {
+  if (typeof window === 'undefined') return null;
+  return window.median || window.Median || window.gonative || null;
+}
+function isMedianAppEnv() {
+  try {
+    if (getMedianBridge()) return true;
+    const ua = (typeof navigator !== 'undefined' ? navigator.userAgent : '') || '';
+    return /median|gonative/i.test(ua);
+  } catch { return false; }
+}
+function triggerMedianHaptic(kind = 'tap') {
+  try {
+    const m = getMedianBridge();
+    const fn = m?.haptics?.trigger;
+    if (typeof fn !== 'function') return false;
+    const style = kind === 'success' ? 'notificationSuccess'
+      : kind === 'warn' ? 'notificationWarning'
+      : kind === 'tick' ? 'impactLight'
+      : 'impactMedium';
+    fn.call(m.haptics, { style });
+    return true;
+  } catch { return false; }
+}
 function haptic(kind = 'tap') {
   if (!hasFeat('uxHaptics')) return false;
+  if (triggerMedianHaptic(kind)) return true;
   try {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
     const pat = kind === 'success' ? [24, 48, 34] : kind === 'warn' ? [34, 40, 34] : kind === 'tick' ? 14 : 20;
@@ -1311,14 +1336,29 @@ function testHaptics() {
     toast('Active d\'abord l\'option Retours haptiques.');
     return;
   }
+  if (triggerMedianHaptic('success')) {
+    toast('Vibration native Median envoyée !');
+    return;
+  }
+  const inMedian = isMedianAppEnv();
   const canApi = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   const inFrame = typeof window !== 'undefined' && window.self !== window.top;
+  if (inMedian && !canApi) {
+    toast('App Median détectée : active le plugin natif Haptics dans Median App Studio.');
+    return;
+  }
   if (!canApi) {
     toast('Vibration non supportée par ce navigateur (iOS/Safari bloque l\'API web).');
     return;
   }
   let ok = false;
   try { ok = navigator.vibrate([35, 45, 55]) !== false; } catch { ok = false; }
+  if (inMedian) {
+    toast(ok
+      ? 'Vibration web tentée. Dans Median, active le plugin Haptics pour un vrai retour natif.'
+      : 'App Median détectée : active le plugin natif Haptics dans Median App Studio.');
+    return;
+  }
   if (!ok || inFrame) {
     toast(inFrame
       ? 'Aperçu en iframe : ouvre l\'URL directe sur Android Chrome pour vibrer.'
