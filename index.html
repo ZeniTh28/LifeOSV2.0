@@ -152,6 +152,14 @@
     .nav-item:active { transform:scale(0.93); }
     .nav-item .ico { font-size:1.2rem; line-height:1.1; }
     .nav-item.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); transform:translateY(-1px); }
+    .nav-glide {
+      position:absolute; top:6px; left:0; height:calc(100% - 12px - env(safe-area-inset-bottom, 0px));
+      border-radius:12px; background:color-mix(in srgb,var(--accent) 14%,transparent);
+      pointer-events:none; z-index:0; opacity:0;
+      transition:transform 0.28s cubic-bezier(.22,1,.36,1), width 0.28s cubic-bezier(.22,1,.36,1), opacity 0.16s ease;
+    }
+    .bottom-nav.glide-on .nav-item { position:relative; z-index:1; }
+    .bottom-nav.glide-on .nav-item.active { background:transparent; }
     .launcher-hero { padding:14px 4px 18px; }
     .launcher-hero h1 { font-size:1.55rem; font-weight:900; letter-spacing:-0.03em; }
     .launcher-hero p { color:var(--muted); font-size:0.85rem; margin-top:4px; }
@@ -174,6 +182,8 @@
     .launch-card.sz-large { grid-column:1 / -1 !important; flex-direction:row; align-items:center; min-height:92px; border-left:3px solid var(--accent); }
     .screen { display:none; min-width:0; max-width:100%; }
     .screen.active { display:block; animation:paneEnter 0.2s cubic-bezier(.22,1,.36,1); }
+    .screen.active.screen-anim-l { animation:subSlideL 0.24s cubic-bezier(.22,1,.36,1); }
+    .screen.active.screen-anim-r { animation:subSlideR 0.24s cubic-bezier(.22,1,.36,1); }
     @keyframes paneEnter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
     @keyframes subSlideL { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:translateX(0); } }
     @keyframes subSlideR { from { opacity:0; transform:translateX(-14px); } to { opacity:1; transform:translateX(0); } }
@@ -185,8 +195,8 @@
     .subtabs::-webkit-scrollbar { display:none; }
     .subtab {
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
-      padding:7px 13px; border-radius:999px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer; flex-shrink:0;
-      transition:transform 0.14s cubic-bezier(.22,1,.36,1), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      padding:7px 13px; border-radius:999px; font-size:0.8rem; font-weight:700; line-height:1.1; white-space:nowrap; cursor:pointer; flex-shrink:0;
+      transition:transform 0.14s cubic-bezier(.22,1,.36,1), top 0.22s cubic-bezier(.22,1,.36,1), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .subtab:active { transform:scale(0.95); }
     .subtab.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
@@ -195,7 +205,7 @@
       pointer-events:none; z-index:0; opacity:0;
       transition:transform 0.26s cubic-bezier(.22,1,.36,1), width 0.26s cubic-bezier(.22,1,.36,1), opacity 0.16s ease;
     }
-    .subtabs.glide-on .subtab { position:relative; z-index:1; }
+    .subtabs.glide-on .subtab { position:relative; top:0; z-index:1; }
     .subtabs.glide-on .subtab.active { background:transparent; border-color:transparent; color:var(--accent-text); }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; min-width:0; max-width:100%; transition:border-color 0.18s ease, transform 0.2s cubic-bezier(.22,1,.36,1); }
     .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-width:0; }
@@ -430,6 +440,7 @@
     body.layout-bento .subtabs { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:4px; gap:4px; }
     body.layout-bento .subtab { border-radius:6px; border:none; background:transparent; padding:6px 11px; }
     body.layout-bento .subtab.active { background:var(--accent); color:var(--accent-text); }
+    body.layout-bento .subtabs.glide-on .subtab.active { background:transparent; color:var(--accent-text); }
     body.layout-bento .pill { border-radius:4px; background:var(--surface-2); }
     body.layout-bento .btn { border-radius:6px; }
     body.layout-bento .launch-card { border-radius:6px; padding:13px; min-height:98px; }
@@ -455,6 +466,8 @@
     body.layout-architect .subtabs { border-bottom:1px solid var(--border); padding-bottom:0; gap:12px; }
     body.layout-architect .subtab { border-radius:0 !important; background:transparent; border:none; border-bottom:2px solid transparent; padding:8px 2px; }
     body.layout-architect .subtab.active { background:transparent; color:var(--accent); border-bottom-color:var(--accent); }
+    body.layout-architect .subtab-glide { display:none; }
+    body.layout-architect .subtabs.glide-on .subtab.active { color:var(--accent); border-bottom-color:var(--accent); top:0 !important; }
     body.layout-architect .launcher-grid { grid-template-columns:1fr !important; gap:0; }
     body.layout-architect .banner-day, body.layout-architect .coach-bento { margin-bottom:10px; border-left:3px solid var(--accent); }
     body.layout-architect .launch-card { flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; min-height:auto; padding:11px 12px; border-bottom:none; }
@@ -1296,14 +1309,44 @@ function scrollPageToTop() {
   haptic('tick');
   try { window.scrollTo({ top:0, behavior:'smooth' }); } catch { window.scrollTo(0, 0); }
 }
+function syncBottomNavGlide() {
+  try {
+    const nav = document.getElementById('bottomNav');
+    if (!nav) return;
+    if (!hasFeat('uxSubtabFluid')) {
+      nav.classList.remove('glide-on');
+      const g = nav.querySelector('.nav-glide');
+      if (g) g.remove();
+      return;
+    }
+    let glide = nav.querySelector('.nav-glide');
+    if (!glide) {
+      glide = document.createElement('span');
+      glide.className = 'nav-glide';
+      nav.insertBefore(glide, nav.firstChild);
+    }
+    nav.classList.add('glide-on');
+    const act = nav.querySelector('.nav-item.active');
+    if (!act || typeof act.offsetWidth !== 'number' || act.offsetWidth <= 0) {
+      glide.style.opacity = '0';
+      return;
+    }
+    glide.style.width = act.offsetWidth + 'px';
+    glide.style.transform = `translateX(${act.offsetLeft}px)`;
+    glide.style.opacity = '1';
+  } catch {}
+}
 function syncSubtabGlides() {
+  syncBottomNavGlide();
   try {
     const activeScr = document.querySelector('.screen.active');
     if (!activeScr) return;
     const bar = activeScr.querySelector('.subtabs');
     if (!bar) return;
+    const allTabs = Array.from(bar.querySelectorAll('.subtab'));
     if (!hasFeat('uxSubtabFluid')) {
       bar.classList.remove('glide-on');
+      allTabs.forEach(b => { b.style.top = ''; });
       const g = bar.querySelector('.subtab-glide');
       if (g) g.remove();
       return;
@@ -1317,6 +1360,7 @@ function syncSubtabGlides() {
     bar.classList.add('glide-on');
     const act = bar.querySelector('.subtab.active');
     if (!act || typeof act.offsetWidth !== 'number') {
+      allTabs.forEach(b => { b.style.top = ''; });
       glide.style.opacity = '0';
       return;
     }
@@ -1324,6 +1368,16 @@ function syncSubtabGlides() {
     glide.style.width = w + 'px';
     glide.style.transform = `translateX(${x}px)`;
     glide.style.opacity = w > 0 ? '1' : '0';
+    // Center the active tab text vertically inside the raised indicator without modifying the indicator
+    const refSib = allTabs.find(b => b !== act);
+    const natTop = refSib && typeof refSib.offsetTop === 'number' ? refSib.offsetTop : act.offsetTop;
+    const gTop = typeof glide.offsetTop === 'number' ? glide.offsetTop : 0;
+    const gH = typeof glide.offsetHeight === 'number' && glide.offsetHeight > 0 ? glide.offsetHeight : act.offsetHeight;
+    const dy = Math.round((gTop + gH / 2) - (natTop + act.offsetHeight / 2));
+    allTabs.forEach(b => {
+      if (b === act && Math.abs(dy) >= 1 && Math.abs(dy) <= 10) b.style.top = dy + 'px';
+      else b.style.top = '';
+    });
     if (typeof bar.scrollTo === 'function' && bar.scrollWidth > bar.clientWidth + 4) {
       const targetLeft = Math.max(0, x - (bar.clientWidth - w) / 2);
       if (Math.abs(bar.scrollLeft - targetLeft) > 24) {
@@ -1881,8 +1935,16 @@ const ALL_APPS = {
 function renderNav() {
   const nav = document.getElementById('bottomNav'); if (!nav) return;
   const tabs = state.settings.navTabs.slice(0, 4);
-  nav.innerHTML = `<button class="nav-item ${currentScreen==='launcher'?'active':''}" onclick="showScreen('launcher')"><span class="ico">${svgIco('home', 18)}</span><span>Accueil</span></button>` +
-    tabs.map(k => { const a = ALL_APPS[k]; return a ? `<button class="nav-item ${currentScreen===k?'active':''}" onclick="showScreen('${k}')"><span class="ico">${svgIco(a.ico, 18)}</span><span>${a.lbl}</span></button>` : ''; }).join('');
+  const sig = tabs.join(',') + '|' + (state.settings.noEmojis ? '1' : '0');
+  if (nav.dataset.sig !== sig) {
+    nav.dataset.sig = sig;
+    nav.innerHTML = `<button class="nav-item" data-screen="launcher" onclick="showScreen('launcher')"><span class="ico">${svgIco('home', 18)}</span><span>Accueil</span></button>` +
+      tabs.map(k => { const a = ALL_APPS[k]; return a ? `<button class="nav-item" data-screen="${k}" onclick="showScreen('${k}')"><span class="ico">${svgIco(a.ico, 18)}</span><span>${a.lbl}</span></button>` : ''; }).join('');
+  }
+  nav.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.screen === currentScreen);
+  });
+  syncBottomNavGlide();
 }
 
 function hexContrastText(hex) {
@@ -1985,7 +2047,8 @@ function closeModal() {
 let walletUnlocked = false, pinEntry = '';
 function showScreen(name) {
   stopScanner(); stopVoiceRec();
-  if (currentScreen === 'wallet' && name !== 'wallet') { walletUnlocked = false; pinEntry = ''; }
+  const prevScreen = currentScreen;
+  if (prevScreen === 'wallet' && name !== 'wallet') { walletUnlocked = false; pinEntry = ''; }
   currentScreen = name;
   document.body.classList.toggle('wide-view', name === 'anime' || name === 'games');
   if (name === 'anime' && state.anime?.ui?.defaultSub && !window._animeInitTabDone) {
@@ -1998,8 +2061,23 @@ function showScreen(name) {
     subTabs.games = state.games.ui.defaultSub;
     document.querySelectorAll('#gamesSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.sub === subTabs.games));
   }
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + name).classList.add('active');
+  const navOrder = ['launcher', ...(state.settings.navTabs || []).slice(0, 4)];
+  const pIdx = navOrder.indexOf(prevScreen), nIdx = navOrder.indexOf(name);
+  let scrDir = 0;
+  if (prevScreen && prevScreen !== name) {
+    if (pIdx >= 0 && nIdx >= 0) scrDir = nIdx > pIdx ? 1 : -1;
+    else if (pIdx >= 0 && nIdx < 0) scrDir = 1;
+    else if (pIdx < 0 && nIdx >= 0) scrDir = -1;
+    else scrDir = 1;
+  }
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active', 'screen-anim-l', 'screen-anim-r'));
+  const targetScr = document.getElementById('screen-' + name);
+  if (targetScr) {
+    targetScr.classList.add('active');
+    if (hasFeat('uxSubtabFluid') && scrDir) {
+      targetScr.classList.add(scrDir > 0 ? 'screen-anim-l' : 'screen-anim-r');
+    }
+  }
   document.getElementById('btnHome').style.display = name==='launcher' ? 'none' : 'inline-flex';
   const titles = { launcher:['','LifeOS'], meals:['utensils','Repas & Macros'], budget:['card','Budget & Épargne'], muscu:['dumbbell','Muscu & Corps'], planning:['calendar','Planning'], wallet:['idcard','Portefeuille'], anime:['film','Animés'], games:['gamepad','Jeux Vidéo'], settings:['sliders','Apparence & Paramètres'] };
   const [ic, tx] = titles[name] || ['','LifeOS'];
