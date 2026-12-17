@@ -103,15 +103,39 @@
       position:sticky; top:0; z-index:30;
       background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(12px);
       border-bottom:1px solid var(--border); padding:10px 14px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px; max-width:100%;
+      display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:100%;
+      transition:padding 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease, background-color 0.22s ease;
     }
-    .topbar-left { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
-    .topbar-title { font-size:1.05rem; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .topbar.scrolled {
+      padding:7px 14px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.34);
+      background:color-mix(in srgb,var(--bg) 96%,transparent);
+    }
+    .topbar-left { display:flex; align-items:center; gap:9px; min-width:0; flex:1; }
+    .topbar-title { font-size:1.05rem; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:font-size 0.22s ease; }
+    .topbar.scrolled .topbar-title { font-size:0.95rem; }
+    .topbar-ctx {
+      opacity:0; max-width:0; overflow:hidden; padding:0; margin:0;
+      transform:translateY(-4px) scale(0.94); pointer-events:none;
+      transition:opacity 0.22s ease, max-width 0.25s cubic-bezier(.22,1,.36,1), transform 0.22s cubic-bezier(.22,1,.36,1), padding 0.22s ease;
+      font-size:0.71rem; font-weight:800; border-radius:999px;
+      background:var(--surface-2); border:1px solid transparent; color:var(--accent);
+      white-space:nowrap; text-overflow:ellipsis; flex-shrink:0;
+    }
+    .topbar.scrolled .topbar-ctx.has-ctx {
+      opacity:1; max-width:190px; padding:4px 9px; border-color:var(--border);
+      transform:translateY(0) scale(1); pointer-events:auto;
+    }
+    body.no-sticky-ctx .topbar.scrolled { padding:10px 14px; box-shadow:none; }
+    body.no-sticky-ctx .topbar.scrolled .topbar-title { font-size:1.05rem; }
+    body.no-sticky-ctx .topbar.scrolled .topbar-ctx.has-ctx { opacity:0; max-width:0; padding:0; border-color:transparent; pointer-events:none; }
     .icon-btn {
       background:var(--surface-2); color:var(--text); border:1px solid var(--border);
       border-radius:12px; padding:8px 11px; font-size:0.9rem; font-weight:700; cursor:pointer;
       display:inline-flex; align-items:center; justify-content:center; gap:6px; flex-shrink:0;
+      transition:transform 0.14s cubic-bezier(.22,1,.36,1), background-color 0.15s ease;
     }
+    .icon-btn:active { transform:scale(0.94); }
     .bottom-nav {
       position:fixed; bottom:0; left:0; right:0; z-index:35;
       background:color-mix(in srgb,var(--surface) 94%,transparent); backdrop-filter:blur(14px);
@@ -145,15 +169,18 @@
     .launch-card.sz-mini .launch-sub { display:none; }
     .launch-card.sz-large { grid-column:1 / -1 !important; flex-direction:row; align-items:center; min-height:92px; border-left:3px solid var(--accent); }
     .screen { display:none; min-width:0; max-width:100%; }
-    .screen.active { display:block; }
+    .screen.active { display:block; animation:paneEnter 0.2s cubic-bezier(.22,1,.36,1); }
+    @keyframes paneEnter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
     .subtabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
     .subtabs::-webkit-scrollbar { display:none; }
     .subtab {
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
       padding:7px 13px; border-radius:999px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer; flex-shrink:0;
+      transition:transform 0.14s cubic-bezier(.22,1,.36,1), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
+    .subtab:active { transform:scale(0.95); }
     .subtab.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; min-width:0; max-width:100%; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; min-width:0; max-width:100%; transition:border-color 0.18s ease, transform 0.2s cubic-bezier(.22,1,.36,1); }
     .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-width:0; }
     .card-row > :first-child { min-width:0; }
     .section-lbl {
@@ -162,7 +189,9 @@
     }
     .kpi-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-bottom:12px; }
     .kpi-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
-    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; min-width:0; max-width:100%; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; min-width:0; max-width:100%; transition:transform 0.2s cubic-bezier(.22,1,.36,1), border-color 0.18s ease; }
+    body.is-scrolled .banner-day { transform:scale(0.988); opacity:0.96; }
+    .banner-day { transition:transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.24s ease; }
     .kpi .lbl { font-size:0.68rem; text-transform:uppercase; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .kpi .val { font-size:1.25rem; font-weight:900; margin-top:2px; font-variant-numeric:tabular-nums; }
     .kpi .sub { font-size:0.7rem; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
@@ -170,7 +199,9 @@
     .btn {
       border:none; border-radius:11px; font-weight:700; font-size:0.82rem; padding:9px 13px; cursor:pointer;
       display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; font-variant-numeric:tabular-nums;
+      transition:transform 0.13s cubic-bezier(.22,1,.36,1), opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
+    .btn:active, .day-chip:active, .chip-btn:active, .check-pill:active, .set-pill:active, .habit-dot:active { transform:scale(0.95); }
     .btn-accent { background:var(--accent); color:var(--accent-text); }
     .btn-ghost { background:var(--surface-2); color:var(--text); border:1px solid var(--border); }
     .btn-danger { background:color-mix(in srgb,var(--danger) 15%,transparent); color:var(--danger); border:1px solid color-mix(in srgb,var(--danger) 35%,transparent); }
@@ -216,13 +247,20 @@
       display:none; position:fixed; inset:0; z-index:60; background:rgba(0,0,0,0.78);
       backdrop-filter:blur(5px); align-items:flex-end; justify-content:center;
     }
-    .modal-bg.open { display:flex; }
+    .modal-bg.open { display:flex; animation:fadeBg 0.16s ease; }
+    @keyframes fadeBg { from { opacity:0; } to { opacity:1; } }
     .modal-sheet {
       background:var(--surface); border:1px solid var(--border); border-radius:22px 22px 0 0;
-      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; overflow-x:hidden; padding:18px 16px 26px; animation:slideUp 0.2s ease;
+      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; overflow-x:hidden; padding:18px 16px 26px; animation:slideUp 0.22s cubic-bezier(.22,1,.36,1);
     }
     @media (min-width:640px) { .modal-bg { align-items:center; padding:16px; } .modal-sheet { border-radius:20px; } }
-    @keyframes slideUp { from { transform:translateY(25px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+    @keyframes slideUp { from { transform:translateY(22px) scale(0.985); opacity:0; } to { transform:translateY(0) scale(1); opacity:1; } }
+    .dup-warn { margin-top:6px; padding:8px 10px; border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--pastel-amber) 55%,var(--border)); background:color-mix(in srgb,var(--pastel-amber) 12%,var(--surface-2)); font-size:0.74rem; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; animation:paneEnter 0.16s ease; }
+    .quick-filter-bar { display:flex; flex-direction:column; gap:6px; padding:9px 11px; margin-bottom:10px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--border); }
+    .quick-filter-row { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    }
     .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; }
     .modal-head h3 { font-size:1.05rem; font-weight:800; min-width:0; overflow-wrap:anywhere; }
     .toast {
@@ -439,19 +477,37 @@
     /* Bannières panoramiques sur cartes (Animés & Jeux S+/S & À voir/À faire) */
     .media-banner-card {
       position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border);
-      margin-bottom:8px; min-height:84px; background:var(--surface-2); display:flex; align-items:stretch; max-width:100%; min-width:0;
+      margin-bottom:8px; min-height:80px; background:var(--surface-2); display:flex; align-items:stretch; max-width:100%; min-width:0;
     }
     .media-banner-card img.mb-bg {
       position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.52; pointer-events:none;
     }
     .media-banner-scrim {
-      position:relative; z-index:2; width:100%; min-width:0; padding:10px 12px;
+      position:relative; z-index:2; width:100%; min-width:0; padding:11px 13px;
       background:linear-gradient(90deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.78) 62%, rgba(8,8,10,0.52) 100%);
-      color:#f4f4f5; display:flex; justify-content:space-between; align-items:center; gap:8px;
+      color:#f4f4f5; display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:8px;
     }
     .media-banner-scrim .muted { color:rgba(244,244,245,0.74); }
     .media-banner-scrim .btn-ghost { background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.22); color:#f4f4f5; }
+    .media-banner-scrim .mismatch-note { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.22); color:#f4f4f5; margin-top:0; }
     body.theme-paperlight .media-banner-card .media-banner-scrim .btn-ghost { color:#ffffff; }
+    .tier-divider { display:flex; align-items:center; gap:9px; margin:16px 0 9px; min-width:0; }
+    .tier-divider:first-child { margin-top:4px; }
+    .tier-divider-line { flex:1; height:1px; background:var(--border); min-width:10px; }
+    .tier-divider-badge { display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; font-weight:900; white-space:nowrap; }
+    .tier-items-list { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-bottom:6px; }
+    @media (min-width:860px) { .tier-items-list.desktop-2 { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } }
+    .tier-items-list .media-banner-card { margin-bottom:0; margin-top:0; }
+    .media-item-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:11px 13px; min-width:0; max-width:100%; display:flex; flex-direction:column; gap:8px;
+    }
+    body.feat-glass .media-item-card {
+      background: color-mix(in srgb, var(--surface) var(--glass-alpha, 74%), transparent);
+      backdrop-filter: blur(var(--glass-blur, 14px));
+      -webkit-backdrop-filter: blur(var(--glass-blur, 14px));
+      border-color: color-mix(in srgb, var(--text) 16%, var(--border));
+    }
 
     /* Yuka interne, NOVA, Additifs, Courses & Duel */
     .yuka-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:5px; font-size:0.69rem; font-weight:900; font-variant-numeric:tabular-nums; }
@@ -505,11 +561,12 @@
 </head>
 <body>
 
-  <header class="topbar">
+  <header class="topbar" id="topBar">
     <div class="topbar-left">
       <button class="icon-btn" id="btnHome" onclick="showScreen('launcher')" style="display:none;">← Accueil</button>
       <div class="topbar-title" id="topTitle">LifeOS</div>
     </div>
+    <div class="topbar-ctx tnum" id="topCtx"></div>
     <button class="icon-btn" id="btnSettingsTop" onclick="showScreen('settings')" title="Thèmes & Sauvegarde"><svg class="ico-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg></button>
   </header>
 
@@ -653,7 +710,8 @@ const ICONS = {
   timer: '<circle cx="12" cy="13" r="8"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/>',
   flame: '<path d="M12 2c.5 3.5-2.5 5.5-2.5 9a4.5 4.5 0 0 0 9 0c0-3-2-5.5-3.5-7-.5 2-1.5 3-3 3 0-2 0-3.5 0-5z"/>',
   shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><polyline points="9 12 11 14 15 10"/>',
-  check: '<polyline points="20 6 9 17 4 12"/>'
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'
 };
 function svgIco(name, size=15) { const p = ICONS[name]; return p ? `<svg class="ico-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; }
 const ALL_SLOTS = [
@@ -858,11 +916,42 @@ const DEFAULT_FEATURES = {
   muscu1RM: true,
   muscuWeekPlan: true,
   planningStreaks: true,
-  gameHltb: true
+  gameHltb: true,
+  uxHaptics: true,
+  uxStickyCtx: true,
+  uxQuickFilters: true,
+  uxDupGuard: true,
+  uxExportReminder: true
 };
 function hasFeat(k) { return state?.settings?.features?.[k] !== false; }
 
+function computeDataSig(s) {
+  if (!s) return '';
+  try {
+    return [
+      s.meals?.foods?.length || 0,
+      s.meals?.recipes?.length || 0,
+      JSON.stringify(s.meals?.plan || {}),
+      s.budget?.items?.length || 0,
+      s.budget?.recurring?.length || 0,
+      s.budget?.currentBalance || 0,
+      s.muscu?.exercises?.length || 0,
+      s.muscu?.history?.length || 0,
+      JSON.stringify(s.muscu?.weeklyPlan || {}),
+      s.planning?.items?.length || 0,
+      (s.planning?.habits || []).map(h => `${h.id}:${(h.datesDone||[]).length}`).join(','),
+      s.anime?.seen?.length || 0,
+      s.anime?.watchlist?.length || 0,
+      (s.anime?.seen || []).map(a => `${a.score}:${a.ep}:${a.tier}`).join(','),
+      s.games?.seen?.length || 0,
+      s.games?.backlog?.length || 0,
+      (s.games?.seen || []).map(g => `${g.score}:${g.tier}`).join(',')
+    ].join('|');
+  } catch { return ''; }
+}
+
 let state = loadState();
+window._lastDataSig = computeDataSig(state);
 let currentScreen = 'launcher';
 let subTabs = { meals:'planner', budget:'forecast', muscu:'workouts', anime:'tiers', games:'tiers' };
 let animeSearch = '', gameSearch = '';
@@ -884,9 +973,11 @@ function ensureDefaults(s) {
     customTheme:{ enabled:false, bg:'#070708', surface:'#111113', surface2:'#1a1a1d', text:'#f4f4f5', muted:'#8e8e95', border:'#27272b', glassBlur:14, glassAlpha:76 },
     themePresets:[],
     homeCardSizes:{},
-    homeCardOrder:['meals','budget','muscu','planning','wallet','anime','games']
+    homeCardOrder:['meals','budget','muscu','planning','wallet','anime','games'],
+    exportTracker:{ changes:0, lastExportAt:Date.now(), snoozeUntil:0 }
   }, s.settings || {});
   s.settings.features = Object.assign({}, DEFAULT_FEATURES, s.settings.features || {});
+  s.settings.exportTracker = Object.assign({ changes:0, lastExportAt:Date.now(), snoozeUntil:0 }, s.settings.exportTracker || {});
   s.settings.customTheme = Object.assign({ enabled:false, bg:'#070708', surface:'#111113', surface2:'#1a1a1d', text:'#f4f4f5', muted:'#8e8e95', border:'#27272b', glassBlur:14, glassAlpha:76 }, s.settings.customTheme || {});
   if (!Array.isArray(s.settings.themePresets)) s.settings.themePresets = [];
   if (!s.settings.homeCardSizes || typeof s.settings.homeCardSizes !== 'object') s.settings.homeCardSizes = {};
@@ -1025,7 +1116,7 @@ function ensureDefaults(s) {
     s.anime.tierRules = { 'S+':{ min:92.0, max:100 }, 'S':{ min:85.0, max:91.9 }, 'A':{ min:78.0, max:84.9 }, 'B':{ min:70.0, max:77.9 }, 'C':{ min:0, max:69.9 } };
   }
   s.anime.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.anime.aiConfig || {});
-  s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false }, s.anime.ui || {});
+  s.anime.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false, tierStatusFilter:'ALL', tierSort:'score_desc', viewGroup:'tiers' }, s.anime.ui || {});
   if ((s.anime.sgCacheVer || 0) < 6) {
     s.anime.seriesGraphCache = {};
     s.anime.sgCacheVer = 6;
@@ -1048,7 +1139,7 @@ function ensureDefaults(s) {
     display: 'Écran OLED (HDR / Noirs profonds)'
   }, s.games.pcSpecs || {});
   s.games.aiConfig = Object.assign({ useSeparateKey:false, provider:'gemini', key:'', customPrompt:'' }, s.games.aiConfig || {});
-  s.games.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false, consoleFamily:'ALL', consoleHideOwned:false }, s.games.ui || {});
+  s.games.ui = Object.assign({ defaultSub:'tiers', sortCol:'score', sortDir:'desc', tableFilter:'ALL', showMismatchOnly:false, consoleFamily:'ALL', consoleHideOwned:false, tierPlatFilter:'ALL', tierModeFilter:'ALL', tierSort:'score_desc' }, s.games.ui || {});
   s.games.recPrefs = Object.assign({
     platform: 'PC (Steam)',
     mode: 'Solo',
@@ -1073,6 +1164,14 @@ function loadState() {
 }
 function saveState() {
   try {
+    const nextSig = computeDataSig(state);
+    if (window._lastDataSig && nextSig && nextSig !== window._lastDataSig) {
+      if (!state.settings.exportTracker) state.settings.exportTracker = { changes:0, lastExportAt:Date.now(), snoozeUntil:0 };
+      state.settings.exportTracker.changes = (state.settings.exportTracker.changes || 0) + 1;
+    }
+    window._lastDataSig = nextSig;
+  } catch {}
+  try {
     localStorage.setItem(APP_KEY, JSON.stringify(state));
   } catch (err) {
     // Quota exceeded: prune cached SeriesGraph entries first and retry
@@ -1085,6 +1184,277 @@ function saveState() {
       localStorage.setItem(APP_KEY, JSON.stringify(state));
     } catch {}
   }
+}
+function haptic(kind = 'tap') {
+  if (!hasFeat('uxHaptics')) return;
+  try {
+    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    const pat = kind === 'success' ? [16, 40, 22] : kind === 'warn' ? [26, 35, 26] : kind === 'tick' ? 8 : 11;
+    navigator.vibrate(pat);
+  } catch {}
+}
+if (typeof document !== 'undefined' && !window._uxHapticBound) {
+  window._uxHapticBound = true;
+  document.addEventListener('click', ev => {
+    const t = ev.target?.closest?.('.btn, .subtab, .nav-item, .launch-card, .editorial-app-tile, .day-chip, .chip-btn, .check-pill, .set-pill, .habit-dot, .sg-cell, .icon-btn');
+    if (t) haptic('tap');
+  }, { passive:true });
+}
+function syncScrollState() {
+  const y = typeof window !== 'undefined' ? (window.scrollY || 0) : 0;
+  const scrolled = y > 36;
+  document.getElementById('topBar')?.classList?.toggle('scrolled', scrolled);
+  document.body?.classList?.toggle('is-scrolled', scrolled);
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && !window._uxScrollBound) {
+  window._uxScrollBound = true;
+  window.addEventListener('scroll', syncScrollState, { passive:true });
+}
+function updateTopbarContext() {
+  const ctxEl = document.getElementById('topCtx');
+  if (!ctxEl) return;
+  if (!hasFeat('uxStickyCtx')) {
+    ctxEl.textContent = '';
+    ctxEl.classList.remove('has-ctx');
+    return;
+  }
+  let txt = '';
+  try {
+    const now = new Date(), dayIdx = (now.getDay() + 6) % 7;
+    if (currentScreen === 'launcher') {
+      const m = calcDayMacros(dayIdx), g = state.meals?.goals || {};
+      const remK = Math.round((g.kcal || 2400) - (m.kcal || 0));
+      txt = `${remK >= 0 ? remK + ' kcal rest.' : '+' + Math.abs(remK) + ' kcal'}`;
+    } else if (currentScreen === 'meals') {
+      const m = calcDayMacros(state.meals?.selectedDay ?? dayIdx), g = state.meals?.goals || {};
+      txt = `${Math.round(m.kcal||0)}/${g.kcal||2400} kcal · ${Math.round(m.prot||0)}g P`;
+    } else if (currentScreen === 'budget') {
+      const st = calcBudgetStats();
+      txt = `Fin : ${st.projectedEnd.toFixed(0)}${state.budget?.currency || '€'}`;
+    } else if (currentScreen === 'muscu') {
+      const liveSess = state.muscu?.live?.session;
+      const slot = (state.muscu?.weeklyPlan || {})[String(dayIdx)];
+      txt = liveSess ? `LIVE · ${liveSess}` : `Auj : ${slot?.session || 'Libre'}`;
+    } else if (currentScreen === 'planning') {
+      const cnt = (state.planning?.items || []).filter(p => p.day === dayIdx).length;
+      const best = (state.planning?.habits || []).reduce((mx, h) => Math.max(mx, calcHabitStreak(h).current || 0), 0);
+      txt = `${cnt} prévu · ${best}j streak`;
+    } else if (currentScreen === 'anime') {
+      const seen = state.anime?.seen || [];
+      const avg = seen.length ? fmt1(seen.reduce((s,a)=>s+(Number(a.score)||0),0)/seen.length) : '—';
+      txt = `${seen.length} vus · Moy ${avg}`;
+    } else if (currentScreen === 'games') {
+      const seen = state.games?.seen || [], bl = state.games?.backlog || [];
+      txt = `${seen.length} notés · ${bl.length} à faire`;
+    }
+  } catch {}
+  ctxEl.textContent = txt;
+  ctxEl.classList.toggle('has-ctx', !!txt);
+}
+
+/* === ANTI-DOUBLONS & RAPPEL BACKUP JSON === */
+function cleanCmpName(s) {
+  return String(s || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+function levenshtein(a, b) {
+  if (!a) return b.length;
+  if (!b) return a.length;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return dp[a.length][b.length];
+}
+function findDuplicateMatch(kind, name, excludeId = null) {
+  const q = cleanCmpName(name);
+  if (q.length < 3) return null;
+  let pool = [];
+  if (kind === 'anime') {
+    pool = [
+      ...(state.anime?.seen || []).map(x => ({ id:x.id, name:x.name, src:'Vus', extra:x.score!=null?fmt1(x.score)+'/100':x.tier, open:`closeModal();openEditAnimeModal('${x.id}')` })),
+      ...(state.anime?.watchlist || []).map(x => ({ id:x.id, name:x.name, src:'À voir', extra:'#'+(x.priority||'?'), open:`closeModal();switchAnimeSub('watchlist')` }))
+    ];
+  } else if (kind === 'games') {
+    pool = [
+      ...(state.games?.seen || []).map(x => ({ id:x.id, name:x.name, src:'Notés', extra:fmt1(x.score)+'/100', open:`closeModal();openEditGameModal('${x.id}')` })),
+      ...(state.games?.backlog || []).map(x => ({ id:x.id, name:x.name, src:'À faire', extra:x.platform||'PC', open:`closeModal();switchGamesSub('backlog')` }))
+    ];
+  } else if (kind === 'food') {
+    pool = (state.meals?.foods || []).map(x => ({ id:x.id, name:x.name, src:'Aliments', extra:Math.round(x.kcal||0)+' kcal', open:`closeModal();openFoodModal({},'${x.id}')` }));
+  } else if (kind === 'recipe') {
+    pool = (state.meals?.recipes || []).map(x => ({ id:x.id, name:x.name, src:'Recettes', extra:(x.items?.length||0)+' ingr.', open:`closeModal();openRecipeModal('${x.id}')` }));
+  } else if (kind === 'muscu') {
+    pool = (state.muscu?.exercises || []).map(x => ({ id:x.id, name:x.name, src:x.session||'Muscu', extra:(x.weight||0)+' kg', open:`closeModal();openEditExModal('${x.id}')` }));
+  }
+  let best = null, bestRank = 999;
+  for (const it of pool) {
+    if (excludeId && it.id === excludeId) continue;
+    const k = cleanCmpName(it.name);
+    if (!k) continue;
+    if (k === q) return { ...it, exact:true };
+    if (k.length >= 4 && q.length >= 4 && (k.includes(q) || q.includes(k))) {
+      if (bestRank > 1) { best = it; bestRank = 1; }
+      continue;
+    }
+    const maxLen = Math.max(k.length, q.length);
+    const tol = maxLen >= 8 ? 2 : 1;
+    if (Math.abs(k.length - q.length) <= tol) {
+      const d = levenshtein(k, q);
+      if (d <= tol && d < bestRank) { best = it; bestRank = d; }
+    }
+  }
+  return best;
+}
+function updateDupHint(boxId, kind, val, excludeId = null) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  if (!hasFeat('uxDupGuard')) { box.innerHTML = ''; return; }
+  const hit = findDuplicateMatch(kind, val, excludeId);
+  if (!hit) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="dup-warn">
+    <div style="min-width:0;flex:1;"><strong>${hit.exact ? 'Déjà présent' : 'Doublon possible'} :</strong> ${esc(hit.name)} <span class="muted">(${esc(hit.src)}${hit.extra ? ' · ' + esc(hit.extra) : ''})</span></div>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="${hit.open}">Ouvrir</button>
+  </div>`;
+}
+function scanDuplicatePairs(list) {
+  const pairs = [];
+  for (let i = 0; i < (list || []).length; i++) {
+    const a = list[i], ka = cleanCmpName(a.name);
+    if (ka.length < 3) continue;
+    for (let j = i + 1; j < list.length; j++) {
+      const b = list[j], kb = cleanCmpName(b.name);
+      if (kb.length < 3) continue;
+      if (ka === kb || (ka.length >= 5 && kb.length >= 5 && Math.abs(ka.length - kb.length) <= 1 && levenshtein(ka, kb) <= 1)) {
+        pairs.push([a, b]);
+      }
+    }
+  }
+  return pairs;
+}
+function mergeDupPair(kind, keepId, dropId) {
+  if (kind === 'anime') {
+    const k = state.anime.seen.find(x => x.id === keepId), d = state.anime.seen.find(x => x.id === dropId);
+    if (!k || !d) return;
+    if ((d.score ?? -1) > (k.score ?? -1)) k.score = d.score;
+    k.ep = Math.max(k.ep || 0, d.ep || 0);
+    if (!k.epTotal && d.epTotal) k.epTotal = d.epTotal;
+    if (d.criteriaScores) k.criteriaScores = Object.assign({}, d.criteriaScores, k.criteriaScores || {});
+    if (d.justifications) k.justifications = Object.assign({}, d.justifications, k.justifications || {});
+    state.anime.seen = state.anime.seen.filter(x => x.id !== dropId);
+  } else if (kind === 'games') {
+    const k = state.games.seen.find(x => x.id === keepId), d = state.games.seen.find(x => x.id === dropId);
+    if (!k || !d) return;
+    if ((d.score ?? -1) > (k.score ?? -1)) k.score = d.score;
+    if (d.criteriaScores) k.criteriaScores = Object.assign({}, d.criteriaScores, k.criteriaScores || {});
+    if (d.justifications) k.justifications = Object.assign({}, d.justifications, k.justifications || {});
+    state.games.seen = state.games.seen.filter(x => x.id !== dropId);
+  } else if (kind === 'food') {
+    Object.values(state.meals.plan || {}).forEach(dayObj => Object.values(dayObj || {}).forEach(arr => (arr || []).forEach(e => {
+      if (e.type === 'food' && e.refId === dropId) e.refId = keepId;
+    })));
+    (state.meals.recipes || []).forEach(r => (r.items || []).forEach(it => { if (it.foodId === dropId) it.foodId = keepId; }));
+    state.meals.foods = state.meals.foods.filter(x => x.id !== dropId);
+  } else if (kind === 'recipe') {
+    Object.values(state.meals.plan || {}).forEach(dayObj => Object.values(dayObj || {}).forEach(arr => (arr || []).forEach(e => {
+      if (e.type === 'recipe' && e.refId === dropId) e.refId = keepId;
+    })));
+    state.meals.recipes = state.meals.recipes.filter(x => x.id !== dropId);
+  } else if (kind === 'muscu') {
+    state.muscu.exercises = state.muscu.exercises.filter(x => x.id !== dropId);
+  }
+  haptic('success');
+  saveState();
+  openDuplicateAuditModal();
+  renderCurrent();
+  toast('Doublon fusionné proprement !');
+}
+function openDuplicateAuditModal() {
+  const cats = [
+    ['anime', 'Animés vus', state.anime?.seen || [], x => x.score != null ? fmt1(x.score) + '/100' : x.tier],
+    ['games', 'Jeux notés', state.games?.seen || [], x => fmt1(x.score) + '/100 · ' + (x.platform || 'PC')],
+    ['food', 'Aliments', state.meals?.foods || [], x => Math.round(x.kcal || 0) + ' kcal'],
+    ['recipe', 'Recettes', state.meals?.recipes || [], x => (x.items?.length || 0) + ' ingr.'],
+    ['muscu', 'Exercices Muscu', state.muscu?.exercises || [], x => (x.weight || 0) + 'kg · ' + (x.session || '')]
+  ];
+  let total = 0;
+  const blocks = cats.map(([kind, label, list, metaFn]) => {
+    const pairs = scanDuplicatePairs(list);
+    total += pairs.length;
+    if (!pairs.length) return '';
+    return `<div class="section-lbl">${esc(label)} (${pairs.length})</div>` + pairs.map(([a, b]) => `
+      <div class="card" style="background:var(--bg);padding:9px 11px;margin-bottom:7px;">
+        <div style="font-size:0.78rem;margin-bottom:6px;">
+          <div><strong>#1 :</strong> ${esc(a.name)} <span class="muted">(${esc(metaFn(a))})</span></div>
+          <div><strong>#2 :</strong> ${esc(b.name)} <span class="muted">(${esc(metaFn(b))})</span></div>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-accent btn-sm" onclick="mergeDupPair('${kind}','${a.id}','${b.id}')">Fusionner (garder #1)</button>
+          <button class="btn btn-ghost btn-sm" onclick="mergeDupPair('${kind}','${b.id}','${a.id}')">Fusionner (garder #2)</button>
+        </div>
+      </div>`).join('');
+  }).join('');
+  openModal('Scanner & fusionner doublons', total
+    ? `<p class="muted" style="margin-bottom:8px;">${total} paire(s) similaire(s) détectée(s). La fusion conserve les meilleures notes et met à jour tes références.</p>${blocks}`
+    : `<div class="card" style="background:var(--bg);text-align:center;padding:18px;"><strong>Aucun doublon détecté</strong><div class="muted" style="margin-top:4px;">Tes listes Animés, Jeux, Repas et Muscu sont propres.</div></div>`);
+}
+function shouldShowExportReminder() {
+  if (!hasFeat('uxExportReminder')) return false;
+  const tr = state.settings?.exportTracker || {};
+  const now = Date.now();
+  if ((tr.snoozeUntil || 0) > now) return false;
+  const days = (now - (tr.lastExportAt || now)) / 86400000;
+  return (tr.changes || 0) >= 8 || ((tr.changes || 0) >= 2 && days >= 7);
+}
+function snoozeExportReminder() {
+  if (!state.settings.exportTracker) state.settings.exportTracker = { changes:0, lastExportAt:Date.now(), snoozeUntil:0 };
+  state.settings.exportTracker.snoozeUntil = Date.now() + 3 * 86400000;
+  saveState(); renderCurrent(); toast('Rappel reporté de 3 jours');
+}
+function downloadBackupJson() {
+  const json = JSON.stringify(state, null, 2);
+  try {
+    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+      const blob = new Blob([json], { type:'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lifeos-backup-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 800);
+    }
+  } catch {}
+  state.settings.exportTracker = { changes:0, lastExportAt:Date.now(), snoozeUntil:0 };
+  haptic('success');
+  saveState();
+  renderCurrent();
+  toast('Sauvegarde .json téléchargée !');
+}
+function renderExportReminderCard() {
+  if (!shouldShowExportReminder()) return '';
+  const ch = state.settings?.exportTracker?.changes || 0;
+  return `<div class="card" style="grid-column:1/-1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));margin-bottom:10px;">
+    <div class="card-row" style="flex-wrap:wrap;gap:8px;">
+      <div style="min-width:0;flex:1;">
+        <strong style="font-size:0.84rem;">${e('download',14)}Penser à sauvegarder</strong>
+        <div class="muted tnum" style="font-size:0.72rem;">${ch} modification(s) depuis ta dernière sauvegarde JSON</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <button type="button" class="btn btn-accent btn-sm" onclick="downloadBackupJson()">Télécharger .json</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="snoozeExportReminder()">Plus tard</button>
+      </div>
+    </div>
+  </div>`;
 }
 function e(ico, size=15) { return state.settings.noEmojis ? '' : svgIco(ico, size) + ' '; }
 
@@ -1115,7 +1485,7 @@ function hexContrastText(hex) {
 }
 
 function applyTheme() {
-  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','layout-mosaic','feat-oled-glow','feat-compact','feat-card-banners','feat-glass','no-emojis'];
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','layout-mosaic','feat-oled-glow','feat-compact','feat-card-banners','feat-glass','no-emojis','no-sticky-ctx'];
   document.body.classList.remove(...allThemeCls);
   const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
@@ -1127,6 +1497,7 @@ function applyTheme() {
   if (hasFeat('compactDensity')) document.body.classList.add('feat-compact');
   if (hasFeat('cardBanners')) document.body.classList.add('feat-card-banners');
   if (hasFeat('glassmorphism')) document.body.classList.add('feat-glass');
+  if (!hasFeat('uxStickyCtx')) document.body.classList.add('no-sticky-ctx');
   if (state.settings.noEmojis) document.body.classList.add('no-emojis');
   const acc = state.settings.accent || '#e5a95c';
   const rootSt = document.documentElement.style;
@@ -1212,7 +1583,7 @@ function showScreen(name) {
   const titles = { launcher:['','LifeOS'], meals:['utensils','Repas & Macros'], budget:['card','Budget & Épargne'], muscu:['dumbbell','Muscu & Corps'], planning:['calendar','Planning'], wallet:['idcard','Portefeuille'], anime:['film','Animés'], games:['gamepad','Jeux Vidéo'], settings:['sliders','Apparence & Paramètres'] };
   const [ic, tx] = titles[name] || ['','LifeOS'];
   const tt = document.getElementById('topTitle'); tt.dataset.ico = ic; tt.dataset.raw = tx; syncChrome();
-  renderNav(); renderCurrent(); window.scrollTo(0,0);
+  renderNav(); renderCurrent(); window.scrollTo(0,0); syncScrollState();
 }
 function setSub(app, tab, btn) {
   subTabs[app] = tab;
@@ -1229,6 +1600,7 @@ function renderCurrent() {
   else if (currentScreen==='anime') renderAnime();
   else if (currentScreen==='games') renderGames();
   else if (currentScreen==='settings') renderSettings();
+  updateTopbarContext();
 }
 
 const NUTRITION_SYS = `Tu es un extracteur strict de valeurs nutritionnelles basé uniquement sur les références françaises (ANSES Ciqual, OpenFoodFacts France, fiches nutritionnelles officielles des enseignes en France).
@@ -1573,7 +1945,7 @@ function renderLauncher() {
 
   const blocksHtml = (state.settings.homeBlocks || []).filter(b => b.show).map(b => sections[b.id] || '').join('');
   const setCol = unified ? 'var(--accent)' : 'var(--pastel-rose)';
-  document.getElementById('launcherGrid').innerHTML = blocksHtml + `
+  document.getElementById('launcherGrid').innerHTML = blocksHtml + renderExportReminderCard() + `
     <button class="launch-card launch-wide" onclick="showScreen('settings')">
       <div style="display:flex;align-items:center;gap:12px;">
         ${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);border:1px solid var(--border);color:${setCol}">${svgIco('sliders', 19)}</div>`}
@@ -2556,7 +2928,7 @@ function pushMealEntry(dayIdx, slotId, entry) {
 function openFoodModal(prefill={}, editId=null) {
   const f = editId ? getFood(editId) : prefill;
   window._editFoodId = editId || null;
-  openModal(editId?'Modifier aliment':'Nouvel aliment (100g)', `<div class="fg"><label>Nom</label><input id="nf_name" value="${esc(f.name||'')}"></div>
+  openModal(editId?'Modifier aliment':'Nouvel aliment (100g)', `<div class="fg"><label>Nom</label><input id="nf_name" value="${esc(f.name||'')}" oninput="updateDupHint('dupWarn_nf','food',this.value,'${editId||''}')"><div id="dupWarn_nf"></div></div>
     <div class="grid-2"><div class="fg"><label>Kcal / 100g</label><input id="nf_kcal" type="number" step="0.1" value="${f.kcal??''}"></div><div class="fg"><label>Prot (g)</label><input id="nf_prot" type="number" step="0.1" value="${f.prot??''}"></div><div class="fg"><label>Gluc (g)</label><input id="nf_carb" type="number" step="0.1" value="${f.carb??''}"></div><div class="fg"><label>dont Sucres (g)</label><input id="nf_sugar" type="number" step="0.1" value="${f.sugar??0}"></div><div class="fg"><label>Lip (g)</label><input id="nf_fat" type="number" step="0.1" value="${f.fat??''}"></div><div class="fg"><label>dont Saturés (g)</label><input id="nf_sat" type="number" step="0.1" value="${f.sat??0}"></div><div class="fg"><label>Fibres (g)</label><input id="nf_fiber" type="number" step="0.1" value="${f.fiber??0}"></div><div class="fg"><label>Sel (g)</label><input id="nf_salt" type="number" step="0.01" value="${f.salt??0}"></div></div>
     <div class="grid-2"><div class="fg"><label>Nom unité (opt)</label><input id="nf_un" value="${esc(f.unitName||'')}" placeholder="yaourt, pot..."></div><div class="fg"><label>Poids d'1 unité (g)</label><input id="nf_ug" type="number" value="${f.unitGrams||''}" placeholder="Ex: 115"></div></div>
     <button class="btn btn-accent" style="width:100%;" onclick="saveFoodFromModal()">Enregistrer</button>`);
@@ -3234,7 +3606,7 @@ function openRecipeModal(editId=null) {
   window._editRecipeId = editId || null;
   tempRecipeItems = r ? JSON.parse(JSON.stringify(r.items)) : [];
   const opts = state.meals.foods.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
-  openModal(r?'Modifier recette':'Créer une recette', `<div class="fg"><label>Nom</label><input id="nr_name" value="${esc(r?.name||'')}" placeholder="Ex: Bowl Riz Poulet"></div><div class="grid-2" style="margin-bottom:8px;"><select id="nr_food">${opts}</select><div style="display:flex;gap:6px;"><input id="nr_grams" type="number" value="100"><button class="btn btn-ghost" onclick="addTempRecipeItem()">+</button></div></div><div id="nr_list" class="card" style="background:var(--bg);font-size:0.8rem;"></div><button class="btn btn-accent" style="width:100%;" onclick="saveRecipeFromModal()">Enregistrer</button>`);
+  openModal(r?'Modifier recette':'Créer une recette', `<div class="fg"><label>Nom</label><input id="nr_name" value="${esc(r?.name||'')}" placeholder="Ex: Bowl Riz Poulet" oninput="updateDupHint('dupWarn_nr','recipe',this.value,'${editId||''}')"><div id="dupWarn_nr"></div></div><div class="grid-2" style="margin-bottom:8px;"><select id="nr_food">${opts}</select><div style="display:flex;gap:6px;"><input id="nr_grams" type="number" value="100"><button class="btn btn-ghost" onclick="addTempRecipeItem()">+</button></div></div><div id="nr_list" class="card" style="background:var(--bg);font-size:0.8rem;"></div><button class="btn btn-accent" style="width:100%;" onclick="saveRecipeFromModal()">Enregistrer</button>`);
   renderTempRecipeList();
 }
 function addTempRecipeItem() {
@@ -3370,7 +3742,7 @@ function getProgressionAdvice(ex) {
 }
 window._restTimer = { endAt: 0, totalSec: 90, label: '', iv: null };
 function playRestChime() {
-  try { navigator.vibrate?.([180, 90, 180]); } catch {}
+  if (hasFeat('uxHaptics')) { try { navigator.vibrate?.([180, 90, 180]); } catch {} }
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
@@ -3523,6 +3895,7 @@ function finishLiveWorkout() {
   trackMuscuWorkoutToday();
   state.muscu.live = { session: '', setsDone: {} };
   stopRestTimer();
+  haptic('success');
   saveState();
   renderMuscu();
   toast(sess ? `Séance ${sess} terminée (${doneCount} séries validées) !` : 'Séance terminée !');
@@ -3665,10 +4038,11 @@ function levelUpEx(id) {
   if(ex.assisted&&ex.nextWeight>0)ex.nextWeight=0; ex.sessionsDone=[false,false];
   trackMuscuWorkoutToday();
   state.muscu.history.push({ id:'mh_'+Date.now(), date:new Date().toISOString().slice(0,10), name:ex.name, from:old, to:ex.weight, unit:ex.unitSuffix||'kg' });
+  haptic('success');
   saveState(); renderMuscu(); toast(`Bravo ! ${ex.name} : ${old} ➔ ${ex.weight}kg`);
 }
 function openAddExModal() {
-  openModal('Nouvel exercice', `<div class="fg"><label>Nom</label><input id="ex_n"></div><div class="grid-3"><div class="fg"><label>Séance</label><select id="ex_s">${state.muscu.sessions.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="fg"><label>Muscle</label><input id="ex_m"></div><div class="fg"><label>Reps cible</label><input id="ex_rp" type="number" min="1" max="30" value="10"></div></div><div class="grid-2"><div class="fg"><label>Poids (kg)</label><input id="ex_w" type="number" step="0.5"></div><div class="fg"><label>Cible (kg)</label><input id="ex_nw" type="number" step="0.5"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('ex_n').value.trim(),w=parseFloat(document.getElementById('ex_w').value),nw=parseFloat(document.getElementById('ex_nw').value);if(!n||isNaN(w)||isNaN(nw))return;state.muscu.exercises.push({id:'ex_'+Date.now(),name:n,session:document.getElementById('ex_s').value,muscle:document.getElementById('ex_m').value||'Autre',weight:w,nextWeight:nw,repsTarget:parseInt(document.getElementById('ex_rp').value)||10,step:Math.abs(nw-w)||2.5,assisted:w<0,sessionsDone:[false,false],note:''});saveState();closeModal();renderMuscu();">Ajouter</button>`);
+  openModal('Nouvel exercice', `<div class="fg"><label>Nom</label><input id="ex_n" oninput="updateDupHint('dupWarn_ex','muscu',this.value)"><div id="dupWarn_ex"></div></div><div class="grid-3"><div class="fg"><label>Séance</label><select id="ex_s">${state.muscu.sessions.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="fg"><label>Muscle</label><input id="ex_m"></div><div class="fg"><label>Reps cible</label><input id="ex_rp" type="number" min="1" max="30" value="10"></div></div><div class="grid-2"><div class="fg"><label>Poids (kg)</label><input id="ex_w" type="number" step="0.5"></div><div class="fg"><label>Cible (kg)</label><input id="ex_nw" type="number" step="0.5"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('ex_n').value.trim(),w=parseFloat(document.getElementById('ex_w').value),nw=parseFloat(document.getElementById('ex_nw').value);if(!n||isNaN(w)||isNaN(nw))return;state.muscu.exercises.push({id:'ex_'+Date.now(),name:n,session:document.getElementById('ex_s').value,muscle:document.getElementById('ex_m').value||'Autre',weight:w,nextWeight:nw,repsTarget:parseInt(document.getElementById('ex_rp').value)||10,step:Math.abs(nw-w)||2.5,assisted:w<0,sessionsDone:[false,false],note:''});saveState();closeModal();renderMuscu();">Ajouter</button>`);
 }
 function openEditExModal(id) {
   const ex = state.muscu.exercises.find(x=>x.id===id); if (!ex) return;
@@ -4182,61 +4556,129 @@ function switchAnimeSub(sub) {
   renderAnime();
 }
 
+function filterSortAnimes(list, q = '') {
+  const ui = state.anime?.ui || {};
+  const stFilt = hasFeat('uxQuickFilters') ? (ui.tierStatusFilter || 'ALL') : 'ALL';
+  const srt = hasFeat('uxQuickFilters') ? (ui.tierSort || 'score_desc') : 'score_desc';
+  const filtered = (list || []).filter(a => {
+    if (q && !(a.name || '').toLowerCase().includes(q)) return false;
+    if (stFilt !== 'ALL' && a.status !== stFilt) return false;
+    return true;
+  });
+  return [...filtered].sort((a, b) => {
+    if (srt === 'score_asc') return (a.score ?? 999) - (b.score ?? 999);
+    if (srt === 'name_asc') return (a.name || '').localeCompare(b.name || '', 'fr');
+    if (srt === 'recent') return (b.order || 0) - (a.order || 0);
+    return (b.score ?? -1) - (a.score ?? -1);
+  });
+}
+function renderAnimeQuickBar(showViewSwitch = false) {
+  const showQ = hasFeat('uxQuickFilters');
+  if (!showViewSwitch && !showQ) return '';
+  const ui = state.anime?.ui || {};
+  const vg = ui.viewGroup || 'tiers';
+  const st = ui.tierStatusFilter || 'ALL', srt = ui.tierSort || 'score_desc';
+  const statuses = [['ALL','Tous'],['En cours','En cours'],['Terminé','Terminé'],['En pause','En pause']];
+  return `<div class="quick-filter-bar">
+    ${showViewSwitch ? `<div class="quick-filter-row" style="${showQ?'padding-bottom:6px;border-bottom:1px solid var(--border);':''}">
+      <span class="muted" style="font-size:0.72rem;font-weight:800;">Affichage</span>
+      <div class="chip-row">
+        <button type="button" class="chip-btn ${vg==='tiers'?'active':''}" onclick="state.anime.ui.viewGroup='tiers';saveState();renderAnime();">Par Tiers</button>
+        <button type="button" class="chip-btn ${vg==='score'?'active':''}" onclick="state.anime.ui.viewGroup='score';saveState();renderAnime();">Par Note</button>
+      </div>
+    </div>` : ''}
+    ${showQ ? `<div class="quick-filter-row">
+      <div class="chip-row">
+        ${statuses.map(([val, lbl]) => `<button type="button" class="chip-btn ${st===val?'active':''}" onclick="state.anime.ui.tierStatusFilter='${val}';saveState();renderAnime();">${lbl}</button>`).join('')}
+      </div>
+      <select class="tnum" style="width:auto;min-width:108px;padding:5px 8px;font-size:0.74rem;" onchange="state.anime.ui.tierSort=this.value;saveState();renderAnime();">
+        <option value="score_desc" ${srt==='score_desc'?'selected':''}>Note ↓</option>
+        <option value="score_asc" ${srt==='score_asc'?'selected':''}>Note ↑</option>
+        <option value="name_asc" ${srt==='name_asc'?'selected':''}>Nom A–Z</option>
+        <option value="recent" ${srt==='recent'?'selected':''}>Récents</option>
+      </select>
+    </div>` : ''}
+  </div>`;
+}
+function renderAnimeCardHtml(a, showTierBadge = false) {
+  const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
+  const ban = (a.tier === 'S+' || a.tier === 'S') ? getMediaBannerUrl('anime', a.name) : '';
+  const tMeta = TIER_META.find(x => x.key === a.tier);
+  const tierBadge = showTierBadge && tMeta ? `<span class="pill tnum" style="color:${tMeta.color};border-color:${tMeta.color};">${esc(a.tier)}</span>` : '';
+  const innerRow = `<div class="media-row">
+      <div class="media-info">
+        <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+          <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
+          ${tierBadge}
+          ${stBadge(a.status)}
+          ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
+          ${getPrimarySgChip(sg)}
+        </div>
+      </div>
+      <div class="media-actions">
+        <button class="btn btn-ghost btn-sm" title="Quiz critères" onclick="openAnimeQuizModal('${a.id}')">${e('sparkle',12)}</button>
+        <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
+      </div>
+    </div>
+    ${renderMismatchBanner(a, mm)}`;
+  if (ban) {
+    return `<div class="media-banner-card">
+      <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(a.name)}" onerror="this.remove()">
+      <div class="media-banner-scrim">${innerRow}</div>
+    </div>`;
+  }
+  return `<div class="media-item-card">${innerRow}</div>`;
+}
+
 function renderAnime() {
   syncChrome();
   const sub = subTabs.anime || 'tiers', el = document.getElementById('anime-body'), seen = state.anime.seen, q = animeSearch.toLowerCase();
   const hdr = renderAnimeHeader(seen, q);
   const legend = `<div class="card" style="padding:10px;display:flex;flex-wrap:wrap;gap:5px;">${ANIME_STATUSES.map(s=>stBadge(s)).join('')}</div>`;
+  const quickBar = renderAnimeQuickBar(sub === 'tiers');
 
   if (sub === 'tiers') {
     const rules = state.anime.tierRules || {};
-    const tierCards = TIER_META.map(t => {
+    const vg = state.anime.ui?.viewGroup || 'tiers';
+    const desktopCols = (state.settings.layoutMode || 'bento') !== 'classic' ? 'desktop-2' : '';
+    let contentHtml = '';
+    if (vg === 'score') {
+      const sorted = filterSortAnimes(seen, q);
+      contentHtml = `<div class="tier-divider">
+        <span class="tier-divider-badge" style="color:var(--accent);">Classement par note</span>
+        <div class="tier-divider-line"></div>
+        <span class="pill tnum">${sorted.length}</span>
+      </div>
+      <div class="tier-items-list ${desktopCols}">
+        ${sorted.map(a => renderAnimeCardHtml(a, true)).join('') || '<div class="card muted">Aucun animé pour ce filtre.</div>'}
+      </div>`;
+    } else {
+      contentHtml = TIER_META.map(t => {
         const r = rules[t.key];
-        const rangeTxt = r ? ` · Seuil ${r.min}–${r.max}` : '';
-        const l = seen.filter(a=>a.tier===t.key&&a.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
-        return `<div class="card">
-          <div class="card-row" style="margin-bottom:8px;">
-            <div><strong style="color:${t.color};">${t.label}</strong><span class="muted" style="font-size:0.71rem;">${rangeTxt}</span></div>
-            <span class="pill tnum">${l.length}</span>
-          </div>
-          ${l.map(a => {
-            const mm = checkTierMismatch(a), sg = getCachedSeriesGraph(a.name);
-            const ban = (t.key === 'S+' || t.key === 'S') ? getMediaBannerUrl('anime', a.name) : '';
-            const innerRow = `<div class="media-row">
-                <div class="media-info">
-                  <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
-                  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;">
-                    <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
-                    ${stBadge(a.status)}
-                    ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
-                    ${getPrimarySgChip(sg)}
-                  </div>
-                </div>
-                <div class="media-actions">
-                  <button class="btn btn-ghost btn-sm" title="Quiz critères" onclick="openAnimeQuizModal('${a.id}')">${e('sparkle',12)}</button>
-                  <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
-                </div>
-              </div>
-              ${renderMismatchBanner(a, mm)}`;
-            if (ban) {
-              return `<div class="media-banner-card" style="margin-top:8px;">
-                <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(a.name)}" onerror="this.remove()">
-                <div class="media-banner-scrim">${innerRow}</div>
-              </div>`;
-            }
-            return `<div class="media-plain-row">${innerRow}</div>`;
-          }).join('') || '<div class="muted">Aucun</div>'}
+        const rangeTxt = r ? `Seuil ${r.min}–${r.max}` : '';
+        const l = filterSortAnimes(seen.filter(a=>a.tier===t.key), q);
+        return `<div class="tier-divider">
+          <span class="tier-divider-badge" style="color:${t.color};">${t.label}</span>
+          ${rangeTxt ? `<span class="muted tnum" style="font-size:0.7rem;white-space:nowrap;">${rangeTxt}</span>` : ''}
+          <div class="tier-divider-line"></div>
+          <span class="pill tnum">${l.length}</span>
+        </div>
+        <div class="tier-items-list ${desktopCols}">
+          ${l.map(a => renderAnimeCardHtml(a, false)).join('') || '<div class="muted" style="font-size:0.76rem;padding:2px 4px;">Aucun</div>'}
         </div>`;
       }).join('');
-    el.innerHTML = hdr + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
-      `<div class="${(state.settings.layoutMode||'bento')!=='classic'?'bento-tier-grid':''}">${tierCards}</div>`;
+    }
+    el.innerHTML = hdr + quickBar + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` + contentHtml;
   } else if (sub === 'ranking') {
     renderAnimeRankingTab(el, hdr, seen, q);
   } else if (sub === 'seriesgraph') {
     renderAnimeSeriesGraphTab(el, hdr, seen);
   } else if (sub === 'history') {
-    const l = seen.filter(a=>a.name.toLowerCase().includes(q));
-    el.innerHTML = hdr + legend + `<div class="card">${l.map(a=>`<div class="media-plain-row">
+    const l = (hasFeat('uxQuickFilters') && ((state.anime.ui?.tierStatusFilter||'ALL')!=='ALL' || (state.anime.ui?.tierSort||'score_desc')!=='score_desc'))
+      ? filterSortAnimes(seen, q)
+      : seen.filter(a=>a.name.toLowerCase().includes(q));
+    el.innerHTML = hdr + quickBar + legend + `<div class="card">${l.map(a=>`<div class="media-plain-row">
       <div class="media-row">
         <div class="media-info">
           <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
@@ -4247,7 +4689,7 @@ function renderAnime() {
           <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
         </div>
       </div>
-    </div>`).join('')}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
+    </div>`).join('') || '<div class="muted">Aucun animé pour ce filtre.</div>'}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
   } else if (sub === 'pending') {
     const pend = seen.filter(a=>a.status!=='Terminé'&&a.name.toLowerCase().includes(q));
     el.innerHTML = hdr + `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
@@ -4463,7 +4905,7 @@ function openAnimeQuizModal(idOrName = '', fromWatchId = '') {
 
   const body = `
     <div class="grid-2" style="margin-bottom:8px;">
-      <div class="fg" style="margin:0;"><label>Nom de l'animé</label><input id="qz_name" value="${esc(preName)}" placeholder="Ex: Vinland Saga"></div>
+      <div class="fg" style="margin:0;"><label>Nom de l'animé</label><input id="qz_name" value="${esc(preName)}" placeholder="Ex: Vinland Saga" oninput="updateDupHint('dupWarn_qz','anime',this.value,'${byId?.id||''}')"><div id="dupWarn_qz"></div></div>
       <div class="fg" style="margin:0;"><label>Statut</label><select id="qz_status">${ANIME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
@@ -5304,11 +5746,11 @@ function openEditAnimeModal(id) {
 }
 function openAddAnimeModal(prefill='', wId='') {
   const now=new Date(), defD=`${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getFullYear()).slice(-2)}`;
-  openModal('Ajouter un animé vu', `<div class="fg"><label>Nom</label><input id="aa_n" value="${esc(prefill)}"></div><div class="grid-2"><div class="fg"><label>Note /100</label><input id="aa_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="aa_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Date</label><input id="aa_d" value="${defD}"></div><div class="fg"><label>Statut</label><select id="aa_st">${ANIME_STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div></div><div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('aa_n').value.trim();closeModal();openAnimeQuizModal(n,'${wId}')">${e('sparkle',13)}Quiz IA (Questions)</button><button class="btn btn-accent" onclick="const n=document.getElementById('aa_n').value.trim();if(!n)return;const m=state.anime.seen.reduce((a,b)=>Math.max(a,b.order||0),0);const v=parseFloat(String(document.getElementById('aa_s').value).replace(',','.'));state.anime.seen.push({id:'s_'+Date.now(),order:m+1,name:n,score:isNaN(v)?0:+v.toFixed(1),tier:document.getElementById('aa_t').value,date:document.getElementById('aa_d').value.trim(),status:document.getElementById('aa_st').value,ep:0});if('${wId}')state.anime.watchlist=state.anime.watchlist.filter(w=>w.id!=='${wId}');saveState();closeModal();renderAnime();">Ajouter</button></div>`);
+  openModal('Ajouter un animé vu', `<div class="fg"><label>Nom</label><input id="aa_n" value="${esc(prefill)}" oninput="updateDupHint('dupWarn_aa','anime',this.value)"><div id="dupWarn_aa"></div></div><div class="grid-2"><div class="fg"><label>Note /100</label><input id="aa_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="aa_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Date</label><input id="aa_d" value="${defD}"></div><div class="fg"><label>Statut</label><select id="aa_st">${ANIME_STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select></div></div><div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('aa_n').value.trim();closeModal();openAnimeQuizModal(n,'${wId}')">${e('sparkle',13)}Quiz IA (Questions)</button><button class="btn btn-accent" onclick="const n=document.getElementById('aa_n').value.trim();if(!n)return;const m=state.anime.seen.reduce((a,b)=>Math.max(a,b.order||0),0);const v=parseFloat(String(document.getElementById('aa_s').value).replace(',','.'));state.anime.seen.push({id:'s_'+Date.now(),order:m+1,name:n,score:isNaN(v)?0:+v.toFixed(1),tier:document.getElementById('aa_t').value,date:document.getElementById('aa_d').value.trim(),status:document.getElementById('aa_st').value,ep:0});if('${wId}')state.anime.watchlist=state.anime.watchlist.filter(w=>w.id!=='${wId}');saveState();closeModal();renderAnime();">Ajouter</button></div>`);
 }
 function openAddWatchModal() {
   const nextP = state.anime.watchlist.reduce((m,w)=>Math.max(m,Number(w.priority)||0),0) + 1;
-  openModal('À regarder', `<div class="fg"><label>Nom</label><input id="aw_n"></div><div class="grid-2"><div class="fg"><label>Priorité (#)</label><input id="aw_num" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Plateforme</label><input id="aw_p" value="Crunchyroll"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('aw_n').value.trim();if(!n)return;const id='w_'+Date.now();state.anime.watchlist.push({id,priority:parseInt(document.getElementById('aw_num').value)||${nextP},name:n,platforms:[document.getElementById('aw_p').value||'Streaming']});setWatchPriority(id,parseInt(document.getElementById('aw_num').value)||${nextP});closeModal();">Ajouter</button>`);
+  openModal('À regarder', `<div class="fg"><label>Nom</label><input id="aw_n" oninput="updateDupHint('dupWarn_aw','anime',this.value)"><div id="dupWarn_aw"></div></div><div class="grid-2"><div class="fg"><label>Priorité (#)</label><input id="aw_num" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Plateforme</label><input id="aw_p" value="Crunchyroll"></div></div><button class="btn btn-accent" style="width:100%;" onclick="const n=document.getElementById('aw_n').value.trim();if(!n)return;const id='w_'+Date.now();state.anime.watchlist.push({id,priority:parseInt(document.getElementById('aw_num').value)||${nextP},name:n,platforms:[document.getElementById('aw_p').value||'Streaming']});setWatchPriority(id,parseInt(document.getElementById('aw_num').value)||${nextP});closeModal();">Ajouter</button>`);
 }
 function copyAnimeList() {
   const lines=['=== ANIMÉS ===']; TIER_META.forEach(t=>{const l=state.anime.seen.filter(a=>a.tier===t.key);if(!l.length)return;lines.push(`\n${t.label}`);l.forEach(a=>lines.push(`- ${a.name} (${fmt1(a.score)}/100 | ${a.status})`));});
@@ -5625,6 +6067,47 @@ function renderGamesHeader(seen) {
     </div>` : ''}`;
 }
 
+function filterSortGames(list, q = '', isBacklog = false) {
+  const ui = state.games?.ui || {};
+  const pf = hasFeat('uxQuickFilters') ? (ui.tierPlatFilter || 'ALL') : 'ALL';
+  const mf = hasFeat('uxQuickFilters') ? (ui.tierModeFilter || 'ALL') : 'ALL';
+  const srt = hasFeat('uxQuickFilters') ? (ui.tierSort || 'score_desc') : 'score_desc';
+  const filtered = (list || []).filter(g => {
+    if (q && !(g.name || '').toLowerCase().includes(q)) return false;
+    if (pf !== 'ALL' && (g.platform || 'PC') !== pf) return false;
+    if (mf !== 'ALL' && (g.mode || 'Solo') !== mf) return false;
+    return true;
+  });
+  return [...filtered].sort((a, b) => {
+    if (srt === 'name_asc') return (a.name || '').localeCompare(b.name || '', 'fr');
+    if (isBacklog) return (a.priority || 999) - (b.priority || 999);
+    if (srt === 'score_asc') return (a.score ?? 999) - (b.score ?? 999);
+    return (b.score ?? -1) - (a.score ?? -1);
+  });
+}
+function renderGamesQuickBar(isBacklog = false) {
+  if (!hasFeat('uxQuickFilters')) return '';
+  const ui = state.games?.ui || {};
+  const pf = ui.tierPlatFilter || 'ALL', mf = ui.tierModeFilter || 'ALL', srt = ui.tierSort || 'score_desc';
+  const plats = [['ALL','Toutes'],['PC','PC'],['Switch','Switch'],['Xbox','Xbox'],['PS5 / PS4','PS5 / PS4']];
+  const modes = [['ALL','Tous'],['Solo','Solo'],['Duo / Coop','Duo / Coop'],['PvP / Multi','PvP / Multi']];
+  return `<div class="quick-filter-bar">
+    <div class="quick-filter-row">
+      <div class="chip-row">
+        ${plats.map(([val, lbl]) => `<button type="button" class="chip-btn ${pf===val?'active':''}" onclick="state.games.ui.tierPlatFilter='${val}';saveState();renderGames();">${lbl}</button>`).join('')}
+      </div>
+      ${!isBacklog ? `<select class="tnum" style="width:auto;min-width:102px;padding:5px 8px;font-size:0.74rem;" onchange="state.games.ui.tierSort=this.value;saveState();renderGames();">
+        <option value="score_desc" ${srt==='score_desc'?'selected':''}>Note ↓</option>
+        <option value="score_asc" ${srt==='score_asc'?'selected':''}>Note ↑</option>
+        <option value="name_asc" ${srt==='name_asc'?'selected':''}>Nom A–Z</option>
+      </select>` : ''}
+    </div>
+    <div class="chip-row">
+      ${modes.map(([val, lbl]) => `<button type="button" class="chip-btn ${mf===val?'active':''}" onclick="state.games.ui.tierModeFilter='${val}';saveState();renderGames();">${lbl}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
 function renderGames() {
   syncChrome();
   const sub = subTabs.games || 'tiers', el = document.getElementById('games-body'), seen = state.games.seen, q = gameSearch.toLowerCase();
@@ -5634,7 +6117,7 @@ function renderGames() {
     const rules = state.games.tierRules || {};
     const gameCards = TIER_META.map(t => {
         const r = rules[t.key];
-        const l = seen.filter(g=>g.tier===t.key&&g.name.toLowerCase().includes(q)).sort((a,b)=>(b.score||0)-(a.score||0));
+        const l = filterSortGames(seen.filter(g=>g.tier===t.key), q, false);
         return `<div class="card">
           <div class="card-row" style="margin-bottom:8px;">
             <div><strong style="color:${t.color};">${t.label}</strong><span class="muted" style="font-size:0.71rem;">${r?` · Seuil ${fmt1(r.min)}–${fmt1(r.max)}`:''}</span></div>
@@ -5666,7 +6149,7 @@ function renderGames() {
           }).join('') || '<div class="muted">Aucun jeu dans ce tier</div>'}
         </div>`;
       }).join('');
-    el.innerHTML = hdr + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(g=>g.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
+    el.innerHTML = hdr + renderGamesQuickBar(false) + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(g=>g.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` +
       `<div class="${(state.settings.layoutMode||'bento')!=='classic'?'bento-tier-grid':''}">${gameCards}</div>`;
   } else if (sub === 'ranking') {
     renderGamesRankingTab(el, hdr, seen, q);
@@ -5829,10 +6312,11 @@ function openGameQuizModal(idOrName = '', fromBacklogId = '') {
   const defPlat = byId?.platform || (preBank ? (preBank.family === 'Nintendo' ? 'Switch' : preBank.family === 'Xbox' ? 'Xbox' : 'PS5 / PS4') : 'PC');
   const body = `
     <div class="grid-3" style="margin-bottom:8px;">
-      <div class="fg" style="margin:0;"><label>Nom du jeu</label><input id="gqz_name" value="${esc(preName)}" placeholder="Ex: Cyberpunk 2077"></div>
+      <div class="fg" style="margin:0;"><label>Nom du jeu</label><input id="gqz_name" value="${esc(preName)}" placeholder="Ex: Cyberpunk 2077" oninput="updateDupHint('dupWarn_gqz','games',this.value,'${byId?.id||''}')"></div>
       <div class="fg" style="margin:0;"><label>Plateforme</label><select id="gqz_plat">${GAME_PLATFORMS.map(pl=>`<option value="${pl}" ${defPlat===pl?'selected':''}>${pl}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Statut</label><select id="gqz_status">${GAME_STATUSES.map(s=>`<option value="${s}" ${(byId?.status||'Terminé')===s?'selected':''}>${s}</option>`).join('')}</select></div>
     </div>
+    <div id="dupWarn_gqz" style="margin-bottom:6px;"></div>
     <div class="grid-2" style="margin-bottom:8px;">
       <div class="fg" style="margin:0;"><label>Mode</label><select id="gqz_mode">${GAME_MODES.map(m=>`<option value="${m}" ${(byId?.mode||preBank?.mode||'Solo')===m?'selected':''}>${m}</option>`).join('')}</select></div>
       <div class="fg" style="margin:0;"><label>Joué au</label><select id="gqz_input">${GAME_INPUTS.map(i=>`<option value="${i}" ${(byId?.input||'Manette')===i?'selected':''}>${i}</option>`).join('')}</select></div>
@@ -6029,8 +6513,8 @@ function addGameToBacklog(encodedTitle, meta = {}) {
 
 function renderGamesBacklogTab(el, hdr, q) {
   normalizeGameBacklogPriorities();
-  const bl = state.games.backlog.filter(b => b.name.toLowerCase().includes(q));
-  el.innerHTML = hdr + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+  const bl = filterSortGames(state.games.backlog, q, true);
+  el.innerHTML = hdr + renderGamesQuickBar(true) + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
     <div class="section-lbl" style="margin:0;">Jeux à faire (${bl.length})</div>
     <div style="display:flex;gap:5px;">
       <button class="btn btn-ghost btn-sm" onclick="switchGamesSub('consoles')">Consoles</button>
@@ -6558,7 +7042,7 @@ function renderGamesSettingsTab(el, hdr) {
 }
 
 function openAddGameModal() {
-  openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2, Zelda BotW..."></div>
+  openModal('Ajouter un jeu noté', `<div class="fg"><label>Nom du jeu</label><input id="ag_n" placeholder="Ex: Titanfall 2, Zelda BotW..." oninput="updateDupHint('dupWarn_ag','games',this.value)"><div id="dupWarn_ag"></div></div>
     <div class="grid-3"><div class="fg"><label>Note /100</label><input id="ag_s" type="number" step="0.1" value="85"></div><div class="fg"><label>Tier</label><select id="ag_t">${TIER_META.map(t=>`<option value="${t.key}">${t.key}</option>`).join('')}</select></div><div class="fg"><label>Plateforme</label><select id="ag_p">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
     <div class="grid-2"><div class="fg"><label>Mode</label><select id="ag_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Joué au</label><select id="ag_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div></div>
     <div class="grid-2"><button class="btn btn-ghost" onclick="const n=document.getElementById('ag_n').value.trim();closeModal();openGameQuizModal(n)">${e('sparkle',12)}Quiz IA</button><button class="btn btn-accent" onclick="const n=document.getElementById('ag_n').value.trim();if(!n)return;const v=parseFloat(String(document.getElementById('ag_s').value).replace(',','.'));state.games.seen.push({id:'g_'+Date.now(),name:n,score:isNaN(v)?80:+v.toFixed(1),tier:document.getElementById('ag_t').value,platform:document.getElementById('ag_p').value,status:'Terminé',mode:document.getElementById('ag_m').value,input:document.getElementById('ag_i').value});saveState();closeModal();renderGames();">Ajouter</button></div>`);
@@ -6572,7 +7056,7 @@ function openEditGameModal(id) {
 }
 function openAddGameBacklogModal() {
   const nextP = state.games.backlog.reduce((m,b)=>Math.max(m,Number(b.priority)||0),0) + 1;
-  openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2, Zelda TotK, Halo 3..."></div>
+  openModal('Ajouter un jeu à faire', `<div class="fg"><label>Nom du jeu</label><input id="agb_n" placeholder="Ex: Alan Wake 2, Zelda TotK, Halo 3..." oninput="updateDupHint('dupWarn_agb','games',this.value)"><div id="dupWarn_agb"></div></div>
     <div class="grid-3"><div class="fg"><label>Priorité (#)</label><input id="agb_p" type="number" min="1" value="${nextP}"></div><div class="fg"><label>Envie (/10)</label><input id="agb_h" type="number" min="1" max="10" value="9"></div><div class="fg"><label>Plateforme</label><select id="agb_plat">${GAME_PLATFORMS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div></div>
     <div class="grid-2"><div class="fg"><label>Mode</label><select id="agb_m">${GAME_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div><div class="fg"><label>Contrôle</label><select id="agb_i">${GAME_INPUTS.map(i=>`<option value="${i}">${i}</option>`).join('')}</select></div></div>
     <div class="fg"><label>Note rapide (optionnel)</label><input id="agb_note" placeholder="Ex: Tester en 1440p DLSS ou sur Switch"></div>
@@ -6620,7 +7104,7 @@ function toggleHabitDate(habitId, dStr = dateStrOffset(0)) {
   if (!Array.isArray(h.datesDone)) h.datesDone = [];
   const idx = h.datesDone.indexOf(dStr);
   if (idx >= 0) h.datesDone.splice(idx, 1);
-  else h.datesDone.push(dStr);
+  else { h.datesDone.push(dStr); haptic('success'); }
   calcHabitStreak(h);
   saveState(); renderPlanning();
 }
@@ -7133,6 +7617,7 @@ function resolveMediaDuel(winnerIdx) {
   if (winner && loser) {
     winner.score = +Math.min(100, Math.max(0, (Number(winner.score ?? 80)) + 0.5)).toFixed(1);
     loser.score = +Math.min(100, Math.max(0, (Number(loser.score ?? 80)) - 0.3)).toFixed(1);
+    haptic('success');
     saveState();
     if (kind === 'anime') renderAnime(); else renderGames();
     toast(`${winner.name} +0.5 (${fmt1(winner.score)}) · ${loser.name} -0.3`);
@@ -7297,7 +7782,12 @@ function renderSettings() {
         ['muscu1RM','Muscu · 1RM théorique & Mode Séance Live','Calcul Epley + validation des séries S1..S4 en direct'],
         ['muscuWeekPlan','Muscu · Planificateur salle semaine','Prévois tes séances Lun–Dim et synchronise avec Planning'],
         ['planningStreaks','Planning · Habitudes & Streaks','Séries quotidiennes, records et grille 14 jours'],
-        ['gameHltb','Jeux · Durées HLTB & détails complets','Affiche Histoire / +Quêtes / 100% sur toutes les fiches et cartes']
+        ['gameHltb','Jeux · Durées HLTB & détails complets','Affiche Histoire / +Quêtes / 100% sur toutes les fiches et cartes'],
+        ['uxHaptics','Ergonomie · Retours haptiques légers','Micro-vibrations subtiles sur les boutons, séries et succès'],
+        ['uxStickyCtx','Ergonomie · En-tête contextuel au scroll','Barre compacte au défilement + résumé du module en cours'],
+        ['uxQuickFilters','Animés & Jeux · Tri et filtres express','Filtres statut / plateforme / mode et tri direct sur les Tiers'],
+        ['uxDupGuard','Données · Anti-doublons intelligent','Alerte en direct à la saisie + scanner & fusion dans Réglages'],
+        ['uxExportReminder','Données · Rappel intelligent de sauvegarde','Rappel discret après plusieurs modifs + export .json en 1 clic']
       ].map(([k,lbl,desc]) => {
         const on = hasFeat(k);
         return `<div class="card-row" style="padding:7px 0;border-top:1px solid var(--border);">
@@ -7315,9 +7805,11 @@ function renderSettings() {
       <div id="aiTestOut" class="muted" style="margin-top:8px;"></div>
     </div>
 
+    ${renderExportReminderCard()}
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v6.0 · LifeOS Pro</span></div>
-      <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Données</strong><span class="pill">v6.1 · LifeOS Pro</span></div>
+      <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="downloadBackupJson()">Télécharger .json</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
+      <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-ghost" onclick="exportBackup()">Copier / Partager texte</button><button class="btn btn-ghost" onclick="openDuplicateAuditModal()">Scanner doublons</button></div>
       <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};state.games.lookupCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
     </div>`;
@@ -7389,9 +7881,12 @@ async function copyTextSafe(str) {
   const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
 }
 function exportBackup() {
+  state.settings.exportTracker = { changes:0, lastExportAt:Date.now(), snoozeUntil:0 };
+  saveState();
   const json = JSON.stringify(state); window._bakJson = json;
-  openModal('Sauvegarder LifeOS', `<p class="muted" style="margin-bottom:10px;">Copie ou partage ce texte dans tes Notes / Drive / Mail :</p>
-    <div class="grid-2" style="margin-bottom:10px;"><button class="btn btn-accent" onclick="copyTextSafe(window._bakJson).then(ok=>toast(ok?'Sauvegarde copiée !':'Sélectionne le texte'))">${e('copy')}Copier tout</button><button class="btn btn-ghost" onclick="if(navigator.share){navigator.share({title:'Sauvegarde LifeOS',text:window._bakJson}).catch(()=>{});}else{toast('Utilise Copier tout');}">${e('share')}Partager</button></div>
+  openModal('Sauvegarder LifeOS', `<p class="muted" style="margin-bottom:10px;">Télécharge le fichier JSON ou copie/partage ce texte dans tes Notes / Drive :</p>
+    <button class="btn btn-accent" style="width:100%;margin-bottom:8px;" onclick="downloadBackupJson();closeModal();">${e('download',14)}Télécharger .json</button>
+    <div class="grid-2" style="margin-bottom:10px;"><button class="btn btn-ghost" onclick="copyTextSafe(window._bakJson).then(ok=>toast(ok?'Sauvegarde copiée !':'Sélectionne le texte'))">${e('copy')}Copier tout</button><button class="btn btn-ghost" onclick="if(navigator.share){navigator.share({title:'Sauvegarde LifeOS',text:window._bakJson}).catch(()=>{});}else{toast('Utilise Copier tout');}">${e('share')}Partager</button></div>
     <textarea rows="5" readonly onfocus="this.select()">${esc(json)}</textarea>`);
 }
 function importBackup() {
