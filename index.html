@@ -91,24 +91,25 @@
     body.theme-light .st-att-f, body.theme-paperlight .st-att-f { background:#1d4ed8; color:#ffffff; border-color:#1e40af; }
     body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { max-width:100%; overflow-x:hidden; }
     body {
       font-family:var(--font-body);
       background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:84px;
     }
     h1, h2, h3, .topbar-title, .launch-title, .modal-head h3 { font-family:var(--font-head); }
-    .app-wrap { max-width:720px; margin:0 auto; padding:14px; }
+    .app-wrap { width:100%; max-width:720px; margin:0 auto; padding:14px; overflow-x:hidden; }
     .topbar {
       position:sticky; top:0; z-index:30;
       background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(12px);
       border-bottom:1px solid var(--border); padding:10px 14px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px; max-width:100%;
     }
-    .topbar-left { display:flex; align-items:center; gap:10px; min-width:0; }
+    .topbar-left { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
     .topbar-title { font-size:1.05rem; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .icon-btn {
       background:var(--surface-2); color:var(--text); border:1px solid var(--border);
       border-radius:12px; padding:8px 11px; font-size:0.9rem; font-weight:700; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; flex-shrink:0;
     }
     .bottom-nav {
       position:fixed; bottom:0; left:0; right:0; z-index:35;
@@ -118,46 +119,52 @@
     }
     .nav-item {
       background:none; border:none; color:var(--muted); display:flex; flex-direction:column;
-      align-items:center; gap:2px; font-size:0.67rem; font-weight:700; padding:6px 8px; border-radius:12px; cursor:pointer; flex:1;
+      align-items:center; gap:2px; font-size:0.67rem; font-weight:700; padding:6px 8px; border-radius:12px; cursor:pointer; flex:1; min-width:0;
     }
     .nav-item .ico { font-size:1.2rem; line-height:1.1; }
     .nav-item.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
     .launcher-hero { padding:14px 4px 18px; }
     .launcher-hero h1 { font-size:1.55rem; font-weight:900; letter-spacing:-0.03em; }
     .launcher-hero p { color:var(--muted); font-size:0.85rem; margin-top:4px; }
-    .launcher-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media (max-width:380px) { .launcher-grid { grid-template-columns:1fr; } }
+    .launcher-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+    @media (max-width:380px) { .launcher-grid { grid-template-columns:minmax(0,1fr); } }
     .launch-card {
       background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px;
       text-align:left; cursor:pointer; transition:transform 0.15s ease; display:flex;
-      flex-direction:column; justify-content:space-between; gap:12px; min-height:138px; color:var(--text);
+      flex-direction:column; justify-content:space-between; gap:12px; min-height:132px; color:var(--text);
+      min-width:0; max-width:100%;
     }
     .launch-card:active { transform:scale(0.97); }
-    .launch-ico { width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; }
+    .launch-ico { width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex-shrink:0; }
     .launch-title { font-size:1rem; font-weight:800; }
     .launch-sub { font-size:0.76rem; color:var(--muted); margin-top:2px; }
     .launch-wide { grid-column:1 / -1; min-height:auto; flex-direction:row; align-items:center; }
-    .screen { display:none; }
+    .launch-card.sz-mini { min-height:66px; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; padding:10px 12px; }
+    .launch-card.sz-mini .launch-ico { width:34px; height:34px; }
+    .launch-card.sz-mini .launch-sub { display:none; }
+    .launch-card.sz-large { grid-column:1 / -1 !important; flex-direction:row; align-items:center; min-height:92px; border-left:3px solid var(--accent); }
+    .screen { display:none; min-width:0; max-width:100%; }
     .screen.active { display:block; }
-    .subtabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; }
+    .subtabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
     .subtabs::-webkit-scrollbar { display:none; }
     .subtab {
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
-      padding:7px 13px; border-radius:999px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer;
+      padding:7px 13px; border-radius:999px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer; flex-shrink:0;
     }
     .subtab.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; }
-    .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; min-width:0; max-width:100%; }
+    .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-width:0; }
+    .card-row > :first-child { min-width:0; }
     .section-lbl {
       font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);
-      font-weight:800; margin:16px 0 8px; display:flex; justify-content:space-between; align-items:center;
+      font-weight:800; margin:16px 0 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
     }
-    .kpi-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
-    .kpi-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
-    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; }
-    .kpi .lbl { font-size:0.68rem; text-transform:uppercase; color:var(--muted); font-weight:700; }
+    .kpi-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-bottom:12px; }
+    .kpi-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:11px 12px; min-width:0; max-width:100%; }
+    .kpi .lbl { font-size:0.68rem; text-transform:uppercase; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .kpi .val { font-size:1.25rem; font-weight:900; margin-top:2px; }
-    .kpi .sub { font-size:0.7rem; color:var(--muted); margin-top:1px; }
+    .kpi .sub { font-size:0.7rem; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; }
     button { font-family:inherit; }
     .btn {
       border:none; border-radius:11px; font-weight:700; font-size:0.82rem; padding:9px 13px; cursor:pointer;
@@ -174,8 +181,8 @@
     input:focus, select:focus, textarea:focus { border-color:var(--accent); }
     .fg { margin-bottom:10px; }
     .fg label { display:block; font-size:0.74rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+    .grid-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+    .grid-3 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap:8px; }
     .pill {
       display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:700;
       padding:3px 8px; border-radius:999px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);
@@ -184,7 +191,7 @@
     .pbar-head { display:flex; justify-content:space-between; font-size:0.76rem; margin-bottom:3px; font-weight:700; }
     .pbar { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; }
     .pbar-fill { height:100%; border-radius:999px; transition:width 0.25s ease; }
-    .days-strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; }
+    .days-strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; max-width:100%; overscroll-behavior-x:contain; }
     .day-chip {
       flex:1; min-width:46px; text-align:center; padding:7px 4px; border-radius:12px;
       background:var(--surface); border:1px solid var(--border); font-size:0.75rem; font-weight:700; cursor:pointer; color:var(--muted);
@@ -202,22 +209,23 @@
     .modal-bg.open { display:flex; }
     .modal-sheet {
       background:var(--surface); border:1px solid var(--border); border-radius:22px 22px 0 0;
-      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; padding:18px 16px 26px; animation:slideUp 0.2s ease;
+      width:100%; max-width:620px; max-height:90vh; overflow-y:auto; overflow-x:hidden; padding:18px 16px 26px; animation:slideUp 0.2s ease;
     }
     @media (min-width:640px) { .modal-bg { align-items:center; padding:16px; } .modal-sheet { border-radius:20px; } }
     @keyframes slideUp { from { transform:translateY(25px); opacity:0; } to { transform:translateY(0); opacity:1; } }
-    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-    .modal-head h3 { font-size:1.05rem; font-weight:800; }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; }
+    .modal-head h3 { font-size:1.05rem; font-weight:800; min-width:0; overflow-wrap:anywhere; }
     .toast {
       position:fixed; top:64px; left:50%; transform:translateX(-50%) translateY(-12px);
       background:var(--accent); color:var(--accent-text); font-weight:800; font-size:0.82rem;
       padding:9px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:all 0.22s ease; z-index:90;
-      box-shadow:0 8px 24px rgba(0,0,0,0.45);
+      box-shadow:0 8px 24px rgba(0,0,0,0.45); max-width:calc(100vw - 24px); text-align:center;
     }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     #scannerBox { display:none; margin-bottom:10px; border-radius:12px; overflow:hidden; border:1px solid var(--border); }
     #scannerVideo { width:100%; max-height:210px; object-fit:cover; display:block; background:#000; }
-    .svg-box { width:100%; overflow:hidden; }
+    .svg-box { width:100%; max-width:100%; overflow:hidden; }
+    .svg-box svg { max-width:100%; height:auto; display:block; }
     .muted { color:var(--muted); font-size:0.8rem; }
     .macro-cfg { display:grid; grid-template-columns:1fr 76px 76px; gap:6px; align-items:center; margin-bottom:6px; font-size:0.78rem; }
     .macro-cfg input { padding:6px 8px; text-align:center; font-size:0.82rem; }
@@ -238,22 +246,22 @@
     .shk-btn.over { border-color:color-mix(in srgb,var(--danger) 55%,var(--border)); opacity:0.82; }
     @media (min-width:860px) { body.wide-view .app-wrap { max-width:1080px; } }
     .tnum { font-variant-numeric:tabular-nums; }
-    .anime-tap { cursor:pointer; transition:color 0.15s ease; }
+    .anime-tap { cursor:pointer; transition:color 0.15s ease; overflow-wrap:anywhere; word-break:break-word; }
     .anime-tap:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-    .anime-tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin-bottom:12px; }
+    .anime-tbl-wrap { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin-bottom:12px; }
     .anime-tbl { width:100%; border-collapse:collapse; font-size:0.77rem; font-variant-numeric:tabular-nums; }
     .anime-tbl th { position:sticky; top:0; background:var(--surface-2); color:var(--muted); font-weight:800; text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); white-space:nowrap; cursor:pointer; }
     .anime-tbl td { padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:middle; white-space:nowrap; }
     .anime-tbl tr:last-child td { border-bottom:none; }
-    .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { position:sticky; left:0; background:var(--surface); z-index:2; min-width:150px; max-width:200px; white-space:normal; border-right:1px solid var(--border); }
+    .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { position:sticky; left:0; background:var(--surface); z-index:2; min-width:130px; max-width:170px; white-space:normal; border-right:1px solid var(--border); }
     .anime-tbl th.sticky-col { background:var(--surface-2); z-index:3; }
     .crit-inp { width:52px !important; padding:4px 3px !important; text-align:center; font-size:0.74rem !important; font-weight:800; border-radius:7px !important; }
-    .mismatch-note { margin-top:6px; padding:7px 10px; border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--accent) 55%,var(--border)); background:var(--surface-2); font-size:0.74rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
-    .sg-wrap { overflow-x:auto; padding-bottom:4px; }
-    .sg-season { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; }
-    .sg-slbl { min-width:44px; font-size:0.72rem; font-weight:800; color:var(--muted); padding-top:8px; font-variant-numeric:tabular-nums; }
-    .sg-eps { display:flex; flex-wrap:wrap; gap:4px; }
-    .sg-cell { min-width:42px; min-height:38px; padding:4px 5px; border-radius:5px; border:1px solid rgba(0,0,0,0.28); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform 0.12s ease; }
+    .mismatch-note { margin-top:6px; padding:7px 10px; border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--accent) 55%,var(--border)); background:var(--surface-2); font-size:0.74rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; max-width:100%; }
+    .sg-wrap { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; padding-bottom:4px; }
+    .sg-season { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; min-width:0; }
+    .sg-slbl { min-width:36px; font-size:0.72rem; font-weight:800; color:var(--muted); padding-top:8px; font-variant-numeric:tabular-nums; flex-shrink:0; }
+    .sg-eps { display:flex; flex-wrap:wrap; gap:4px; flex:1; min-width:0; }
+    .sg-cell { min-width:40px; min-height:38px; padding:4px 5px; border-radius:5px; border:1px solid rgba(0,0,0,0.28); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform 0.12s ease; }
     .sg-cell:active { transform:scale(0.95); }
     .sg-cell .epn { font-size:0.60rem; opacity:0.86; font-weight:700; }
     .sg-cell .epv { font-size:0.79rem; font-weight:900; }
@@ -267,31 +275,37 @@
     .sg-na  { background:var(--surface-2); color:var(--muted); border-color:var(--border); }
     .imdb-chip { background:#f5c518; color:#000000; font-weight:900; padding:1px 6px; border-radius:4px; font-size:0.68rem; letter-spacing:-0.02em; display:inline-block; vertical-align:middle; }
     .sg-chip { background:#186a3b; color:#ffffff; font-weight:900; padding:1px 6px; border-radius:4px; font-size:0.68rem; letter-spacing:-0.01em; display:inline-block; vertical-align:middle; }
-    .fiche-hero { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .fiche-hero { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; min-width:0; }
     .fiche-poster { width:92px; height:132px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
     .game-hero-img { width:132px; height:76px; border-radius:var(--radius); object-fit:cover; border:1px solid var(--border); flex-shrink:0; background:var(--surface-2); display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; font-size:0.72rem; font-weight:800; color:var(--muted); }
-    .bento-cover-banner { position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); min-height:142px; margin-bottom:12px; display:flex; align-items:flex-end; background:var(--surface-2); }
+    .bento-cover-banner { position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); min-height:142px; margin-bottom:12px; display:flex; align-items:flex-end; background:var(--surface-2); max-width:100%; }
     .bento-cover-banner img.bg-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .bento-cover-scrim { position:relative; z-index:2; width:100%; padding:28px 14px 12px; background:linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.88) 78%); color:#ffffff; }
-    .crit-bar-list { display:grid; grid-template-columns:1fr; gap:6px; }
-    @media (min-width:560px) { .crit-bar-list { grid-template-columns:1fr 1fr; gap:8px 14px; } }
-    .crit-bar-row { font-size:0.73rem; }
+    .crit-bar-list { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+    @media (min-width:560px) { .crit-bar-list { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 14px; } }
+    .crit-bar-row { font-size:0.73rem; min-width:0; }
     .crit-bar-track { height:6px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); overflow:hidden; margin-top:3px; }
     .crit-bar-fill { height:100%; background:var(--accent); }
-    .sim-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; }
+    .sim-strip { display:flex; gap:8px; overflow-x:auto; overscroll-behavior-x:contain; max-width:100%; padding-bottom:6px; scrollbar-width:none; }
     .sim-card { min-width:148px; max-width:156px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:8px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; flex-shrink:0; }
     .sim-img { width:100%; height:90px; border-radius:4px; object-fit:cover; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.72rem; }
-    .prio-inp { width:46px !important; padding:5px 4px !important; text-align:center; font-weight:900; font-size:0.8rem !important; font-variant-numeric:tabular-nums; }
-    .anime-grid-cards, .bento-tier-grid { display:grid; grid-template-columns:1fr; gap:10px; }
-    @media (min-width:860px) { .anime-grid-cards, .bento-tier-grid { grid-template-columns:1fr 1fr; } }
+    .prio-inp { width:44px !important; padding:5px 4px !important; text-align:center; font-weight:900; font-size:0.8rem !important; font-variant-numeric:tabular-nums; flex-shrink:0; }
+    .anime-grid-cards, .bento-tier-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; min-width:0; max-width:100%; }
+    .anime-grid-cards > *, .bento-tier-grid > * { min-width:0; max-width:100%; }
+    @media (min-width:860px) { .anime-grid-cards, .bento-tier-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
     .scale-legend { display:flex; flex-wrap:wrap; gap:6px; font-size:0.71rem; padding:8px 10px; border-radius:var(--radius); background:var(--bg); border:1px solid var(--border); margin-bottom:10px; }
     .chip-row { display:flex; flex-wrap:wrap; gap:5px; }
     .chip-btn { padding:5px 10px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-size:0.73rem; font-weight:700; cursor:pointer; }
     .chip-btn.active { background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
-    .pc-spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.74rem; }
-    @media (max-width:540px) { .pc-spec-grid { grid-template-columns:1fr; } }
-    .layout-picker-grid { display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px; }
-    @media (min-width:540px) { .layout-picker-grid { grid-template-columns:1fr 1fr; } }
+    .pc-spec-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; font-size:0.74rem; }
+    @media (max-width:540px) { .pc-spec-grid { grid-template-columns:minmax(0,1fr); } }
+    .layout-picker-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-bottom:12px; }
+    @media (min-width:540px) { .layout-picker-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+    @media (max-width:480px) {
+      #screen-anime .card-row, #screen-games .card-row, .media-banner-scrim { flex-wrap:wrap; }
+      #screen-anime .card, #screen-games .card { padding:12px; }
+      .anime-tbl td.sticky-col, .anime-tbl th.sticky-col { min-width:118px; max-width:146px; }
+    }
 
     /* === FORMES & DISPOSITIONS CHOISISSABLES (CLASSEMENT VISUEL DISTINCT) === */
     /* 1. Cockpit Bento : mosaïque asymétrique mobile+desktop + barre segmentée */
@@ -363,26 +377,43 @@
     }
 
     /* 4. Mosaïque Libre : cartes asymétriques moins rangées, colonnes fluides */
-    body.layout-mosaic .launcher-grid { grid-template-columns:repeat(6, 1fr); gap:10px; }
+    body.layout-mosaic .launcher-grid { grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; }
     body.layout-mosaic .banner-day { grid-column:1 / -1; }
     body.layout-mosaic .coach-bento { grid-column:1 / -1; }
     body.layout-mosaic .launch-card { grid-column:span 3; min-height:94px; border-left:2px solid color-mix(in srgb,var(--accent) 45%,var(--border)); }
     body.layout-mosaic .launch-card:nth-of-type(3n+1) { grid-column:span 4; min-height:112px; }
     body.layout-mosaic .launch-card:nth-of-type(3n+2) { grid-column:span 2; }
+    body.layout-mosaic .launch-card.sz-mini { grid-column:span 2 !important; min-height:66px; }
+    body.layout-mosaic .launch-card.sz-large { grid-column:1 / -1 !important; }
     body.layout-mosaic .launch-card.launch-wide { grid-column:1 / -1 !important; min-height:auto; }
-    body.layout-mosaic .bento-tier-grid { columns:1; column-gap:12px; display:block; }
-    body.layout-mosaic .bento-tier-grid > .card { break-inside:avoid; margin-bottom:10px; }
+    body.layout-mosaic .bento-tier-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+    body.layout-mosaic .bento-tier-grid > .card { margin-bottom:0; max-width:100%; overflow:hidden; }
     @media (min-width:760px) {
       body.layout-mosaic .app-wrap { max-width:1120px; }
-      body.layout-mosaic .bento-tier-grid { columns:2; column-gap:14px; }
+      body.layout-mosaic .bento-tier-grid { display:block; columns:2; column-gap:14px; }
+      body.layout-mosaic .bento-tier-grid > .card { break-inside:avoid; margin-bottom:10px; }
     }
 
-    /* Options esthétiques activables : Lueur OLED & Densité compacte */
+    /* Options esthétiques activables : Lueur OLED, Densité compacte & Effet Verre Dépoli */
     body.feat-oled-glow .card, body.feat-oled-glow .banner-day, body.feat-oled-glow .launch-card, body.feat-oled-glow .kpi {
       box-shadow: 0 0 24px -12px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
     }
     body.feat-oled-glow .subtab.active, body.feat-oled-glow .btn-accent {
       box-shadow: 0 2px 14px -4px color-mix(in srgb, var(--accent) 48%, transparent);
+    }
+    body.feat-glass {
+      background: radial-gradient(circle at 14% 0%, color-mix(in srgb, var(--accent) 13%, var(--bg)) 0%, var(--bg) 56%);
+    }
+    body.feat-glass .card, body.feat-glass .kpi, body.feat-glass .banner-day, body.feat-glass .launch-card, body.feat-glass .editorial-app-tile, body.feat-glass .modal-sheet {
+      background: color-mix(in srgb, var(--surface) var(--glass-alpha, 74%), transparent);
+      backdrop-filter: blur(var(--glass-blur, 14px));
+      -webkit-backdrop-filter: blur(var(--glass-blur, 14px));
+      border-color: color-mix(in srgb, var(--text) 16%, var(--border));
+    }
+    body.feat-glass .topbar, body.feat-glass .bottom-nav, body.feat-glass .rest-dock {
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      backdrop-filter: blur(var(--glass-blur, 16px));
+      -webkit-backdrop-filter: blur(var(--glass-blur, 16px));
     }
     body.feat-compact .card { padding:10px 12px; margin-bottom:8px; }
     body.feat-compact .kpi { padding:9px 8px; }
@@ -392,13 +423,13 @@
     /* Bannières panoramiques sur cartes (Animés & Jeux S+/S & À voir/À faire) */
     .media-banner-card {
       position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border);
-      margin-bottom:8px; min-height:84px; background:var(--surface-2); display:flex; align-items:stretch;
+      margin-bottom:8px; min-height:84px; background:var(--surface-2); display:flex; align-items:stretch; max-width:100%; min-width:0;
     }
     .media-banner-card img.mb-bg {
       position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.52; pointer-events:none;
     }
     .media-banner-scrim {
-      position:relative; z-index:2; width:100%; padding:10px 12px;
+      position:relative; z-index:2; width:100%; min-width:0; padding:10px 12px;
       background:linear-gradient(90deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.78) 62%, rgba(8,8,10,0.52) 100%);
       color:#f4f4f5; display:flex; justify-content:space-between; align-items:center; gap:8px;
     }
@@ -406,7 +437,7 @@
     .media-banner-scrim .btn-ghost { background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.22); color:#f4f4f5; }
     body.theme-paperlight .media-banner-card .media-banner-scrim .btn-ghost { color:#ffffff; }
 
-    /* Yuka interne, NOVA, Additifs & Duel Repas */
+    /* Yuka interne, NOVA, Additifs, Courses & Duel */
     .yuka-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:5px; font-size:0.69rem; font-weight:900; font-variant-numeric:tabular-nums; }
     .yuka-ex { background:#14532d; color:#bbf7d0; border:1px solid #22c55e; }
     .yuka-good { background:#1e4620; color:#d9f99d; border:1px solid #84cc16; }
@@ -424,8 +455,12 @@
     .add-high { background:rgba(239,68,68,0.16); border-color:#ef4444; color:#fca5a5; }
     .add-mod { background:rgba(234,179,8,0.14); border-color:#eab308; color:#fde047; }
     .add-low { background:rgba(34,197,94,0.12); border-color:#22c55e; color:#86efac; }
-    .duel-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    @media (max-width:520px) { .duel-grid { grid-template-columns:1fr; } }
+    .duel-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+    @media (max-width:520px) { .duel-grid { grid-template-columns:minmax(0,1fr); } }
+    .shop-aisle-hdr { font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); margin-bottom:6px; display:flex; justify-content:space-between; }
+    .shop-row { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding:6px 0; border-top:1px solid var(--border); cursor:pointer; }
+    .duel-pick-card { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--bg); display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+    .duel-pick-art { width:100%; height:96px; object-fit:cover; background:var(--surface-2); display:block; }
 
     /* Chrono flottant Muscu Pro, Séance Live & Planning Hebdo + Streaks */
     .rest-dock {
@@ -444,9 +479,9 @@
     .habit-dot { height:11px; border-radius:3px; background:var(--surface-2); border:1px solid var(--border); }
     .habit-dot.done { background:var(--accent); border-color:var(--accent); }
     .habit-dot.today { outline:1px solid var(--text); }
-    .week-split-grid { display:grid; grid-template-columns:1fr; gap:6px; }
-    @media (min-width:620px) { .week-split-grid { grid-template-columns:repeat(2, 1fr); } }
-    .hltb-trio { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+    .week-split-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+    @media (min-width:620px) { .week-split-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    .hltb-trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:10px; }
     .hltb-box { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:7px 6px; text-align:center; }
   </style>
 </head>
@@ -791,9 +826,16 @@ const GAME_CRITERIA_DEFAULT = [
 const DEFAULT_FEATURES = {
   mealYuka: true,
   mealDuel: true,
+  mealShopping: true,
+  mealFridgeAI: true,
   cardBanners: true,
   oledGlow: true,
   compactDensity: true,
+  glassmorphism: true,
+  customThemeEditor: true,
+  homeWidgetsPro: true,
+  homeCardSizes: true,
+  mediaWrappedDuel: true,
   muscuTimer: true,
   muscu1RM: true,
   muscuWeekPlan: true,
@@ -809,8 +851,30 @@ let animeSearch = '', gameSearch = '';
 let scanStream = null, scanTimer = null;
 
 function ensureDefaults(s) {
-  s.settings = Object.assign({ theme:'carbone', accent:'#e5a95c', fontStyle:'studio', layoutMode:'bento', colorHarmony:'unified', aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:8, navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[], homeBlocks:[{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}] }, s.settings || {});
+  s.settings = Object.assign({
+    theme:'carbone', accent:'#e5a95c', fontStyle:'studio', layoutMode:'bento', colorHarmony:'unified',
+    aiKey:'', aiProvider:'gemini', noEmojis:false, textSize:'normal', cardRadius:8,
+    navTabs:['meals','budget','muscu','planning'], hideNavCardsOnHome:true, coachHistory:[],
+    homeBlocks:[
+      {id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},
+      {id:'todayGym',lbl:'Séance Salle du Jour (1-tap Live)',show:true},
+      {id:'expressHabits',lbl:'Streaks Express',show:true},
+      {id:'mediaNow',lbl:'À suivre (Animés & Jeux)',show:true},
+      {id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},
+      {id:'cards',lbl:'Cartes d\'applis',show:true}
+    ],
+    customTheme:{ enabled:false, bg:'#070708', surface:'#111113', surface2:'#1a1a1d', text:'#f4f4f5', muted:'#8e8e95', border:'#27272b', glassBlur:14, glassAlpha:76 },
+    themePresets:[],
+    homeCardSizes:{},
+    homeCardOrder:['meals','budget','muscu','planning','wallet','anime','games']
+  }, s.settings || {});
   s.settings.features = Object.assign({}, DEFAULT_FEATURES, s.settings.features || {});
+  s.settings.customTheme = Object.assign({ enabled:false, bg:'#070708', surface:'#111113', surface2:'#1a1a1d', text:'#f4f4f5', muted:'#8e8e95', border:'#27272b', glassBlur:14, glassAlpha:76 }, s.settings.customTheme || {});
+  if (!Array.isArray(s.settings.themePresets)) s.settings.themePresets = [];
+  if (!s.settings.homeCardSizes || typeof s.settings.homeCardSizes !== 'object') s.settings.homeCardSizes = {};
+  const defaultOrder = ['meals','budget','muscu','planning','wallet','anime','games'];
+  if (!Array.isArray(s.settings.homeCardOrder) || !s.settings.homeCardOrder.length) s.settings.homeCardOrder = [...defaultOrder];
+  defaultOrder.forEach(k => { if (!s.settings.homeCardOrder.includes(k)) s.settings.homeCardOrder.push(k); });
   if (!s.settings.styleV2) {
     s.settings.styleV2 = true;
     if (s.settings.theme === 'amoled' || s.settings.theme === 'slate') s.settings.theme = 'carbone';
@@ -823,8 +887,33 @@ function ensureDefaults(s) {
   if (!s.settings.colorHarmony) s.settings.colorHarmony = 'unified';
   if (!Array.isArray(s.settings.navTabs) || !s.settings.navTabs.length) s.settings.navTabs = ['meals','budget','muscu','planning'];
   if (!Array.isArray(s.settings.coachHistory)) s.settings.coachHistory = [];
-  if (!Array.isArray(s.settings.homeBlocks) || !s.settings.homeBlocks.length) s.settings.homeBlocks = [{id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},{id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},{id:'cards',lbl:'Cartes d\'applis',show:true}];
-  s.meals = Object.assign({ activeSlots:['matin','midi','soir'], selectedDay:0, showMicros:true, waterMl:0, waterDate:'', waterGoalMl:2000, waterUnitMl:500, favorites:[], archives:[], foods:[], recipes:[], plan:{} }, s.meals || {});
+  if (!Array.isArray(s.settings.homeBlocks) || !s.settings.homeBlocks.length) {
+    s.settings.homeBlocks = [
+      {id:'banner',lbl:'Ma journée (Anneaux & Rappels)',show:true},
+      {id:'todayGym',lbl:'Séance Salle du Jour (1-tap Live)',show:true},
+      {id:'expressHabits',lbl:'Streaks Express',show:true},
+      {id:'mediaNow',lbl:'À suivre (Animés & Jeux)',show:true},
+      {id:'coach',lbl:'Coach IA (Bouffe & Muscu)',show:true},
+      {id:'cards',lbl:'Cartes d\'applis',show:true}
+    ];
+  } else {
+    const newHomeBlocks = [
+      {id:'todayGym',lbl:'Séance Salle du Jour (1-tap Live)',show:true},
+      {id:'expressHabits',lbl:'Streaks Express',show:true},
+      {id:'mediaNow',lbl:'À suivre (Animés & Jeux)',show:true}
+    ];
+    newHomeBlocks.forEach(nb => {
+      if (!s.settings.homeBlocks.some(b => b.id === nb.id)) {
+        const cardsIdx = s.settings.homeBlocks.findIndex(b => b.id === 'cards');
+        if (cardsIdx >= 0) s.settings.homeBlocks.splice(cardsIdx, 0, nb);
+        else s.settings.homeBlocks.push(nb);
+      }
+    });
+  }
+  s.meals = Object.assign({ activeSlots:['matin','midi','soir'], selectedDay:0, showMicros:true, waterMl:0, waterDate:'', waterGoalMl:2000, waterUnitMl:500, favorites:[], archives:[], foods:[], recipes:[], plan:{}, groceriesChecked:{} }, s.meals || {});
+  if (!s.meals.shoppingState || typeof s.meals.shoppingState !== 'object') s.meals.shoppingState = { selectedDays:[0,1,2,3,4,5,6], customItems:[] };
+  if (!Array.isArray(s.meals.shoppingState.selectedDays)) s.meals.shoppingState.selectedDays = [0,1,2,3,4,5,6];
+  if (!Array.isArray(s.meals.shoppingState.customItems)) s.meals.shoppingState.customItems = [];
   if (!Array.isArray(s.meals.foods)) s.meals.foods = [];
   if (!Array.isArray(s.meals.recipes)) s.meals.recipes = [];
   if (!s.meals.plan || typeof s.meals.plan !== 'object') s.meals.plan = {};
@@ -998,8 +1087,17 @@ function renderNav() {
     tabs.map(k => { const a = ALL_APPS[k]; return a ? `<button class="nav-item ${currentScreen===k?'active':''}" onclick="showScreen('${k}')"><span class="ico">${svgIco(a.ico, 18)}</span><span>${a.lbl}</span></button>` : ''; }).join('');
 }
 
+function hexContrastText(hex) {
+  const m = String(hex || '').trim().match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return '#11100d';
+  const r = parseInt(m[1].slice(0,2), 16) / 255, g = parseInt(m[1].slice(2,4), 16) / 255, b = parseInt(m[1].slice(4,6), 16) / 255;
+  const lin = c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  return L > 0.36 ? '#11100d' : '#ffffff';
+}
+
 function applyTheme() {
-  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','layout-mosaic','feat-oled-glow','feat-compact','feat-card-banners','no-emojis'];
+  const allThemeCls = ['theme-carbone','theme-editorial','theme-paperlight','theme-nordic','theme-terminal','theme-kyoto','theme-slate','theme-light','theme-sakura','theme-matcha','theme-cyber','theme-ocean','font-jakarta','font-editorial','font-paper','font-studio','font-outfit','font-mono','font-system','layout-classic','layout-bento','layout-architect','layout-editorial','layout-mosaic','feat-oled-glow','feat-compact','feat-card-banners','feat-glass','no-emojis'];
   document.body.classList.remove(...allThemeCls);
   const t = state.settings.theme || 'carbone';
   if (t && t !== 'amoled') document.body.classList.add('theme-' + t);
@@ -1010,17 +1108,33 @@ function applyTheme() {
   if (hasFeat('oledGlow')) document.body.classList.add('feat-oled-glow');
   if (hasFeat('compactDensity')) document.body.classList.add('feat-compact');
   if (hasFeat('cardBanners')) document.body.classList.add('feat-card-banners');
+  if (hasFeat('glassmorphism')) document.body.classList.add('feat-glass');
   if (state.settings.noEmojis) document.body.classList.add('no-emojis');
   const acc = state.settings.accent || '#e5a95c';
   const rootSt = document.documentElement.style;
   rootSt.setProperty('--accent', acc);
-  const isLight = (t === 'light' || t === 'paperlight');
-  rootSt.setProperty('--accent-text', isLight ? '#fffdf9' : '#11100d');
-  const rad = lm === 'architect' ? 2 : (lm === 'bento' ? Math.min(8, Number(state.settings.cardRadius ?? 8)) : (state.settings.cardRadius ?? 12));
+  const ct = state.settings.customTheme || {};
+  const isCustom = !!(hasFeat('customThemeEditor') && ct.enabled);
+  const isLight = isCustom ? (hexContrastText(ct.bg || '#070708') === '#11100d') : (t === 'light' || t === 'paperlight');
+  rootSt.setProperty('--accent-text', hexContrastText(acc));
+  const rad = lm === 'architect' ? 2 : (lm === 'bento' ? Math.min(14, Number(state.settings.cardRadius ?? 8)) : (state.settings.cardRadius ?? 12));
   rootSt.setProperty('--radius', rad + 'px');
 
+  rootSt.setProperty('--glass-blur', Math.max(4, Math.min(28, Number(ct.glassBlur ?? 14))) + 'px');
+  rootSt.setProperty('--glass-alpha', Math.max(45, Math.min(96, Number(ct.glassAlpha ?? 76))) + '%');
+
+  if (isCustom) {
+    rootSt.setProperty('--bg', ct.bg || '#070708');
+    rootSt.setProperty('--surface', ct.surface || '#111113');
+    rootSt.setProperty('--surface-2', ct.surface2 || '#1a1a1d');
+    rootSt.setProperty('--text', ct.text || '#f4f4f5');
+    rootSt.setProperty('--muted', ct.muted || '#8e8e95');
+    rootSt.setProperty('--border', ct.border || '#27272b');
+  } else {
+    ['--bg','--surface','--surface-2','--text','--muted','--border'].forEach(v => rootSt.removeProperty(v));
+  }
+
   if (state.settings.colorHarmony !== 'multi') {
-    // Unifie les blocs secondaires autour de la couleur choisie (supprime tout jaune/orange résiduel)
     rootSt.setProperty('--pastel-amber', acc);
     rootSt.setProperty('--pastel-peach', `color-mix(in srgb, ${acc} 82%, var(--text))`);
     rootSt.setProperty('--pastel-mint', acc);
@@ -1032,7 +1146,7 @@ function applyTheme() {
   }
 
   const metaTm = document.querySelector('meta[name="theme-color"]');
-  if (metaTm) metaTm.setAttribute('content', isLight ? '#f5f1e8' : '#09090b');
+  if (metaTm) metaTm.setAttribute('content', isCustom ? (ct.bg || '#09090b') : (isLight ? '#f5f1e8' : '#09090b'));
   const sizes = { compact:'14px', normal:'16px', large:'17.5px' };
   document.documentElement.style.fontSize = sizes[state.settings.textSize || 'normal'] || '16px';
   renderNav(); syncChrome();
@@ -1264,6 +1378,21 @@ function updateClock() {
 }
 setInterval(() => { if (currentScreen === 'launcher') updateClock(); }, 30000);
 
+function homeStartLive(sess) {
+  if (!sess || sess === 'REPOS') { showScreen('muscu'); return; }
+  startLiveWorkout(sess);
+  showScreen('muscu');
+}
+function homeToggleHabit(hid) {
+  toggleHabitDate(hid, dateStrOffset(0));
+  renderLauncher();
+}
+function homeIncAnimeEp(id) {
+  const a = state.anime.seen.find(x => x.id === id); if (!a) return;
+  a.ep = (a.ep || 0) + 1;
+  saveState(); renderLauncher(); toast(`${a.name} : Ép. ${a.ep}${a.epTotal ? '/' + a.epTotal : ''}`);
+}
+
 function renderLauncher() {
   syncChrome(); updateClock();
   const now = new Date(), h = now.getHours(), dayIdx = (now.getDay() + 6) % 7, todayStr = now.toISOString().slice(0,10);
@@ -1274,24 +1403,130 @@ function renderLauncher() {
   const unified = state.settings.colorHarmony !== 'multi';
   const lm = state.settings.layoutMode || 'bento';
 
-  const cardKeys = Object.keys(ALL_APPS).filter(k => !state.settings.hideNavCardsOnHome || !state.settings.navTabs.includes(k));
+  const orderedKeys = (Array.isArray(state.settings.homeCardOrder) && state.settings.homeCardOrder.length)
+    ? state.settings.homeCardOrder.filter(k => ALL_APPS[k])
+    : Object.keys(ALL_APPS);
+  Object.keys(ALL_APPS).forEach(k => { if (!orderedKeys.includes(k)) orderedKeys.push(k); });
+  const cardKeys = orderedKeys.filter(k => !state.settings.hideNavCardsOnHome || !state.settings.navTabs.includes(k));
+  const sizeMap = state.settings.homeCardSizes || {};
+
+  const getCardSub = (k, sz) => {
+    if (k === 'wallet') return sz === 'large' ? 'CNI, Permis, Carte Grise (coffre PIN chiffré local)' : 'Documents sécurisés (PIN)';
+    if (k === 'meals') return sz === 'large' ? `${Math.round(dayM.kcal)}/${g.kcal} kcal · Prot ${dayM.prot.toFixed(0)}/${g.prot}g · Eau ${(state.meals.waterMl/1000).toFixed(1)}L` : `${Math.round(dayM.kcal)}/${g.kcal} kcal`;
+    if (k === 'budget') return `Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`;
+    if (k === 'muscu') {
+      const slot = (state.muscu.weeklyPlan || {})[String(dayIdx)];
+      const ready = state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length;
+      return sz === 'large' ? `Auj: ${slot?.session || 'Libre'} · ${ready} palier(s) prêt(s)` : `${ready} prêt(s)`;
+    }
+    if (k === 'anime') return sz === 'large' ? `${state.anime.seen.length} vus · ${state.anime.watchlist.length} à voir` : `${state.anime.seen.length} vus`;
+    if (k === 'games') return `${state.games.seen.length} notés • ${state.games.backlog.length} à faire`;
+    return `${planToday.length} prévu(s) auj.`;
+  };
+
   const cardsHtml = lm === 'editorial'
     ? `<div class="editorial-apps-strip">${cardKeys.map(k => {
         const a = ALL_APPS[k];
         const icoCol = unified ? 'var(--accent)' : a.bg;
-        const sub = k==='wallet'?'Papiers (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés`:`${planToday.length} auj.`;
+        const sub = getCardSub(k, 'normal');
         return `<button class="editorial-app-tile" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title" style="font-size:0.92rem;">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
       }).join('')}</div>`
     : cardKeys.map((k, idx) => {
         const a = ALL_APPS[k];
         const icoCol = unified ? 'var(--accent)' : a.bg;
         const icoBg = (lm === 'bento' || lm === 'architect' || unified) ? 'var(--surface-2)' : `color-mix(in srgb,${icoCol} 16%,var(--surface))`;
-        const sub = k==='wallet'?'Documents sécurisés (PIN)':k==='meals'?`${Math.round(dayM.kcal)}/${g.kcal} kcal`:k==='budget'?`Fin mois: ${calcBudgetStats().projectedEnd.toFixed(0)}${state.budget.currency}`:k==='muscu'?`${state.muscu.exercises.filter(x=>x.sessionsDone[0]&&x.sessionsDone[1]).length} prêt(s)`:k==='anime'?`${state.anime.seen.length} vus`:k==='games'?`${state.games.seen.length} notés • ${state.games.backlog.length} à faire`:`${planToday.length} prévu(s) auj.`;
-        const extraCls = (lm === 'bento' && idx === 0 && cardKeys.length % 2 === 1) ? ' launch-app-0' : '';
-        return `<button class="launch-card${extraCls}" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:${icoBg};color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
+        const sz = hasFeat('homeCardSizes') ? (sizeMap[k] || 'normal') : 'normal';
+        const sub = getCardSub(k, sz);
+        const extraCls = ((lm === 'bento' && idx === 0 && cardKeys.length % 2 === 1 && sz === 'normal') ? ' launch-app-0' : '') + ` sz-${sz}`;
+        return `<button class="launch-card${extraCls}" onclick="showScreen('${k}')">${state.settings.noEmojis?'':`<div class="launch-ico" style="background:${icoBg};color:${icoCol};border:1px solid var(--border);">${svgIco(a.ico, 19)}</div>`}<div style="min-width:0;flex:1;"><div class="launch-title">${a.title}</div><div class="launch-sub">${sub}</div></div></button>`;
       }).join('');
 
   const chatHtml = (state.settings.coachHistory || []).map(m => `<div class="chat-msg ${m.role==='u'?'chat-u':'chat-a'}">${esc(m.text)}</div>`).join('');
+
+  const proOn = hasFeat('homeWidgetsPro');
+  let todayGymHtml = '', expressHabitsHtml = '', mediaNowHtml = '';
+  if (proOn) {
+    const wpSlot = (state.muscu.weeklyPlan || {})[String(dayIdx)] || { session:'REPOS', time:'' };
+    const liveSess = state.muscu.live?.session || '';
+    const liveDone = Object.values(state.muscu.live?.setsDone || {}).filter(Boolean).length;
+    const isRest = !wpSlot.session || wpSlot.session === 'REPOS';
+    todayGymHtml = `<div class="card" style="grid-column:1/-1;margin-bottom:0;">
+      <div class="card-row">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+          ${state.settings.noEmojis?'':`<div class="launch-ico" style="width:36px;height:36px;border-radius:10px;background:var(--surface-2);color:var(--accent);border:1px solid var(--border);">${svgIco('dumbbell',17)}</div>`}
+          <div style="min-width:0;">
+            <strong style="font-size:0.86rem;">Séance Salle (${DAYS[dayIdx]}) : ${liveSess ? esc(liveSess)+' (LIVE)' : esc(wpSlot.session || 'Repos')}</strong>
+            <div class="muted tnum" style="font-size:0.72rem;">${liveSess ? `${liveDone} série(s) validée(s) en direct` : (isRest ? 'Journée récupération prévue' : `${wpSlot.time ? 'Prévu à '+wpSlot.time+' · ' : ''}${state.muscu.exercises.filter(x=>x.session===wpSlot.session).length} exercice(s)`)}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${liveSess
+            ? `<button class="btn btn-accent btn-sm" style="min-height:40px;" onclick="switchMuscuSub('week');showScreen('muscu');">Continuer</button>`
+            : (!isRest
+              ? `<button class="btn btn-accent btn-sm" style="min-height:40px;" onclick="homeStartLive('${esc(wpSlot.session)}')">Démarrer Live</button>`
+              : `<button class="btn btn-ghost btn-sm" style="min-height:40px;" onclick="showScreen('muscu')">Ouvrir</button>`)}
+        </div>
+      </div>
+    </div>`;
+
+    const habits = state.planning?.habits || [];
+    const dsToday = dateStrOffset(0);
+    if (habits.length && hasFeat('planningStreaks')) {
+      expressHabitsHtml = `<div class="card" style="grid-column:1/-1;margin-bottom:0;">
+        <div class="card-row" style="margin-bottom:8px;">
+          <strong style="font-size:0.84rem;">${e('flame',15)}Streaks Express (${dsToday})</strong>
+          <button class="btn btn-ghost btn-sm" onclick="showScreen('planning')">Planning ›</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;">
+          ${habits.slice(0,4).map(hb => {
+            const done = isHabitDoneOnDate(hb, dsToday);
+            const st = calcHabitStreak(hb);
+            return `<button type="button" class="btn ${done?'btn-accent':'btn-ghost'}" style="min-height:44px;justify-content:space-between;padding:7px 10px;text-align:left;" onclick="homeToggleHabit('${hb.id}')">
+              <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.78rem;">${done?'✓ ':'○ '}${esc(hb.title)}</span>
+              <span class="tnum" style="font-size:0.7rem;opacity:0.88;flex-shrink:0;">${st.current}j</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    const curAnime = (state.anime?.seen || []).find(a => a.status && a.status !== 'Terminé');
+    normalizeGameBacklogPriorities();
+    const topGame = (state.games?.backlog || [])[0] || null;
+    if (curAnime || topGame) {
+      const aBan = curAnime ? getMediaBannerUrl('anime', curAnime.name) : '';
+      const gBan = topGame ? getMediaBannerUrl('games', topGame.name) : '';
+      const gHltb = topGame ? getGameCardHltb(topGame.name) : null;
+      mediaNowHtml = `<div class="grid-2" style="grid-column:1/-1;gap:8px;">
+        ${curAnime ? `<div class="media-banner-card" style="margin-bottom:0;min-height:78px;">
+          ${aBan ? `<img class="mb-bg" loading="lazy" src="${esc(aBan)}" alt="" onerror="this.remove()">` : ''}
+          <div class="media-banner-scrim" style="flex-direction:column;align-items:flex-start;justify-content:space-between;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+              <div style="min-width:0;">
+                <div style="font-size:0.65rem;text-transform:uppercase;opacity:0.75;font-weight:800;">Animé en cours</div>
+                <div class="anime-tap" style="font-weight:800;font-size:0.84rem;" onclick="openAnimeIdentity('${encArg(curAnime.name)}','${curAnime.id}')">${esc(curAnime.name)}</div>
+              </div>
+              <button class="btn btn-accent btn-sm" style="flex-shrink:0;min-height:36px;" onclick="homeIncAnimeEp('${curAnime.id}')">+1 ép</button>
+            </div>
+            <div class="tnum" style="font-size:0.71rem;opacity:0.84;">Ép. ${curAnime.ep||0}${curAnime.epTotal?'/'+curAnime.epTotal:''} · ${esc(curAnime.status)}</div>
+          </div>
+        </div>` : ''}
+        ${topGame ? `<div class="media-banner-card" style="margin-bottom:0;min-height:78px;">
+          ${gBan ? `<img class="mb-bg" loading="lazy" src="${esc(gBan)}" alt="" onerror="this.remove()">` : ''}
+          <div class="media-banner-scrim" style="flex-direction:column;align-items:flex-start;justify-content:space-between;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+              <div style="min-width:0;">
+                <div style="font-size:0.65rem;text-transform:uppercase;opacity:0.75;font-weight:800;">Prochain jeu (#${topGame.priority||1})</div>
+                <div class="anime-tap" style="font-weight:800;font-size:0.84rem;" onclick="openGameIdentity('${encArg(topGame.name)}')">${esc(topGame.name)}</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="flex-shrink:0;min-height:36px;" onclick="showScreen('games')">Jeux</button>
+            </div>
+            <div class="tnum" style="font-size:0.71rem;opacity:0.84;">${esc(topGame.platform||'PC')}${gHltb?' · HLTB '+esc(gHltb.main):''}</div>
+          </div>
+        </div>` : ''}
+      </div>`;
+    }
+  }
 
   const sections = {
     banner: `<div class="banner-day" style="grid-column:1/-1;">
@@ -1304,6 +1539,9 @@ function renderLauncher() {
         ${activeRems.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:6px 9px;background:var(--surface-2);border:1px solid var(--accent);border-radius:var(--radius);color:var(--text);"><span>${e('bell')}${esc(r.text)}</span><button class="btn btn-accent btn-sm" style="padding:2px 8px;" onclick="state._dism=state._dism||{};state._dism['${todayStr}_${r.id}']=true;renderLauncher();">OK</button></div>`).join('')}
       </div>
     </div>`,
+    todayGym: todayGymHtml,
+    expressHabits: expressHabitsHtml,
+    mediaNow: mediaNowHtml,
     coach: `<div class="card coach-bento" style="grid-column:1/-1;margin-bottom:2px;">
       <div class="card-row" style="margin-bottom:6px;">
         <strong style="font-size:0.84rem;">${e('bot')}Coach (Nutrition & Muscu)</strong>
@@ -1321,7 +1559,7 @@ function renderLauncher() {
     <button class="launch-card launch-wide" onclick="showScreen('settings')">
       <div style="display:flex;align-items:center;gap:12px;">
         ${state.settings.noEmojis?'':`<div class="launch-ico" style="background:var(--surface-2);border:1px solid var(--border);color:${setCol}">${svgIco('sliders', 19)}</div>`}
-        <div><div class="launch-title">Style, Couleurs, Menus & Nouveautés</div><div class="launch-sub">Mosaïque • Lueur OLED • Modules Yuka / 1RM / Streaks • Sauvegarde</div></div>
+        <div><div class="launch-title">Style, Couleurs, Verre & Modules</div><div class="launch-sub">Éditeur thème • Effet Verre • Cartes Accueil • Modules & Sauvegarde</div></div>
       </div><span style="color:var(--muted);font-weight:800;">›</span>
     </button>`;
   const cb = document.getElementById('coachBox'); if (cb) cb.scrollTop = cb.scrollHeight;
@@ -1415,7 +1653,7 @@ function renderMeals() {
       return `<div class="card"><div class="card-row" style="margin-bottom:${entries.length?8:0}px;"><div><strong>${lbl}</strong> <span class="muted">(${Math.round(sKcal)} kcal)</span></div><button class="btn btn-accent btn-sm" onclick="openAddMealEntryModal(${d},'${sId}')">+ Ajouter</button></div>${itemsHtml}</div>`;
     }).join('');
 
-    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button>${hasFeat('mealDuel')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent);" onclick="openMealDuelModal(${d})">${e('scale')}Duel 2 plats</button>`:''}<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
+    el.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn btn-ghost btn-sm" onclick="openCopyDayModal(${d})">${e('copy')}Copier ${DAYS[d]}</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-lav);color:var(--pastel-lav);" onclick="openAISuggestMealModal(${d})">${e('sparkle')}Je mange quoi ?</button>${hasFeat('mealDuel')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--accent);color:var(--accent);" onclick="openMealDuelModal(${d})">${e('scale')}Duel 2 plats</button>`:''}${hasFeat('mealFridgeAI')?`<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openFridgeModal(${d})">${e('box')}Frigo IA</button>`:''}<button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-sky);color:var(--pastel-sky);" onclick="openVoiceMealModal(${d})">${e('mic')}Dicter IA</button><button class="btn btn-ghost btn-sm" style="border-color:var(--pastel-mint);color:var(--pastel-mint);" onclick="openShakerAdvisorModal(${d})">${e('cup')}Quel shaker ?</button></div>
       <div class="days-strip">${daysHtml}</div>
       <div class="card"><div class="ring-grid">${svgRing(m.kcal,g.kcal,'#7dd3fc','Kcal','',g.kcalMin||0,g.kcalMax||0)}${svgRing(m.prot,g.prot,'#7dd3fc','Prot','g',g.protMin||0)}${svgRing(m.carb,g.carb,'#7dd3fc','Gluc','g',g.carbMin||0)}${svgRing(m.fat,g.fat,'#7dd3fc','Lip','g',g.fatMin||0)}</div>
       ${state.meals.showMicros?`<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">${pbarMax(e('oil')+'Saturés',m.sat,g.sat||25,'g')}${pbarMax(e('cube')+'Sucre',m.sugar,g.sugar,'g')}${pbarMin(e('leaf')+'Fibres',m.fiber,g.fiberMin||25,g.fiber||35,'g')}${pbarMax(e('grain')+'Sel',m.salt,g.salt,'g')}</div>`:''}</div>
@@ -1445,16 +1683,90 @@ function renderMeals() {
       <div id="bankList">${renderBankCards('')}</div>`;
   }
   else if (sub === 'groceries') {
+    if (!hasFeat('mealShopping')) {
+      const need = {};
+      Object.values(state.meals.plan).forEach(dObj => Object.entries(dObj||{}).forEach(([sId,entries]) => {
+        if (!state.meals.activeSlots.includes(sId)) return;
+        entries.forEach(en => {
+          if (en.type==='food') need[en.refId]=(need[en.refId]||0)+(en.grams||0);
+          else if (en.type==='recipe') { const r=getRecipe(en.refId); if(!r)return; const tg=calcRecipeTotals(r).grams||1, ratio=(en.grams||tg)/tg; r.items.forEach(it=>need[it.foodId]=(need[it.foodId]||0)+it.grams*ratio); }
+        });
+      }));
+      const ks = Object.keys(need);
+      el.innerHTML = `<div class="card-row" style="margin-bottom:10px;"><span class="muted">Depuis ton planning</span><button class="btn btn-ghost btn-sm" onclick="state.meals.groceriesChecked={};saveState();renderMeals()">Tout décocher</button></div><div class="card">${ks.length?ks.map(fid=>{const f=getFood(fid),chk=!!state.meals.groceriesChecked[fid];return `<div class="card-row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="state.meals.groceriesChecked['${fid}']=!state.meals.groceriesChecked['${fid}'];saveState();renderMeals()"><span style="${chk?'text-decoration:line-through;color:var(--muted);':''}">${chk?'[✓] ':'[ ] '}${esc(f?.name||'Aliment')}</span><strong>${Math.round(need[fid])} g</strong></div>`;}).join(''):'<div class="muted">Planifie des repas pour remplir ta liste !</div>'}</div>`;
+      return;
+    }
+
+    const ss = state.meals.shoppingState || (state.meals.shoppingState = { selectedDays:[0,1,2,3,4,5,6], customItems:[] });
+    const selDays = ss.selectedDays?.length ? ss.selectedDays : [0,1,2,3,4,5,6];
     const need = {};
-    Object.values(state.meals.plan).forEach(dObj => Object.entries(dObj||{}).forEach(([sId,entries]) => {
-      if (!state.meals.activeSlots.includes(sId)) return;
-      entries.forEach(en => {
-        if (en.type==='food') need[en.refId]=(need[en.refId]||0)+(en.grams||0);
-        else if (en.type==='recipe') { const r=getRecipe(en.refId); if(!r)return; const tg=calcRecipeTotals(r).grams||1, ratio=(en.grams||tg)/tg; r.items.forEach(it=>need[it.foodId]=(need[it.foodId]||0)+it.grams*ratio); }
+    selDays.forEach(di => {
+      const dObj = state.meals.plan[String(di)] || {};
+      Object.entries(dObj).forEach(([sId,entries]) => {
+        if (!state.meals.activeSlots.includes(sId)) return;
+        (entries||[]).forEach(en => {
+          if (en.type==='food') need[en.refId]=(need[en.refId]||0)+(en.grams||0);
+          else if (en.type==='recipe') { const r=getRecipe(en.refId); if(!r)return; const tg=calcRecipeTotals(r).grams||1, ratio=(en.grams||tg)/tg; r.items.forEach(it=>need[it.foodId]=(need[it.foodId]||0)+it.grams*ratio); }
+        });
       });
-    }));
-    const ks = Object.keys(need);
-    el.innerHTML = `<div class="card-row" style="margin-bottom:10px;"><span class="muted">Depuis ton planning</span><button class="btn btn-ghost btn-sm" onclick="state.meals.groceriesChecked={};saveState();renderMeals()">Tout décocher</button></div><div class="card">${ks.length?ks.map(fid=>{const f=getFood(fid),chk=!!state.meals.groceriesChecked[fid];return `<div class="card-row" style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="state.meals.groceriesChecked['${fid}']=!state.meals.groceriesChecked['${fid}'];saveState();renderMeals()"><span style="${chk?'text-decoration:line-through;color:var(--muted);':''}">${chk?'[✓] ':'[ ] '}${esc(f?.name||'Aliment')}</span><strong>${Math.round(need[fid])} g</strong></div>`;}).join(''):'<div class="muted">Planifie des repas pour remplir ta liste !</div>'}</div>`;
+    });
+
+    const AISLES = ['Protéines','Féculents & Céréales','Légumes & Fruits','Produits laitiers & Frais','Épicerie & Sauces'];
+    const grouped = {};
+    AISLES.forEach(a => grouped[a] = []);
+    Object.keys(need).forEach(fid => {
+      const f = getFood(fid), nm = f?.name || 'Aliment';
+      const grams = Math.round(need[fid]);
+      const unitInfo = (f?.unitGrams && f?.unitName) ? ` (~${Math.max(1, Math.round(grams / f.unitGrams))} ${f.unitName})` : '';
+      const aisle = guessFoodAisle(nm);
+      grouped[aisle].push({ key:fid, name:nm, qty:`${grams} g${unitInfo}`, chk:!!state.meals.groceriesChecked[fid], custom:false });
+    });
+    (ss.customItems || []).forEach(ci => {
+      const a = grouped[ci.aisle] ? ci.aisle : 'Épicerie & Sauces';
+      grouped[a].push({ key:ci.id, name:ci.name, qty:ci.qty || '1', chk:!!ci.done, custom:true });
+    });
+
+    const allRows = Object.values(grouped).flat();
+    const doneCnt = allRows.filter(x => x.chk).length;
+    const pct = allRows.length ? Math.round((doneCnt / allRows.length) * 100) : 0;
+
+    const dayPills = `<div class="chip-row" style="margin-bottom:8px;">
+      <button class="chip-btn ${selDays.length===7?'active':''}" onclick="state.meals.shoppingState.selectedDays=[0,1,2,3,4,5,6];saveState();renderMeals();">Semaine (7j)</button>
+      ${DAYS.map((dn,i)=>{const on=selDays.includes(i)&&selDays.length<7; return `<button class="chip-btn ${on?'active':''}" onclick="toggleShopDay(${i})">${dn}</button>`;}).join('')}
+    </div>`;
+
+    const addBar = `<div style="display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;">
+      <input id="shop_name" style="flex:2;min-width:130px;" placeholder="Ajouter (ex: Essuie-tout, Café...)">
+      <input id="shop_qty" style="flex:1;min-width:70px;max-width:95px;" placeholder="Qté (opt)">
+      <select id="shop_aisle" style="width:auto;max-width:140px;">${AISLES.map(a=>`<option value="${a}">${a.split(' ')[0]}</option>`).join('')}</select>
+      <button class="btn btn-accent btn-sm" onclick="addCustomShopItem()">+</button>
+    </div>`;
+
+    const aisleCards = AISLES.filter(a => grouped[a].length).map(a => `
+      <div class="card">
+        <div class="shop-aisle-hdr"><span>${esc(a)}</span><span class="tnum">${grouped[a].filter(x=>x.chk).length}/${grouped[a].length}</span></div>
+        ${grouped[a].map(it => `<div class="shop-row" onclick="toggleShopCheck('${esc(it.key)}',${it.custom})">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+            <span class="pill" style="min-width:26px;justify-content:center;${it.chk?'background:var(--accent);color:var(--accent-text);border-color:var(--accent);':''}">${it.chk?'✓':'○'}</span>
+            <span style="${it.chk?'text-decoration:line-through;color:var(--muted);':'font-weight:700;'}">${esc(it.name)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <strong class="tnum" style="font-size:0.8rem;">${esc(it.qty)}</strong>
+            ${it.custom?`<button class="btn btn-danger btn-sm" onclick="event.stopPropagation();removeCustomShopItem('${esc(it.key)}')">✕</button>`:''}
+          </div>
+        </div>`).join('')}
+      </div>`).join('');
+
+    el.innerHTML = `<div class="card">
+        <div class="card-row" style="margin-bottom:8px;">
+          <div><strong>Liste de courses par rayons</strong><div class="muted tnum" style="font-size:0.72rem;">${doneCnt}/${allRows.length} cochés (${pct}%)</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="clearAllShopChecks()">Tout décocher</button>
+        </div>
+        <div class="pbar" style="margin-bottom:10px;"><div class="pbar-fill" style="width:${pct}%;background:var(--accent);"></div></div>
+        ${dayPills}
+        ${addBar}
+      </div>
+      ${aisleCards || '<div class="card muted">Planifie des repas sur ces jours ou ajoute un article manuellement ci-dessus.</div>'}`;
   }
   else {
     const g = state.meals.goals;
@@ -2561,6 +2873,191 @@ function openMealDuelModal(dayIdx) {
   `, 'scale');
 }
 
+/* === LISTE DE COURSES PAR RAYONS & MODE FRIGO IA === */
+function guessFoodAisle(name) {
+  const n = normalizeStr(name || '');
+  if (/poulet|dinde|steak|boeuf|porc|jambon|saumon|thon|cabillaud|crevette|poisson|oeuf|tofu|viande/.test(n)) return 'Protéines';
+  if (/riz|pate|avoine|pain|patate|pomme de terre|semoule|quinoa|farine|wrap|tortilla|corn|cereale|flocon/.test(n)) return 'Féculents & Céréales';
+  if (/brocoli|haricot|tomate|salade|banane|pomme|avocat|courgette|poivron|oignon|citron|legume|fruit|carotte|epinard/.test(n)) return 'Légumes & Fruits';
+  if (/skyr|fromage|yaourt|lait|whey|beurre|creme|emmental|mozzarella|feta|kefir/.test(n)) return 'Produits laitiers & Frais';
+  return 'Épicerie & Sauces';
+}
+function toggleShopDay(dayIdx) {
+  const ss = state.meals.shoppingState || (state.meals.shoppingState = { selectedDays:[0,1,2,3,4,5,6], customItems:[] });
+  if (ss.selectedDays.length === 7) ss.selectedDays = [dayIdx];
+  else {
+    const i = ss.selectedDays.indexOf(dayIdx);
+    if (i >= 0) ss.selectedDays.splice(i, 1);
+    else ss.selectedDays.push(dayIdx);
+    if (!ss.selectedDays.length) ss.selectedDays = [0,1,2,3,4,5,6];
+  }
+  saveState(); renderMeals();
+}
+function addCustomShopItem() {
+  const nm = document.getElementById('shop_name')?.value.trim(); if (!nm) return;
+  const qty = document.getElementById('shop_qty')?.value.trim() || '1';
+  const aisle = document.getElementById('shop_aisle')?.value || 'Épicerie & Sauces';
+  const ss = state.meals.shoppingState || (state.meals.shoppingState = { selectedDays:[0,1,2,3,4,5,6], customItems:[] });
+  ss.customItems.push({ id:'cs_'+Date.now(), name:nm, qty, aisle, done:false });
+  saveState(); renderMeals();
+}
+function toggleShopCheck(key, isCustom) {
+  if (isCustom) {
+    const ci = (state.meals.shoppingState?.customItems || []).find(x => x.id === key);
+    if (ci) ci.done = !ci.done;
+  } else {
+    state.meals.groceriesChecked[key] = !state.meals.groceriesChecked[key];
+  }
+  saveState(); renderMeals();
+}
+function removeCustomShopItem(id) {
+  if (!state.meals.shoppingState) return;
+  state.meals.shoppingState.customItems = (state.meals.shoppingState.customItems || []).filter(x => x.id !== id);
+  saveState(); renderMeals();
+}
+function clearAllShopChecks() {
+  state.meals.groceriesChecked = {};
+  (state.meals.shoppingState?.customItems || []).forEach(x => { x.done = false; });
+  saveState(); renderMeals();
+}
+
+function openFridgeModal(dayIdx) {
+  window._fridgeState = { dayIdx, photoB64:null, recipes:[] };
+  const m = calcDayMacros(dayIdx), g = state.meals.goals;
+  const rem = {
+    kcal: Math.max(0, Math.round((g.kcal||2400) - m.kcal)),
+    prot: Math.max(0, Math.round((g.prot||160) - m.prot)),
+    carb: Math.max(0, Math.round((g.carb||270) - m.carb)),
+    fat: Math.max(0, Math.round((g.fat||75) - m.fat))
+  };
+  const tags = ['Poulet','Œufs','Riz','Pâtes','Skyr','Thon','Courgettes','Tomates','Avocat','Fromage râpé','Flocons d\'avoine','Banane'];
+  const slotOpts = state.meals.activeSlots.map(sId => {
+    const meta = ALL_SLOTS.find(x => x.id === sId);
+    return `<option value="${sId}" ${sId==='soir'?'selected':''}>${esc(meta?.label || sId)}</option>`;
+  }).join('');
+  openModal(`Frigo IA · ${DAYS[dayIdx]}`, `
+    <div class="card" style="background:var(--surface-2);padding:8px 11px;margin-bottom:10px;font-size:0.74rem;">
+      <strong>Reste pour ta journée (${DAYS[dayIdx]}) :</strong>
+      <div class="tnum" style="margin-top:3px;color:var(--accent);font-weight:800;">${rem.kcal} kcal · Prot ${rem.prot}g · Gluc ${rem.carb}g · Lip ${rem.fat}g</div>
+    </div>
+    <div class="fg">
+      <label>Ajoute vite tes ingrédients ou tape-les :</label>
+      <div class="chip-row" style="margin-bottom:7px;">
+        ${tags.map(t=>`<button type="button" class="chip-btn" onclick="const ta=document.getElementById('fr_inp');ta.value=(ta.value?ta.value.trim()+', ':'')+'${esc(t)}';">${esc(t)}</button>`).join('')}
+      </div>
+      <textarea id="fr_inp" rows="3" placeholder="Ex: 2 œufs, reste de poulet, riz cuit, un peu de crème, brocolis..."></textarea>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div>
+        <input type="file" id="fr_cam" accept="image/*" capture="environment" style="display:none;" onchange="handleFridgePhoto(this)">
+        <input type="file" id="fr_gal" accept="image/*" style="display:none;" onchange="handleFridgePhoto(this)">
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="document.getElementById('fr_cam').click()">${e('camera',12)}Photo</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" onclick="document.getElementById('fr_gal').click()">${e('image',12)}Galerie</button>
+        </div>
+      </div>
+      <select id="fr_slot">${slotOpts}</select>
+    </div>
+    <img id="fr_prev" style="display:none;width:100%;max-height:130px;object-fit:cover;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);">
+    <button type="button" class="btn btn-accent" id="fr_btn" style="width:100%;min-height:44px;margin-bottom:10px;" onclick="runFridgeAI(${dayIdx})">${e('sparkle',14)}Proposer 3 recettes sur mes macros</button>
+    <div id="fr_out"></div>
+  `, 'box');
+}
+function handleFridgePhoto(inp) {
+  const file = inp.files?.[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 960, ratio = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * ratio); cv.height = Math.round(img.height * ratio);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      const url = cv.toDataURL('image/jpeg', 0.78);
+      window._fridgeState.photoB64 = url.split(',')[1];
+      const p = document.getElementById('fr_prev');
+      if (p) { p.src = url; p.style.display = 'block'; }
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+async function runFridgeAI(dayIdx) {
+  const btn = document.getElementById('fr_btn'), out = document.getElementById('fr_out');
+  const ingredients = (document.getElementById('fr_inp')?.value || '').trim();
+  const photoB64 = window._fridgeState?.photoB64 || null;
+  if (!ingredients && !photoB64) return toast('Indique des ingrédients ou ajoute une photo !');
+  if (btn) { btn.disabled = true; btn.textContent = 'Création des recettes...'; }
+  if (out) out.innerHTML = '<div class="muted">Calibration selon tes macros restantes...</div>';
+
+  const m = calcDayMacros(dayIdx), g = state.meals.goals;
+  const remaining = {
+    kcal: Math.max(0, Math.round((g.kcal||2400) - m.kcal)),
+    prot: Math.max(0, Math.round((g.prot||160) - m.prot)),
+    carb: Math.max(0, Math.round((g.carb||270) - m.carb)),
+    fat: Math.max(0, Math.round((g.fat||75) - m.fat))
+  };
+  try {
+    const resp = await fetch('/api/meals/fridge', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ ingredients, photoB64, remaining, customApiKey:(state.settings.aiKey||'').trim() || undefined })
+    });
+    const d = await resp.json();
+    if (!resp.ok) throw new Error(d.error || 'Erreur serveur');
+    const match = (d.text || '').match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(match ? match[0] : d.text);
+    const recs = Array.isArray(parsed.recipes) ? parsed.recipes : [];
+    window._fridgeState.recipes = recs;
+    if (!recs.length) throw new Error('Aucune recette trouvée.');
+    out.innerHTML = recs.map((r, idx) => `
+      <div class="card" style="background:var(--bg);margin-bottom:8px;">
+        <div class="card-row" style="margin-bottom:6px;">
+          <strong style="font-size:0.88rem;color:var(--accent);">${esc(r.title)}</strong>
+          <span class="pill tnum">${esc(r.timeMin || 15)} min</span>
+        </div>
+        <div class="tnum" style="font-size:0.74rem;font-weight:800;margin-bottom:6px;">
+          ${Math.round(r.kcal||0)} kcal · P:${Math.round(r.prot||0)}g · G:${Math.round(r.carb||0)}g · L:${Math.round(r.fat||0)}g
+        </div>
+        <div class="muted" style="font-size:0.72rem;margin-bottom:5px;">
+          ${(r.ingredients||[]).map(i => `${esc(i.name)} (${Math.round(i.grams||0)}g)`).join(' · ')}
+        </div>
+        <div style="font-size:0.73rem;line-height:1.4;margin-bottom:8px;">
+          ${(r.steps||[]).map((st,si)=>`<div>${si+1}. ${esc(st)}</div>`).join('')}
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" style="width:100%;min-height:40px;" onclick="addFridgeRecipeToDay(${idx},${dayIdx})">+ Ajouter au repas</button>
+      </div>
+    `).join('');
+  } catch (err) {
+    if (out) out.innerHTML = `<div style="color:var(--danger);font-size:0.8rem;">${esc(err.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Proposer 3 recettes sur mes macros'; }
+  }
+}
+function addFridgeRecipeToDay(recIdx, dayIdx) {
+  const r = window._fridgeState?.recipes?.[recIdx]; if (!r) return;
+  const slotId = document.getElementById('fr_slot')?.value || state.meals.activeSlots[0] || 'soir';
+  const totalG = (r.ingredients || []).reduce((s, x) => s + (Number(x.grams) || 0), 0) || 350;
+  if (!state.meals.plan[String(dayIdx)]) state.meals.plan[String(dayIdx)] = {};
+  if (!Array.isArray(state.meals.plan[String(dayIdx)][slotId])) state.meals.plan[String(dayIdx)][slotId] = [];
+  state.meals.plan[String(dayIdx)][slotId].push({
+    type: 'custom',
+    name: r.title,
+    grams: Math.round(totalG),
+    macros: {
+      kcal: Number(r.kcal) || 0,
+      prot: Number(r.prot) || 0,
+      carb: Number(r.carb) || 0,
+      sugar: Math.round((Number(r.carb) || 0) * 0.12),
+      fat: Number(r.fat) || 0,
+      sat: Math.round((Number(r.fat) || 0) * 0.3),
+      fiber: 4,
+      salt: 0.8
+    }
+  });
+  saveState(); closeModal(); renderMeals();
+  toast(`« ${r.title} » ajouté à ${DAYS[dayIdx]} !`);
+}
+
 function pickDuelBank(side, val) {
   const s = window._duelState?.[side]; if (!s || !val) return;
   if (val.startsWith('food_')) {
@@ -3650,6 +4147,8 @@ function renderAnimeHeader(seen, q) {
     </div>
     <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
       <input type="text" style="flex:1;min-width:160px;" value="${esc(animeSearch)}" placeholder="Chercher un animé..." oninput="animeSearch=this.value;renderAnime()">
+      ${hasFeat('mediaWrappedDuel') ? `<button class="btn btn-ghost btn-sm" onclick="openMediaWrappedModal('anime')">${e('trophy',13)}Wrapped</button>
+      <button class="btn btn-ghost btn-sm" onclick="openMediaDuelModal('anime')">${e('scale',13)}Duel 1v1</button>` : ''}
       <button class="btn btn-accent btn-sm" onclick="openAnimeQuizModal()">${e('sparkle',13)}Quiz IA</button>
       <button class="btn btn-ghost btn-sm" onclick="openAddAnimeModal()">+ Animé</button>
     </div>
@@ -5089,6 +5588,8 @@ function renderGamesHeader(seen) {
     </div>
     <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
       <input type="text" style="flex:1;min-width:160px;" value="${esc(gameSearch)}" placeholder="Chercher un jeu..." oninput="gameSearch=this.value;renderGames()">
+      ${hasFeat('mediaWrappedDuel') ? `<button class="btn btn-ghost btn-sm" onclick="openMediaWrappedModal('games')">${e('trophy',13)}Wrapped</button>
+      <button class="btn btn-ghost btn-sm" onclick="openMediaDuelModal('games')">${e('scale',13)}Duel 1v1</button>` : ''}
       <button class="btn btn-accent btn-sm" onclick="openGameQuizModal()">${e('sparkle',13)}Quiz IA</button>
       <button class="btn btn-ghost btn-sm" onclick="openAddGameModal()">+ Jeu</button>
     </div>
@@ -6315,13 +6816,302 @@ function applyStylePack(packId) {
   saveState(); applyTheme(); renderSettings();
   toast(`Style "${p.name}" appliqué`);
 }
+
+function getEmbeddedSgInfo(name) {
+  const emb = window.SG_EMBEDDED_DB;
+  if (!emb || !emb.i || !emb.a) return null;
+  const rawNorm = sgNormKey(name || '');
+  const aliasTarget = ANIME_TITLE_ALIASES_CLIENT[String(name || '').trim().replace(/[’‘]/g, "'").toLowerCase()] || '';
+  for (const cand of [rawNorm, sgNormKey(aliasTarget)].filter(Boolean)) {
+    const idKey = emb.a[cand];
+    if (idKey && emb.i[idKey]) return emb.i[idKey];
+  }
+  if (rawNorm.length >= 4) {
+    const hit = Object.keys(emb.a).find(ak => ak === rawNorm || ak.includes(rawNorm) || (ak.length >= 5 && rawNorm.includes(ak)));
+    if (hit && emb.i[emb.a[hit]]) return emb.i[emb.a[hit]];
+  }
+  return null;
+}
+
+function parseHltbHoursNum(txt) {
+  if (!txt) return 0;
+  const m = String(txt).match(/(\d+(?:[.,]\d+)?)\s*h/i);
+  return m ? parseFloat(m[1].replace(',', '.')) || 0 : 0;
+}
+
+function openMediaWrappedModal(mode = 'all') {
+  const aSeen = state.anime.seen || [];
+  const gSeen = state.games.seen || [];
+  const aAvg = aSeen.length ? aSeen.reduce((s, a) => s + (Number(a.score) || 0), 0) / aSeen.length : 0;
+  const gAvg = gSeen.length ? gSeen.reduce((s, g) => s + (Number(g.score) || 0), 0) / gSeen.length : 0;
+
+  let animeEps = 0, animeEst = false, sgDeltas = [];
+  aSeen.forEach(a => {
+    const sg = getCachedSeriesGraph(a.name), emb = getEmbeddedSgInfo(a.name);
+    const knownTot = Number(a.epTotal) || Number(sg?.episodesCount) || Number(emb?.ec) || 0;
+    if (a.status === 'Terminé') {
+      if (knownTot > 0) animeEps += knownTot;
+      else { animeEps += Math.max(Number(a.ep) || 0, 12); animeEst = true; }
+    } else {
+      animeEps += Number(a.ep) || 0;
+    }
+    const pub = getPrimarySgScore(sg) ?? (typeof emb?.sg === 'number' ? emb.sg : null);
+    if (pub && a.score !== null && a.score !== undefined) sgDeltas.push(Number(a.score) - pub * 10);
+  });
+  const animeHours = Math.round((animeEps * 23) / 60);
+  const avgSgDelta = sgDeltas.length ? sgDeltas.reduce((s, x) => s + x, 0) / sgDeltas.length : null;
+
+  let gameHours = 0, gameHltbCount = 0;
+  const platMap = {};
+  gSeen.forEach(g => {
+    const p = (g.platform || 'PC').split('/')[0].trim() || 'Autre';
+    platMap[p] = (platMap[p] || 0) + 1;
+    const h = parseHltbHoursNum(getGameCardHltb(g.name)?.main);
+    if (h > 0) { gameHours += h; gameHltbCount++; }
+  });
+  gameHours = Math.round(gameHours);
+
+  const renderPodium = (list, kind) => {
+    const top3 = [...list].filter(x => x.score !== null && x.score !== undefined).sort((x, y) => (Number(y.score) || 0) - (Number(x.score) || 0)).slice(0, 3);
+    if (!top3.length) return '<div class="muted" style="font-size:0.78rem;">Ajoute quelques notes pour générer ton Podium.</div>';
+    return top3.map((item, idx) => {
+      const ban = getMediaBannerUrl(kind, item.name);
+      const rankLbl = idx === 0 ? '#1 OR' : idx === 1 ? '#2 ARGENT' : '#3 BRONZE';
+      const inner = `<div class="card-row">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:0.68rem;font-weight:800;color:var(--accent);">${rankLbl} · Tier ${esc(item.tier || '—')}</div>
+          <div style="font-weight:800;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.name)}</div>
+          ${kind === 'games' && item.platform ? `<div class="muted" style="font-size:0.7rem;">${esc(item.platform)}</div>` : ''}
+        </div>
+        <div class="tnum" style="font-weight:900;font-size:1.05rem;color:var(--pastel-mint);">${fmt1(item.score)}<span style="font-size:0.68rem;">/100</span></div>
+      </div>`;
+      return ban
+        ? `<div class="media-banner-card" style="min-height:66px;margin-bottom:6px;"><img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(item.name)}" onerror="this.remove()"><div class="media-banner-scrim">${inner}</div></div>`
+        : `<div class="card" style="padding:9px 11px;margin-bottom:6px;">${inner}</div>`;
+    }).join('');
+  };
+
+  const renderCriteriaDominance = (list, crits) => {
+    const rows = crits.map(c => {
+      const w = Number(c.weight) || 10;
+      const vals = list.map(x => parseFloat(x.criteriaScores?.[c.id])).filter(v => !isNaN(v));
+      if (!vals.length) return null;
+      const pct = Math.round((vals.reduce((s, v) => s + v, 0) / vals.length / w) * 100);
+      return { name: c.label, pct, n: vals.length };
+    }).filter(Boolean).sort((a, b) => b.pct - a.pct);
+    if (!rows.length) return '';
+    return `<div class="card" style="margin-bottom:10px;">
+      <div class="section-lbl" style="margin-top:0;">Critères dominants (moyenne %)</div>
+      ${rows.slice(0, 5).map(r => `<div style="margin-bottom:6px;">
+        <div class="card-row" style="font-size:0.75rem;margin-bottom:2px;"><span>${esc(r.name)}</span><strong class="tnum">${r.pct}%</strong></div>
+        <div style="height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;"><div style="height:100%;width:${Math.min(100, r.pct)}%;background:var(--accent);"></div></div>
+      </div>`).join('')}
+    </div>`;
+  };
+
+  const tabsHtml = `<div class="chip-row" style="margin-bottom:12px;">
+    ${[['all','Global'],['anime','Animés'],['games','Jeux Vidéo']].map(([k, lbl]) =>
+      `<button type="button" class="chip-btn ${mode===k?'active':''}" onclick="openMediaWrappedModal('${k}')">${lbl}</button>`
+    ).join('')}
+  </div>`;
+
+  let bodyHtml = '';
+  if (mode === 'all') {
+    const totalCount = aSeen.length + gSeen.length;
+    const combAvg = totalCount ? fmt1((aSeen.reduce((s, a) => s + (Number(a.score) || 0), 0) + gSeen.reduce((s, g) => s + (Number(g.score) || 0), 0)) / totalCount) : '—';
+    const combHours = animeHours + gameHours;
+    bodyHtml = `
+      <div class="kpi-3">
+        <div class="kpi"><div class="lbl">Œuvres notées</div><div class="val tnum">${totalCount}</div></div>
+        <div class="kpi"><div class="lbl">Temps estimé</div><div class="val tnum" style="color:var(--accent);">${combHours}h</div></div>
+        <div class="kpi"><div class="lbl">Note globale</div><div class="val tnum" style="color:var(--pastel-mint);">${combAvg}</div></div>
+      </div>
+      <div class="kpi-2">
+        <div class="kpi"><div class="lbl">Animés · Épisodes</div><div class="val tnum">${aSeen.length} <span class="muted" style="font-size:0.72rem;">(${animeEps} ép.${animeEst?'~':''})</span></div></div>
+        <div class="kpi"><div class="lbl">Jeux · Durée HLTB</div><div class="val tnum">${gSeen.length} <span class="muted" style="font-size:0.72rem;">(${gameHours}h)</span></div></div>
+      </div>
+      <div class="section-lbl" style="margin-top:4px;">Podium Animés (Top 3)</div>
+      ${renderPodium(aSeen, 'anime')}
+      <div class="section-lbl" style="margin-top:10px;">Podium Jeux Vidéo (Top 3)</div>
+      ${renderPodium(gSeen, 'games')}
+      <div class="card" style="margin-top:10px;margin-bottom:0;">
+        <div class="section-lbl" style="margin-top:0;">Répartition Tiers (Animés vs Jeux)</div>
+        ${svgBarChart(TIER_META.map(t => t.key), TIER_META.map(t => aSeen.filter(a => a.tier === t.key).length), TIER_META.map(t => gSeen.filter(g => g.tier === t.key).length), 'var(--accent)', 'var(--pastel-sky)')}
+      </div>`;
+  } else if (mode === 'anime') {
+    bodyHtml = `
+      <div class="kpi-3">
+        <div class="kpi"><div class="lbl">Animés vus</div><div class="val tnum">${aSeen.length}</div></div>
+        <div class="kpi"><div class="lbl">Épisodes${animeEst?' ~':''}</div><div class="val tnum" style="color:var(--accent);">${animeEps}</div></div>
+        <div class="kpi"><div class="lbl">Temps (~23m)</div><div class="val tnum" style="color:var(--pastel-sky);">${animeHours}h</div></div>
+      </div>
+      <div class="kpi-2">
+        <div class="kpi"><div class="lbl">Moyenne perso</div><div class="val tnum" style="color:var(--pastel-mint);">${aSeen.length ? fmt1(aAvg) : '—'}/100</div></div>
+        <div class="kpi"><div class="lbl">Écart vs SG public</div><div class="val tnum">${avgSgDelta !== null ? (avgSgDelta >= 0 ? '+' : '') + fmt1(avgSgDelta) + ' pts' : '—'}</div></div>
+      </div>
+      <div class="section-lbl" style="margin-top:4px;">Podium Top 3 Animés</div>
+      ${renderPodium(aSeen, 'anime')}
+      ${renderCriteriaDominance(aSeen, getActiveCriteria())}
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-lbl" style="margin-top:0;">Distribution par Tier</div>
+        ${svgBarChart(TIER_META.map(t => t.key), TIER_META.map(t => aSeen.filter(a => a.tier === t.key).length), null, i => TIER_META[i].color)}
+      </div>`;
+  } else {
+    const platKeys = Object.keys(platMap).sort((a, b) => platMap[b] - platMap[a]);
+    bodyHtml = `
+      <div class="kpi-3">
+        <div class="kpi"><div class="lbl">Jeux notés</div><div class="val tnum">${gSeen.length}</div></div>
+        <div class="kpi"><div class="lbl">Heures HLTB</div><div class="val tnum" style="color:var(--accent);">${gameHours}h</div></div>
+        <div class="kpi"><div class="lbl">À faire</div><div class="val tnum" style="color:var(--pastel-lav);">${(state.games.backlog || []).length}</div></div>
+      </div>
+      <div class="kpi-2">
+        <div class="kpi"><div class="lbl">Moyenne perso</div><div class="val tnum" style="color:var(--pastel-mint);">${gSeen.length ? fmt1(gAvg) : '—'}/100</div></div>
+        <div class="kpi"><div class="lbl">Fiches HLTB lues</div><div class="val tnum">${gameHltbCount}/${gSeen.length}</div></div>
+      </div>
+      <div class="section-lbl" style="margin-top:4px;">Podium Top 3 Jeux Vidéo</div>
+      ${renderPodium(gSeen, 'games')}
+      ${renderCriteriaDominance(gSeen, getActiveGameCriteria())}
+      ${platKeys.length ? `<div class="card" style="margin-bottom:0;">
+        <div class="section-lbl" style="margin-top:0;">Plateformes jouées</div>
+        ${svgBarChart(platKeys.slice(0, 6), platKeys.slice(0, 6).map(k => platMap[k]), null, 'var(--pastel-sky)')}
+      </div>` : ''}`;
+  }
+
+  openModal('Profil Wrapped Médias', tabsHtml + bodyHtml, 'trophy');
+}
+
+function drawMediaDuelPair(kind, seenPairs) {
+  const list = (kind === 'anime' ? state.anime.seen : state.games.seen) || [];
+  const valid = list.filter(x => x && x.name);
+  if (valid.length < 2) return null;
+  const candidates = [];
+  for (let i = 0; i < valid.length; i++) {
+    for (let j = i + 1; j < valid.length; j++) {
+      const a = valid[i], b = valid[j];
+      const key = [a.id, b.id].sort().join('__');
+      if (seenPairs && seenPairs.has(key)) continue;
+      const diff = Math.abs((Number(a.score) || 80) - (Number(b.score) || 80));
+      const sameTier = a.tier && a.tier === b.tier ? 0 : 4;
+      candidates.push({ a, b, key, prio: diff + sameTier + Math.random() * 1.4 });
+    }
+  }
+  if (!candidates.length && seenPairs && seenPairs.size > 0) {
+    seenPairs.clear();
+    return drawMediaDuelPair(kind, seenPairs);
+  }
+  if (!candidates.length) return null;
+  candidates.sort((x, y) => x.prio - y.prio);
+  const pool = candidates.slice(0, Math.min(4, candidates.length));
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  return [pick.a, pick.b];
+}
+
+function openMediaDuelModal(kind = 'anime', keepSession = false) {
+  if (!keepSession || !window._mediaDuel || window._mediaDuel.kind !== kind) {
+    window._mediaDuel = { kind, round: 1, streak: 0, seenPairs: new Set(), pair: null };
+  }
+  const ses = window._mediaDuel;
+  if (!ses.pair) ses.pair = drawMediaDuelPair(kind, ses.seenPairs);
+  const list = (kind === 'anime' ? state.anime.seen : state.games.seen) || [];
+  const switchBar = `<div class="chip-row" style="margin-bottom:10px;">
+    <button type="button" class="chip-btn ${kind==='anime'?'active':''}" onclick="openMediaDuelModal('anime')">${e('film',12)} Duel Animés</button>
+    <button type="button" class="chip-btn ${kind==='games'?'active':''}" onclick="openMediaDuelModal('games')">${e('gamepad',12)} Duel Jeux Vidéo</button>
+  </div>`;
+
+  if (!ses.pair || list.length < 2) {
+    openModal('Tournoi Duel 1v1', switchBar + `<div class="card muted" style="margin-bottom:0;">Ajoute au moins 2 ${kind === 'anime' ? 'animés vus' : 'jeux notés'} pour lancer le tournoi 1v1 !</div>`, 'scale');
+    return;
+  }
+
+  const [itemA, itemB] = ses.pair;
+  const crits = kind === 'anime' ? getActiveCriteria() : getActiveGameCriteria();
+  const renderDuelSide = (item, sideIdx) => {
+    const ban = getMediaBannerUrl(kind, item.name);
+    const sg = kind === 'anime' ? (getCachedSeriesGraph(item.name) || getEmbeddedSgInfo(item.name)) : null;
+    const sgScore = kind === 'anime' ? (getPrimarySgScore(sg) ?? (typeof sg?.sg === 'number' ? sg.sg : null)) : null;
+    const hltb = kind === 'games' ? getGameCardHltb(item.name) : null;
+    const critRows = crits.slice(0, 3).map(c => {
+      const val = item.criteriaScores?.[c.id];
+      return `<div class="card-row" style="font-size:0.71rem;padding:2px 0;border-top:1px solid var(--border);"><span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px;">${esc(c.label)}</span><strong class="tnum">${val !== undefined && val !== '' ? fmt1(val) : '—'}/${c.weight}</strong></div>`;
+    }).join('');
+    return `<div class="duel-pick-card">
+      <div>
+        ${ban ? `<img class="duel-pick-art" loading="lazy" src="${esc(ban)}" alt="${esc(item.name)}" onerror="this.remove()">` : ''}
+        <div style="padding:10px;">
+          <div class="card-row" style="margin-bottom:4px;">
+            <span class="pill">Tier ${esc(item.tier || '—')}</span>
+            <strong class="tnum" style="color:var(--pastel-mint);font-size:0.96rem;">${item.score !== null && item.score !== undefined ? fmt1(item.score) : '80.0'}/100</strong>
+          </div>
+          <div style="font-weight:800;font-size:0.92rem;line-height:1.3;margin-bottom:4px;">${esc(item.name)}</div>
+          <div class="muted tnum" style="font-size:0.7rem;margin-bottom:6px;">
+            ${kind === 'anime'
+              ? `${sgScore ? 'SG ' + sgScore.toFixed(1) : 'Note perso'}${item.status ? ' · ' + esc(item.status) : ''}`
+              : `${esc(item.platform || 'PC')}${hltb ? ' · ' + esc(hltb.main) : ''}`}
+          </div>
+          ${critRows}
+        </div>
+      </div>
+      <div style="padding:0 10px 10px;">
+        <button class="btn btn-accent" style="width:100%;" onclick="resolveMediaDuel(${sideIdx})">${e('trophy',13)}Choisir</button>
+      </div>
+    </div>`;
+  };
+
+  openModal('Tournoi Duel 1v1', switchBar + `
+    <div class="card-row" style="margin-bottom:8px;font-size:0.75rem;">
+      <span class="pill tnum">Manche #${ses.round}</span>
+      <span class="muted">Chaque victoire ajuste <strong>+0.5 / -0.3</strong></span>
+      <span class="pill tnum" style="color:var(--accent);">Duels: ${ses.streak}</span>
+    </div>
+    <div class="duel-grid">
+      ${renderDuelSide(itemA, 0)}
+      ${renderDuelSide(itemB, 1)}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="nextMediaDuelPair()">Égalité / Passer</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Terminer</button>
+    </div>
+  `, 'scale');
+}
+
+function nextMediaDuelPair() {
+  const ses = window._mediaDuel; if (!ses) return;
+  if (ses.pair) ses.seenPairs.add([ses.pair[0].id, ses.pair[1].id].sort().join('__'));
+  ses.round++;
+  ses.pair = drawMediaDuelPair(ses.kind, ses.seenPairs);
+  openMediaDuelModal(ses.kind, true);
+}
+
+function resolveMediaDuel(winnerIdx) {
+  const ses = window._mediaDuel; if (!ses || !ses.pair) return;
+  const kind = ses.kind;
+  const list = kind === 'anime' ? state.anime.seen : state.games.seen;
+  const winRef = ses.pair[winnerIdx], loseRef = ses.pair[winnerIdx === 0 ? 1 : 0];
+  const winner = list.find(x => x.id === winRef.id);
+  const loser = list.find(x => x.id === loseRef.id);
+  if (winner && loser) {
+    winner.score = +Math.min(100, Math.max(0, (Number(winner.score ?? 80)) + 0.5)).toFixed(1);
+    loser.score = +Math.min(100, Math.max(0, (Number(loser.score ?? 80)) - 0.3)).toFixed(1);
+    saveState();
+    if (kind === 'anime') renderAnime(); else renderGames();
+    toast(`${winner.name} +0.5 (${fmt1(winner.score)}) · ${loser.name} -0.3`);
+  }
+  ses.seenPairs.add([winRef.id, loseRef.id].sort().join('__'));
+  ses.round++;
+  ses.streak++;
+  ses.pair = drawMediaDuelPair(kind, ses.seenPairs);
+  openMediaDuelModal(kind, true);
+}
+
 function renderSettings() {
   syncChrome();
   const s = state.settings;
+  const ct = s.customTheme || {};
   const curFont = s.fontStyle || 'studio';
   const curLayout = s.layoutMode || 'bento';
   const curHarm = s.colorHarmony || 'unified';
   const presets = ['#e5a95c','#e07a5f','#8fb996','#2d6a4f','#7eb6d9','#a78bfa','#f4f4f5','#eab308'];
+  const cardOrder = Array.isArray(s.homeCardOrder) ? s.homeCardOrder : Object.keys(ALL_APPS);
   document.getElementById('settings-body').innerHTML = `
     <div class="card">
       <div class="section-lbl" style="margin-top:0;">Onglets du bas (cocher + ordre)</div>
@@ -6331,12 +7121,25 @@ function renderSettings() {
       <div style="margin-bottom:10px;">
         ${s.navTabs.map((k,i)=>`<div class="card-row" style="padding:4px 0;border-top:1px solid var(--border);font-size:0.8rem;"><span>${i+1}. <strong>${ALL_APPS[k]?.lbl||k}</strong></span><div style="display:flex;gap:4px;"><button class="btn btn-ghost btn-sm" onclick="moveNavTab(${i},-1)">▲</button><button class="btn btn-ghost btn-sm" onclick="moveNavTab(${i},1)">▼</button></div></div>`).join('')}
       </div>
-      <div class="section-lbl">Personnaliser l'Accueil</div>
+      <div class="section-lbl">Blocs de l'Accueil (ordre & affichage)</div>
       ${s.homeBlocks.map((b,i)=>`<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.8rem;"><span>${esc(b.lbl)}</span><div style="display:flex;gap:4px;"><button class="btn ${b.show?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.homeBlocks[${i}].show=!state.settings.homeBlocks[${i}].show;saveState();renderSettings();">${b.show?'Affiché':'Caché'}</button><button class="btn btn-ghost btn-sm" onclick="moveHomeBlock(${i},-1)">▲</button><button class="btn btn-ghost btn-sm" onclick="moveHomeBlock(${i},1)">▼</button></div></div>`).join('')}
       <div class="card-row" style="padding-top:8px;margin-top:6px;border-top:1px solid var(--border);">
         <div><strong>Éviter doublons sur Accueil</strong><div class="muted" style="font-size:0.72rem;">Cache les applis déjà en bas</div></div>
         <button class="btn ${s.hideNavCardsOnHome?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.hideNavCardsOnHome=!state.settings.hideNavCardsOnHome;saveState();renderSettings();">${s.hideNavCardsOnHome?'Oui':'Non'}</button>
       </div>
+      ${hasFeat('homeCardSizes') ? `<div class="section-lbl">Taille & ordre des cartes Accueil</div>
+        ${cardOrder.map((k,i)=>{
+          const appMeta = ALL_APPS[k]; if (!appMeta) return '';
+          const sz = (s.homeCardSizes && s.homeCardSizes[k]) || 'normal';
+          return `<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;flex-wrap:wrap;">
+            <span><strong>${esc(appMeta.title)}</strong></span>
+            <div style="display:flex;gap:3px;align-items:center;">
+              ${[['mini','Mini'],['normal','Normal'],['large','Large']].map(([sk,sl])=>`<button type="button" class="btn ${sz===sk?'btn-accent':'btn-ghost'} btn-sm" style="padding:3px 7px;font-size:0.69rem;" onclick="state.settings.homeCardSizes['${k}']='${sk}';saveState();renderSettings();">${sl}</button>`).join('')}
+              <button type="button" class="btn btn-ghost btn-sm" onclick="moveHomeCard(${i},-1)">▲</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="moveHomeCard(${i},1)">▼</button>
+            </div>
+          </div>`;
+        }).join('')}` : ''}
     </div>
 
     <div class="card">
@@ -6354,8 +7157,8 @@ function renderSettings() {
       <div class="section-lbl">1. Fond & Surface (indépendant de ta couleur)</div>
       <div class="grid-2" style="margin-bottom:12px;">
         ${STYLE_PACKS.map(p => {
-          const act = s.theme === p.id;
-          return `<button type="button" onclick="state.settings.theme='${p.id}';saveState();applyTheme();renderSettings();" style="text-align:left;padding:9px 10px;border-radius:var(--radius);background:${p.surf};border:2px solid ${act?'var(--accent)':'var(--border)'};color:${p.id==='paperlight'?'#1c1917':'#f4f4f5'};cursor:pointer;display:flex;flex-direction:column;gap:4px;">
+          const act = s.theme === p.id && !ct.enabled;
+          return `<button type="button" onclick="state.settings.customTheme.enabled=false;state.settings.theme='${p.id}';saveState();applyTheme();renderSettings();" style="text-align:left;padding:9px 10px;border-radius:var(--radius);background:${p.surf};border:2px solid ${act?'var(--accent)':'var(--border)'};color:${p.id==='paperlight'?'#1c1917':'#f4f4f5'};cursor:pointer;display:flex;flex-direction:column;gap:4px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:0.81rem;">${esc(p.name)}</strong>
               <span style="width:13px;height:13px;border-radius:3px;background:${p.bg};border:1px solid rgba(128,128,128,0.45);"></span>
@@ -6385,12 +7188,12 @@ function renderSettings() {
 
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="fg"><label>Taille texte</label><select onchange="state.settings.textSize=this.value;saveState();applyTheme();"><option value="compact" ${s.textSize==='compact'?'selected':''}>Compact</option><option value="normal" ${s.textSize==='normal'?'selected':''}>Normal</option><option value="large" ${s.textSize==='large'?'selected':''}>Grand</option></select></div>
-        <div class="fg"><label>Arrondi cartes (mode Classique)</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="6" ${s.cardRadius==6?'selected':''}>Net (6px)</option><option value="8" ${s.cardRadius==8?'selected':''}>Bento (8px)</option><option value="12" ${s.cardRadius==12?'selected':''}>Studio (12px)</option><option value="18" ${s.cardRadius==18?'selected':''}>Doux (18px)</option></select></div>
+        <div class="fg"><label>Arrondi cartes (0–18 px)</label><select onchange="state.settings.cardRadius=+this.value;saveState();applyTheme();"><option value="4" ${s.cardRadius==4?'selected':''}>Net (4px)</option><option value="8" ${s.cardRadius==8?'selected':''}>Bento (8px)</option><option value="12" ${s.cardRadius==12?'selected':''}>Studio (12px)</option><option value="18" ${s.cardRadius==18?'selected':''}>Doux (18px)</option></select></div>
       </div>
 
       <div class="fg" style="margin-bottom:10px;"><label>Ou appliquer un pack tout-en-un (Fond + Couleur + Police)</label>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          ${STYLE_PACKS.map(p => `<button type="button" class="btn btn-ghost btn-sm" onclick="applyStylePack('${p.id}')">${esc(p.name)}</button>`).join('')}
+          ${STYLE_PACKS.map(p => `<button type="button" class="btn btn-ghost btn-sm" onclick="state.settings.customTheme.enabled=false;applyStylePack('${p.id}')">${esc(p.name)}</button>`).join('')}
         </div>
       </div>
 
@@ -6400,17 +7203,55 @@ function renderSettings() {
       </div>
     </div>
 
+    ${hasFeat('customThemeEditor') ? `<div class="card">
+      <div class="card-row" style="margin-bottom:8px;">
+        <div><div class="section-lbl" style="margin:0;">Éditeur Complet de Thème & Effet Verre</div><div class="muted" style="font-size:0.71rem;">Couleurs sur mesure, flou du verre dépoli et presets sauvegardés</div></div>
+        <button type="button" class="btn ${ct.enabled?'btn-accent':'btn-ghost'} btn-sm" onclick="state.settings.customTheme.enabled=!state.settings.customTheme.enabled;saveState();applyTheme();renderSettings();">${ct.enabled?'Perso ON':'Activer'}</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="fg" style="margin:0;"><label>Fond (--bg)</label><input type="color" value="${esc(ct.bg||'#070708')}" oninput="setCustomThemeVar('bg',this.value)" style="height:36px;padding:3px;"></div>
+        <div class="fg" style="margin:0;"><label>Carte (--surface)</label><input type="color" value="${esc(ct.surface||'#111113')}" oninput="setCustomThemeVar('surface',this.value)" style="height:36px;padding:3px;"></div>
+        <div class="fg" style="margin:0;"><label>Surface 2</label><input type="color" value="${esc(ct.surface2||'#1a1a1d')}" oninput="setCustomThemeVar('surface2',this.value)" style="height:36px;padding:3px;"></div>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="fg" style="margin:0;"><label>Texte principal</label><input type="color" value="${esc(ct.text||'#f4f4f5')}" oninput="setCustomThemeVar('text',this.value)" style="height:36px;padding:3px;"></div>
+        <div class="fg" style="margin:0;"><label>Texte secondaire</label><input type="color" value="${esc(ct.muted||'#8e8e95')}" oninput="setCustomThemeVar('muted',this.value)" style="height:36px;padding:3px;"></div>
+        <div class="fg" style="margin:0;"><label>Bordures</label><input type="color" value="${esc(ct.border||'#27272b')}" oninput="setCustomThemeVar('border',this.value)" style="height:36px;padding:3px;"></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="fg" style="margin:0;"><label>Flou Verre (${ct.glassBlur||14}px)</label><input type="range" min="4" max="24" value="${ct.glassBlur||14}" oninput="state.settings.customTheme.glassBlur=+this.value;saveState();applyTheme();" style="padding:4px 0;"></div>
+        <div class="fg" style="margin:0;"><label>Opacité cartes (${ct.glassAlpha||76}%)</label><input type="range" min="50" max="95" value="${ct.glassAlpha||76}" oninput="state.settings.customTheme.glassAlpha=+this.value;saveState();applyTheme();" style="padding:4px 0;"></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="tp_name" placeholder="Nom du preset (ex: Nuit Ambre Verre)">
+        <button type="button" class="btn btn-accent btn-sm" style="flex-shrink:0;" onclick="saveThemePreset()">Sauver preset</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="resetCustomTheme()">Reset</button>
+      </div>
+      ${(s.themePresets||[]).length ? `<div class="section-lbl">Mes Presets (${s.themePresets.length})</div>
+        ${s.themePresets.map(pr => `<div class="card-row" style="padding:5px 0;border-top:1px solid var(--border);font-size:0.78rem;">
+          <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:${esc(pr.accent)};border:1px solid var(--border);"></span><strong>${esc(pr.name)}</strong></span>
+          <div style="display:flex;gap:4px;"><button type="button" class="btn btn-accent btn-sm" onclick="applyThemePreset('${pr.id}')">Appliquer</button><button type="button" class="btn btn-danger btn-sm" onclick="state.settings.themePresets=state.settings.themePresets.filter(x=>x.id!=='${pr.id}');saveState();renderSettings();">✕</button></div>
+        </div>`).join('')}` : `<div class="muted" style="font-size:0.72rem;">Enregistre tes combinaisons couleurs + verre + police en 1 clic.</div>`}
+    </div>` : ''}
+
     <div class="card">
       <div class="card-row" style="margin-bottom:8px;">
         <div><div class="section-lbl" style="margin:0;">Nouveautés & Modules (activables à la carte)</div><div class="muted" style="font-size:0.71rem;">Tout est actif par défaut. Désactive librement sans perdre tes données.</div></div>
         <button type="button" class="btn btn-ghost btn-sm" onclick="Object.keys(DEFAULT_FEATURES).forEach(k=>state.settings.features[k]=true);saveState();applyTheme();renderSettings();toast('Toutes les options activées !');">Tout ON</button>
       </div>
       ${[
-        ['cardBanners','Bannières sur cartes (Animés & Jeux)','Affiche l\'artwork panoramique sur les cartes S+/S et À voir/À faire'],
-        ['oledGlow','Lueur OLED & Profondeur','Reflets d\'accent discrets et profondeur sur les fonds sombres'],
-        ['compactDensity','Densité compacte haute lisibilité','Plus d\'infos à l\'écran sans scroller (paddings affinés)'],
+        ['glassmorphism','Apparence · Effet Verre Dépoli','Cartes translucides floutées + lueur d\'ambiance subtile'],
+        ['customThemeEditor','Apparence · Éditeur complet de thème','Palette libre complète + sauvegarde de presets'],
+        ['homeWidgetsPro','Accueil · Cockpit interactif (Salle, Streaks, Médias)','Séance salle du jour 1-tap, habitudes et animés/jeux en cours'],
+        ['homeCardSizes','Accueil · Cartes redimensionnables (Mini/Normal/Large)','Ajuste la taille et l\'ordre de chaque carte d\'application'],
+        ['cardBanners','Animés & Jeux · Bannières sur cartes','Artwork panoramique sur les cartes S+/S et À voir/À faire'],
+        ['oledGlow','Apparence · Lueur OLED & Profondeur','Reflets d\'accent discrets et profondeur sur les fonds sombres'],
+        ['compactDensity','Apparence · Densité compacte haute lisibilité','Plus d\'infos à l\'écran sans scroller (paddings affinés)'],
+        ['mediaWrappedDuel','Animés & Jeux · Wrapped & Tournoi Duel 1v1','Statistiques globales SVG et duels face-à-face pour départager'],
         ['mealYuka','Repas · Mode Yuka interne + NOVA + Additifs','Score /100, Nutri-Score, NOVA 1–4, alertes additifs et swaps sains'],
         ['mealDuel','Repas · Duel Comparatif IA (2 plats)','Compare 2 repas ou 2 photos selon tes macros restantes'],
+        ['mealShopping','Repas · Liste de courses par rayons','Regroupement auto par rayons, filtre jours & ajouts libres'],
+        ['mealFridgeAI','Repas · Mode Frigo IA (anti-gaspi macros)','Propose 2–3 recettes selon tes restes et tes kcal restantes'],
         ['muscuTimer','Muscu · Chrono de repos flottant','Minuteur tactile avec bips + vibration entre tes séries'],
         ['muscu1RM','Muscu · 1RM théorique & Mode Séance Live','Calcul Epley + validation des séries S1..S4 en direct'],
         ['muscuWeekPlan','Muscu · Planificateur salle semaine','Prévois tes séances Lun–Dim et synchronise avec Planning'],
@@ -6434,13 +7275,53 @@ function renderSettings() {
     </div>
 
     <div class="card">
-      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v5.0 · LifeOS Pro</span></div>
+      <div class="card-row" style="margin-bottom:10px;"><strong style="font-size:0.84rem;">LifeOS — Sauvegarde & Mise à jour</strong><span class="pill">v6.0 · LifeOS Pro</span></div>
       <div class="grid-2" style="margin-bottom:8px;"><button class="btn btn-accent" onclick="exportBackup()">Sauvegarder</button><button class="btn btn-ghost" onclick="importBackup()">Restaurer</button></div>
       <button class="btn btn-ghost" style="width:100%;margin-bottom:8px;" onclick="state.anime.seriesGraphCache={};state.games.lookupCache={};saveState();location.replace(location.pathname+'?v='+Date.now())">Actualiser l'application (vider le cache)</button>
       <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Tout réinitialiser ?')){localStorage.removeItem(APP_KEY);location.reload();}">Réinitialiser l'appli</button>
     </div>`;
 }
 
+function setCustomThemeVar(key, val) {
+  if (!state.settings.customTheme) state.settings.customTheme = {};
+  state.settings.customTheme.enabled = true;
+  state.settings.customTheme[key] = val;
+  saveState(); applyTheme();
+}
+function resetCustomTheme() {
+  state.settings.customTheme = { enabled:false, bg:'#070708', surface:'#111113', surface2:'#1a1a1d', text:'#f4f4f5', muted:'#8e8e95', border:'#27272b', glassBlur:14, glassAlpha:76 };
+  saveState(); applyTheme(); renderSettings(); toast('Thème personnalisé réinitialisé');
+}
+function saveThemePreset() {
+  const inp = document.getElementById('tp_name');
+  const name = (inp?.value || '').trim() || `Preset ${(state.settings.themePresets?.length || 0) + 1}`;
+  if (!Array.isArray(state.settings.themePresets)) state.settings.themePresets = [];
+  state.settings.themePresets.push({
+    id:'tp_' + Date.now(), name,
+    theme: state.settings.theme,
+    accent: state.settings.accent,
+    fontStyle: state.settings.fontStyle,
+    cardRadius: state.settings.cardRadius,
+    customTheme: { ...(state.settings.customTheme || {}) }
+  });
+  saveState(); renderSettings(); toast(`Preset « ${name} » enregistré !`);
+}
+function applyThemePreset(id) {
+  const pr = (state.settings.themePresets || []).find(x => x.id === id); if (!pr) return;
+  state.settings.theme = pr.theme || 'carbone';
+  state.settings.accent = pr.accent || '#e5a95c';
+  state.settings.fontStyle = pr.fontStyle || 'studio';
+  state.settings.cardRadius = pr.cardRadius ?? 8;
+  state.settings.customTheme = Object.assign({}, state.settings.customTheme, pr.customTheme || {});
+  saveState(); applyTheme(); renderSettings(); toast(`Preset « ${pr.name} » appliqué`);
+}
+function moveHomeCard(i, dir) {
+  const a = state.settings.homeCardOrder || Object.keys(ALL_APPS), j = i + dir;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]];
+  state.settings.homeCardOrder = a;
+  saveState(); renderSettings();
+}
 function moveNavTab(i, dir) {
   const a = state.settings.navTabs, j = i + dir; if (j<0 || j>=a.length) return;
   [a[i], a[j]] = [a[j], a[i]]; saveState(); renderNav(); renderSettings();

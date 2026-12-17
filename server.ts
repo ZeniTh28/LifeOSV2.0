@@ -196,6 +196,76 @@ app.post('/api/meals/duel', async (req, res) => {
   }
 });
 
+interface MealFridgeBody {
+  ingredients?: string;
+  photoB64?: string | null;
+  remaining?: { kcal?: number; prot?: number; carb?: number; fat?: number };
+  customApiKey?: string;
+}
+
+app.post('/api/meals/fridge', async (req, res) => {
+  try {
+    const body = (req.body || {}) as MealFridgeBody;
+    const ingredients = typeof body.ingredients === 'string' ? body.ingredients.trim() : '';
+    const photoB64 = typeof body.photoB64 === 'string' && body.photoB64.length > 20 ? body.photoB64 : null;
+    if (!ingredients && !photoB64) {
+      res.status(400).json({ error: 'Indique au moins un ingrédient ou prends une photo du frigo.' });
+      return;
+    }
+    const ai = getGeminiClient(typeof body.customApiKey === 'string' ? body.customApiKey : undefined);
+    const rem = body.remaining || {};
+    const promptText = `Tu es un chef nutritionniste français pratique et anti-gaspi.
+Ingrédients disponibles : ${ingredients || '(voir photo du frigo)'}.
+Macros restantes aujourd'hui : ${Math.round(Number(rem.kcal ?? 700))} kcal, ${Math.round(Number(rem.prot ?? 50))} g protéines, ${Math.round(Number(rem.carb ?? 80))} g glucides, ${Math.round(Number(rem.fat ?? 25))} g lipides.
+Propose exactement 3 recettes réalistes, rapides et savoureuses utilisant prioritairement ces ingrédients (tu peux tolérer sel/poivre/épices/huile basique) et calibrées au mieux sur les macros restantes.
+Réponds UNIQUEMENT en JSON valide : {"recipes":[{"title":"...","timeMin":15,"kcal":520,"prot":42,"carb":48,"fat":14,"ingredients":[{"name":"Poulet","grams":160}],"steps":["Étape 1","Étape 2","Étape 3"]}]}`;
+
+    let text = '';
+    let lastErr: unknown = null;
+    if (!photoB64) {
+      try {
+        const inter = await Promise.race([
+          ai.interactions.create({
+            model: 'gemini-3.5-flash-lite',
+            input: promptText,
+            response_format: { type: 'text', mime_type: 'application/json' },
+            store: false,
+          }),
+          new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 18000)),
+        ]);
+        text = (inter.output_text ?? '').trim();
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (!text) {
+      const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = [{ text: promptText }];
+      if (photoB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: photoB64 } });
+      for (const mdl of ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen']) {
+        try {
+          const cfg: Record<string, unknown> = { responseMimeType: 'application/json' };
+          if (mdl === 'gemini-4-hydrogen') cfg.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+          const r = await ai.models.generateContent({ model: mdl, contents: [{ role: 'user', parts }], config: cfg });
+          text = (r.text ?? '').trim();
+          if (text) break;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+    }
+    if (!text) {
+      if (lastErr) throw lastErr;
+      res.status(502).json({ error: 'Réponse vide du mode Frigo IA.' });
+      return;
+    }
+    res.json({ text });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Erreur Frigo IA';
+    const status = message.includes('GEMINI_API_KEY') ? 503 : 500;
+    res.status(status).json({ error: message });
+  }
+});
+
 interface AnimeAiBody {
   prompt?: string;
   systemInstruction?: string;
