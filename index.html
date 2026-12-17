@@ -84,12 +84,14 @@
     .st-att-a { background:#113328; color:#99f6e4; border-color:#115e59; }
     .st-att-f { background:#172554; color:#bfdbfe; border-color:#1e40af; }
     .st-att-b { background:#2e1065; color:#ddd6fe; border-color:#5b21b6; }
+    .st-abandon { background:#2b121b; color:#fda4af; border-color:#6b1d35; }
     body.theme-light .st-fini, body.theme-paperlight .st-fini { background:#e7e5e4; color:#1c1917; border-color:#d6d3d1; }
     body.theme-light .st-pasfini, body.theme-paperlight .st-pasfini { background:#dc2626; color:#ffffff; border-color:#b91c1c; }
     body.theme-light .st-commence, body.theme-paperlight .st-commence { background:#ea580c; color:#ffffff; border-color:#c2410c; }
     body.theme-light .st-att-a, body.theme-paperlight .st-att-a { background:#0f766e; color:#ffffff; border-color:#115e59; }
     body.theme-light .st-att-f, body.theme-paperlight .st-att-f { background:#1d4ed8; color:#ffffff; border-color:#1e40af; }
     body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
+    body.theme-light .st-abandon, body.theme-paperlight .st-abandon { background:#9f1239; color:#ffffff; border-color:#881337; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     html { max-width:100%; overflow-x:hidden; scrollbar-gutter:stable; }
     body { max-width:100%; overflow-x:hidden; }
@@ -508,6 +510,13 @@
       -webkit-backdrop-filter: blur(var(--glass-blur, 14px));
       border-color: color-mix(in srgb, var(--text) 16%, var(--border));
     }
+    .pill-later { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); background:color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+    .unfinished-actions {
+      display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;
+      padding-top:7px; border-top:1px solid var(--border);
+    }
+    .media-banner-scrim .unfinished-actions { border-top-color:rgba(255,255,255,0.16); }
+    .media-banner-scrim .pill-later { background:rgba(255,255,255,0.12); color:#fde68a; border-color:rgba(253,230,138,0.45); }
 
     /* Yuka interne, NOVA, Additifs, Courses & Duel */
     .yuka-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:5px; font-size:0.69rem; font-weight:900; font-variant-numeric:tabular-nums; }
@@ -942,7 +951,7 @@ function computeDataSig(s) {
       (s.planning?.habits || []).map(h => `${h.id}:${(h.datesDone||[]).length}`).join(','),
       s.anime?.seen?.length || 0,
       s.anime?.watchlist?.length || 0,
-      (s.anime?.seen || []).map(a => `${a.score}:${a.ep}:${a.tier}`).join(','),
+      (s.anime?.seen || []).map(a => `${a.score}:${a.ep}:${a.tier}:${a.status||''}:${a.resumeChoice||''}`).join(','),
       s.games?.seen?.length || 0,
       s.games?.backlog?.length || 0,
       (s.games?.seen || []).map(g => `${g.score}:${g.tier}`).join(',')
@@ -1880,7 +1889,7 @@ function renderLauncher() {
       </div>`;
     }
 
-    const curAnime = (state.anime?.seen || []).find(a => a.status && a.status !== 'Terminé');
+    const curAnime = (state.anime?.seen || []).find(a => a.status && a.status !== 'Terminé' && a.status !== 'Abandonné' && a.resumeChoice !== 'never');
     normalizeGameBacklogPriorities();
     const topGame = (state.games?.backlog || [])[0] || null;
     if (curAnime || topGame) {
@@ -4089,12 +4098,60 @@ const TIER_META = [
   { key:'Non Noté', label:'Non Noté', color:'var(--muted)' }
 ];
 const ST_CLASS = {
-  'Terminé':'st-fini', 'Pas Fini':'st-pasfini', 'Commencé':'st-commence',
+  'Terminé':'st-fini', 'Pas Fini':'st-pasfini', 'Commencé':'st-commence', 'Abandonné':'st-abandon',
   'Anime en Attente':'st-att-a', 'Film en Attente':'st-att-f', 'Film et Anime en Attente':'st-att-b'
 };
 const ANIME_STATUSES = Object.keys(ST_CLASS);
 
 function stBadge(st) { return `<span class="st-pill ${ST_CLASS[st]||'st-fini'}">${esc(st)}</span>`; }
+function isAnimeUnfinished(a) { return a?.status === 'Commencé' || a?.status === 'Pas Fini'; }
+function setAnimeContinueChoice(id, choice) {
+  const a = state.anime?.seen?.find(x => x.id === id);
+  if (!a) return;
+  if (choice === 'later') {
+    const toggleOff = a.resumeChoice === 'later' && a.status !== 'Abandonné';
+    a.resumeChoice = toggleOff ? null : 'later';
+    if (a.status === 'Abandonné') a.status = 'Pas Fini';
+    haptic('tick');
+    saveState(); renderAnime();
+    toast(toggleOff ? `${a.name} : repère retiré` : `${a.name} : à finir plus tard`);
+  } else if (choice === 'never') {
+    a.resumeChoice = 'never';
+    a.status = 'Abandonné';
+    haptic('tap');
+    saveState(); renderAnime();
+    toast(`${a.name} : ne jamais continuer`);
+  } else if (choice === 'resume') {
+    a.resumeChoice = null;
+    a.status = 'Commencé';
+    haptic('success');
+    saveState(); renderAnime();
+    toast(`${a.name} : repris !`);
+  }
+}
+function renderAnimeUnfinishedActions(a) {
+  if (!a) return '';
+  const isAb = a.status === 'Abandonné' || a.resumeChoice === 'never';
+  const isUnf = isAnimeUnfinished(a);
+  if (!isAb && !isUnf) return '';
+  if (isAb) {
+    return `<div class="unfinished-actions">
+      <span class="muted" style="font-size:0.71rem;font-weight:700;">Ne jamais continuer</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="setAnimeContinueChoice('${a.id}','later')">Finir plus tard</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="setAnimeContinueChoice('${a.id}','resume')">Reprendre</button>
+      </div>
+    </div>`;
+  }
+  const laterOn = a.resumeChoice === 'later';
+  return `<div class="unfinished-actions">
+    <span class="muted" style="font-size:0.71rem;font-weight:700;">${laterOn ? 'Prévu pour plus tard' : 'Pas terminé'}</span>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+      <button type="button" class="btn ${laterOn?'btn-accent':'btn-ghost'} btn-sm" onclick="setAnimeContinueChoice('${a.id}','later')">${laterOn?'✓ Finir plus tard':'Finir plus tard'}</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--pastel-rose);" onclick="setAnimeContinueChoice('${a.id}','never')">Ne jamais continuer</button>
+    </div>
+  </div>`;
+}
 function incAnimeEp(id) {
   const a = state.anime.seen.find(x=>x.id===id); if(!a) return;
   a.ep = (a.ep||0) + 1;
@@ -4562,6 +4619,9 @@ function filterSortAnimes(list, q = '') {
   const srt = hasFeat('uxQuickFilters') ? (ui.tierSort || 'score_desc') : 'score_desc';
   const filtered = (list || []).filter(a => {
     if (q && !(a.name || '').toLowerCase().includes(q)) return false;
+    if (stFilt === 'UNFINISHED') return isAnimeUnfinished(a);
+    if (stFilt === 'LATER') return a.resumeChoice === 'later' && a.status !== 'Terminé' && a.status !== 'Abandonné';
+    if (stFilt === 'Abandonné') return a.status === 'Abandonné' || a.resumeChoice === 'never';
     if (stFilt !== 'ALL' && a.status !== stFilt) return false;
     return true;
   });
@@ -4578,7 +4638,17 @@ function renderAnimeQuickBar(showViewSwitch = false) {
   const ui = state.anime?.ui || {};
   const vg = ui.viewGroup || 'tiers';
   const st = ui.tierStatusFilter || 'ALL', srt = ui.tierSort || 'score_desc';
-  const statuses = [['ALL','Tous'],['En cours','En cours'],['Terminé','Terminé'],['En pause','En pause']];
+  const seen = state.anime?.seen || [];
+  const unfCnt = seen.filter(isAnimeUnfinished).length;
+  const latCnt = seen.filter(a => a.resumeChoice === 'later' && a.status !== 'Terminé' && a.status !== 'Abandonné').length;
+  const abCnt = seen.filter(a => a.status === 'Abandonné' || a.resumeChoice === 'never').length;
+  const statuses = [
+    ['ALL', 'Tous'],
+    ['UNFINISHED', `Commencés / Pas finis (${unfCnt})`],
+    ['LATER', `Finir plus tard (${latCnt})`],
+    ['Terminé', 'Terminé'],
+    ['Abandonné', `Abandonnés (${abCnt})`]
+  ];
   return `<div class="quick-filter-bar">
     ${showViewSwitch ? `<div class="quick-filter-row" style="${showQ?'padding-bottom:6px;border-bottom:1px solid var(--border);':''}">
       <span class="muted" style="font-size:0.72rem;font-weight:800;">Affichage</span>
@@ -4589,7 +4659,7 @@ function renderAnimeQuickBar(showViewSwitch = false) {
     </div>` : ''}
     ${showQ ? `<div class="quick-filter-row">
       <div class="chip-row">
-        ${statuses.map(([val, lbl]) => `<button type="button" class="chip-btn ${st===val?'active':''}" onclick="state.anime.ui.tierStatusFilter='${val}';saveState();renderAnime();">${lbl}</button>`).join('')}
+        ${statuses.map(([val, lbl]) => `<button type="button" class="chip-btn tnum ${st===val?'active':''}" onclick="state.anime.ui.tierStatusFilter='${val}';saveState();renderAnime();">${lbl}</button>`).join('')}
       </div>
       <select class="tnum" style="width:auto;min-width:108px;padding:5px 8px;font-size:0.74rem;" onchange="state.anime.ui.tierSort=this.value;saveState();renderAnime();">
         <option value="score_desc" ${srt==='score_desc'?'selected':''}>Note ↓</option>
@@ -4605,6 +4675,7 @@ function renderAnimeCardHtml(a, showTierBadge = false) {
   const ban = (a.tier === 'S+' || a.tier === 'S') ? getMediaBannerUrl('anime', a.name) : '';
   const tMeta = TIER_META.find(x => x.key === a.tier);
   const tierBadge = showTierBadge && tMeta ? `<span class="pill tnum" style="color:${tMeta.color};border-color:${tMeta.color};">${esc(a.tier)}</span>` : '';
+  const laterBadge = (a.resumeChoice === 'later' && a.status !== 'Terminé' && a.status !== 'Abandonné') ? `<span class="pill pill-later">Finir plus tard</span>` : '';
   const innerRow = `<div class="media-row">
       <div class="media-info">
         <div class="anime-tap" style="font-weight:700;" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</div>
@@ -4612,7 +4683,8 @@ function renderAnimeCardHtml(a, showTierBadge = false) {
           <span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')}</span>
           ${tierBadge}
           ${stBadge(a.status)}
-          ${a.status!=='Terminé'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
+          ${laterBadge}
+          ${a.status!=='Terminé'&&a.status!=='Abandonné'?`<span class="pill tnum">Ép.${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="incAnimeEp('${a.id}')">+1</button>`:''}
           ${getPrimarySgChip(sg)}
         </div>
       </div>
@@ -4621,7 +4693,8 @@ function renderAnimeCardHtml(a, showTierBadge = false) {
         <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
       </div>
     </div>
-    ${renderMismatchBanner(a, mm)}`;
+    ${renderMismatchBanner(a, mm)}
+    ${renderAnimeUnfinishedActions(a)}`;
   if (ban) {
     return `<div class="media-banner-card">
       <img class="mb-bg" loading="lazy" src="${esc(ban)}" alt="${esc(a.name)}" onerror="this.remove()">
@@ -4641,6 +4714,8 @@ function renderAnime() {
   if (sub === 'tiers') {
     const rules = state.anime.tierRules || {};
     const vg = state.anime.ui?.viewGroup || 'tiers';
+    const stFilt = hasFeat('uxQuickFilters') ? (state.anime.ui?.tierStatusFilter || 'ALL') : 'ALL';
+    const isFiltered = stFilt !== 'ALL' || !!q;
     const desktopCols = (state.settings.layoutMode || 'bento') !== 'classic' ? 'desktop-2' : '';
     let contentHtml = '';
     if (vg === 'score') {
@@ -4658,6 +4733,7 @@ function renderAnime() {
         const r = rules[t.key];
         const rangeTxt = r ? `Seuil ${r.min}–${r.max}` : '';
         const l = filterSortAnimes(seen.filter(a=>a.tier===t.key), q);
+        if (isFiltered && l.length === 0) return '';
         return `<div class="tier-divider">
           <span class="tier-divider-badge" style="color:${t.color};">${t.label}</span>
           ${rangeTxt ? `<span class="muted tnum" style="font-size:0.7rem;white-space:nowrap;">${rangeTxt}</span>` : ''}
@@ -4667,7 +4743,7 @@ function renderAnime() {
         <div class="tier-items-list ${desktopCols}">
           ${l.map(a => renderAnimeCardHtml(a, false)).join('') || '<div class="muted" style="font-size:0.76rem;padding:2px 4px;">Aucun</div>'}
         </div>`;
-      }).join('');
+      }).join('') || '<div class="card muted">Aucun animé pour ce filtre.</div>';
     }
     el.innerHTML = hdr + quickBar + legend + `<div class="card">${svgBarChart(TIER_META.map(t=>t.key),TIER_META.map(t=>seen.filter(a=>a.tier===t.key).length),null,i=>TIER_META[i].color)}</div>` + contentHtml;
   } else if (sub === 'ranking') {
@@ -4682,20 +4758,47 @@ function renderAnime() {
       <div class="media-row">
         <div class="media-info">
           <strong class="anime-tap tnum" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${a.order}. ${esc(a.name)}</strong>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}</div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px;"><span class="muted tnum" style="font-size:0.71rem;">${esc(a.date||'—')} • ${esc(a.tier)}</span>${stBadge(a.status)}${a.resumeChoice==='later'&&a.status!=='Terminé'&&a.status!=='Abandonné'?'<span class="pill pill-later">Finir plus tard</span>':''}</div>
         </div>
         <div class="media-actions">
           <button class="btn btn-ghost btn-sm" style="min-width:46px;" onclick="openAnimeQuizModal('${a.id}')">Quiz</button>
           <button class="btn btn-ghost btn-sm score-pill-btn" onclick="openEditAnimeModal('${a.id}')"><strong>${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}</strong>/100</button>
         </div>
       </div>
+      ${renderAnimeUnfinishedActions(a)}
     </div>`).join('') || '<div class="muted">Aucun animé pour ce filtre.</div>'}</div><button class="btn btn-ghost" style="width:100%;" onclick="copyAnimeList()">${e('copy')}Copier ma liste</button>`;
   } else if (sub === 'pending') {
-    const pend = seen.filter(a=>a.status!=='Terminé'&&a.name.toLowerCase().includes(q));
-    el.innerHTML = hdr + `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
+    const startedUnf = seen.filter(a => isAnimeUnfinished(a) && a.name.toLowerCase().includes(q))
+      .sort((a, b) => (a.resumeChoice === 'later' ? 1 : 0) - (b.resumeChoice === 'later' ? 1 : 0));
+    const waitingRel = seen.filter(a => a.status !== 'Terminé' && a.status !== 'Abandonné' && !isAnimeUnfinished(a) && a.name.toLowerCase().includes(q));
+    const abandoned = seen.filter(a => (a.status === 'Abandonné' || a.resumeChoice === 'never') && a.name.toLowerCase().includes(q));
+    el.innerHTML = hdr +
+      `<div class="section-lbl">Commencés & Pas finis (${startedUnf.length})</div>` +
+      `<div class="tier-items-list">${startedUnf.map(a=>`<div class="media-item-card">
+        <div class="media-row">
+          <div class="media-info">
+            <strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}${a.resumeChoice==='later'?'<span class="pill pill-later">Finir plus tard</span>':''}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div>
+          </div>
+          <div class="media-actions"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div>
+        </div>
+        ${renderAnimeUnfinishedActions(a)}
+      </div>`).join('') || '<div class="card muted">Aucun animé commencé ou pas fini.</div>'}</div>` +
+      `<div class="section-lbl">Suites annoncées (${state.anime.toFinish.length})</div>` +
       state.anime.toFinish.map(tf=>`<div class="card"><div class="media-row"><div class="media-info"><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(tf.name)}')">${esc(tf.name)}</strong><div class="muted" style="font-size:0.74rem;">${tf.platforms.join(', ')} ${tf.eta?'• '+tf.eta:''}</div></div><div class="media-actions"><button class="btn btn-accent btn-sm" onclick="state.anime.toFinish=state.anime.toFinish.filter(x=>x.id!=='${tf.id}');saveState();renderAnime();">✓ Fini</button></div></div></div>`).join('') +
-      `<div class="section-lbl">En cours / En attente (${pend.length})</div>` +
-      pend.map(a=>`<div class="card"><div class="media-row"><div class="media-info"><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div class="media-actions"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('');
+      `<div class="section-lbl">En attente de suite / film (${waitingRel.length})</div>` +
+      waitingRel.map(a=>`<div class="card"><div class="media-row"><div class="media-info"><strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="pill tnum">Ép. ${a.ep||0}${a.epTotal?'/'+a.epTotal:''}</span><span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div></div><div class="media-actions"><button class="btn btn-accent btn-sm" onclick="incAnimeEp('${a.id}')">+1 ép</button><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div></div></div>`).join('') +
+      (abandoned.length ? `<div class="section-lbl">Ne jamais continuer (${abandoned.length})</div>
+        <div class="tier-items-list">${abandoned.map(a=>`<div class="media-item-card">
+          <div class="media-row">
+            <div class="media-info">
+              <strong class="anime-tap" onclick="openAnimeIdentity('${encArg(a.name)}','${a.id}')">${esc(a.name)}</strong>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;">${stBadge(a.status)}<span class="muted tnum" style="font-size:0.72rem;">${a.score!==null&&a.score!==undefined?fmt1(a.score):'—'}/100</span></div>
+            </div>
+            <div class="media-actions"><button class="btn btn-ghost btn-sm" onclick="openEditAnimeModal('${a.id}')">Éditer</button></div>
+          </div>
+          ${renderAnimeUnfinishedActions(a)}
+        </div>`).join('')}</div>` : '');
   } else if (sub === 'watchlist') {
     renderAnimeWatchlistTab(el, hdr, q);
   } else if (sub === 'settings') {
@@ -5742,7 +5845,7 @@ async function testAnimeAIKey() {
 
 function openEditAnimeModal(id) {
   const a=state.anime.seen.find(x=>x.id===id); if(!a) return;
-  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (au dixième)</label><input id="ea_s" type="number" step="0.1" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const v=parseFloat(String(document.getElementById('ea_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();">OK</button></div>`);
+  openModal('Modifier '+a.name, `<div class="fg"><label>Note /100 (au dixième)</label><input id="ea_s" type="number" step="0.1" min="0" max="100" value="${a.score??''}"></div><div class="grid-2"><div class="fg"><label>Tier</label><select id="ea_t">${TIER_META.map(t=>`<option value="${t.key}" ${a.tier===t.key?'selected':''}>${t.key}</option>`).join('')}</select></div><div class="fg"><label>Statut</label><select id="ea_st">${ANIME_STATUSES.map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Épisode actuel</label><input id="ea_ep" type="number" min="0" value="${a.ep||0}"></div><div class="fg"><label>Total épisodes</label><input id="ea_ept" type="number" min="0" value="${a.epTotal||''}" placeholder="Ex: 24"></div></div><div class="grid-2"><button class="btn btn-danger" onclick="state.anime.seen=state.anime.seen.filter(x=>x.id!=='${a.id}');saveState();closeModal();renderAnime();">Supprimer</button><button class="btn btn-accent" onclick="const x=state.anime.seen.find(i=>i.id==='${a.id}');const v=parseFloat(String(document.getElementById('ea_s').value).replace(',','.'));x.score=isNaN(v)?null:Math.max(0,Math.min(100,+v.toFixed(1)));x.tier=document.getElementById('ea_t').value;x.status=document.getElementById('ea_st').value;if(x.status==='Terminé')x.resumeChoice=null;else if(x.status==='Abandonné')x.resumeChoice='never';else if(x.resumeChoice==='never')x.resumeChoice=null;x.ep=parseInt(document.getElementById('ea_ep').value)||0;x.epTotal=parseInt(document.getElementById('ea_ept').value)||null;saveState();closeModal();renderAnime();">OK</button></div>`);
 }
 function openAddAnimeModal(prefill='', wId='') {
   const now=new Date(), defD=`${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getFullYear()).slice(-2)}`;
