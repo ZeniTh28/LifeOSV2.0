@@ -93,8 +93,8 @@
     body.theme-light .st-att-b, body.theme-paperlight .st-att-b { background:#6d28d9; color:#ffffff; border-color:#5b21b6; }
     body.theme-light .st-abandon, body.theme-paperlight .st-abandon { background:#9f1239; color:#ffffff; border-color:#881337; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-    html { max-width:100%; overflow-x:hidden; scrollbar-gutter:stable; }
-    body { max-width:100%; overflow-x:hidden; }
+    html { max-width:100%; overflow-x:hidden; scrollbar-gutter:stable; touch-action:manipulation; overscroll-behavior-y:contain; -webkit-text-size-adjust:100%; }
+    body { max-width:100%; overflow-x:hidden; touch-action:manipulation; overscroll-behavior-y:contain; }
     body {
       font-family:var(--font-body);
       background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; padding-bottom:84px;
@@ -1298,6 +1298,38 @@ function saveState() {
     } catch {}
   }
 }
+function getCapacitorHaptics() {
+  if (typeof window === 'undefined') return null;
+  return window.Capacitor?.Plugins?.Haptics || null;
+}
+function isCapacitorAppEnv() {
+  try {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+    if (!cap) return false;
+    return typeof cap.isNativePlatform === 'function' ? !!cap.isNativePlatform() : true;
+  } catch { return false; }
+}
+function triggerCapacitorHaptic(kind = 'tap') {
+  try {
+    const h = getCapacitorHaptics();
+    if (!h) return false;
+    if ((kind === 'success' || kind === 'warn') && typeof h.notification === 'function') {
+      Promise.resolve(h.notification({ type: kind === 'success' ? 'SUCCESS' : 'WARNING' })).catch(() => {});
+      return true;
+    }
+    if (typeof h.impact === 'function') {
+      const style = kind === 'tick' ? 'LIGHT' : (kind === 'success' || kind === 'warn') ? 'HEAVY' : 'MEDIUM';
+      Promise.resolve(h.impact({ style })).catch(() => {});
+      return true;
+    }
+    if (typeof h.vibrate === 'function') {
+      const dur = kind === 'tick' ? 15 : kind === 'tap' ? 22 : 45;
+      Promise.resolve(h.vibrate({ duration: dur })).catch(() => {});
+      return true;
+    }
+    return false;
+  } catch { return false; }
+}
 function getMedianBridge() {
   if (typeof window === 'undefined') return null;
   return window.median || window.Median || window.gonative || null;
@@ -1324,6 +1356,7 @@ function triggerMedianHaptic(kind = 'tap') {
 }
 function haptic(kind = 'tap') {
   if (!hasFeat('uxHaptics')) return false;
+  if (triggerCapacitorHaptic(kind)) return true;
   if (triggerMedianHaptic(kind)) return true;
   try {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
@@ -1336,13 +1369,22 @@ function testHaptics() {
     toast('Active d\'abord l\'option Retours haptiques.');
     return;
   }
+  if (triggerCapacitorHaptic('success')) {
+    toast('Vibration native Capacitor envoyée !');
+    return;
+  }
   if (triggerMedianHaptic('success')) {
     toast('Vibration native Median envoyée !');
     return;
   }
+  const inCap = isCapacitorAppEnv();
   const inMedian = isMedianAppEnv();
   const canApi = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   const inFrame = typeof window !== 'undefined' && window.self !== window.top;
+  if (inCap && !canApi) {
+    toast('App Capacitor détectée sans plugin Haptics actif.');
+    return;
+  }
   if (inMedian && !canApi) {
     toast('App Median détectée : active le plugin natif Haptics dans Median App Studio.');
     return;
@@ -1353,6 +1395,10 @@ function testHaptics() {
   }
   let ok = false;
   try { ok = navigator.vibrate([35, 45, 55]) !== false; } catch { ok = false; }
+  if (inCap) {
+    toast(ok ? 'Vibration Capacitor (web) envoyée !' : 'Vibration Capacitor bloquée par les réglages Android.');
+    return;
+  }
   if (inMedian) {
     toast(ok
       ? 'Vibration web tentée. Dans Median, active le plugin Haptics pour un vrai retour natif.'
