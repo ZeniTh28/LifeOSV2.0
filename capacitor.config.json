@@ -3,7 +3,11 @@
   "appName": "LifeOS",
   "webDir": "dist",
   "server": {
-    "androidScheme": "https"
+    "url": "https://zenith28.github.io/LifeOSV2.0/",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "zenith28.github.io"
+    ]
   },
   "android": {
     "allowMixedContent": false
