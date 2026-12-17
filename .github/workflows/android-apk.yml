@@ -29,7 +29,7 @@ jobs:
           npm run build
 
       - name: Install Capacitor Android & Haptics
-        run: npm install --no-save --no-audit --no-fund @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6 @capacitor/haptics@^6
+        run: npm install --legacy-peer-deps --no-save --no-audit --no-fund @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6 @capacitor/haptics@^6
 
       - name: Generate & sync Android project
         run: |
